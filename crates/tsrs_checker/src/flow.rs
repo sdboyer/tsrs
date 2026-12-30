@@ -5087,13 +5087,7 @@ impl Checker {
                             Some(node),
                             symbol.value_declaration().unwrap(),
                         );
-                        // Go stores the position in an integer whose zero value means "not assigned", so an
-                        // assignment at the very start of the file does not count.
-                        links.last_assignment_pos.set(if pos == TextPos::default() {
-                            LastAssignmentPosition::None
-                        } else {
-                            LastAssignmentPosition::Position(pos)
-                        });
+                        links.last_assignment_pos.set(LastAssignmentPosition::Position(pos));
                     } else {
                         links.last_assignment_pos.set(LastAssignmentPosition::BeyondAll);
                     }
