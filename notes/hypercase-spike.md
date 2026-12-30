@@ -152,17 +152,21 @@ converters before it.
   holds what the variants share; a test whose directives give several
   configurations runs none unconfigured, so its base runs nothing past the
   units (hypercase#277).
-- `project`: one of tsrs's project corpora, its files under `in/project/`.
+- `project`: one of tsrs's project corpora, or an issue's reproduction, its
+  files under `in/project/`.
 
 **Converters and tests**, the same names, descriptions and outputs in both
-languages:
+languages. The slice's graph is the first block; `hypercase-spike-dumps` adds the
+second, whose stages the `program`, `load`, `parse` and `bind` bullets describe:
 
 ```text
 compiler ──units──▶ Units ──compile──▶ Baselines ──▶ errors, types, symbols, js
-                      │  ──program──▶ ProgramOf ──▶ ast, binder
-                      └──parse───▶ Parsed ──▶ bind
-project ──load───▶ ProgramOf ──▶ ast, binder
-        ──▶ tsc
+project  ──▶ tsc
+
+(hypercase-spike-dumps)
+compiler ──units──▶ Units ──program──▶ ProgramOf ──▶ ast, binder
+                      └────parse───▶ Parsed ──▶ bind
+project  ──load───▶ ProgramOf ──▶ ast, binder
 ```
 
 - `units` reads upstream's file at the pin, after checking that the
@@ -180,7 +184,9 @@ project ──load───▶ ProgramOf ──▶ ast, binder
   writes the binder dump. With `ast` and `binder` they are the "explore
   both" comparison (section 7).
 - `tsc` runs `tsc -p . --pretty false --singleThreaded` on a project, and
-  writes what a regression's `expected.txt` holds.
+  writes what a regression's `expected.txt` holds. A tsconfig that sets
+  `checkers` drops `--singleThreaded`, and `fast-random-2`'s variants give
+  tsrs fast-mode arguments in its place (Perturbations, section 7).
 
 The command line hands its program to test hooks only on its incremental
 path (`testing.OnProgram`, in both languages), so `load` builds the program
@@ -196,11 +202,14 @@ counterpart yet: a `varies` entry, whose output depends on scheduling, is an
 execution axis (below). Bugs become gaps. The pass
 floors go: every case is in the matrix.
 
-**Execution axes** (checker count, the fast preset, check order) stay out of
-the slice. tsrs's harness reads its checker count from a process-wide
-`OnceLock` (`TEST_CHECKERS`), so a test per count needs a process per
-count; a custom dimension (hypercase#102) would make each axis one
-dimension of the same cases.
+**Execution axes** (checker count, the fast preset, check order) enter the
+slice as perturbations of projects: `checkers-4`, `fast-random-2` and
+`reversed-files` (section 7). Fast mode and the checker assignment are
+process-wide (`tsrs_core::fast`, a `OnceLock` for the assignment), and so is
+the harness's checker count (`TEST_CHECKERS`), so a run of each needs its own
+process: the Rust `tsc` runs `fast-random-2`'s cases in a child process. A
+custom dimension (hypercase#102) would make each axis one dimension of the
+same cases.
 
 ## 5. Two repositories
 
@@ -209,8 +218,7 @@ tsrs's outputs and its own corpora live here. The slice's shape:
 
 - **A Go harness in tsrs.** `hypercase/` is a module named
   `github.com/microsoft/TypeScript/tsc/tsrshypercase`, with a `replace` to
-  `ts-ref/tsc`; its packages are `hypercase/go/corpus` and
-  `hypercase/go/dump`. The module contains the corpus, `hypercase/corpus`,
+  `ts-ref/tsc`; its package is `hypercase/go/corpus`. The module contains the corpus, `hypercase/corpus`,
   because `go test` doesn't recheck a file outside the module before it
   reuses a cached result: with the module at `hypercase/go`, a cached pass
   outlived an edit that failed the run (hypercase#282). What the harness
@@ -265,34 +273,41 @@ emit, module settings, the one input whose difference tsrs accepts
 (`regexInvalidUtf8WithUnicodeFlag`), a test with fast-preset baselines
 (`circularBaseTypesCheckOrder`, run here in the default mode only) and the
 input that needs the deepest stack (`binderBinaryExpressionStress`, under
-Stack below), plus 11 of tsrs's regressions as projects. 13 tests (5
-converters, 8 suites), 724 cases per language with the projects'
-perturbation variants.
+Stack below), plus 11 of tsrs's regressions and oxc-project/tsrs#1481's
+reproduction as projects. 7 tests (the `units` and `compile` converters, and
+`errors`, `types`, `symbols`, `js` and `tsc`), 366 cases per language with
+the projects' perturbation variants. The stage dumps that "explore both"
+added (`program`, `load`, `parse`, `bind`, `ast` and `binder`) are on the
+branch `hypercase-spike-dumps`, where the findings below that need them were
+made; they were most of the slice's bytes and CPU and none of its parity
+claim.
 
 **Witness.** The Go side's 138 baselines equal upstream's reference
-baselines; all 11 projects' `tsc` output equals tsrs's `expected.txt`. The
+baselines; all 11 regression projects' `tsc` output equals tsrs's `expected.txt`,
+and the reproduction's equals the `expected.txt` that oxc-project/tsrs#1503
+adds for it. The
 Rust side's baselines equal the references but for the three that
 `known-differences.txt` lists, and its 11 projects' output matches too.
 
 **Cross-language check.** The two languages commit identical files for every
-case but 8, all on `regexInvalidUtf8WithUnicodeFlag`: `units`, `parse`,
-`ast`, `bind`, `binder`, `js`, `types` and `symbols`. tsrs reads the invalid
-byte 0x80 as U+FFFD, and each output that quotes the source shows it.
-`known-differences.txt` lists only the three baselines; the other five are
-the same difference, visible because the slice dumps the stages between.
-The archive's `differences` section accepts all 8, each line naming the
+case but 9: five fast-mode variants (under Fast mode below) and four on
+`regexInvalidUtf8WithUnicodeFlag`: `units`, `js`, `types` and `symbols`.
+tsrs reads the invalid byte 0x80 as U+FFFD, and each output that quotes the
+source shows it. `known-differences.txt` lists only the three baselines;
+`units` is the same difference, and with the dumps, so were `parse`, `ast`,
+`bind` and `binder`. The archive's `differences` section accepts all 4, each line naming the
 test's Go and Rust cases, `docs/DEFAULTS.md#command-line` (where tsrs
 documents the behavior) and the reason; both languages' runs pass. Removing
 one line fails both runs at that test; a line for a test whose cases agree
 (`errors`) fails both as stale.
 
-The check found one difference besides: the binder dump printed private
+With the dumps, the check found one difference besides: the binder dump printed private
 names with the class symbol's id (`@@#23@#field` against `@@#25@#field`),
 which comes from a process-wide counter, so it depended on what each
 harness had run before. The dumps now renumber the ids; hypercase#279 asks
 for a check that would catch such an output in one language.
 
-**Explore both.** Over the 42 compiler cases:
+**Explore both** (on `hypercase-spike-dumps`). Over the 42 compiler cases:
 
 - `bind` and `binder` agree in every case. The rebuilt options gave the same
   binder results as the program's real ones throughout the slice.
@@ -306,7 +321,7 @@ checker have changed it, and the rebuilt `parse` shows it alone. The
 rebuilt options were right for every case here; the slice has no input whose
 module detection depends on a package.json scope, where they could be wrong.
 
-**Injected faults** (Rust, each reverted):
+**Injected faults** (Rust, each reverted, with the dumps):
 
 | Fault | Cases that failed |
 |---|---|
@@ -382,11 +397,11 @@ thread's 8 MiB overflowed on the two stress tests and aborted the whole run,
 runs `hypercase::main` on a thread with tsrs-test's stack, and keeps
 `binderBinaryExpressionStress` as the input that needs it. Concurrent
 inputs can't take that fix from the harness: the archive threads' stack is
-the PR's. The stress test's archive is 4.0 MiB, 3.7 MiB of it the `parse`
-and `ast` dumps in both languages, whose indentation grows with the
-expression's depth.
+the PR's. With the dumps, the stress test's archive was 4.0 MiB, 3.7 MiB of it the
+`parse` and `ast` dumps in both languages, whose indentation grows with the
+expression's depth; without them it is 292 KiB.
 
-**Concurrent inputs.** Against hypercase's main, with the harness's
+**Concurrent inputs** (measured with the dumps). Against hypercase's main, with the harness's
 registered functions moved to `Arc` (none needed more to be `Send + Sync`)
 and `concurrent_inputs()` registered, the `ci` build on 18 threads took the
 slice from 1.90 s to 1.33 s (medians of 5, the test binary run directly; main
@@ -407,7 +422,7 @@ Nothing records a per-case outcome over time. Converted, each case's outcome
 is committed in both languages, and `hypercase report` ranks the changes
 between two revisions.
 
-**Perturbations.** The project corpus has three, declared in both
+**Perturbations.** The project corpus has four, declared in both
 languages (`hypercase/go/corpus/perturb_test.go`,
 `hypercase/rust/tests/corpus/perturb.rs`):
 - `checkers-4` sets `"checkers": 4` in the tsconfig. `tsc` then drops
@@ -418,14 +433,37 @@ languages (`hypercase/go/corpus/perturb_test.go`,
 - `mutated` applies one `tools/mutate` edit per source file through
   `hypercase/mutate-one.mjs`. Both languages run that script, so their
   variants match.
+- `fast-random-2` adds `tsrs/args`, which holds `--fast --checkers 2
+  --checkerAssignment random:2`. tsrs's `tsc` takes those arguments in place
+  of `--singleThreaded`, in a child process of the test binary, since fast
+  mode and the checker assignment are process-wide; tsgo's ignores the file.
+  So the language comparison holds tsrs's fast output to tsgo's
+  single-threaded output, as tsrs's determinism job holds a regression's
+  fast runs to `expected.txt` where it keeps no `expected.fast.txt`.
 
-Each variant runs through `load`, `ast`, `binder` and `tsc`, and Go and Rust
-agree on every variant. `union-too-complex-cross-product` joined the slice
+Each variant runs through `tsc`, and Go and Rust agree on every variant of
+the first three. `union-too-complex-cross-product` joined the slice
 because tsgo's output there depends on the checker count. Its base reports
 nothing, and its `checkers-4` variant reports TS2590 at x/zz.ts, in both
 languages. A Rust harness that kept `--singleThreaded` for the variant failed
 the normal run at that project and at
 `base-type-cycle-reset-indexed-access`.
+
+**Fast mode.** Five projects' `fast-random-2` variants differ from tsgo, the
+same in ten runs of ten. In four (`base-type-cycle-entry`,
+`base-type-cycle-reset-indexed-access`, `indexed-access-during-base-cycle`,
+`union-too-complex-cross-product`), tsrs's output equals the regression's
+`expected.fast.txt`: fast mode differs there by design. The fifth is
+oxc-project/tsrs#1481's reproduction, written by hand as the archive
+`shared-results-nested-iterables`, where tsrs drops the TS2345 tsgo reports.
+None of the five can be marked as known, so normal runs fail on them. A gap
+on the case is closed, since its test passes; a gap on the variant itself
+(`perturbation/fast-random-2/rust *`) is closed too, since both languages
+make the same variant; and a `differences` line can't name a
+perturbation's variant (hypercase#305). hypercase#129 records the shape
+for one language; the cross-language case is a comment on it. The
+determinism job would catch oxc-project/tsrs#1481 as well, once the
+reproduction is a regression, which oxc-project/tsrs#1503 adds.
 
 **Differential mutation yield.** Perturbations checked against live tsgo are
 the one capability the slice would add that tsrs's runners lack, so their
@@ -463,25 +501,27 @@ lines) over 173 project cases, each captured by a person running pinned tsgo
 split-check, 3 contentmapper and 1 instantiation-budget. Beside them are
 `known-differences.txt` (5 entries, 10 accepted copies, 234 lines),
 `fast-baselines` (14 files, 582 lines) and the tsctests `known-failures.txt`
-(28 entries). For the slice's 11 projects, the 15 captured files (92 lines)
-become 242 output files that the two updates write (692 more for the
+(28 entries). For the slice's 11 regression projects, the 15 captured files (92 lines)
+become 66 output files that the two updates write (228 more for the
 perturbation variants), none by hand. The regex case's 3 accepted entries and
-3 copies (21 lines) become 8 `differences` lines and no copies. Every capture
+3 copies (21 lines) become 4 `differences` lines and no copies. Every capture
 still matches pinned tsgo, so the gain is that an update re-derives them at
 each pin, not their volume. Of the slice's descriptions, 7 projects reuse
-their integration test's header, 4 were written for the import, and the 31
-compiler ones are generated.
+their integration test's header, 4 were written for the import, the
+reproduction's was written by hand, and the 31 compiler ones are generated.
 
-**Replays.** Two branches of the fork replay real changes, each a sequence
-of commits that the reports and the GitHub diffs compare:
+**Replays.** Branches of the fork replay real changes, each a sequence of
+commits that `hypercase view` and the GitHub diffs compare. The first two start
+from the slice before `fast-random-2` joined it, so each shows only its own
+change; `hypercase-replay-shipped-bug` and `hypercase-replay-pin-move` are the
+same two with the dumps.
 
-- `hypercase-replay-shipped-bug` undoes oxc-project/tsrs#1395's fix in
-  `flow.rs`. The Rust run fails at `assignment-at-file-start` and at its
-  `checkers-4` and `mutated` variants. After the Rust update accepts the new
-  output, both languages' runs fail the cross-language check at the same
-  three cases.
-- `hypercase-replay-pin-move` replays oxc-project/tsrs#1426 (7.1.1-rc to
-  7.1.2) in three states:
+- `replay-shipped-bug` undoes oxc-project/tsrs#1395's fix in `flow.rs`. The
+  Rust run fails at `assignment-at-file-start` and at its `checkers-4` and
+  `mutated` variants. After the Rust update accepts the new output, both
+  languages' runs fail the cross-language check at the same three cases.
+- `replay-pin-move` replays oxc-project/tsrs#1426 (7.1.1-rc to 7.1.2) in three
+  states:
   1. tsrs before the port, at the old pin. All 42 cases agree, and their
      outputs equal those at 7.1.2.
   2. The pin moves, with the three tests 7.1.2 added
@@ -491,18 +531,24 @@ of commits that the reports and the GitHub diffs compare:
      tsgo reports TS4023.
   3. With the port, the Rust update makes all 9 agree.
 
-  The Rust harness needed one line changed for the port, which added a
-  parameter to `parse_test_ts_config`. The re-import at the old pin showed
-  that `import.mjs` dropped an archive's `differences` section, and it now
-  keeps the sections people write.
+  The harness needs no change for the port. With the dumps, the `program`
+  converter's call to `parse_test_ts_config` took one line for the parameter
+  the port added. The re-import at the old pin showed that `import.mjs`
+  dropped an archive's `differences` section, and it now keeps the sections
+  people write.
+- `replay-fast-fix` cherry-picks oxc-project/tsrs#1503 onto the slice and runs
+  the Rust update. One case changes, the reproduction's `fast-random-2`
+  variant, and its comparison with tsgo agrees again; the four by-design
+  disagreements remain.
 
-Both replays show a gap in `hypercase report`: it counts the cases whose
+The replays show a gap in `hypercase report`: it counts the cases whose
 Rust output changed, with "0 cases fail", and doesn't flag that they now
 disagree with Go (hypercase#301). `hypercase view` gives the comparison the
-standing `differs`, but lists the cases under "approve". Its page for the
-slice is 65 MB: 52.8 MB of that is every archive's files as highlighted
-HTML, 3.2 times the text in markup and 1.57 times more in JSON's HTML
-escaping.
+standing `differs`, but lists the cases under "approve". The view pages for
+the slice and each replay are published at https://sdboyer.github.io/tsrs/,
+about 17 MB each. With the dumps, the slice's page was 65 MB: 52.8 MB of that
+was every archive's files as highlighted HTML, 3.2 times the text in markup
+and 1.57 times more in JSON's HTML escaping.
 
 ## Appendix: what the spike changed in the conversion skill
 
