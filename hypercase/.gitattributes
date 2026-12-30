@@ -1,0 +1,2 @@
+# The corpus archives hold upstream inputs and baselines with CR line endings: no checkout may rewrite them.
+*.txtar -text

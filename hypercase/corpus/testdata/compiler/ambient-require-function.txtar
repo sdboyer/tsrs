@@ -1,0 +1,1578 @@
+Upstream's compiler test ambientRequireFunction.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/ambientRequireFunction.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/ambientRequireFunction.ts --
+// @target: es2015
+// @module: commonjs, preserve
+// @allowJs: true
+// @outDir: ./out/
+
+// @filename: node.d.ts
+
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+// @filename: app.js
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+-- out/ast/go/outcome --
+stopped program
+-- out/ast/rust/outcome --
+stopped program
+-- out/bind/go/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/outcome --
+stopped program
+-- out/binder/rust/outcome --
+stopped program
+-- out/compile/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/parse/go/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800000 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800000 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800000 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800000 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/program/go/inputs --
+error.txt
+  all inputs
+-- out/program/go/outcome --
+passed
+-- out/program/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/program/rust/inputs --
+error.txt
+  all inputs
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option allowjs=true
+option module=commonjs, preserve
+option outdir=./out/
+option target=es2015
+unit node.d.ts 129
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+unit app.js 100
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option allowjs=true
+option module=commonjs, preserve
+option outdir=./out/
+option target=es2015
+unit node.d.ts 129
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+unit app.js 100
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+-- variant/module-commonjs/about --
+The test in its configuration module=commonjs, as upstream's harness names it.
+-- variant/module-commonjs/in/configuration/name --
+module=commonjs
+-- variant/module-commonjs/out/ast/go/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800040 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800040 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-commonjs/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/ast/go/outcome --
+passed
+-- variant/module-commonjs/out/ast/rust/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800040 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800040 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-commonjs/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/ast/rust/outcome --
+passed
+-- variant/module-commonjs/out/bind/go/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-commonjs/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/bind/go/outcome --
+passed
+-- variant/module-commonjs/out/bind/rust/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-commonjs/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/bind/rust/outcome --
+passed
+-- variant/module-commonjs/out/binder/go/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-commonjs/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/binder/go/outcome --
+passed
+-- variant/module-commonjs/out/binder/rust/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-commonjs/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/binder/rust/outcome --
+passed
+-- variant/module-commonjs/out/compile/go/inputs --
+-- variant/module-commonjs/out/compile/go/outcome --
+passed
+-- variant/module-commonjs/out/compile/rust/inputs --
+-- variant/module-commonjs/out/compile/rust/outcome --
+passed
+-- variant/module-commonjs/out/errors/go/inputs --
+-- variant/module-commonjs/out/errors/go/outcome --
+passed
+-- variant/module-commonjs/out/errors/rust/inputs --
+-- variant/module-commonjs/out/errors/rust/outcome --
+passed
+-- variant/module-commonjs/out/js/go/ambientRequireFunction(module=commonjs).js --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+//// [node.d.ts]
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+//// [app.js]
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+//// [app.js]
+"use strict";
+/// <reference path="node.d.ts"/>
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+-- variant/module-commonjs/out/js/go/inputs --
+ambientRequireFunction(module=commonjs).js
+  all inputs
+-- variant/module-commonjs/out/js/go/outcome --
+passed
+-- variant/module-commonjs/out/js/rust/ambientRequireFunction(module=commonjs).js --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+//// [node.d.ts]
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+//// [app.js]
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+//// [app.js]
+"use strict";
+/// <reference path="node.d.ts"/>
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+-- variant/module-commonjs/out/js/rust/inputs --
+ambientRequireFunction(module=commonjs).js
+  all inputs
+-- variant/module-commonjs/out/js/rust/outcome --
+passed
+-- variant/module-commonjs/out/parse/go/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800000 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800000 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-commonjs/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/parse/go/outcome --
+passed
+-- variant/module-commonjs/out/parse/rust/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800000 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800000 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-commonjs/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/parse/rust/outcome --
+passed
+-- variant/module-commonjs/out/program/go/inputs --
+-- variant/module-commonjs/out/program/go/outcome --
+passed
+-- variant/module-commonjs/out/program/rust/inputs --
+-- variant/module-commonjs/out/program/rust/outcome --
+passed
+-- variant/module-commonjs/out/symbols/go/ambientRequireFunction(module=commonjs).symbols --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>"fs" : Symbol(fs, Decl(node.d.ts, 0, 50))
+
+const text = fs.readFileSync("/a/b/c");
+>text : Symbol(text, Decl(app.js, 3, 5))
+>fs.readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>moduleName : Symbol(moduleName, Decl(node.d.ts, 0, 25))
+
+declare module "fs" {
+>"fs" : Symbol("fs", Decl(node.d.ts, 0, 50))
+
+    export function readFileSync(s: string): string;
+>readFileSync : Symbol(readFileSync, Decl(node.d.ts, 2, 21))
+>s : Symbol(s, Decl(node.d.ts, 3, 33))
+}
+
+
+-- variant/module-commonjs/out/symbols/go/inputs --
+ambientRequireFunction(module=commonjs).symbols
+  all inputs
+-- variant/module-commonjs/out/symbols/go/outcome --
+passed
+-- variant/module-commonjs/out/symbols/rust/ambientRequireFunction(module=commonjs).symbols --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>"fs" : Symbol(fs, Decl(node.d.ts, 0, 50))
+
+const text = fs.readFileSync("/a/b/c");
+>text : Symbol(text, Decl(app.js, 3, 5))
+>fs.readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>moduleName : Symbol(moduleName, Decl(node.d.ts, 0, 25))
+
+declare module "fs" {
+>"fs" : Symbol("fs", Decl(node.d.ts, 0, 50))
+
+    export function readFileSync(s: string): string;
+>readFileSync : Symbol(readFileSync, Decl(node.d.ts, 2, 21))
+>s : Symbol(s, Decl(node.d.ts, 3, 33))
+}
+
+
+-- variant/module-commonjs/out/symbols/rust/inputs --
+ambientRequireFunction(module=commonjs).symbols
+  all inputs
+-- variant/module-commonjs/out/symbols/rust/outcome --
+passed
+-- variant/module-commonjs/out/types/go/ambientRequireFunction(module=commonjs).types --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : typeof fs
+>require("fs") : typeof fs
+>require : (moduleName: string) => any
+>"fs" : "fs"
+
+const text = fs.readFileSync("/a/b/c");
+>text : string
+>fs.readFileSync("/a/b/c") : string
+>fs.readFileSync : (s: string) => string
+>fs : typeof fs
+>readFileSync : (s: string) => string
+>"/a/b/c" : "/a/b/c"
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : (moduleName: string) => any
+>moduleName : string
+
+declare module "fs" {
+>"fs" : typeof import("fs")
+
+    export function readFileSync(s: string): string;
+>readFileSync : (s: string) => string
+>s : string
+}
+
+
+-- variant/module-commonjs/out/types/go/inputs --
+ambientRequireFunction(module=commonjs).types
+  all inputs
+-- variant/module-commonjs/out/types/go/outcome --
+passed
+-- variant/module-commonjs/out/types/rust/ambientRequireFunction(module=commonjs).types --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : typeof fs
+>require("fs") : typeof fs
+>require : (moduleName: string) => any
+>"fs" : "fs"
+
+const text = fs.readFileSync("/a/b/c");
+>text : string
+>fs.readFileSync("/a/b/c") : string
+>fs.readFileSync : (s: string) => string
+>fs : typeof fs
+>readFileSync : (s: string) => string
+>"/a/b/c" : "/a/b/c"
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : (moduleName: string) => any
+>moduleName : string
+
+declare module "fs" {
+>"fs" : typeof import("fs")
+
+    export function readFileSync(s: string): string;
+>readFileSync : (s: string) => string
+>s : string
+}
+
+
+-- variant/module-commonjs/out/types/rust/inputs --
+ambientRequireFunction(module=commonjs).types
+  all inputs
+-- variant/module-commonjs/out/types/rust/outcome --
+passed
+-- variant/module-commonjs/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-commonjs/out/units/go/outcome --
+passed
+-- variant/module-commonjs/out/units/go/units.txt --
+configuration module=commonjs
+current directory /.src
+option allowjs=true
+option module=commonjs, preserve
+option outdir=./out/
+option target=es2015
+unit node.d.ts 129
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+unit app.js 100
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+-- variant/module-commonjs/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-commonjs/out/units/rust/outcome --
+passed
+-- variant/module-commonjs/out/units/rust/units.txt --
+configuration module=commonjs
+current directory /.src
+option allowjs=true
+option module=commonjs, preserve
+option outdir=./out/
+option target=es2015
+unit node.d.ts 129
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+unit app.js 100
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+-- variant/module-preserve/about --
+The test in its configuration module=preserve, as upstream's harness names it.
+-- variant/module-preserve/in/configuration/name --
+module=preserve
+-- variant/module-preserve/out/ast/go/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800040 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800040 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-preserve/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/ast/go/outcome --
+passed
+-- variant/module-preserve/out/ast/rust/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800040 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800040 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-preserve/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/ast/rust/outcome --
+passed
+-- variant/module-preserve/out/bind/go/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-preserve/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/bind/go/outcome --
+passed
+-- variant/module-preserve/out/bind/rust/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-preserve/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/bind/rust/outcome --
+passed
+-- variant/module-preserve/out/binder/go/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-preserve/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/binder/go/outcome --
+passed
+-- variant/module-preserve/out/binder/rust/binder.txt --
+=== /.src/node.d.ts
+N 307 0 129 F40 L{"fs":200 require:10} next=263@0
+N 263 0 50 S(require 10 1 263@0) L{moduleName:1} next=268@50
+N 79 16 24 f=#1
+N 170 25 43 S(moduleName 1 1 170@25)
+N 79 25 35 f=#1
+N 268 50 128 F40 S("fs" 200 1 268@50 X{readFileSync:10}) L{readFileSync:100000} next=263@73
+N 263 73 126 S(readFileSync 10 1 263@73 p="fs") LS(readFileSync 100000 1 - x=10) L{s:1}
+N 79 93 106 f=#2
+N 170 107 116 S(s 1 1 170@107)
+N 79 107 108 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 6 0
+=== /.src/app.js
+N 307 0 100 S("/.src/app" 200 1 307@0) L{exports:8000001 fs:200000 module:8000001 text:2}
+N 244 0 60 f=#1
+N 261 40 59 S(fs 200000 1 -)
+N 79 40 43 f=#1
+N 79 45 53 f=#1
+N 244 60 100 f=#2
+N 261 66 99 S(text 2 1 261@66)
+N 79 66 71 f=#2
+N 212 73 89 f=#2
+N 79 73 76 f=#2
+N 79 77 89 f=#2
+F #1 802 - - []
+F #2 810 261@40 #1 []
+C 6 0
+-- variant/module-preserve/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/binder/rust/outcome --
+passed
+-- variant/module-preserve/out/compile/go/inputs --
+-- variant/module-preserve/out/compile/go/outcome --
+passed
+-- variant/module-preserve/out/compile/rust/inputs --
+-- variant/module-preserve/out/compile/rust/outcome --
+passed
+-- variant/module-preserve/out/errors/go/inputs --
+-- variant/module-preserve/out/errors/go/outcome --
+passed
+-- variant/module-preserve/out/errors/rust/inputs --
+-- variant/module-preserve/out/errors/rust/outcome --
+passed
+-- variant/module-preserve/out/js/go/ambientRequireFunction(module=preserve).js --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+//// [node.d.ts]
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+//// [app.js]
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+//// [app.js]
+"use strict";
+/// <reference path="node.d.ts"/>
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+-- variant/module-preserve/out/js/go/inputs --
+ambientRequireFunction(module=preserve).js
+  all inputs
+-- variant/module-preserve/out/js/go/outcome --
+passed
+-- variant/module-preserve/out/js/rust/ambientRequireFunction(module=preserve).js --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+//// [node.d.ts]
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+//// [app.js]
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+//// [app.js]
+"use strict";
+/// <reference path="node.d.ts"/>
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+
+-- variant/module-preserve/out/js/rust/inputs --
+ambientRequireFunction(module=preserve).js
+  all inputs
+-- variant/module-preserve/out/js/rust/outcome --
+passed
+-- variant/module-preserve/out/parse/go/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800000 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800000 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-preserve/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/parse/go/outcome --
+passed
+-- variant/module-preserve/out/parse/rust/ast.txt --
+=== /.src/node.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=6 nodes=22 texts=7
+N0 SourceFile 0 129 800000 sf=1 Statements[0,128,2]
+N1 FunctionDeclaration 0 50 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[25,43,1]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 24 800000 sf=400000 Text="require"
+N2 Parameter 25 43 800000 sf=400001 modifiers-
+N3 Identifier 25 35 800000 sf=400000 Text="moduleName"
+N3 StringKeyword 36 43 800000 sf=1
+N2 AnyKeyword 45 49 800000 sf=1
+N1 ModuleDeclaration 50 128 800000 sf=1 modifiers[50,59,1,80] Keyword=ModuleKeyword
+N2 DeclareKeyword 50 59 800000 sf=1
+N2 StringLiteral 66 71 800000 sf=0 Text="fs" TokenFlags=0
+N2 ModuleBlock 71 128 800000 sf=1 Statements[73,126,1]
+N3 FunctionDeclaration 73 126 800000 sf=1 modifiers[73,84,1,20] TypeParameters- Parameters[107,116,1]
+N4 ExportKeyword 73 84 800000 sf=1
+N4 Identifier 93 106 800000 sf=400000 Text="readFileSync"
+N4 Parameter 107 116 800000 sf=400001 modifiers-
+N5 Identifier 107 108 800000 sf=400000 Text="s"
+N5 StringKeyword 109 116 800000 sf=1
+N4 StringKeyword 118 125 800000 sf=1
+N1 EndOfFile 128 129 800000 sf=0
+AMB "fs"
+CJS -
+EMI -
+=== /.src/app.js
+FILE sk=1 lv=1 decl=false uri=0 ids=5 nodes=18 texts=7
+N0 SourceFile 0 100 10000 sf=400000 Statements[0,100,2]
+N1 VariableStatement 0 60 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 0 59 10002 sf=400000 Declarations[40,59,1]
+N3 VariableDeclaration 40 59 10000 sf=400000
+N4 Identifier 40 43 10000 sf=400000 Text="fs"
+N4 CallExpression 45 59 10000 sf=400000 TypeArguments- Arguments[54,58,1]
+N5 Identifier 45 53 10000 sf=400000 Text="require"
+N5 StringLiteral 54 58 10000 sf=0 Text="fs" TokenFlags=0
+N1 VariableStatement 60 100 10000 sf=400000 modifiers-
+N2 VariableDeclarationList 60 99 10002 sf=400000 Declarations[66,99,1]
+N3 VariableDeclaration 66 99 10000 sf=400000
+N4 Identifier 66 71 10000 sf=400000 Text="text"
+N4 CallExpression 73 99 10000 sf=400000 TypeArguments- Arguments[90,98,1]
+N5 PropertyAccessExpression 73 89 10000 sf=400000
+N6 Identifier 73 76 10000 sf=400000 Text="fs"
+N6 Identifier 77 89 10000 sf=400000 Text="readFileSync"
+N5 StringLiteral 90 98 10000 sf=0 Text="/a/b/c" TokenFlags=0
+N1 EndOfFile 100 100 10000 sf=0
+IMP StringLiteral@54:58 "fs"
+PRAGMA reference 2 0 33 true path=(21,30,"path","node.d.ts")
+REF 21 30 "node.d.ts" 0 false
+CJS CallExpression@45:59
+EMI -
+-- variant/module-preserve/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/parse/rust/outcome --
+passed
+-- variant/module-preserve/out/program/go/inputs --
+-- variant/module-preserve/out/program/go/outcome --
+passed
+-- variant/module-preserve/out/program/rust/inputs --
+-- variant/module-preserve/out/program/rust/outcome --
+passed
+-- variant/module-preserve/out/symbols/go/ambientRequireFunction(module=preserve).symbols --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>"fs" : Symbol(fs, Decl(node.d.ts, 0, 50))
+
+const text = fs.readFileSync("/a/b/c");
+>text : Symbol(text, Decl(app.js, 3, 5))
+>fs.readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>moduleName : Symbol(moduleName, Decl(node.d.ts, 0, 25))
+
+declare module "fs" {
+>"fs" : Symbol("fs", Decl(node.d.ts, 0, 50))
+
+    export function readFileSync(s: string): string;
+>readFileSync : Symbol(readFileSync, Decl(node.d.ts, 2, 21))
+>s : Symbol(s, Decl(node.d.ts, 3, 33))
+}
+
+
+-- variant/module-preserve/out/symbols/go/inputs --
+ambientRequireFunction(module=preserve).symbols
+  all inputs
+-- variant/module-preserve/out/symbols/go/outcome --
+passed
+-- variant/module-preserve/out/symbols/rust/ambientRequireFunction(module=preserve).symbols --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>"fs" : Symbol(fs, Decl(node.d.ts, 0, 50))
+
+const text = fs.readFileSync("/a/b/c");
+>text : Symbol(text, Decl(app.js, 3, 5))
+>fs.readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+>fs : Symbol(fs, Decl(app.js, 2, 5))
+>readFileSync : Symbol(fs.readFileSync, Decl(node.d.ts, 2, 21))
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : Symbol(require, Decl(node.d.ts, 0, 0))
+>moduleName : Symbol(moduleName, Decl(node.d.ts, 0, 25))
+
+declare module "fs" {
+>"fs" : Symbol("fs", Decl(node.d.ts, 0, 50))
+
+    export function readFileSync(s: string): string;
+>readFileSync : Symbol(readFileSync, Decl(node.d.ts, 2, 21))
+>s : Symbol(s, Decl(node.d.ts, 3, 33))
+}
+
+
+-- variant/module-preserve/out/symbols/rust/inputs --
+ambientRequireFunction(module=preserve).symbols
+  all inputs
+-- variant/module-preserve/out/symbols/rust/outcome --
+passed
+-- variant/module-preserve/out/types/go/ambientRequireFunction(module=preserve).types --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : typeof fs
+>require("fs") : typeof fs
+>require : (moduleName: string) => any
+>"fs" : "fs"
+
+const text = fs.readFileSync("/a/b/c");
+>text : string
+>fs.readFileSync("/a/b/c") : string
+>fs.readFileSync : (s: string) => string
+>fs : typeof fs
+>readFileSync : (s: string) => string
+>"/a/b/c" : "/a/b/c"
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : (moduleName: string) => any
+>moduleName : string
+
+declare module "fs" {
+>"fs" : typeof import("fs")
+
+    export function readFileSync(s: string): string;
+>readFileSync : (s: string) => string
+>s : string
+}
+
+
+-- variant/module-preserve/out/types/go/inputs --
+ambientRequireFunction(module=preserve).types
+  all inputs
+-- variant/module-preserve/out/types/go/outcome --
+passed
+-- variant/module-preserve/out/types/rust/ambientRequireFunction(module=preserve).types --
+//// [tests/cases/compiler/ambientRequireFunction.ts] ////
+
+=== app.js ===
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+>fs : typeof fs
+>require("fs") : typeof fs
+>require : (moduleName: string) => any
+>"fs" : "fs"
+
+const text = fs.readFileSync("/a/b/c");
+>text : string
+>fs.readFileSync("/a/b/c") : string
+>fs.readFileSync : (s: string) => string
+>fs : typeof fs
+>readFileSync : (s: string) => string
+>"/a/b/c" : "/a/b/c"
+
+=== node.d.ts ===
+declare function require(moduleName: string): any;
+>require : (moduleName: string) => any
+>moduleName : string
+
+declare module "fs" {
+>"fs" : typeof import("fs")
+
+    export function readFileSync(s: string): string;
+>readFileSync : (s: string) => string
+>s : string
+}
+
+
+-- variant/module-preserve/out/types/rust/inputs --
+ambientRequireFunction(module=preserve).types
+  all inputs
+-- variant/module-preserve/out/types/rust/outcome --
+passed
+-- variant/module-preserve/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-preserve/out/units/go/outcome --
+passed
+-- variant/module-preserve/out/units/go/units.txt --
+configuration module=preserve
+current directory /.src
+option allowjs=true
+option module=commonjs, preserve
+option outdir=./out/
+option target=es2015
+unit node.d.ts 129
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+unit app.js 100
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");
+-- variant/module-preserve/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-preserve/out/units/rust/outcome --
+passed
+-- variant/module-preserve/out/units/rust/units.txt --
+configuration module=preserve
+current directory /.src
+option allowjs=true
+option module=commonjs, preserve
+option outdir=./out/
+option target=es2015
+unit node.d.ts 129
+declare function require(moduleName: string): any;
+
+declare module "fs" {
+    export function readFileSync(s: string): string;
+}
+
+unit app.js 100
+/// <reference path="node.d.ts"/>
+
+const fs = require("fs");
+const text = fs.readFileSync("/a/b/c");

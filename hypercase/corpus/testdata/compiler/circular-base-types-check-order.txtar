@@ -1,0 +1,3665 @@
+Upstream's compiler test circularBaseTypesCheckOrder.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/circularBaseTypesCheckOrder.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/circularBaseTypesCheckOrder.ts --
+// @noEmit: true
+// @checkOrder: default, reverse, typesfirst, editorfirst
+
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+-- out/ast/go/outcome --
+stopped program
+-- out/ast/rust/outcome --
+stopped program
+-- out/bind/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/outcome --
+stopped program
+-- out/binder/rust/outcome --
+stopped program
+-- out/compile/go/error.txt --
+the test's directives give 4 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 4 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/parse/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/error.txt --
+the test's directives give 4 configurations, and its base input runs none of them: each variant runs one
+-- out/program/go/inputs --
+error.txt
+  all inputs
+-- out/program/go/outcome --
+passed
+-- out/program/rust/error.txt --
+the test's directives give 4 configurations, and its base input runs none of them: each variant runs one
+-- out/program/rust/inputs --
+error.txt
+  all inputs
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-default/about --
+The test in its configuration checkorder=default, as upstream's harness names it.
+-- variant/checkorder-default/in/configuration/name --
+checkorder=default
+-- variant/checkorder-default/out/ast/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-default/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-default/out/ast/go/outcome --
+passed
+-- variant/checkorder-default/out/ast/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-default/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-default/out/ast/rust/outcome --
+passed
+-- variant/checkorder-default/out/bind/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-default/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-default/out/bind/go/outcome --
+passed
+-- variant/checkorder-default/out/bind/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-default/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-default/out/bind/rust/outcome --
+passed
+-- variant/checkorder-default/out/binder/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-default/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-default/out/binder/go/outcome --
+passed
+-- variant/checkorder-default/out/binder/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-default/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-default/out/binder/rust/outcome --
+passed
+-- variant/checkorder-default/out/compile/go/inputs --
+-- variant/checkorder-default/out/compile/go/outcome --
+passed
+-- variant/checkorder-default/out/compile/rust/inputs --
+-- variant/checkorder-default/out/compile/rust/outcome --
+passed
+-- variant/checkorder-default/out/errors/go/circularBaseTypesCheckOrder(checkorder=default).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(7,3): error TS2339: Property 'y' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+      ~
+!!! error TS2339: Property 'y' does not exist on type 'Derived2'.
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+    
+-- variant/checkorder-default/out/errors/go/inputs --
+circularBaseTypesCheckOrder(checkorder=default).errors.txt
+  all inputs
+-- variant/checkorder-default/out/errors/go/outcome --
+passed
+-- variant/checkorder-default/out/errors/rust/circularBaseTypesCheckOrder(checkorder=default).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(7,3): error TS2339: Property 'y' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+      ~
+!!! error TS2339: Property 'y' does not exist on type 'Derived2'.
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+    
+-- variant/checkorder-default/out/errors/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=default).errors.txt
+  all inputs
+-- variant/checkorder-default/out/errors/rust/outcome --
+passed
+-- variant/checkorder-default/out/js/go/inputs --
+-- variant/checkorder-default/out/js/go/outcome --
+passed
+-- variant/checkorder-default/out/js/rust/inputs --
+-- variant/checkorder-default/out/js/rust/outcome --
+passed
+-- variant/checkorder-default/out/parse/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-default/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-default/out/parse/go/outcome --
+passed
+-- variant/checkorder-default/out/parse/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-default/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-default/out/parse/rust/outcome --
+passed
+-- variant/checkorder-default/out/program/go/inputs --
+-- variant/checkorder-default/out/program/go/outcome --
+passed
+-- variant/checkorder-default/out/program/rust/inputs --
+-- variant/checkorder-default/out/program/rust/outcome --
+passed
+-- variant/checkorder-default/out/symbols/go/circularBaseTypesCheckOrder(checkorder=default).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d.x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+
+
+-- variant/checkorder-default/out/symbols/go/inputs --
+circularBaseTypesCheckOrder(checkorder=default).symbols
+  all inputs
+-- variant/checkorder-default/out/symbols/go/outcome --
+passed
+-- variant/checkorder-default/out/symbols/rust/circularBaseTypesCheckOrder(checkorder=default).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d.x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+
+
+-- variant/checkorder-default/out/symbols/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=default).symbols
+  all inputs
+-- variant/checkorder-default/out/symbols/rust/outcome --
+passed
+-- variant/checkorder-default/out/types/go/circularBaseTypesCheckOrder(checkorder=default).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : any
+>z : Derived2
+>y : any
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : string
+>d : Derived
+>x : string
+
+
+-- variant/checkorder-default/out/types/go/inputs --
+circularBaseTypesCheckOrder(checkorder=default).types
+  all inputs
+-- variant/checkorder-default/out/types/go/outcome --
+passed
+-- variant/checkorder-default/out/types/rust/circularBaseTypesCheckOrder(checkorder=default).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : any
+>z : Derived2
+>y : any
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : string
+>d : Derived
+>x : string
+
+
+-- variant/checkorder-default/out/types/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=default).types
+  all inputs
+-- variant/checkorder-default/out/types/rust/outcome --
+passed
+-- variant/checkorder-default/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-default/out/units/go/outcome --
+passed
+-- variant/checkorder-default/out/units/go/units.txt --
+configuration checkorder=default
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-default/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-default/out/units/rust/outcome --
+passed
+-- variant/checkorder-default/out/units/rust/units.txt --
+configuration checkorder=default
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-editorfirst/about --
+The test in its configuration checkorder=editorfirst, as upstream's harness names it.
+-- variant/checkorder-editorfirst/in/configuration/name --
+checkorder=editorfirst
+-- variant/checkorder-editorfirst/out/ast/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-editorfirst/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/ast/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/ast/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-editorfirst/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/ast/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/bind/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-editorfirst/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/bind/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/bind/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-editorfirst/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/bind/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/binder/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-editorfirst/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/binder/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/binder/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-editorfirst/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/binder/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/compile/go/inputs --
+-- variant/checkorder-editorfirst/out/compile/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/compile/rust/inputs --
+-- variant/checkorder-editorfirst/out/compile/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/errors/go/circularBaseTypesCheckOrder(checkorder=editorfirst).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(22,3): error TS2339: Property 'x' does not exist on type 'Derived'.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived'.
+    
+-- variant/checkorder-editorfirst/out/errors/go/inputs --
+circularBaseTypesCheckOrder(checkorder=editorfirst).errors.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/errors/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/errors/rust/circularBaseTypesCheckOrder(checkorder=editorfirst).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(22,3): error TS2339: Property 'x' does not exist on type 'Derived'.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived'.
+    
+-- variant/checkorder-editorfirst/out/errors/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=editorfirst).errors.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/errors/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/js/go/inputs --
+-- variant/checkorder-editorfirst/out/js/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/js/rust/inputs --
+-- variant/checkorder-editorfirst/out/js/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/parse/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-editorfirst/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/parse/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/parse/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-editorfirst/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/parse/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/program/go/inputs --
+-- variant/checkorder-editorfirst/out/program/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/program/rust/inputs --
+-- variant/checkorder-editorfirst/out/program/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/symbols/go/circularBaseTypesCheckOrder(checkorder=editorfirst).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z.y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+
+
+-- variant/checkorder-editorfirst/out/symbols/go/inputs --
+circularBaseTypesCheckOrder(checkorder=editorfirst).symbols
+  all inputs
+-- variant/checkorder-editorfirst/out/symbols/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/symbols/rust/circularBaseTypesCheckOrder(checkorder=editorfirst).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z.y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+
+
+-- variant/checkorder-editorfirst/out/symbols/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=editorfirst).symbols
+  all inputs
+-- variant/checkorder-editorfirst/out/symbols/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/types/go/circularBaseTypesCheckOrder(checkorder=editorfirst).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : string
+>z : Derived2
+>y : string
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : any
+>d : Derived
+>x : any
+
+
+-- variant/checkorder-editorfirst/out/types/go/inputs --
+circularBaseTypesCheckOrder(checkorder=editorfirst).types
+  all inputs
+-- variant/checkorder-editorfirst/out/types/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/types/rust/circularBaseTypesCheckOrder(checkorder=editorfirst).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : string
+>z : Derived2
+>y : string
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : any
+>d : Derived
+>x : any
+
+
+-- variant/checkorder-editorfirst/out/types/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=editorfirst).types
+  all inputs
+-- variant/checkorder-editorfirst/out/types/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/units/go/outcome --
+passed
+-- variant/checkorder-editorfirst/out/units/go/units.txt --
+configuration checkorder=editorfirst
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-editorfirst/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-editorfirst/out/units/rust/outcome --
+passed
+-- variant/checkorder-editorfirst/out/units/rust/units.txt --
+configuration checkorder=editorfirst
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-reverse/about --
+The test in its configuration checkorder=reverse, as upstream's harness names it.
+-- variant/checkorder-reverse/in/configuration/name --
+checkorder=reverse
+-- variant/checkorder-reverse/out/ast/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-reverse/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-reverse/out/ast/go/outcome --
+passed
+-- variant/checkorder-reverse/out/ast/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-reverse/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-reverse/out/ast/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/bind/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-reverse/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-reverse/out/bind/go/outcome --
+passed
+-- variant/checkorder-reverse/out/bind/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-reverse/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-reverse/out/bind/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/binder/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-reverse/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-reverse/out/binder/go/outcome --
+passed
+-- variant/checkorder-reverse/out/binder/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-reverse/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-reverse/out/binder/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/compile/go/inputs --
+-- variant/checkorder-reverse/out/compile/go/outcome --
+passed
+-- variant/checkorder-reverse/out/compile/rust/inputs --
+-- variant/checkorder-reverse/out/compile/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/errors/go/circularBaseTypesCheckOrder(checkorder=reverse).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(7,3): error TS2339: Property 'y' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+      ~
+!!! error TS2339: Property 'y' does not exist on type 'Derived2'.
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+    
+-- variant/checkorder-reverse/out/errors/go/inputs --
+circularBaseTypesCheckOrder(checkorder=reverse).errors.txt
+  all inputs
+-- variant/checkorder-reverse/out/errors/go/outcome --
+passed
+-- variant/checkorder-reverse/out/errors/rust/circularBaseTypesCheckOrder(checkorder=reverse).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(7,3): error TS2339: Property 'y' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+      ~
+!!! error TS2339: Property 'y' does not exist on type 'Derived2'.
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+    
+-- variant/checkorder-reverse/out/errors/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=reverse).errors.txt
+  all inputs
+-- variant/checkorder-reverse/out/errors/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/js/go/inputs --
+-- variant/checkorder-reverse/out/js/go/outcome --
+passed
+-- variant/checkorder-reverse/out/js/rust/inputs --
+-- variant/checkorder-reverse/out/js/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/parse/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-reverse/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-reverse/out/parse/go/outcome --
+passed
+-- variant/checkorder-reverse/out/parse/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-reverse/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-reverse/out/parse/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/program/go/inputs --
+-- variant/checkorder-reverse/out/program/go/outcome --
+passed
+-- variant/checkorder-reverse/out/program/rust/inputs --
+-- variant/checkorder-reverse/out/program/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/symbols/go/circularBaseTypesCheckOrder(checkorder=reverse).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d.x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+
+
+-- variant/checkorder-reverse/out/symbols/go/inputs --
+circularBaseTypesCheckOrder(checkorder=reverse).symbols
+  all inputs
+-- variant/checkorder-reverse/out/symbols/go/outcome --
+passed
+-- variant/checkorder-reverse/out/symbols/rust/circularBaseTypesCheckOrder(checkorder=reverse).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d.x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+
+
+-- variant/checkorder-reverse/out/symbols/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=reverse).symbols
+  all inputs
+-- variant/checkorder-reverse/out/symbols/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/types/go/circularBaseTypesCheckOrder(checkorder=reverse).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : any
+>z : Derived2
+>y : any
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : string
+>d : Derived
+>x : string
+
+
+-- variant/checkorder-reverse/out/types/go/inputs --
+circularBaseTypesCheckOrder(checkorder=reverse).types
+  all inputs
+-- variant/checkorder-reverse/out/types/go/outcome --
+passed
+-- variant/checkorder-reverse/out/types/rust/circularBaseTypesCheckOrder(checkorder=reverse).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : any
+>z : Derived2
+>y : any
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : string
+>d : Derived
+>x : string
+
+
+-- variant/checkorder-reverse/out/types/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=reverse).types
+  all inputs
+-- variant/checkorder-reverse/out/types/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-reverse/out/units/go/outcome --
+passed
+-- variant/checkorder-reverse/out/units/go/units.txt --
+configuration checkorder=reverse
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-reverse/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-reverse/out/units/rust/outcome --
+passed
+-- variant/checkorder-reverse/out/units/rust/units.txt --
+configuration checkorder=reverse
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-typesfirst/about --
+The test in its configuration checkorder=typesfirst, as upstream's harness names it.
+-- variant/checkorder-typesfirst/in/configuration/name --
+checkorder=typesfirst
+-- variant/checkorder-typesfirst/out/ast/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-typesfirst/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/ast/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/ast/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-typesfirst/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/ast/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/bind/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-typesfirst/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/bind/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/bind/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-typesfirst/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/bind/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/binder/go/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-typesfirst/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/binder/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/binder/rust/binder.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+N 307 0 417 L{Base:40 Derived:40 Derived2:40 d:2 z:2}
+N 244 0 218 f=#1
+N 261 205 217 S(z 2 1 261@205)
+N 79 205 207 f=#1
+N 79 208 217 f=#1
+N 245 218 223 f=#1
+N 212 218 222 f=#1
+N 79 218 220 f=#1
+N 79 221 222 f=#1
+N 245 223 228 f=#1
+N 212 223 227 f=#1
+N 79 223 225 f=#1
+N 79 226 227 f=#1
+N 265 228 280 S(Base 40 1 - M{x:4})
+N 79 239 244 f=#1
+N 79 252 261 f=#1
+N 172 263 278 S(x 4 1 172@263 p=Base)
+N 79 263 269 f=#1
+N 265 280 331 S(Derived 40 1 - M{y:4})
+N 79 291 299 f=#1
+N 79 307 312 f=#1
+N 172 314 329 S(y 4 1 172@314 p=Derived)
+N 79 314 320 f=#1
+N 265 331 386 S(Derived2 40 1 - M{z:4})
+N 79 342 351 f=#1
+N 79 359 367 f=#1
+N 172 369 384 S(z 4 1 172@369 p=Derived2)
+N 79 369 375 f=#1
+N 244 386 411 f=#1
+N 261 399 410 S(d 2 1 261@399)
+N 79 399 401 f=#1
+N 79 402 410 f=#1
+N 245 411 416 f=#1
+N 212 411 415 f=#1
+N 79 411 413 f=#1
+N 79 414 415 f=#1
+F #1 2 - - []
+C 8 0
+-- variant/checkorder-typesfirst/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/binder/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/compile/go/inputs --
+-- variant/checkorder-typesfirst/out/compile/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/compile/rust/inputs --
+-- variant/checkorder-typesfirst/out/compile/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/errors/go/circularBaseTypesCheckOrder(checkorder=typesfirst).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(22,3): error TS2339: Property 'x' does not exist on type 'Derived'.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived'.
+    
+-- variant/checkorder-typesfirst/out/errors/go/inputs --
+circularBaseTypesCheckOrder(checkorder=typesfirst).errors.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/errors/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/errors/rust/circularBaseTypesCheckOrder(checkorder=typesfirst).errors.txt --
+circularBaseTypesCheckOrder.ts(6,3): error TS2339: Property 'x' does not exist on type 'Derived2'.
+circularBaseTypesCheckOrder.ts(9,11): error TS2310: Type 'Base' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(13,11): error TS2310: Type 'Derived' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(17,11): error TS2310: Type 'Derived2' recursively references itself as a base type.
+circularBaseTypesCheckOrder.ts(22,3): error TS2339: Property 'x' does not exist on type 'Derived'.
+
+
+==== circularBaseTypesCheckOrder.ts (5 errors) ====
+    // The base types of a cycle of interfaces are resolved as if the cycle
+    // were entered at the interface declared first, wherever it is entered:
+    // 'Base' has none, and the others keep theirs.
+    
+    declare let z: Derived2;
+    z.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived2'.
+    z.y;
+    
+    interface Base extends Derived2 {
+              ~~~~
+!!! error TS2310: Type 'Base' recursively references itself as a base type.
+        x: string;
+    }
+    
+    interface Derived extends Base {
+              ~~~~~~~
+!!! error TS2310: Type 'Derived' recursively references itself as a base type.
+        y: string;
+    }
+    
+    interface Derived2 extends Derived {
+              ~~~~~~~~
+!!! error TS2310: Type 'Derived2' recursively references itself as a base type.
+        z: string;
+    }
+    
+    declare let d: Derived;
+    d.x;
+      ~
+!!! error TS2339: Property 'x' does not exist on type 'Derived'.
+    
+-- variant/checkorder-typesfirst/out/errors/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=typesfirst).errors.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/errors/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/js/go/inputs --
+-- variant/checkorder-typesfirst/out/js/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/js/rust/inputs --
+-- variant/checkorder-typesfirst/out/js/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/parse/go/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-typesfirst/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/parse/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/parse/rust/ast.txt --
+=== /.src/circularBaseTypesCheckOrder.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=19 nodes=55 texts=19
+N0 SourceFile 0 417 0 sf=400001 Statements[0,416,8]
+N1 VariableStatement 0 218 800000 sf=1 modifiers[0,201,1,80]
+N2 DeclareKeyword 0 201 800000 sf=1
+N2 VariableDeclarationList 201 217 800001 sf=400001 Declarations[205,217,1]
+N3 VariableDeclaration 205 217 800000 sf=400001
+N4 Identifier 205 207 800000 sf=400000 Text="z"
+N4 TypeReference 208 217 800000 sf=1 TypeArguments-
+N5 Identifier 208 217 800000 sf=400000 Text="Derived2"
+N1 ExpressionStatement 218 223 0 sf=400000
+N2 PropertyAccessExpression 218 222 0 sf=400000
+N3 Identifier 218 220 0 sf=400000 Text="z"
+N3 Identifier 221 222 0 sf=400000 Text="x"
+N1 ExpressionStatement 223 228 0 sf=400000
+N2 PropertyAccessExpression 223 227 0 sf=400000
+N3 Identifier 223 225 0 sf=400000 Text="z"
+N3 Identifier 226 227 0 sf=400000 Text="y"
+N1 InterfaceDeclaration 228 280 0 sf=1 modifiers- TypeParameters- HeritageClauses[244,261,1] Members[263,278,1]
+N2 Identifier 239 244 0 sf=400000 Text="Base"
+N2 HeritageClause 244 261 0 sf=1 Token=ExtendsKeyword Types[252,261,1]
+N3 TypeReference 252 261 0 sf=1 TypeArguments-
+N4 Identifier 252 261 0 sf=400000 Text="Derived2"
+N2 PropertySignature 263 278 0 sf=1 modifiers-
+N3 Identifier 263 269 0 sf=400000 Text="x"
+N3 StringKeyword 270 277 0 sf=1
+N1 InterfaceDeclaration 280 331 0 sf=1 modifiers- TypeParameters- HeritageClauses[299,312,1] Members[314,329,1]
+N2 Identifier 291 299 0 sf=400000 Text="Derived"
+N2 HeritageClause 299 312 0 sf=1 Token=ExtendsKeyword Types[307,312,1]
+N3 TypeReference 307 312 0 sf=1 TypeArguments-
+N4 Identifier 307 312 0 sf=400000 Text="Base"
+N2 PropertySignature 314 329 0 sf=1 modifiers-
+N3 Identifier 314 320 0 sf=400000 Text="y"
+N3 StringKeyword 321 328 0 sf=1
+N1 InterfaceDeclaration 331 386 0 sf=1 modifiers- TypeParameters- HeritageClauses[351,367,1] Members[369,384,1]
+N2 Identifier 342 351 0 sf=400000 Text="Derived2"
+N2 HeritageClause 351 367 0 sf=1 Token=ExtendsKeyword Types[359,367,1]
+N3 TypeReference 359 367 0 sf=1 TypeArguments-
+N4 Identifier 359 367 0 sf=400000 Text="Derived"
+N2 PropertySignature 369 384 0 sf=1 modifiers-
+N3 Identifier 369 375 0 sf=400000 Text="z"
+N3 StringKeyword 376 383 0 sf=1
+N1 VariableStatement 386 411 800000 sf=1 modifiers[386,395,1,80]
+N2 DeclareKeyword 386 395 800000 sf=1
+N2 VariableDeclarationList 395 410 800001 sf=400001 Declarations[399,410,1]
+N3 VariableDeclaration 399 410 800000 sf=400001
+N4 Identifier 399 401 800000 sf=400000 Text="d"
+N4 TypeReference 402 410 800000 sf=1 TypeArguments-
+N5 Identifier 402 410 800000 sf=400000 Text="Derived"
+N1 ExpressionStatement 411 416 0 sf=400000
+N2 PropertyAccessExpression 411 415 0 sf=400000
+N3 Identifier 411 413 0 sf=400000 Text="d"
+N3 Identifier 414 415 0 sf=400000 Text="x"
+N1 EndOfFile 416 417 0 sf=0
+CJS -
+EMI -
+-- variant/checkorder-typesfirst/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/parse/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/program/go/inputs --
+-- variant/checkorder-typesfirst/out/program/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/program/rust/inputs --
+-- variant/checkorder-typesfirst/out/program/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/symbols/go/circularBaseTypesCheckOrder(checkorder=typesfirst).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z.y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+
+
+-- variant/checkorder-typesfirst/out/symbols/go/inputs --
+circularBaseTypesCheckOrder(checkorder=typesfirst).symbols
+  all inputs
+-- variant/checkorder-typesfirst/out/symbols/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/symbols/rust/circularBaseTypesCheckOrder(checkorder=typesfirst).symbols --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+z.x;
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+
+z.y;
+>z.y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+>z : Symbol(z, Decl(circularBaseTypesCheckOrder.ts, 4, 11))
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+
+interface Base extends Derived2 {
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+
+    x: string;
+>x : Symbol(Base.x, Decl(circularBaseTypesCheckOrder.ts, 8, 33))
+}
+
+interface Derived extends Base {
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+>Base : Symbol(Base, Decl(circularBaseTypesCheckOrder.ts, 6, 4))
+
+    y: string;
+>y : Symbol(Derived.y, Decl(circularBaseTypesCheckOrder.ts, 12, 32))
+}
+
+interface Derived2 extends Derived {
+>Derived2 : Symbol(Derived2, Decl(circularBaseTypesCheckOrder.ts, 14, 1))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+    z: string;
+>z : Symbol(Derived2.z, Decl(circularBaseTypesCheckOrder.ts, 16, 36))
+}
+
+declare let d: Derived;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+>Derived : Symbol(Derived, Decl(circularBaseTypesCheckOrder.ts, 10, 1))
+
+d.x;
+>d : Symbol(d, Decl(circularBaseTypesCheckOrder.ts, 20, 11))
+
+
+-- variant/checkorder-typesfirst/out/symbols/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=typesfirst).symbols
+  all inputs
+-- variant/checkorder-typesfirst/out/symbols/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/types/go/circularBaseTypesCheckOrder(checkorder=typesfirst).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : string
+>z : Derived2
+>y : string
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : any
+>d : Derived
+>x : any
+
+
+-- variant/checkorder-typesfirst/out/types/go/inputs --
+circularBaseTypesCheckOrder(checkorder=typesfirst).types
+  all inputs
+-- variant/checkorder-typesfirst/out/types/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/types/rust/circularBaseTypesCheckOrder(checkorder=typesfirst).types --
+//// [tests/cases/compiler/circularBaseTypesCheckOrder.ts] ////
+
+=== circularBaseTypesCheckOrder.ts ===
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+>z : Derived2
+
+z.x;
+>z.x : any
+>z : Derived2
+>x : any
+
+z.y;
+>z.y : string
+>z : Derived2
+>y : string
+
+interface Base extends Derived2 {
+    x: string;
+>x : string
+}
+
+interface Derived extends Base {
+    y: string;
+>y : string
+}
+
+interface Derived2 extends Derived {
+    z: string;
+>z : string
+}
+
+declare let d: Derived;
+>d : Derived
+
+d.x;
+>d.x : any
+>d : Derived
+>x : any
+
+
+-- variant/checkorder-typesfirst/out/types/rust/inputs --
+circularBaseTypesCheckOrder(checkorder=typesfirst).types
+  all inputs
+-- variant/checkorder-typesfirst/out/types/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/units/go/outcome --
+passed
+-- variant/checkorder-typesfirst/out/units/go/units.txt --
+configuration checkorder=typesfirst
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+
+-- variant/checkorder-typesfirst/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/checkorder-typesfirst/out/units/rust/outcome --
+passed
+-- variant/checkorder-typesfirst/out/units/rust/units.txt --
+configuration checkorder=typesfirst
+current directory /.src
+option checkorder=default, reverse, typesfirst, editorfirst
+option noemit=true
+unit circularBaseTypesCheckOrder.ts 417
+// The base types of a cycle of interfaces are resolved as if the cycle
+// were entered at the interface declared first, wherever it is entered:
+// 'Base' has none, and the others keep theirs.
+
+declare let z: Derived2;
+z.x;
+z.y;
+
+interface Base extends Derived2 {
+    x: string;
+}
+
+interface Derived extends Base {
+    y: string;
+}
+
+interface Derived2 extends Derived {
+    z: string;
+}
+
+declare let d: Derived;
+d.x;
+

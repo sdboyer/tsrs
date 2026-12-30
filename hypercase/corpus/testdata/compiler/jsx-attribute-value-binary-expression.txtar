@@ -1,0 +1,398 @@
+Upstream's compiler test jsxAttributeValueBinaryExpression.tsx, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx.
+-- in/test/tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx --
+// @jsx: preserve
+// @noTypesAndSymbols: true
+
+<X a=<b/><c/> />
+-- out/ast/go/ast.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=6 nodes=22 texts=6
+N0 SourceFile 0 17 20000 sf=400002 Statements[0,16,1]
+N1 ExpressionStatement 0 16 20000 sf=400002
+N2 BinaryExpression 0 16 20000 sf=400002 modifiers-
+N3 BinaryExpression 0 15 20000 sf=400002 modifiers-
+N4 BinaryExpression 0 13 28000 sf=400002 modifiers-
+N5 JsxSelfClosingElement 0 9 28000 sf=400002 TypeArguments-
+N6 Identifier 1 2 0 sf=400000 Text="X"
+N6 JsxAttributes 2 9 28000 sf=400002 Properties[2,9,1]
+N7 JsxAttribute 2 9 0 sf=400002
+N8 Identifier 2 4 0 sf=400000 Text="a"
+N8 JsxSelfClosingElement 5 9 0 sf=400002 TypeArguments-
+N9 Identifier 6 7 0 sf=400000 Text="b"
+N9 JsxAttributes 7 7 0 sf=2 Properties[7,7,0]
+N5 CommaToken 9 9 0 sf=0
+N5 JsxSelfClosingElement 9 13 0 sf=400002 TypeArguments-
+N6 Identifier 10 11 0 sf=400000 Text="c"
+N6 JsxAttributes 11 11 0 sf=2 Properties[11,11,0]
+N4 SlashToken 13 15 0 sf=0
+N4 Identifier 15 15 28000 sf=400000 Text=""
+N3 GreaterThanToken 15 16 0 sf=0
+N3 Identifier 16 16 28000 sf=400000 Text=""
+N1 EndOfFile 16 17 0 sf=0
+D 1003 1 9 1 "" C0 R
+D 2657 1 0 13 "" C0 R
+D 1109 1 15 1 "" C0 R
+D 1109 1 16 0 "" C0 R
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=6 nodes=22 texts=6
+N0 SourceFile 0 17 20000 sf=400002 Statements[0,16,1]
+N1 ExpressionStatement 0 16 20000 sf=400002
+N2 BinaryExpression 0 16 20000 sf=400002 modifiers-
+N3 BinaryExpression 0 15 20000 sf=400002 modifiers-
+N4 BinaryExpression 0 13 28000 sf=400002 modifiers-
+N5 JsxSelfClosingElement 0 9 28000 sf=400002 TypeArguments-
+N6 Identifier 1 2 0 sf=400000 Text="X"
+N6 JsxAttributes 2 9 28000 sf=400002 Properties[2,9,1]
+N7 JsxAttribute 2 9 0 sf=400002
+N8 Identifier 2 4 0 sf=400000 Text="a"
+N8 JsxSelfClosingElement 5 9 0 sf=400002 TypeArguments-
+N9 Identifier 6 7 0 sf=400000 Text="b"
+N9 JsxAttributes 7 7 0 sf=2 Properties[7,7,0]
+N5 CommaToken 9 9 0 sf=0
+N5 JsxSelfClosingElement 9 13 0 sf=400002 TypeArguments-
+N6 Identifier 10 11 0 sf=400000 Text="c"
+N6 JsxAttributes 11 11 0 sf=2 Properties[11,11,0]
+N4 SlashToken 13 15 0 sf=0
+N4 Identifier 15 15 28000 sf=400000 Text=""
+N3 GreaterThanToken 15 16 0 sf=0
+N3 Identifier 16 16 28000 sf=400000 Text=""
+N1 EndOfFile 16 17 0 sf=0
+D 1003 1 9 1 "" C0 R
+D 2657 1 0 13 "" C0 R
+D 1109 1 15 1 "" C0 R
+D 1109 1 16 0 "" C0 R
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+N 307 0 17 F20000
+N 245 0 16 F20000 f=#1
+N 227 0 16 F20000
+N 227 0 15 F20000
+N 227 0 13 F20000
+N 286 0 9 F20000
+N 79 1 2 f=#1
+N 293 2 9 F20000 S(@@jsxAttributes 1000 1 293@2 M{a:4})
+N 292 2 9 S(a 4 1 292@2 p=@@jsxAttributes)
+N 79 2 4 f=#1
+N 79 6 7 f=#1
+N 293 7 7 S(@@jsxAttributes 1000 1 293@7)
+N 79 10 11 f=#1
+N 293 11 11 S(@@jsxAttributes 1000 1 293@11)
+N 79 15 15 F20000 f=#1
+N 79 16 16 F20000 f=#1
+F #1 2 - - []
+C 4 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+N 307 0 17 F20000
+N 245 0 16 F20000 f=#1
+N 227 0 16 F20000
+N 227 0 15 F20000
+N 227 0 13 F20000
+N 286 0 9 F20000
+N 79 1 2 f=#1
+N 293 2 9 F20000 S(@@jsxAttributes 1000 1 293@2 M{a:4})
+N 292 2 9 S(a 4 1 292@2 p=@@jsxAttributes)
+N 79 2 4 f=#1
+N 79 6 7 f=#1
+N 293 7 7 S(@@jsxAttributes 1000 1 293@7)
+N 79 10 11 f=#1
+N 293 11 11 S(@@jsxAttributes 1000 1 293@11)
+N 79 15 15 F20000 f=#1
+N 79 16 16 F20000 f=#1
+F #1 2 - - []
+C 4 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+N 307 0 17 F20000
+N 245 0 16 F20000 f=#1
+N 227 0 16 F20000
+N 227 0 15 F20000
+N 227 0 13 F20000
+N 286 0 9 F20000
+N 79 1 2 f=#1
+N 293 2 9 F20000 S(@@jsxAttributes 1000 1 293@2 M{a:4})
+N 292 2 9 S(a 4 1 292@2 p=@@jsxAttributes)
+N 79 2 4 f=#1
+N 79 6 7 f=#1
+N 293 7 7 S(@@jsxAttributes 1000 1 293@7)
+N 79 10 11 f=#1
+N 293 11 11 S(@@jsxAttributes 1000 1 293@11)
+N 79 15 15 F20000 f=#1
+N 79 16 16 F20000 f=#1
+F #1 2 - - []
+C 4 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+N 307 0 17 F20000
+N 245 0 16 F20000 f=#1
+N 227 0 16 F20000
+N 227 0 15 F20000
+N 227 0 13 F20000
+N 286 0 9 F20000
+N 79 1 2 f=#1
+N 293 2 9 F20000 S(@@jsxAttributes 1000 1 293@2 M{a:4})
+N 292 2 9 S(a 4 1 292@2 p=@@jsxAttributes)
+N 79 2 4 f=#1
+N 79 6 7 f=#1
+N 293 7 7 S(@@jsxAttributes 1000 1 293@7)
+N 79 10 11 f=#1
+N 293 11 11 S(@@jsxAttributes 1000 1 293@11)
+N 79 15 15 F20000 f=#1
+N 79 16 16 F20000 f=#1
+F #1 2 - - []
+C 4 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+jsxAttributeValueBinaryExpression.errors.txt
+  all inputs
+-- out/errors/go/jsxAttributeValueBinaryExpression.errors.txt --
+jsxAttributeValueBinaryExpression.tsx(1,1): error TS2657: JSX expressions must have one parent element.
+jsxAttributeValueBinaryExpression.tsx(1,2): error TS2304: Cannot find name 'X'.
+jsxAttributeValueBinaryExpression.tsx(1,6): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS1003: Identifier expected.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,16): error TS1109: Expression expected.
+jsxAttributeValueBinaryExpression.tsx(1,17): error TS1109: Expression expected.
+
+
+==== jsxAttributeValueBinaryExpression.tsx (7 errors) ====
+    <X a=<b/><c/> />
+    ~~~~~~~~~~~~~
+!!! error TS2657: JSX expressions must have one parent element.
+     ~
+!!! error TS2304: Cannot find name 'X'.
+         ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+             ~
+!!! error TS1003: Identifier expected.
+             ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+                   ~
+!!! error TS1109: Expression expected.
+                    
+!!! error TS1109: Expression expected.
+    
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+jsxAttributeValueBinaryExpression.errors.txt
+  all inputs
+-- out/errors/rust/jsxAttributeValueBinaryExpression.errors.txt --
+jsxAttributeValueBinaryExpression.tsx(1,1): error TS2657: JSX expressions must have one parent element.
+jsxAttributeValueBinaryExpression.tsx(1,2): error TS2304: Cannot find name 'X'.
+jsxAttributeValueBinaryExpression.tsx(1,6): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS1003: Identifier expected.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,16): error TS1109: Expression expected.
+jsxAttributeValueBinaryExpression.tsx(1,17): error TS1109: Expression expected.
+
+
+==== jsxAttributeValueBinaryExpression.tsx (7 errors) ====
+    <X a=<b/><c/> />
+    ~~~~~~~~~~~~~
+!!! error TS2657: JSX expressions must have one parent element.
+     ~
+!!! error TS2304: Cannot find name 'X'.
+         ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+             ~
+!!! error TS1003: Identifier expected.
+             ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+                   ~
+!!! error TS1109: Expression expected.
+                    
+!!! error TS1109: Expression expected.
+    
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+jsxAttributeValueBinaryExpression.js
+  all inputs
+-- out/js/go/jsxAttributeValueBinaryExpression.js --
+//// [tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx] ////
+
+//// [jsxAttributeValueBinaryExpression.tsx]
+<X a=<b/><c/> />
+
+
+//// [jsxAttributeValueBinaryExpression.jsx]
+"use strict";
+(<X a=<b />/>, <c />) /  >
+;
+
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inputs --
+jsxAttributeValueBinaryExpression.js
+  all inputs
+-- out/js/rust/jsxAttributeValueBinaryExpression.js --
+//// [tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx] ////
+
+//// [jsxAttributeValueBinaryExpression.tsx]
+<X a=<b/><c/> />
+
+
+//// [jsxAttributeValueBinaryExpression.jsx]
+"use strict";
+(<X a=<b />/>, <c />) /  >
+;
+
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=6 nodes=22 texts=6
+N0 SourceFile 0 17 0 sf=400002 Statements[0,16,1]
+N1 ExpressionStatement 0 16 0 sf=400002
+N2 BinaryExpression 0 16 0 sf=400002 modifiers-
+N3 BinaryExpression 0 15 0 sf=400002 modifiers-
+N4 BinaryExpression 0 13 8000 sf=400002 modifiers-
+N5 JsxSelfClosingElement 0 9 8000 sf=400002 TypeArguments-
+N6 Identifier 1 2 0 sf=400000 Text="X"
+N6 JsxAttributes 2 9 8000 sf=400002 Properties[2,9,1]
+N7 JsxAttribute 2 9 0 sf=400002
+N8 Identifier 2 4 0 sf=400000 Text="a"
+N8 JsxSelfClosingElement 5 9 0 sf=400002 TypeArguments-
+N9 Identifier 6 7 0 sf=400000 Text="b"
+N9 JsxAttributes 7 7 0 sf=2 Properties[7,7,0]
+N5 CommaToken 9 9 0 sf=0
+N5 JsxSelfClosingElement 9 13 0 sf=400002 TypeArguments-
+N6 Identifier 10 11 0 sf=400000 Text="c"
+N6 JsxAttributes 11 11 0 sf=2 Properties[11,11,0]
+N4 SlashToken 13 15 0 sf=0
+N4 Identifier 15 15 8000 sf=400000 Text=""
+N3 GreaterThanToken 15 16 0 sf=0
+N3 Identifier 16 16 8000 sf=400000 Text=""
+N1 EndOfFile 16 17 0 sf=0
+D 1003 1 9 1 "" C0 R
+D 2657 1 0 13 "" C0 R
+D 1109 1 15 1 "" C0 R
+D 1109 1 16 0 "" C0 R
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/jsxAttributeValueBinaryExpression.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=6 nodes=22 texts=6
+N0 SourceFile 0 17 0 sf=400002 Statements[0,16,1]
+N1 ExpressionStatement 0 16 0 sf=400002
+N2 BinaryExpression 0 16 0 sf=400002 modifiers-
+N3 BinaryExpression 0 15 0 sf=400002 modifiers-
+N4 BinaryExpression 0 13 8000 sf=400002 modifiers-
+N5 JsxSelfClosingElement 0 9 8000 sf=400002 TypeArguments-
+N6 Identifier 1 2 0 sf=400000 Text="X"
+N6 JsxAttributes 2 9 8000 sf=400002 Properties[2,9,1]
+N7 JsxAttribute 2 9 0 sf=400002
+N8 Identifier 2 4 0 sf=400000 Text="a"
+N8 JsxSelfClosingElement 5 9 0 sf=400002 TypeArguments-
+N9 Identifier 6 7 0 sf=400000 Text="b"
+N9 JsxAttributes 7 7 0 sf=2 Properties[7,7,0]
+N5 CommaToken 9 9 0 sf=0
+N5 JsxSelfClosingElement 9 13 0 sf=400002 TypeArguments-
+N6 Identifier 10 11 0 sf=400000 Text="c"
+N6 JsxAttributes 11 11 0 sf=2 Properties[11,11,0]
+N4 SlashToken 13 15 0 sf=0
+N4 Identifier 15 15 8000 sf=400000 Text=""
+N3 GreaterThanToken 15 16 0 sf=0
+N3 Identifier 16 16 8000 sf=400000 Text=""
+N1 EndOfFile 16 17 0 sf=0
+D 1003 1 9 1 "" C0 R
+D 2657 1 0 13 "" C0 R
+D 1109 1 15 1 "" C0 R
+D 1109 1 16 0 "" C0 R
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inputs --
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inputs --
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inputs --
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option jsx=preserve
+option notypesandsymbols=true
+unit jsxAttributeValueBinaryExpression.tsx 17
+<X a=<b/><c/> />
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option jsx=preserve
+option notypesandsymbols=true
+unit jsxAttributeValueBinaryExpression.tsx 17
+<X a=<b/><c/> />
+

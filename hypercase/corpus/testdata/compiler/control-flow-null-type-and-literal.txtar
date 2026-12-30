@@ -1,0 +1,1578 @@
+Upstream's compiler test controlFlowNullTypeAndLiteral.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/controlFlowNullTypeAndLiteral.ts.
+-- in/test/tests/cases/compiler/controlFlowNullTypeAndLiteral.ts --
+// @target: es2015
+// @strict: true
+
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+-- out/ast/go/ast.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=35 nodes=111 texts=37
+N0 SourceFile 0 608 0 sf=400801 Statements[0,607,8]
+N1 VariableStatement 0 49 0 sf=400001 modifiers-
+N2 VariableDeclarationList 0 48 2 sf=400001 Declarations[28,48,1]
+N3 VariableDeclaration 28 48 0 sf=400001
+N4 Identifier 28 35 0 sf=400000 Text="myNull"
+N4 LiteralType 36 41 0 sf=1
+N5 NullKeyword 36 41 0 sf=0
+N4 NullKeyword 43 48 0 sf=0
+N1 VariableStatement 49 113 0 sf=400001 modifiers-
+N2 VariableDeclarationList 49 112 2 sf=400001 Declarations[55,112,1]
+N3 VariableDeclaration 55 112 0 sf=400001
+N4 Identifier 55 75 0 sf=400000 Text="objWithValMaybeNull"
+N4 TypeLiteral 76 99 0 sf=1 Members[78,97,1]
+N5 PropertySignature 78 97 0 sf=1 modifiers-
+N6 Identifier 78 82 0 sf=400000 Text="val"
+N6 UnionType 83 97 0 sf=1 Types[83,97,2]
+N7 NumberKeyword 83 90 0 sf=1
+N7 LiteralType 92 97 0 sf=1
+N8 NullKeyword 92 97 0 sf=0
+N4 ObjectLiteralExpression 101 112 0 sf=400000 Properties[103,110,1] MultiLine=0
+N5 PropertyAssignment 103 110 0 sf=400000 modifiers-
+N6 Identifier 103 107 0 sf=400000 Text="val"
+N6 NumericLiteral 108 110 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 113 175 0 sf=400801 modifiers-
+N2 VariableDeclarationList 113 175 2 sf=400801 Declarations[119,175,1]
+N3 VariableDeclaration 119 175 0 sf=400801
+N4 Identifier 119 126 0 sf=400000 Text="addOne"
+N4 FunctionExpression 128 175 0 sf=400801 modifiers- TypeParameters- Parameters[139,150,1]
+N5 Parameter 139 150 0 sf=400001 modifiers-
+N6 Identifier 139 142 0 sf=400000 Text="num"
+N6 NumberKeyword 143 150 0 sf=1
+N5 Block 151 175 0 sf=400800 Statements[153,173,1] MultiLine=1
+N6 ReturnStatement 153 173 0 sf=400800
+N7 BinaryExpression 164 172 0 sf=400000 modifiers-
+N8 Identifier 164 168 0 sf=400000 Text="num"
+N8 PlusToken 168 170 0 sf=0
+N8 NumericLiteral 170 172 0 sf=0 Text="1" TokenFlags=0
+N1 IfStatement 175 251 0 sf=400000
+N2 BinaryExpression 181 213 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 181 204 0 sf=400000
+N4 Identifier 181 200 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 201 204 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 204 208 0 sf=0
+N3 NullKeyword 208 213 0 sf=0
+N2 ExpressionStatement 214 251 0 sf=400000
+N3 CallExpression 214 250 0 sf=400000 TypeArguments- Arguments[226,249,1]
+N4 Identifier 214 225 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 226 249 0 sf=400000
+N5 Identifier 226 245 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 246 249 0 sf=400000 Text="val"
+N1 IfStatement 251 328 0 sf=400000
+N2 BinaryExpression 256 290 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 256 279 0 sf=400000
+N4 Identifier 256 275 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 276 279 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 279 283 0 sf=0
+N3 Identifier 283 290 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 291 328 0 sf=400000
+N3 CallExpression 291 327 0 sf=400000 TypeArguments- Arguments[303,326,1]
+N4 Identifier 291 302 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 303 326 0 sf=400000
+N5 Identifier 303 322 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 323 326 0 sf=400000 Text="val"
+N1 IfStatement 328 404 0 sf=400000
+N2 BinaryExpression 334 366 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 334 357 0 sf=400000
+N4 Identifier 334 353 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 354 357 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 357 361 0 sf=0
+N3 NullKeyword 361 366 0 sf=0
+N2 ExpressionStatement 367 404 0 sf=400000
+N3 CallExpression 367 403 0 sf=400000 TypeArguments- Arguments[379,402,1]
+N4 Identifier 367 378 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 379 402 0 sf=400000
+N5 Identifier 379 398 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 399 402 0 sf=400000 Text="val"
+N1 IfStatement 404 493 0 sf=400000
+N2 BinaryExpression 421 455 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 421 444 0 sf=400000
+N4 Identifier 421 440 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 441 444 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 444 448 0 sf=0
+N3 Identifier 448 455 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 456 493 0 sf=400000
+N3 CallExpression 456 492 0 sf=400000 TypeArguments- Arguments[468,491,1]
+N4 Identifier 456 467 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 468 491 0 sf=400000
+N5 Identifier 468 487 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 488 491 0 sf=400000 Text="val"
+N1 FunctionDeclaration 493 607 100 sf=400001 modifiers- TypeParameters- Parameters[518,534,1]
+N2 Identifier 515 517 0 sf=400000 Text="f"
+N2 Parameter 518 534 0 sf=400001 modifiers-
+N3 Identifier 518 519 0 sf=400000 Text="x"
+N3 UnionType 520 534 0 sf=1 Types[520,534,2]
+N4 NumberKeyword 520 527 0 sf=1
+N4 LiteralType 529 534 0 sf=1
+N5 NullKeyword 529 534 0 sf=0
+N2 Block 535 607 0 sf=400001 Statements[537,605,1] MultiLine=1
+N3 IfStatement 537 605 0 sf=400001
+N4 BinaryExpression 545 557 0 sf=400000 modifiers-
+N5 Identifier 545 546 0 sf=400000 Text="x"
+N5 EqualsEqualsEqualsToken 546 550 0 sf=0
+N5 Identifier 550 557 0 sf=400000 Text="myNull"
+N4 Block 558 605 0 sf=400001 Statements[560,589,1] MultiLine=1
+N5 VariableStatement 560 589 0 sf=400001 modifiers-
+N6 VariableDeclarationList 560 588 2 sf=400001 Declarations[574,588,1]
+N7 VariableDeclaration 574 588 0 sf=400001
+N8 Identifier 574 576 0 sf=400000 Text="s"
+N8 StringKeyword 577 584 0 sf=1
+N8 Identifier 586 588 0 sf=400000 Text="x"
+N1 EndOfFile 607 608 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=35 nodes=111 texts=37
+N0 SourceFile 0 608 0 sf=400801 Statements[0,607,8]
+N1 VariableStatement 0 49 0 sf=400001 modifiers-
+N2 VariableDeclarationList 0 48 2 sf=400001 Declarations[28,48,1]
+N3 VariableDeclaration 28 48 0 sf=400001
+N4 Identifier 28 35 0 sf=400000 Text="myNull"
+N4 LiteralType 36 41 0 sf=1
+N5 NullKeyword 36 41 0 sf=0
+N4 NullKeyword 43 48 0 sf=0
+N1 VariableStatement 49 113 0 sf=400001 modifiers-
+N2 VariableDeclarationList 49 112 2 sf=400001 Declarations[55,112,1]
+N3 VariableDeclaration 55 112 0 sf=400001
+N4 Identifier 55 75 0 sf=400000 Text="objWithValMaybeNull"
+N4 TypeLiteral 76 99 0 sf=1 Members[78,97,1]
+N5 PropertySignature 78 97 0 sf=1 modifiers-
+N6 Identifier 78 82 0 sf=400000 Text="val"
+N6 UnionType 83 97 0 sf=1 Types[83,97,2]
+N7 NumberKeyword 83 90 0 sf=1
+N7 LiteralType 92 97 0 sf=1
+N8 NullKeyword 92 97 0 sf=0
+N4 ObjectLiteralExpression 101 112 0 sf=400000 Properties[103,110,1] MultiLine=0
+N5 PropertyAssignment 103 110 0 sf=400000 modifiers-
+N6 Identifier 103 107 0 sf=400000 Text="val"
+N6 NumericLiteral 108 110 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 113 175 0 sf=400801 modifiers-
+N2 VariableDeclarationList 113 175 2 sf=400801 Declarations[119,175,1]
+N3 VariableDeclaration 119 175 0 sf=400801
+N4 Identifier 119 126 0 sf=400000 Text="addOne"
+N4 FunctionExpression 128 175 0 sf=400801 modifiers- TypeParameters- Parameters[139,150,1]
+N5 Parameter 139 150 0 sf=400001 modifiers-
+N6 Identifier 139 142 0 sf=400000 Text="num"
+N6 NumberKeyword 143 150 0 sf=1
+N5 Block 151 175 0 sf=400800 Statements[153,173,1] MultiLine=1
+N6 ReturnStatement 153 173 0 sf=400800
+N7 BinaryExpression 164 172 0 sf=400000 modifiers-
+N8 Identifier 164 168 0 sf=400000 Text="num"
+N8 PlusToken 168 170 0 sf=0
+N8 NumericLiteral 170 172 0 sf=0 Text="1" TokenFlags=0
+N1 IfStatement 175 251 0 sf=400000
+N2 BinaryExpression 181 213 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 181 204 0 sf=400000
+N4 Identifier 181 200 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 201 204 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 204 208 0 sf=0
+N3 NullKeyword 208 213 0 sf=0
+N2 ExpressionStatement 214 251 0 sf=400000
+N3 CallExpression 214 250 0 sf=400000 TypeArguments- Arguments[226,249,1]
+N4 Identifier 214 225 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 226 249 0 sf=400000
+N5 Identifier 226 245 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 246 249 0 sf=400000 Text="val"
+N1 IfStatement 251 328 0 sf=400000
+N2 BinaryExpression 256 290 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 256 279 0 sf=400000
+N4 Identifier 256 275 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 276 279 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 279 283 0 sf=0
+N3 Identifier 283 290 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 291 328 0 sf=400000
+N3 CallExpression 291 327 0 sf=400000 TypeArguments- Arguments[303,326,1]
+N4 Identifier 291 302 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 303 326 0 sf=400000
+N5 Identifier 303 322 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 323 326 0 sf=400000 Text="val"
+N1 IfStatement 328 404 0 sf=400000
+N2 BinaryExpression 334 366 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 334 357 0 sf=400000
+N4 Identifier 334 353 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 354 357 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 357 361 0 sf=0
+N3 NullKeyword 361 366 0 sf=0
+N2 ExpressionStatement 367 404 0 sf=400000
+N3 CallExpression 367 403 0 sf=400000 TypeArguments- Arguments[379,402,1]
+N4 Identifier 367 378 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 379 402 0 sf=400000
+N5 Identifier 379 398 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 399 402 0 sf=400000 Text="val"
+N1 IfStatement 404 493 0 sf=400000
+N2 BinaryExpression 421 455 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 421 444 0 sf=400000
+N4 Identifier 421 440 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 441 444 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 444 448 0 sf=0
+N3 Identifier 448 455 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 456 493 0 sf=400000
+N3 CallExpression 456 492 0 sf=400000 TypeArguments- Arguments[468,491,1]
+N4 Identifier 456 467 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 468 491 0 sf=400000
+N5 Identifier 468 487 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 488 491 0 sf=400000 Text="val"
+N1 FunctionDeclaration 493 607 100 sf=400001 modifiers- TypeParameters- Parameters[518,534,1]
+N2 Identifier 515 517 0 sf=400000 Text="f"
+N2 Parameter 518 534 0 sf=400001 modifiers-
+N3 Identifier 518 519 0 sf=400000 Text="x"
+N3 UnionType 520 534 0 sf=1 Types[520,534,2]
+N4 NumberKeyword 520 527 0 sf=1
+N4 LiteralType 529 534 0 sf=1
+N5 NullKeyword 529 534 0 sf=0
+N2 Block 535 607 0 sf=400001 Statements[537,605,1] MultiLine=1
+N3 IfStatement 537 605 0 sf=400001
+N4 BinaryExpression 545 557 0 sf=400000 modifiers-
+N5 Identifier 545 546 0 sf=400000 Text="x"
+N5 EqualsEqualsEqualsToken 546 550 0 sf=0
+N5 Identifier 550 557 0 sf=400000 Text="myNull"
+N4 Block 558 605 0 sf=400001 Statements[560,589,1] MultiLine=1
+N5 VariableStatement 560 589 0 sf=400001 modifiers-
+N6 VariableDeclarationList 560 588 2 sf=400001 Declarations[574,588,1]
+N7 VariableDeclaration 574 588 0 sf=400001
+N8 Identifier 574 576 0 sf=400000 Text="s"
+N8 StringKeyword 577 584 0 sf=1
+N8 Identifier 586 588 0 sf=400000 Text="x"
+N1 EndOfFile 607 608 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+N 307 0 608 L{addOne:2 f:10 myNull:2 objWithValMaybeNull:2} next=263@493
+N 244 0 49 f=#1
+N 261 28 48 S(myNull 2 1 261@28)
+N 79 28 35 f=#1
+N 244 49 113 f=#2
+N 261 55 112 S(objWithValMaybeNull 2 1 261@55)
+N 79 55 75 f=#2
+N 188 76 99 S(@@type 800 1 - M{val:4})
+N 172 78 97 S(val 4 1 172@78 p=@@type)
+N 79 78 82 f=#2
+N 211 101 112 S(@@object 1000 1 211@101 M{val:4})
+N 303 103 110 S(val 4 1 303@103 p=@@object)
+N 79 103 107 f=#2
+N 244 113 175 f=#3
+N 261 119 175 S(addOne 2 1 261@119)
+N 79 119 126 f=#3
+N 219 128 175 S(@@function 10 1 219@128) L{num:1} f=#3
+N 170 139 150 S(num 1 1 170@139)
+N 79 139 142 f=#4
+N 254 153 173 f=#4
+N 79 164 168 f=#4
+N 246 175 251 f=#5
+N 212 181 204 f=#5
+N 79 181 200 f=#5
+N 79 201 204 f=#5
+N 245 214 251 f=#6
+N 79 214 225 f=#6
+N 212 226 249 f=#6
+N 79 226 245 f=#6
+N 79 246 249 f=#6
+N 246 251 328 f=#7
+N 212 256 279 f=#7
+N 79 256 275 f=#7
+N 79 276 279 f=#7
+N 79 283 290 f=#7
+N 245 291 328 f=#8
+N 79 291 302 f=#8
+N 212 303 326 f=#8
+N 79 303 322 f=#8
+N 79 323 326 f=#8
+N 246 328 404 f=#9
+N 212 334 357 f=#9
+N 79 334 353 f=#9
+N 79 354 357 f=#9
+N 245 367 404 f=#10
+N 79 367 378 f=#10
+N 212 379 402 f=#10
+N 79 379 398 f=#10
+N 79 399 402 f=#10
+N 246 404 493 f=#11
+N 212 421 444 f=#11
+N 79 421 440 f=#11
+N 79 441 444 f=#11
+N 79 448 455 f=#11
+N 245 456 493 f=#12
+N 79 456 467 f=#12
+N 212 468 491 f=#12
+N 79 468 487 f=#12
+N 79 488 491 f=#12
+N 263 493 607 F100 S(f 10 1 263@493) L{x:1} next=242@558 e=#13
+N 79 515 517 f=#14
+N 170 518 534 S(x 1 1 170@518)
+N 79 518 519 f=#14
+N 246 537 605 f=#14
+N 79 545 546 f=#14
+N 79 550 557 f=#14
+N 242 558 605 L{s:2} next=219@128
+N 244 560 589 f=#15
+N 261 574 588 S(s 2 1 261@574)
+N 79 574 576 f=#15
+N 79 586 588 f=#15
+F #1 802 - - []
+F #2 810 261@28 #1 []
+F #3 810 261@55 #2 []
+F #4 2 219@128 - []
+F #5 1810 261@119 #3 []
+F #6 1820 227@181 #5 []
+F #7 1804 - - [#16,#17]
+F #8 1820 227@256 #7 []
+F #9 1804 - - [#18,#19]
+F #10 1820 227@334 #9 []
+F #11 1804 - - [#20,#21]
+F #12 1820 227@421 #11 []
+F #13 4 - - [#22,#23]
+F #14 1802 - - []
+F #15 1820 227@545 #14 []
+F #16 a00 214@214 #6 []
+F #17 1840 227@181 #5 []
+F #18 a00 214@291 #8 []
+F #19 1840 227@256 #7 []
+F #20 a00 214@367 #10 []
+F #21 1840 227@334 #9 []
+F #22 810 261@574 #15 []
+F #23 1840 227@545 #14 []
+C 12 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+N 307 0 608 L{addOne:2 f:10 myNull:2 objWithValMaybeNull:2} next=263@493
+N 244 0 49 f=#1
+N 261 28 48 S(myNull 2 1 261@28)
+N 79 28 35 f=#1
+N 244 49 113 f=#2
+N 261 55 112 S(objWithValMaybeNull 2 1 261@55)
+N 79 55 75 f=#2
+N 188 76 99 S(@@type 800 1 - M{val:4})
+N 172 78 97 S(val 4 1 172@78 p=@@type)
+N 79 78 82 f=#2
+N 211 101 112 S(@@object 1000 1 211@101 M{val:4})
+N 303 103 110 S(val 4 1 303@103 p=@@object)
+N 79 103 107 f=#2
+N 244 113 175 f=#3
+N 261 119 175 S(addOne 2 1 261@119)
+N 79 119 126 f=#3
+N 219 128 175 S(@@function 10 1 219@128) L{num:1} f=#3
+N 170 139 150 S(num 1 1 170@139)
+N 79 139 142 f=#4
+N 254 153 173 f=#4
+N 79 164 168 f=#4
+N 246 175 251 f=#5
+N 212 181 204 f=#5
+N 79 181 200 f=#5
+N 79 201 204 f=#5
+N 245 214 251 f=#6
+N 79 214 225 f=#6
+N 212 226 249 f=#6
+N 79 226 245 f=#6
+N 79 246 249 f=#6
+N 246 251 328 f=#7
+N 212 256 279 f=#7
+N 79 256 275 f=#7
+N 79 276 279 f=#7
+N 79 283 290 f=#7
+N 245 291 328 f=#8
+N 79 291 302 f=#8
+N 212 303 326 f=#8
+N 79 303 322 f=#8
+N 79 323 326 f=#8
+N 246 328 404 f=#9
+N 212 334 357 f=#9
+N 79 334 353 f=#9
+N 79 354 357 f=#9
+N 245 367 404 f=#10
+N 79 367 378 f=#10
+N 212 379 402 f=#10
+N 79 379 398 f=#10
+N 79 399 402 f=#10
+N 246 404 493 f=#11
+N 212 421 444 f=#11
+N 79 421 440 f=#11
+N 79 441 444 f=#11
+N 79 448 455 f=#11
+N 245 456 493 f=#12
+N 79 456 467 f=#12
+N 212 468 491 f=#12
+N 79 468 487 f=#12
+N 79 488 491 f=#12
+N 263 493 607 F100 S(f 10 1 263@493) L{x:1} next=242@558 e=#13
+N 79 515 517 f=#14
+N 170 518 534 S(x 1 1 170@518)
+N 79 518 519 f=#14
+N 246 537 605 f=#14
+N 79 545 546 f=#14
+N 79 550 557 f=#14
+N 242 558 605 L{s:2} next=219@128
+N 244 560 589 f=#15
+N 261 574 588 S(s 2 1 261@574)
+N 79 574 576 f=#15
+N 79 586 588 f=#15
+F #1 802 - - []
+F #2 810 261@28 #1 []
+F #3 810 261@55 #2 []
+F #4 2 219@128 - []
+F #5 1810 261@119 #3 []
+F #6 1820 227@181 #5 []
+F #7 1804 - - [#16,#17]
+F #8 1820 227@256 #7 []
+F #9 1804 - - [#18,#19]
+F #10 1820 227@334 #9 []
+F #11 1804 - - [#20,#21]
+F #12 1820 227@421 #11 []
+F #13 4 - - [#22,#23]
+F #14 1802 - - []
+F #15 1820 227@545 #14 []
+F #16 a00 214@214 #6 []
+F #17 1840 227@181 #5 []
+F #18 a00 214@291 #8 []
+F #19 1840 227@256 #7 []
+F #20 a00 214@367 #10 []
+F #21 1840 227@334 #9 []
+F #22 810 261@574 #15 []
+F #23 1840 227@545 #14 []
+C 12 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+N 307 0 608 L{addOne:2 f:10 myNull:2 objWithValMaybeNull:2} next=263@493
+N 244 0 49 f=#1
+N 261 28 48 S(myNull 2 1 261@28)
+N 79 28 35 f=#1
+N 244 49 113 f=#2
+N 261 55 112 S(objWithValMaybeNull 2 1 261@55)
+N 79 55 75 f=#2
+N 188 76 99 S(@@type 800 1 - M{val:4})
+N 172 78 97 S(val 4 1 172@78 p=@@type)
+N 79 78 82 f=#2
+N 211 101 112 S(@@object 1000 1 211@101 M{val:4})
+N 303 103 110 S(val 4 1 303@103 p=@@object)
+N 79 103 107 f=#2
+N 244 113 175 f=#3
+N 261 119 175 S(addOne 2 1 261@119)
+N 79 119 126 f=#3
+N 219 128 175 S(@@function 10 1 219@128) L{num:1} f=#3
+N 170 139 150 S(num 1 1 170@139)
+N 79 139 142 f=#4
+N 254 153 173 f=#4
+N 79 164 168 f=#4
+N 246 175 251 f=#5
+N 212 181 204 f=#5
+N 79 181 200 f=#5
+N 79 201 204 f=#5
+N 245 214 251 f=#6
+N 79 214 225 f=#6
+N 212 226 249 f=#6
+N 79 226 245 f=#6
+N 79 246 249 f=#6
+N 246 251 328 f=#7
+N 212 256 279 f=#7
+N 79 256 275 f=#7
+N 79 276 279 f=#7
+N 79 283 290 f=#7
+N 245 291 328 f=#8
+N 79 291 302 f=#8
+N 212 303 326 f=#8
+N 79 303 322 f=#8
+N 79 323 326 f=#8
+N 246 328 404 f=#9
+N 212 334 357 f=#9
+N 79 334 353 f=#9
+N 79 354 357 f=#9
+N 245 367 404 f=#10
+N 79 367 378 f=#10
+N 212 379 402 f=#10
+N 79 379 398 f=#10
+N 79 399 402 f=#10
+N 246 404 493 f=#11
+N 212 421 444 f=#11
+N 79 421 440 f=#11
+N 79 441 444 f=#11
+N 79 448 455 f=#11
+N 245 456 493 f=#12
+N 79 456 467 f=#12
+N 212 468 491 f=#12
+N 79 468 487 f=#12
+N 79 488 491 f=#12
+N 263 493 607 F100 S(f 10 1 263@493) L{x:1} next=242@558 e=#13
+N 79 515 517 f=#14
+N 170 518 534 S(x 1 1 170@518)
+N 79 518 519 f=#14
+N 246 537 605 f=#14
+N 79 545 546 f=#14
+N 79 550 557 f=#14
+N 242 558 605 L{s:2} next=219@128
+N 244 560 589 f=#15
+N 261 574 588 S(s 2 1 261@574)
+N 79 574 576 f=#15
+N 79 586 588 f=#15
+F #1 802 - - []
+F #2 810 261@28 #1 []
+F #3 810 261@55 #2 []
+F #4 2 219@128 - []
+F #5 1810 261@119 #3 []
+F #6 1820 227@181 #5 []
+F #7 1804 - - [#16,#17]
+F #8 1820 227@256 #7 []
+F #9 1804 - - [#18,#19]
+F #10 1820 227@334 #9 []
+F #11 1804 - - [#20,#21]
+F #12 1820 227@421 #11 []
+F #13 4 - - [#22,#23]
+F #14 1802 - - []
+F #15 1820 227@545 #14 []
+F #16 a00 214@214 #6 []
+F #17 1840 227@181 #5 []
+F #18 a00 214@291 #8 []
+F #19 1840 227@256 #7 []
+F #20 a00 214@367 #10 []
+F #21 1840 227@334 #9 []
+F #22 810 261@574 #15 []
+F #23 1840 227@545 #14 []
+C 12 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+N 307 0 608 L{addOne:2 f:10 myNull:2 objWithValMaybeNull:2} next=263@493
+N 244 0 49 f=#1
+N 261 28 48 S(myNull 2 1 261@28)
+N 79 28 35 f=#1
+N 244 49 113 f=#2
+N 261 55 112 S(objWithValMaybeNull 2 1 261@55)
+N 79 55 75 f=#2
+N 188 76 99 S(@@type 800 1 - M{val:4})
+N 172 78 97 S(val 4 1 172@78 p=@@type)
+N 79 78 82 f=#2
+N 211 101 112 S(@@object 1000 1 211@101 M{val:4})
+N 303 103 110 S(val 4 1 303@103 p=@@object)
+N 79 103 107 f=#2
+N 244 113 175 f=#3
+N 261 119 175 S(addOne 2 1 261@119)
+N 79 119 126 f=#3
+N 219 128 175 S(@@function 10 1 219@128) L{num:1} f=#3
+N 170 139 150 S(num 1 1 170@139)
+N 79 139 142 f=#4
+N 254 153 173 f=#4
+N 79 164 168 f=#4
+N 246 175 251 f=#5
+N 212 181 204 f=#5
+N 79 181 200 f=#5
+N 79 201 204 f=#5
+N 245 214 251 f=#6
+N 79 214 225 f=#6
+N 212 226 249 f=#6
+N 79 226 245 f=#6
+N 79 246 249 f=#6
+N 246 251 328 f=#7
+N 212 256 279 f=#7
+N 79 256 275 f=#7
+N 79 276 279 f=#7
+N 79 283 290 f=#7
+N 245 291 328 f=#8
+N 79 291 302 f=#8
+N 212 303 326 f=#8
+N 79 303 322 f=#8
+N 79 323 326 f=#8
+N 246 328 404 f=#9
+N 212 334 357 f=#9
+N 79 334 353 f=#9
+N 79 354 357 f=#9
+N 245 367 404 f=#10
+N 79 367 378 f=#10
+N 212 379 402 f=#10
+N 79 379 398 f=#10
+N 79 399 402 f=#10
+N 246 404 493 f=#11
+N 212 421 444 f=#11
+N 79 421 440 f=#11
+N 79 441 444 f=#11
+N 79 448 455 f=#11
+N 245 456 493 f=#12
+N 79 456 467 f=#12
+N 212 468 491 f=#12
+N 79 468 487 f=#12
+N 79 488 491 f=#12
+N 263 493 607 F100 S(f 10 1 263@493) L{x:1} next=242@558 e=#13
+N 79 515 517 f=#14
+N 170 518 534 S(x 1 1 170@518)
+N 79 518 519 f=#14
+N 246 537 605 f=#14
+N 79 545 546 f=#14
+N 79 550 557 f=#14
+N 242 558 605 L{s:2} next=219@128
+N 244 560 589 f=#15
+N 261 574 588 S(s 2 1 261@574)
+N 79 574 576 f=#15
+N 79 586 588 f=#15
+F #1 802 - - []
+F #2 810 261@28 #1 []
+F #3 810 261@55 #2 []
+F #4 2 219@128 - []
+F #5 1810 261@119 #3 []
+F #6 1820 227@181 #5 []
+F #7 1804 - - [#16,#17]
+F #8 1820 227@256 #7 []
+F #9 1804 - - [#18,#19]
+F #10 1820 227@334 #9 []
+F #11 1804 - - [#20,#21]
+F #12 1820 227@421 #11 []
+F #13 4 - - [#22,#23]
+F #14 1802 - - []
+F #15 1820 227@545 #14 []
+F #16 a00 214@214 #6 []
+F #17 1840 227@181 #5 []
+F #18 a00 214@291 #8 []
+F #19 1840 227@256 #7 []
+F #20 a00 214@367 #10 []
+F #21 1840 227@334 #9 []
+F #22 810 261@574 #15 []
+F #23 1840 227@545 #14 []
+C 12 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/controlFlowNullTypeAndLiteral.errors.txt --
+controlFlowNullTypeAndLiteral.ts(15,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(17,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(21,15): error TS2322: Type 'null' is not assignable to type 'string'.
+
+
+==== controlFlowNullTypeAndLiteral.ts (3 errors) ====
+    // Repros from #23771
+    
+    const myNull: null = null;
+    const objWithValMaybeNull: { val: number | null } = { val: 1 };
+    const addOne = function (num: number) {
+        return num + 1;
+    }
+    
+    if (objWithValMaybeNull.val !== null)
+        addOne(objWithValMaybeNull.val);
+    if (objWithValMaybeNull.val !== myNull)
+        addOne(objWithValMaybeNull.val);
+    
+    if (objWithValMaybeNull.val === null)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    if (objWithValMaybeNull.val === myNull)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    
+    function f(x: number | null) {
+        if(x === myNull) {
+            const s: string = x;  // Error
+                  ~
+!!! error TS2322: Type 'null' is not assignable to type 'string'.
+        }
+    }
+    
+-- out/errors/go/inputs --
+controlFlowNullTypeAndLiteral.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/controlFlowNullTypeAndLiteral.errors.txt --
+controlFlowNullTypeAndLiteral.ts(15,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(17,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(21,15): error TS2322: Type 'null' is not assignable to type 'string'.
+
+
+==== controlFlowNullTypeAndLiteral.ts (3 errors) ====
+    // Repros from #23771
+    
+    const myNull: null = null;
+    const objWithValMaybeNull: { val: number | null } = { val: 1 };
+    const addOne = function (num: number) {
+        return num + 1;
+    }
+    
+    if (objWithValMaybeNull.val !== null)
+        addOne(objWithValMaybeNull.val);
+    if (objWithValMaybeNull.val !== myNull)
+        addOne(objWithValMaybeNull.val);
+    
+    if (objWithValMaybeNull.val === null)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    if (objWithValMaybeNull.val === myNull)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    
+    function f(x: number | null) {
+        if(x === myNull) {
+            const s: string = x;  // Error
+                  ~
+!!! error TS2322: Type 'null' is not assignable to type 'string'.
+        }
+    }
+    
+-- out/errors/rust/inputs --
+controlFlowNullTypeAndLiteral.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/controlFlowNullTypeAndLiteral.js --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+//// [controlFlowNullTypeAndLiteral.ts]
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+
+
+//// [controlFlowNullTypeAndLiteral.js]
+"use strict";
+// Repros from #23771
+const myNull = null;
+const objWithValMaybeNull = { val: 1 };
+const addOne = function (num) {
+    return num + 1;
+};
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val); // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val); // Error
+function f(x) {
+    if (x === myNull) {
+        const s = x; // Error
+    }
+}
+
+-- out/js/go/inputs --
+controlFlowNullTypeAndLiteral.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/controlFlowNullTypeAndLiteral.js --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+//// [controlFlowNullTypeAndLiteral.ts]
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+
+
+//// [controlFlowNullTypeAndLiteral.js]
+"use strict";
+// Repros from #23771
+const myNull = null;
+const objWithValMaybeNull = { val: 1 };
+const addOne = function (num) {
+    return num + 1;
+};
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val); // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val); // Error
+function f(x) {
+    if (x === myNull) {
+        const s = x; // Error
+    }
+}
+
+-- out/js/rust/inputs --
+controlFlowNullTypeAndLiteral.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=35 nodes=111 texts=37
+N0 SourceFile 0 608 0 sf=400801 Statements[0,607,8]
+N1 VariableStatement 0 49 0 sf=400001 modifiers-
+N2 VariableDeclarationList 0 48 2 sf=400001 Declarations[28,48,1]
+N3 VariableDeclaration 28 48 0 sf=400001
+N4 Identifier 28 35 0 sf=400000 Text="myNull"
+N4 LiteralType 36 41 0 sf=1
+N5 NullKeyword 36 41 0 sf=0
+N4 NullKeyword 43 48 0 sf=0
+N1 VariableStatement 49 113 0 sf=400001 modifiers-
+N2 VariableDeclarationList 49 112 2 sf=400001 Declarations[55,112,1]
+N3 VariableDeclaration 55 112 0 sf=400001
+N4 Identifier 55 75 0 sf=400000 Text="objWithValMaybeNull"
+N4 TypeLiteral 76 99 0 sf=1 Members[78,97,1]
+N5 PropertySignature 78 97 0 sf=1 modifiers-
+N6 Identifier 78 82 0 sf=400000 Text="val"
+N6 UnionType 83 97 0 sf=1 Types[83,97,2]
+N7 NumberKeyword 83 90 0 sf=1
+N7 LiteralType 92 97 0 sf=1
+N8 NullKeyword 92 97 0 sf=0
+N4 ObjectLiteralExpression 101 112 0 sf=400000 Properties[103,110,1] MultiLine=0
+N5 PropertyAssignment 103 110 0 sf=400000 modifiers-
+N6 Identifier 103 107 0 sf=400000 Text="val"
+N6 NumericLiteral 108 110 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 113 175 0 sf=400801 modifiers-
+N2 VariableDeclarationList 113 175 2 sf=400801 Declarations[119,175,1]
+N3 VariableDeclaration 119 175 0 sf=400801
+N4 Identifier 119 126 0 sf=400000 Text="addOne"
+N4 FunctionExpression 128 175 0 sf=400801 modifiers- TypeParameters- Parameters[139,150,1]
+N5 Parameter 139 150 0 sf=400001 modifiers-
+N6 Identifier 139 142 0 sf=400000 Text="num"
+N6 NumberKeyword 143 150 0 sf=1
+N5 Block 151 175 0 sf=400800 Statements[153,173,1] MultiLine=1
+N6 ReturnStatement 153 173 0 sf=400800
+N7 BinaryExpression 164 172 0 sf=400000 modifiers-
+N8 Identifier 164 168 0 sf=400000 Text="num"
+N8 PlusToken 168 170 0 sf=0
+N8 NumericLiteral 170 172 0 sf=0 Text="1" TokenFlags=0
+N1 IfStatement 175 251 0 sf=400000
+N2 BinaryExpression 181 213 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 181 204 0 sf=400000
+N4 Identifier 181 200 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 201 204 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 204 208 0 sf=0
+N3 NullKeyword 208 213 0 sf=0
+N2 ExpressionStatement 214 251 0 sf=400000
+N3 CallExpression 214 250 0 sf=400000 TypeArguments- Arguments[226,249,1]
+N4 Identifier 214 225 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 226 249 0 sf=400000
+N5 Identifier 226 245 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 246 249 0 sf=400000 Text="val"
+N1 IfStatement 251 328 0 sf=400000
+N2 BinaryExpression 256 290 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 256 279 0 sf=400000
+N4 Identifier 256 275 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 276 279 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 279 283 0 sf=0
+N3 Identifier 283 290 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 291 328 0 sf=400000
+N3 CallExpression 291 327 0 sf=400000 TypeArguments- Arguments[303,326,1]
+N4 Identifier 291 302 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 303 326 0 sf=400000
+N5 Identifier 303 322 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 323 326 0 sf=400000 Text="val"
+N1 IfStatement 328 404 0 sf=400000
+N2 BinaryExpression 334 366 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 334 357 0 sf=400000
+N4 Identifier 334 353 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 354 357 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 357 361 0 sf=0
+N3 NullKeyword 361 366 0 sf=0
+N2 ExpressionStatement 367 404 0 sf=400000
+N3 CallExpression 367 403 0 sf=400000 TypeArguments- Arguments[379,402,1]
+N4 Identifier 367 378 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 379 402 0 sf=400000
+N5 Identifier 379 398 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 399 402 0 sf=400000 Text="val"
+N1 IfStatement 404 493 0 sf=400000
+N2 BinaryExpression 421 455 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 421 444 0 sf=400000
+N4 Identifier 421 440 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 441 444 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 444 448 0 sf=0
+N3 Identifier 448 455 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 456 493 0 sf=400000
+N3 CallExpression 456 492 0 sf=400000 TypeArguments- Arguments[468,491,1]
+N4 Identifier 456 467 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 468 491 0 sf=400000
+N5 Identifier 468 487 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 488 491 0 sf=400000 Text="val"
+N1 FunctionDeclaration 493 607 0 sf=400001 modifiers- TypeParameters- Parameters[518,534,1]
+N2 Identifier 515 517 0 sf=400000 Text="f"
+N2 Parameter 518 534 0 sf=400001 modifiers-
+N3 Identifier 518 519 0 sf=400000 Text="x"
+N3 UnionType 520 534 0 sf=1 Types[520,534,2]
+N4 NumberKeyword 520 527 0 sf=1
+N4 LiteralType 529 534 0 sf=1
+N5 NullKeyword 529 534 0 sf=0
+N2 Block 535 607 0 sf=400001 Statements[537,605,1] MultiLine=1
+N3 IfStatement 537 605 0 sf=400001
+N4 BinaryExpression 545 557 0 sf=400000 modifiers-
+N5 Identifier 545 546 0 sf=400000 Text="x"
+N5 EqualsEqualsEqualsToken 546 550 0 sf=0
+N5 Identifier 550 557 0 sf=400000 Text="myNull"
+N4 Block 558 605 0 sf=400001 Statements[560,589,1] MultiLine=1
+N5 VariableStatement 560 589 0 sf=400001 modifiers-
+N6 VariableDeclarationList 560 588 2 sf=400001 Declarations[574,588,1]
+N7 VariableDeclaration 574 588 0 sf=400001
+N8 Identifier 574 576 0 sf=400000 Text="s"
+N8 StringKeyword 577 584 0 sf=1
+N8 Identifier 586 588 0 sf=400000 Text="x"
+N1 EndOfFile 607 608 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/controlFlowNullTypeAndLiteral.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=35 nodes=111 texts=37
+N0 SourceFile 0 608 0 sf=400801 Statements[0,607,8]
+N1 VariableStatement 0 49 0 sf=400001 modifiers-
+N2 VariableDeclarationList 0 48 2 sf=400001 Declarations[28,48,1]
+N3 VariableDeclaration 28 48 0 sf=400001
+N4 Identifier 28 35 0 sf=400000 Text="myNull"
+N4 LiteralType 36 41 0 sf=1
+N5 NullKeyword 36 41 0 sf=0
+N4 NullKeyword 43 48 0 sf=0
+N1 VariableStatement 49 113 0 sf=400001 modifiers-
+N2 VariableDeclarationList 49 112 2 sf=400001 Declarations[55,112,1]
+N3 VariableDeclaration 55 112 0 sf=400001
+N4 Identifier 55 75 0 sf=400000 Text="objWithValMaybeNull"
+N4 TypeLiteral 76 99 0 sf=1 Members[78,97,1]
+N5 PropertySignature 78 97 0 sf=1 modifiers-
+N6 Identifier 78 82 0 sf=400000 Text="val"
+N6 UnionType 83 97 0 sf=1 Types[83,97,2]
+N7 NumberKeyword 83 90 0 sf=1
+N7 LiteralType 92 97 0 sf=1
+N8 NullKeyword 92 97 0 sf=0
+N4 ObjectLiteralExpression 101 112 0 sf=400000 Properties[103,110,1] MultiLine=0
+N5 PropertyAssignment 103 110 0 sf=400000 modifiers-
+N6 Identifier 103 107 0 sf=400000 Text="val"
+N6 NumericLiteral 108 110 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 113 175 0 sf=400801 modifiers-
+N2 VariableDeclarationList 113 175 2 sf=400801 Declarations[119,175,1]
+N3 VariableDeclaration 119 175 0 sf=400801
+N4 Identifier 119 126 0 sf=400000 Text="addOne"
+N4 FunctionExpression 128 175 0 sf=400801 modifiers- TypeParameters- Parameters[139,150,1]
+N5 Parameter 139 150 0 sf=400001 modifiers-
+N6 Identifier 139 142 0 sf=400000 Text="num"
+N6 NumberKeyword 143 150 0 sf=1
+N5 Block 151 175 0 sf=400800 Statements[153,173,1] MultiLine=1
+N6 ReturnStatement 153 173 0 sf=400800
+N7 BinaryExpression 164 172 0 sf=400000 modifiers-
+N8 Identifier 164 168 0 sf=400000 Text="num"
+N8 PlusToken 168 170 0 sf=0
+N8 NumericLiteral 170 172 0 sf=0 Text="1" TokenFlags=0
+N1 IfStatement 175 251 0 sf=400000
+N2 BinaryExpression 181 213 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 181 204 0 sf=400000
+N4 Identifier 181 200 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 201 204 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 204 208 0 sf=0
+N3 NullKeyword 208 213 0 sf=0
+N2 ExpressionStatement 214 251 0 sf=400000
+N3 CallExpression 214 250 0 sf=400000 TypeArguments- Arguments[226,249,1]
+N4 Identifier 214 225 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 226 249 0 sf=400000
+N5 Identifier 226 245 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 246 249 0 sf=400000 Text="val"
+N1 IfStatement 251 328 0 sf=400000
+N2 BinaryExpression 256 290 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 256 279 0 sf=400000
+N4 Identifier 256 275 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 276 279 0 sf=400000 Text="val"
+N3 ExclamationEqualsEqualsToken 279 283 0 sf=0
+N3 Identifier 283 290 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 291 328 0 sf=400000
+N3 CallExpression 291 327 0 sf=400000 TypeArguments- Arguments[303,326,1]
+N4 Identifier 291 302 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 303 326 0 sf=400000
+N5 Identifier 303 322 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 323 326 0 sf=400000 Text="val"
+N1 IfStatement 328 404 0 sf=400000
+N2 BinaryExpression 334 366 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 334 357 0 sf=400000
+N4 Identifier 334 353 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 354 357 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 357 361 0 sf=0
+N3 NullKeyword 361 366 0 sf=0
+N2 ExpressionStatement 367 404 0 sf=400000
+N3 CallExpression 367 403 0 sf=400000 TypeArguments- Arguments[379,402,1]
+N4 Identifier 367 378 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 379 402 0 sf=400000
+N5 Identifier 379 398 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 399 402 0 sf=400000 Text="val"
+N1 IfStatement 404 493 0 sf=400000
+N2 BinaryExpression 421 455 0 sf=400000 modifiers-
+N3 PropertyAccessExpression 421 444 0 sf=400000
+N4 Identifier 421 440 0 sf=400000 Text="objWithValMaybeNull"
+N4 Identifier 441 444 0 sf=400000 Text="val"
+N3 EqualsEqualsEqualsToken 444 448 0 sf=0
+N3 Identifier 448 455 0 sf=400000 Text="myNull"
+N2 ExpressionStatement 456 493 0 sf=400000
+N3 CallExpression 456 492 0 sf=400000 TypeArguments- Arguments[468,491,1]
+N4 Identifier 456 467 0 sf=400000 Text="addOne"
+N4 PropertyAccessExpression 468 491 0 sf=400000
+N5 Identifier 468 487 0 sf=400000 Text="objWithValMaybeNull"
+N5 Identifier 488 491 0 sf=400000 Text="val"
+N1 FunctionDeclaration 493 607 0 sf=400001 modifiers- TypeParameters- Parameters[518,534,1]
+N2 Identifier 515 517 0 sf=400000 Text="f"
+N2 Parameter 518 534 0 sf=400001 modifiers-
+N3 Identifier 518 519 0 sf=400000 Text="x"
+N3 UnionType 520 534 0 sf=1 Types[520,534,2]
+N4 NumberKeyword 520 527 0 sf=1
+N4 LiteralType 529 534 0 sf=1
+N5 NullKeyword 529 534 0 sf=0
+N2 Block 535 607 0 sf=400001 Statements[537,605,1] MultiLine=1
+N3 IfStatement 537 605 0 sf=400001
+N4 BinaryExpression 545 557 0 sf=400000 modifiers-
+N5 Identifier 545 546 0 sf=400000 Text="x"
+N5 EqualsEqualsEqualsToken 546 550 0 sf=0
+N5 Identifier 550 557 0 sf=400000 Text="myNull"
+N4 Block 558 605 0 sf=400001 Statements[560,589,1] MultiLine=1
+N5 VariableStatement 560 589 0 sf=400001 modifiers-
+N6 VariableDeclarationList 560 588 2 sf=400001 Declarations[574,588,1]
+N7 VariableDeclaration 574 588 0 sf=400001
+N8 Identifier 574 576 0 sf=400000 Text="s"
+N8 StringKeyword 577 584 0 sf=1
+N8 Identifier 586 588 0 sf=400000 Text="x"
+N1 EndOfFile 607 608 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/controlFlowNullTypeAndLiteral.symbols --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 53))
+
+const addOne = function (num: number) {
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+
+    return num + 1;
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+function f(x: number | null) {
+>f : Symbol(f, Decl(controlFlowNullTypeAndLiteral.ts, 16, 36))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+
+    if(x === myNull) {
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+        const s: string = x;  // Error
+>s : Symbol(s, Decl(controlFlowNullTypeAndLiteral.ts, 20, 13))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+    }
+}
+
+
+-- out/symbols/go/inputs --
+controlFlowNullTypeAndLiteral.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/controlFlowNullTypeAndLiteral.symbols --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 53))
+
+const addOne = function (num: number) {
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+
+    return num + 1;
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+function f(x: number | null) {
+>f : Symbol(f, Decl(controlFlowNullTypeAndLiteral.ts, 16, 36))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+
+    if(x === myNull) {
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+        const s: string = x;  // Error
+>s : Symbol(s, Decl(controlFlowNullTypeAndLiteral.ts, 20, 13))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+    }
+}
+
+
+-- out/symbols/rust/inputs --
+controlFlowNullTypeAndLiteral.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/controlFlowNullTypeAndLiteral.types --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : null
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>{ val: 1 } : { val: number; }
+>val : number
+>1 : 1
+
+const addOne = function (num: number) {
+>addOne : (num: number) => number
+>function (num: number) {    return num + 1;} : (num: number) => number
+>num : number
+
+    return num + 1;
+>num + 1 : number
+>num : number
+>1 : 1
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val !== null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val !== myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val === null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val === myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+function f(x: number | null) {
+>f : (x: number | null) => void
+>x : number | null
+
+    if(x === myNull) {
+>x === myNull : boolean
+>x : number | null
+>myNull : null
+
+        const s: string = x;  // Error
+>s : string
+>x : null
+    }
+}
+
+
+-- out/types/go/inputs --
+controlFlowNullTypeAndLiteral.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/controlFlowNullTypeAndLiteral.types --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : null
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>{ val: 1 } : { val: number; }
+>val : number
+>1 : 1
+
+const addOne = function (num: number) {
+>addOne : (num: number) => number
+>function (num: number) {    return num + 1;} : (num: number) => number
+>num : number
+
+    return num + 1;
+>num + 1 : number
+>num : number
+>1 : 1
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val !== null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val !== myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val === null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val === myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+function f(x: number | null) {
+>f : (x: number | null) => void
+>x : number | null
+
+    if(x === myNull) {
+>x === myNull : boolean
+>x : number | null
+>myNull : null
+
+        const s: string = x;  // Error
+>s : string
+>x : null
+    }
+}
+
+
+-- out/types/rust/inputs --
+controlFlowNullTypeAndLiteral.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strict=true
+option target=es2015
+unit controlFlowNullTypeAndLiteral.ts 608
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strict=true
+option target=es2015
+unit controlFlowNullTypeAndLiteral.ts 608
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+

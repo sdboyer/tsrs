@@ -1,0 +1,859 @@
+Upstream's compiler test overloadConsecutiveness.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/overloadConsecutiveness.ts.
+-- in/test/tests/cases/compiler/overloadConsecutiveness.ts --
+// @target: es2015
+// @strict: false
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+-- out/ast/go/ast.txt --
+=== /.src/overloadConsecutiveness.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=13 nodes=36 texts=13
+N0 SourceFile 0 301 20000 sf=400001 Statements[0,300,7]
+N1 FunctionDeclaration 0 162 20000 sf=400000 modifiers- TypeParameters- Parameters[161,161,0]
+N2 Identifier 157 160 0 sf=400000 Text="f1"
+N2 Block 162 162 28000 sf=0 Statements[162,162,0] MultiLine=0
+N1 FunctionDeclaration 163 178 20000 sf=1 modifiers- TypeParameters- Parameters[176,176,0]
+N2 Identifier 172 175 28000 sf=400000 Text="f1"
+N1 FunctionDeclaration 178 192 20000 sf=400000 modifiers- TypeParameters- Parameters[191,191,0]
+N2 Identifier 187 190 0 sf=400000 Text="f2"
+N2 Block 192 192 28000 sf=0 Statements[192,192,0] MultiLine=0
+N1 FunctionDeclaration 193 210 20100 sf=400000 modifiers- TypeParameters- Parameters[206,206,0]
+N2 Identifier 202 205 28000 sf=400000 Text="f2"
+N2 Block 207 210 0 sf=0 Statements[209,209,0] MultiLine=0
+N1 FunctionDeclaration 210 227 100 sf=400000 modifiers- TypeParameters- Parameters[223,223,0]
+N2 Identifier 219 222 0 sf=400000 Text="f3"
+N2 Block 224 227 0 sf=0 Statements[226,226,0] MultiLine=0
+N1 FunctionDeclaration 228 243 20000 sf=1 modifiers- TypeParameters- Parameters[241,241,0]
+N2 Identifier 237 240 28000 sf=400000 Text="f3"
+N1 ClassDeclaration 243 300 20000 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[254,298,6]
+N2 Identifier 250 252 0 sf=400000 Text="C"
+N2 MethodDeclaration 254 260 20000 sf=400000 modifiers- TypeParameters- Parameters[259,259,0]
+N3 Identifier 254 258 0 sf=400000 Text="m1"
+N3 Block 260 260 28000 sf=0 Statements[260,260,0] MultiLine=0
+N2 MethodDeclaration 261 267 20000 sf=1 modifiers- TypeParameters- Parameters[265,265,0]
+N3 Identifier 261 264 28000 sf=400000 Text="m1"
+N2 MethodDeclaration 267 273 20000 sf=400000 modifiers- TypeParameters- Parameters[272,272,0]
+N3 Identifier 267 271 0 sf=400000 Text="m2"
+N3 Block 273 273 28000 sf=0 Statements[273,273,0] MultiLine=0
+N2 MethodDeclaration 274 282 20100 sf=400000 modifiers- TypeParameters- Parameters[278,278,0]
+N3 Identifier 274 277 28000 sf=400000 Text="m2"
+N3 Block 279 282 0 sf=0 Statements[281,281,0] MultiLine=0
+N2 MethodDeclaration 282 291 100 sf=400000 modifiers- TypeParameters- Parameters[287,287,0]
+N3 Identifier 282 286 0 sf=400000 Text="m3"
+N3 Block 288 291 0 sf=0 Statements[290,290,0] MultiLine=0
+N2 MethodDeclaration 292 298 20000 sf=1 modifiers- TypeParameters- Parameters[296,296,0]
+N3 Identifier 292 295 28000 sf=400000 Text="m3"
+N1 EndOfFile 300 301 0 sf=0
+D 1144 1 162 1 "" C0 R
+D 1144 1 192 1 "" C0 R
+D 1128 1 227 1 "" C0 R
+D 1144 1 260 1 "" C0 R
+D 1144 1 273 1 "" C0 R
+D 1068 1 291 1 "" C0 R
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/overloadConsecutiveness.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=13 nodes=36 texts=13
+N0 SourceFile 0 301 20000 sf=400001 Statements[0,300,7]
+N1 FunctionDeclaration 0 162 20000 sf=400000 modifiers- TypeParameters- Parameters[161,161,0]
+N2 Identifier 157 160 0 sf=400000 Text="f1"
+N2 Block 162 162 28000 sf=0 Statements[162,162,0] MultiLine=0
+N1 FunctionDeclaration 163 178 20000 sf=1 modifiers- TypeParameters- Parameters[176,176,0]
+N2 Identifier 172 175 28000 sf=400000 Text="f1"
+N1 FunctionDeclaration 178 192 20000 sf=400000 modifiers- TypeParameters- Parameters[191,191,0]
+N2 Identifier 187 190 0 sf=400000 Text="f2"
+N2 Block 192 192 28000 sf=0 Statements[192,192,0] MultiLine=0
+N1 FunctionDeclaration 193 210 20100 sf=400000 modifiers- TypeParameters- Parameters[206,206,0]
+N2 Identifier 202 205 28000 sf=400000 Text="f2"
+N2 Block 207 210 0 sf=0 Statements[209,209,0] MultiLine=0
+N1 FunctionDeclaration 210 227 100 sf=400000 modifiers- TypeParameters- Parameters[223,223,0]
+N2 Identifier 219 222 0 sf=400000 Text="f3"
+N2 Block 224 227 0 sf=0 Statements[226,226,0] MultiLine=0
+N1 FunctionDeclaration 228 243 20000 sf=1 modifiers- TypeParameters- Parameters[241,241,0]
+N2 Identifier 237 240 28000 sf=400000 Text="f3"
+N1 ClassDeclaration 243 300 20000 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[254,298,6]
+N2 Identifier 250 252 0 sf=400000 Text="C"
+N2 MethodDeclaration 254 260 20000 sf=400000 modifiers- TypeParameters- Parameters[259,259,0]
+N3 Identifier 254 258 0 sf=400000 Text="m1"
+N3 Block 260 260 28000 sf=0 Statements[260,260,0] MultiLine=0
+N2 MethodDeclaration 261 267 20000 sf=1 modifiers- TypeParameters- Parameters[265,265,0]
+N3 Identifier 261 264 28000 sf=400000 Text="m1"
+N2 MethodDeclaration 267 273 20000 sf=400000 modifiers- TypeParameters- Parameters[272,272,0]
+N3 Identifier 267 271 0 sf=400000 Text="m2"
+N3 Block 273 273 28000 sf=0 Statements[273,273,0] MultiLine=0
+N2 MethodDeclaration 274 282 20100 sf=400000 modifiers- TypeParameters- Parameters[278,278,0]
+N3 Identifier 274 277 28000 sf=400000 Text="m2"
+N3 Block 279 282 0 sf=0 Statements[281,281,0] MultiLine=0
+N2 MethodDeclaration 282 291 100 sf=400000 modifiers- TypeParameters- Parameters[287,287,0]
+N3 Identifier 282 286 0 sf=400000 Text="m3"
+N3 Block 288 291 0 sf=0 Statements[290,290,0] MultiLine=0
+N2 MethodDeclaration 292 298 20000 sf=1 modifiers- TypeParameters- Parameters[296,296,0]
+N3 Identifier 292 295 28000 sf=400000 Text="m3"
+N1 EndOfFile 300 301 0 sf=0
+D 1144 1 162 1 "" C0 R
+D 1144 1 192 1 "" C0 R
+D 1128 1 227 1 "" C0 R
+D 1144 1 260 1 "" C0 R
+D 1144 1 273 1 "" C0 R
+D 1068 1 291 1 "" C0 R
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/overloadConsecutiveness.ts
+N 307 0 301 F20000 L{C:20 f1:10 f2:10 f3:10} next=263@0
+N 263 0 162 F20000 S(f1 10 2 263@0) next=263@163
+N 79 157 160 f=#1
+N 242 162 162 F20000
+N 263 163 178 F20000 S(f1 10 2 263@0) next=263@178
+N 79 172 175 F20000 f=#2
+N 263 178 192 F20000 S(f2 10 2 263@178) next=263@193
+N 79 187 190 f=#3
+N 242 192 192 F20000
+N 263 193 210 F20100 S(f2 10 2 263@178) next=263@210 e=#4
+N 79 202 205 F20000 f=#4
+N 263 210 227 F100 S(f3 10 2 263@210) next=263@228 e=#5
+N 79 219 222 f=#5
+N 263 228 243 F20000 S(f3 10 2 263@210) next=175@254
+N 79 237 240 F20000 f=#6
+N 264 243 300 F20000 S(C 20 1 264@243 X{prototype:400004} M{m1:2000 m2:2000 m3:2000})
+N 79 250 252 f=#7
+N 175 254 260 F20000 S(m1 2000 2 175@254 p=C) next=175@261
+N 79 254 258 f=#8
+N 242 260 260 F20000
+N 175 261 267 F20000 S(m1 2000 2 175@254 p=C) next=175@267
+N 79 261 264 F20000 f=#9
+N 175 267 273 F20000 S(m2 2000 2 175@267 p=C) next=175@274
+N 79 267 271 f=#10
+N 242 273 273 F20000
+N 175 274 282 F20100 S(m2 2000 2 175@267 p=C) next=175@282 e=#11
+N 79 274 277 F20000 f=#11
+N 175 282 291 F100 S(m3 2000 2 175@282 p=C) next=175@292 e=#12
+N 79 282 286 f=#12
+N 175 292 298 F20000 S(m3 2000 2 175@282 p=C)
+N 79 292 295 F20000 f=#13
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+C 8 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/overloadConsecutiveness.ts
+N 307 0 301 F20000 L{C:20 f1:10 f2:10 f3:10} next=263@0
+N 263 0 162 F20000 S(f1 10 2 263@0) next=263@163
+N 79 157 160 f=#1
+N 242 162 162 F20000
+N 263 163 178 F20000 S(f1 10 2 263@0) next=263@178
+N 79 172 175 F20000 f=#2
+N 263 178 192 F20000 S(f2 10 2 263@178) next=263@193
+N 79 187 190 f=#3
+N 242 192 192 F20000
+N 263 193 210 F20100 S(f2 10 2 263@178) next=263@210 e=#4
+N 79 202 205 F20000 f=#4
+N 263 210 227 F100 S(f3 10 2 263@210) next=263@228 e=#5
+N 79 219 222 f=#5
+N 263 228 243 F20000 S(f3 10 2 263@210) next=175@254
+N 79 237 240 F20000 f=#6
+N 264 243 300 F20000 S(C 20 1 264@243 X{prototype:400004} M{m1:2000 m2:2000 m3:2000})
+N 79 250 252 f=#7
+N 175 254 260 F20000 S(m1 2000 2 175@254 p=C) next=175@261
+N 79 254 258 f=#8
+N 242 260 260 F20000
+N 175 261 267 F20000 S(m1 2000 2 175@254 p=C) next=175@267
+N 79 261 264 F20000 f=#9
+N 175 267 273 F20000 S(m2 2000 2 175@267 p=C) next=175@274
+N 79 267 271 f=#10
+N 242 273 273 F20000
+N 175 274 282 F20100 S(m2 2000 2 175@267 p=C) next=175@282 e=#11
+N 79 274 277 F20000 f=#11
+N 175 282 291 F100 S(m3 2000 2 175@282 p=C) next=175@292 e=#12
+N 79 282 286 f=#12
+N 175 292 298 F20000 S(m3 2000 2 175@282 p=C)
+N 79 292 295 F20000 f=#13
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+C 8 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/overloadConsecutiveness.ts
+N 307 0 301 F20000 L{C:20 f1:10 f2:10 f3:10} next=263@0
+N 263 0 162 F20000 S(f1 10 2 263@0) next=263@163
+N 79 157 160 f=#1
+N 242 162 162 F20000
+N 263 163 178 F20000 S(f1 10 2 263@0) next=263@178
+N 79 172 175 F20000 f=#2
+N 263 178 192 F20000 S(f2 10 2 263@178) next=263@193
+N 79 187 190 f=#3
+N 242 192 192 F20000
+N 263 193 210 F20100 S(f2 10 2 263@178) next=263@210 e=#4
+N 79 202 205 F20000 f=#4
+N 263 210 227 F100 S(f3 10 2 263@210) next=263@228 e=#5
+N 79 219 222 f=#5
+N 263 228 243 F20000 S(f3 10 2 263@210) next=175@254
+N 79 237 240 F20000 f=#6
+N 264 243 300 F20000 S(C 20 1 264@243 X{prototype:400004} M{m1:2000 m2:2000 m3:2000})
+N 79 250 252 f=#7
+N 175 254 260 F20000 S(m1 2000 2 175@254 p=C) next=175@261
+N 79 254 258 f=#8
+N 242 260 260 F20000
+N 175 261 267 F20000 S(m1 2000 2 175@254 p=C) next=175@267
+N 79 261 264 F20000 f=#9
+N 175 267 273 F20000 S(m2 2000 2 175@267 p=C) next=175@274
+N 79 267 271 f=#10
+N 242 273 273 F20000
+N 175 274 282 F20100 S(m2 2000 2 175@267 p=C) next=175@282 e=#11
+N 79 274 277 F20000 f=#11
+N 175 282 291 F100 S(m3 2000 2 175@282 p=C) next=175@292 e=#12
+N 79 282 286 f=#12
+N 175 292 298 F20000 S(m3 2000 2 175@282 p=C)
+N 79 292 295 F20000 f=#13
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+C 8 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/overloadConsecutiveness.ts
+N 307 0 301 F20000 L{C:20 f1:10 f2:10 f3:10} next=263@0
+N 263 0 162 F20000 S(f1 10 2 263@0) next=263@163
+N 79 157 160 f=#1
+N 242 162 162 F20000
+N 263 163 178 F20000 S(f1 10 2 263@0) next=263@178
+N 79 172 175 F20000 f=#2
+N 263 178 192 F20000 S(f2 10 2 263@178) next=263@193
+N 79 187 190 f=#3
+N 242 192 192 F20000
+N 263 193 210 F20100 S(f2 10 2 263@178) next=263@210 e=#4
+N 79 202 205 F20000 f=#4
+N 263 210 227 F100 S(f3 10 2 263@210) next=263@228 e=#5
+N 79 219 222 f=#5
+N 263 228 243 F20000 S(f3 10 2 263@210) next=175@254
+N 79 237 240 F20000 f=#6
+N 264 243 300 F20000 S(C 20 1 264@243 X{prototype:400004} M{m1:2000 m2:2000 m3:2000})
+N 79 250 252 f=#7
+N 175 254 260 F20000 S(m1 2000 2 175@254 p=C) next=175@261
+N 79 254 258 f=#8
+N 242 260 260 F20000
+N 175 261 267 F20000 S(m1 2000 2 175@254 p=C) next=175@267
+N 79 261 264 F20000 f=#9
+N 175 267 273 F20000 S(m2 2000 2 175@267 p=C) next=175@274
+N 79 267 271 f=#10
+N 242 273 273 F20000
+N 175 274 282 F20100 S(m2 2000 2 175@267 p=C) next=175@282 e=#11
+N 79 274 277 F20000 f=#11
+N 175 282 291 F100 S(m3 2000 2 175@282 p=C) next=175@292 e=#12
+N 79 282 286 f=#12
+N 175 292 298 F20000 S(m3 2000 2 175@282 p=C)
+N 79 292 295 F20000 f=#13
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+C 8 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+overloadConsecutiveness.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/overloadConsecutiveness.errors.txt --
+overloadConsecutiveness.ts(3,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(3,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(3,25): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(5,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(5,17): error TS1128: Declaration or statement expected.
+overloadConsecutiveness.ts(5,28): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(8,8): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(10,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(10,9): error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+overloadConsecutiveness.ts(10,11): error TS2391: Function implementation is missing or not immediately following the declaration.
+
+
+==== overloadConsecutiveness.ts (16 errors) ====
+    // Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+    
+    function f1(), function f1();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+                            ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    function f2(), function f2() {}
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+    function f3() {}, function f3();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                    ~
+!!! error TS1128: Declaration or statement expected.
+                               ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    
+    class C {
+    	m1(), m1();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	      ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	m2(), m2() {}
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	m3() {}, m3();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	       ~
+!!! error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+    	         ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    }
+    
+-- out/errors/rust/inputs --
+overloadConsecutiveness.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/overloadConsecutiveness.errors.txt --
+overloadConsecutiveness.ts(3,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(3,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(3,25): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(5,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(5,17): error TS1128: Declaration or statement expected.
+overloadConsecutiveness.ts(5,28): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(8,8): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(10,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(10,9): error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+overloadConsecutiveness.ts(10,11): error TS2391: Function implementation is missing or not immediately following the declaration.
+
+
+==== overloadConsecutiveness.ts (16 errors) ====
+    // Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+    
+    function f1(), function f1();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+                            ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    function f2(), function f2() {}
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+    function f3() {}, function f3();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                    ~
+!!! error TS1128: Declaration or statement expected.
+                               ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    
+    class C {
+    	m1(), m1();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	      ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	m2(), m2() {}
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	m3() {}, m3();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	       ~
+!!! error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+    	         ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    }
+    
+-- out/js/go/inputs --
+overloadConsecutiveness.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/overloadConsecutiveness.js --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+//// [overloadConsecutiveness.ts]
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+
+
+//// [overloadConsecutiveness.js]
+"use strict";
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+function f1() { }
+function f2() { }
+function f2() { }
+function f3() { }
+class C {
+    m1() { }
+    m2() { }
+    m2() { }
+    m3() { }
+}
+
+-- out/js/rust/inputs --
+overloadConsecutiveness.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/overloadConsecutiveness.js --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+//// [overloadConsecutiveness.ts]
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+
+
+//// [overloadConsecutiveness.js]
+"use strict";
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+function f1() { }
+function f2() { }
+function f2() { }
+function f3() { }
+class C {
+    m1() { }
+    m2() { }
+    m2() { }
+    m3() { }
+}
+
+-- out/parse/go/ast.txt --
+=== /.src/overloadConsecutiveness.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=13 nodes=36 texts=13
+N0 SourceFile 0 301 0 sf=400001 Statements[0,300,7]
+N1 FunctionDeclaration 0 162 0 sf=400000 modifiers- TypeParameters- Parameters[161,161,0]
+N2 Identifier 157 160 0 sf=400000 Text="f1"
+N2 Block 162 162 8000 sf=0 Statements[162,162,0] MultiLine=0
+N1 FunctionDeclaration 163 178 0 sf=1 modifiers- TypeParameters- Parameters[176,176,0]
+N2 Identifier 172 175 8000 sf=400000 Text="f1"
+N1 FunctionDeclaration 178 192 0 sf=400000 modifiers- TypeParameters- Parameters[191,191,0]
+N2 Identifier 187 190 0 sf=400000 Text="f2"
+N2 Block 192 192 8000 sf=0 Statements[192,192,0] MultiLine=0
+N1 FunctionDeclaration 193 210 0 sf=400000 modifiers- TypeParameters- Parameters[206,206,0]
+N2 Identifier 202 205 8000 sf=400000 Text="f2"
+N2 Block 207 210 0 sf=0 Statements[209,209,0] MultiLine=0
+N1 FunctionDeclaration 210 227 0 sf=400000 modifiers- TypeParameters- Parameters[223,223,0]
+N2 Identifier 219 222 0 sf=400000 Text="f3"
+N2 Block 224 227 0 sf=0 Statements[226,226,0] MultiLine=0
+N1 FunctionDeclaration 228 243 0 sf=1 modifiers- TypeParameters- Parameters[241,241,0]
+N2 Identifier 237 240 8000 sf=400000 Text="f3"
+N1 ClassDeclaration 243 300 0 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[254,298,6]
+N2 Identifier 250 252 0 sf=400000 Text="C"
+N2 MethodDeclaration 254 260 0 sf=400000 modifiers- TypeParameters- Parameters[259,259,0]
+N3 Identifier 254 258 0 sf=400000 Text="m1"
+N3 Block 260 260 8000 sf=0 Statements[260,260,0] MultiLine=0
+N2 MethodDeclaration 261 267 0 sf=1 modifiers- TypeParameters- Parameters[265,265,0]
+N3 Identifier 261 264 8000 sf=400000 Text="m1"
+N2 MethodDeclaration 267 273 0 sf=400000 modifiers- TypeParameters- Parameters[272,272,0]
+N3 Identifier 267 271 0 sf=400000 Text="m2"
+N3 Block 273 273 8000 sf=0 Statements[273,273,0] MultiLine=0
+N2 MethodDeclaration 274 282 0 sf=400000 modifiers- TypeParameters- Parameters[278,278,0]
+N3 Identifier 274 277 8000 sf=400000 Text="m2"
+N3 Block 279 282 0 sf=0 Statements[281,281,0] MultiLine=0
+N2 MethodDeclaration 282 291 0 sf=400000 modifiers- TypeParameters- Parameters[287,287,0]
+N3 Identifier 282 286 0 sf=400000 Text="m3"
+N3 Block 288 291 0 sf=0 Statements[290,290,0] MultiLine=0
+N2 MethodDeclaration 292 298 0 sf=1 modifiers- TypeParameters- Parameters[296,296,0]
+N3 Identifier 292 295 8000 sf=400000 Text="m3"
+N1 EndOfFile 300 301 0 sf=0
+D 1144 1 162 1 "" C0 R
+D 1144 1 192 1 "" C0 R
+D 1128 1 227 1 "" C0 R
+D 1144 1 260 1 "" C0 R
+D 1144 1 273 1 "" C0 R
+D 1068 1 291 1 "" C0 R
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/overloadConsecutiveness.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=13 nodes=36 texts=13
+N0 SourceFile 0 301 0 sf=400001 Statements[0,300,7]
+N1 FunctionDeclaration 0 162 0 sf=400000 modifiers- TypeParameters- Parameters[161,161,0]
+N2 Identifier 157 160 0 sf=400000 Text="f1"
+N2 Block 162 162 8000 sf=0 Statements[162,162,0] MultiLine=0
+N1 FunctionDeclaration 163 178 0 sf=1 modifiers- TypeParameters- Parameters[176,176,0]
+N2 Identifier 172 175 8000 sf=400000 Text="f1"
+N1 FunctionDeclaration 178 192 0 sf=400000 modifiers- TypeParameters- Parameters[191,191,0]
+N2 Identifier 187 190 0 sf=400000 Text="f2"
+N2 Block 192 192 8000 sf=0 Statements[192,192,0] MultiLine=0
+N1 FunctionDeclaration 193 210 0 sf=400000 modifiers- TypeParameters- Parameters[206,206,0]
+N2 Identifier 202 205 8000 sf=400000 Text="f2"
+N2 Block 207 210 0 sf=0 Statements[209,209,0] MultiLine=0
+N1 FunctionDeclaration 210 227 0 sf=400000 modifiers- TypeParameters- Parameters[223,223,0]
+N2 Identifier 219 222 0 sf=400000 Text="f3"
+N2 Block 224 227 0 sf=0 Statements[226,226,0] MultiLine=0
+N1 FunctionDeclaration 228 243 0 sf=1 modifiers- TypeParameters- Parameters[241,241,0]
+N2 Identifier 237 240 8000 sf=400000 Text="f3"
+N1 ClassDeclaration 243 300 0 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[254,298,6]
+N2 Identifier 250 252 0 sf=400000 Text="C"
+N2 MethodDeclaration 254 260 0 sf=400000 modifiers- TypeParameters- Parameters[259,259,0]
+N3 Identifier 254 258 0 sf=400000 Text="m1"
+N3 Block 260 260 8000 sf=0 Statements[260,260,0] MultiLine=0
+N2 MethodDeclaration 261 267 0 sf=1 modifiers- TypeParameters- Parameters[265,265,0]
+N3 Identifier 261 264 8000 sf=400000 Text="m1"
+N2 MethodDeclaration 267 273 0 sf=400000 modifiers- TypeParameters- Parameters[272,272,0]
+N3 Identifier 267 271 0 sf=400000 Text="m2"
+N3 Block 273 273 8000 sf=0 Statements[273,273,0] MultiLine=0
+N2 MethodDeclaration 274 282 0 sf=400000 modifiers- TypeParameters- Parameters[278,278,0]
+N3 Identifier 274 277 8000 sf=400000 Text="m2"
+N3 Block 279 282 0 sf=0 Statements[281,281,0] MultiLine=0
+N2 MethodDeclaration 282 291 0 sf=400000 modifiers- TypeParameters- Parameters[287,287,0]
+N3 Identifier 282 286 0 sf=400000 Text="m3"
+N3 Block 288 291 0 sf=0 Statements[290,290,0] MultiLine=0
+N2 MethodDeclaration 292 298 0 sf=1 modifiers- TypeParameters- Parameters[296,296,0]
+N3 Identifier 292 295 8000 sf=400000 Text="m3"
+N1 EndOfFile 300 301 0 sf=0
+D 1144 1 162 1 "" C0 R
+D 1144 1 192 1 "" C0 R
+D 1128 1 227 1 "" C0 R
+D 1144 1 260 1 "" C0 R
+D 1144 1 273 1 "" C0 R
+D 1068 1 291 1 "" C0 R
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+overloadConsecutiveness.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/overloadConsecutiveness.symbols --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+
+function f2(), function f2() {}
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+
+function f3() {}, function f3();
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+
+class C {
+>C : Symbol(C, Decl(overloadConsecutiveness.ts, 4, 32))
+
+	m1(), m1();
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+
+	m2(), m2() {}
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+
+	m3() {}, m3();
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+}
+
+
+-- out/symbols/rust/inputs --
+overloadConsecutiveness.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/overloadConsecutiveness.symbols --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+
+function f2(), function f2() {}
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+
+function f3() {}, function f3();
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+
+class C {
+>C : Symbol(C, Decl(overloadConsecutiveness.ts, 4, 32))
+
+	m1(), m1();
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+
+	m2(), m2() {}
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+
+	m3() {}, m3();
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+}
+
+
+-- out/types/go/inputs --
+overloadConsecutiveness.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/overloadConsecutiveness.types --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : { (): any; (): any; }
+>f1 : { (): any; (): any; }
+
+function f2(), function f2() {}
+>f2 : { (): any; (): void; }
+>f2 : { (): any; (): void; }
+
+function f3() {}, function f3();
+>f3 : { (): void; (): any; }
+>f3 : { (): void; (): any; }
+
+class C {
+>C : C
+
+	m1(), m1();
+>m1 : { (): any; (): any; }
+>m1 : { (): any; (): any; }
+
+	m2(), m2() {}
+>m2 : { (): any; (): void; }
+>m2 : { (): any; (): void; }
+
+	m3() {}, m3();
+>m3 : { (): void; (): any; }
+>m3 : { (): void; (): any; }
+}
+
+
+-- out/types/rust/inputs --
+overloadConsecutiveness.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/overloadConsecutiveness.types --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : { (): any; (): any; }
+>f1 : { (): any; (): any; }
+
+function f2(), function f2() {}
+>f2 : { (): any; (): void; }
+>f2 : { (): any; (): void; }
+
+function f3() {}, function f3();
+>f3 : { (): void; (): any; }
+>f3 : { (): void; (): any; }
+
+class C {
+>C : C
+
+	m1(), m1();
+>m1 : { (): any; (): any; }
+>m1 : { (): any; (): any; }
+
+	m2(), m2() {}
+>m2 : { (): any; (): void; }
+>m2 : { (): any; (): void; }
+
+	m3() {}, m3();
+>m3 : { (): void; (): any; }
+>m3 : { (): void; (): any; }
+}
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit overloadConsecutiveness.ts 301
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit overloadConsecutiveness.ts 301
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+

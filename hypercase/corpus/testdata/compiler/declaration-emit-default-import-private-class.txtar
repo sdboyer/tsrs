@@ -1,0 +1,1807 @@
+Upstream's compiler test declarationEmitDefaultImportPrivateClass.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts --
+// @declaration: true
+// @emitDeclarationOnly: true
+// @module: commonjs, nodenext, preserve
+// @esModuleInterop: true
+
+// @filename: route.d.ts
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+// @filename: index.ts
+import Route from "./route";
+export const route = new Route();
+-- out/ast/go/outcome --
+stopped program
+-- out/ast/rust/outcome --
+stopped program
+-- out/bind/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/outcome --
+stopped program
+-- out/binder/rust/outcome --
+stopped program
+-- out/compile/go/error.txt --
+the test's directives give 3 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 3 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/parse/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/error.txt --
+the test's directives give 3 configurations, and its base input runs none of them: each variant runs one
+-- out/program/go/inputs --
+error.txt
+  all inputs
+-- out/program/go/outcome --
+passed
+-- out/program/rust/error.txt --
+the test's directives give 3 configurations, and its base input runs none of them: each variant runs one
+-- out/program/rust/inputs --
+error.txt
+  all inputs
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-commonjs/about --
+The test in its configuration module=commonjs, as upstream's harness names it.
+-- variant/module-commonjs/in/configuration/name --
+module=commonjs
+-- variant/module-commonjs/out/ast/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-commonjs/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/ast/go/outcome --
+passed
+-- variant/module-commonjs/out/ast/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-commonjs/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/ast/rust/outcome --
+passed
+-- variant/module-commonjs/out/bind/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-commonjs/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/bind/go/outcome --
+passed
+-- variant/module-commonjs/out/bind/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-commonjs/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/bind/rust/outcome --
+passed
+-- variant/module-commonjs/out/binder/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-commonjs/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/binder/go/outcome --
+passed
+-- variant/module-commonjs/out/binder/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-commonjs/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-commonjs/out/binder/rust/outcome --
+passed
+-- variant/module-commonjs/out/compile/go/inputs --
+-- variant/module-commonjs/out/compile/go/outcome --
+passed
+-- variant/module-commonjs/out/compile/rust/inputs --
+-- variant/module-commonjs/out/compile/rust/outcome --
+passed
+-- variant/module-commonjs/out/errors/go/inputs --
+-- variant/module-commonjs/out/errors/go/outcome --
+passed
+-- variant/module-commonjs/out/errors/rust/inputs --
+-- variant/module-commonjs/out/errors/rust/outcome --
+passed
+-- variant/module-commonjs/out/js/go/declarationEmitDefaultImportPrivateClass(module=commonjs).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-commonjs/out/js/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).js
+  all inputs
+-- variant/module-commonjs/out/js/go/outcome --
+passed
+-- variant/module-commonjs/out/js/rust/declarationEmitDefaultImportPrivateClass(module=commonjs).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-commonjs/out/js/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).js
+  all inputs
+-- variant/module-commonjs/out/js/rust/outcome --
+passed
+-- variant/module-commonjs/out/parse/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-commonjs/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/parse/go/outcome --
+passed
+-- variant/module-commonjs/out/parse/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-commonjs/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-commonjs/out/parse/rust/outcome --
+passed
+-- variant/module-commonjs/out/program/go/inputs --
+-- variant/module-commonjs/out/program/go/outcome --
+passed
+-- variant/module-commonjs/out/program/rust/inputs --
+-- variant/module-commonjs/out/program/rust/outcome --
+passed
+-- variant/module-commonjs/out/symbols/go/declarationEmitDefaultImportPrivateClass(module=commonjs).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-commonjs/out/symbols/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).symbols
+  all inputs
+-- variant/module-commonjs/out/symbols/go/outcome --
+passed
+-- variant/module-commonjs/out/symbols/rust/declarationEmitDefaultImportPrivateClass(module=commonjs).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-commonjs/out/symbols/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).symbols
+  all inputs
+-- variant/module-commonjs/out/symbols/rust/outcome --
+passed
+-- variant/module-commonjs/out/types/go/declarationEmitDefaultImportPrivateClass(module=commonjs).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-commonjs/out/types/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).types
+  all inputs
+-- variant/module-commonjs/out/types/go/outcome --
+passed
+-- variant/module-commonjs/out/types/rust/declarationEmitDefaultImportPrivateClass(module=commonjs).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-commonjs/out/types/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).types
+  all inputs
+-- variant/module-commonjs/out/types/rust/outcome --
+passed
+-- variant/module-commonjs/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-commonjs/out/units/go/outcome --
+passed
+-- variant/module-commonjs/out/units/go/units.txt --
+configuration module=commonjs
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-commonjs/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-commonjs/out/units/rust/outcome --
+passed
+-- variant/module-commonjs/out/units/rust/units.txt --
+configuration module=commonjs
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-nodenext/about --
+The test in its configuration module=nodenext, as upstream's harness names it.
+-- variant/module-nodenext/in/configuration/name --
+module=nodenext
+-- variant/module-nodenext/out/ast/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-nodenext/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-nodenext/out/ast/go/outcome --
+passed
+-- variant/module-nodenext/out/ast/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-nodenext/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-nodenext/out/ast/rust/outcome --
+passed
+-- variant/module-nodenext/out/bind/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-nodenext/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-nodenext/out/bind/go/outcome --
+passed
+-- variant/module-nodenext/out/bind/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-nodenext/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-nodenext/out/bind/rust/outcome --
+passed
+-- variant/module-nodenext/out/binder/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-nodenext/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-nodenext/out/binder/go/outcome --
+passed
+-- variant/module-nodenext/out/binder/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-nodenext/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-nodenext/out/binder/rust/outcome --
+passed
+-- variant/module-nodenext/out/compile/go/inputs --
+-- variant/module-nodenext/out/compile/go/outcome --
+passed
+-- variant/module-nodenext/out/compile/rust/inputs --
+-- variant/module-nodenext/out/compile/rust/outcome --
+passed
+-- variant/module-nodenext/out/errors/go/inputs --
+-- variant/module-nodenext/out/errors/go/outcome --
+passed
+-- variant/module-nodenext/out/errors/rust/inputs --
+-- variant/module-nodenext/out/errors/rust/outcome --
+passed
+-- variant/module-nodenext/out/js/go/declarationEmitDefaultImportPrivateClass(module=nodenext).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-nodenext/out/js/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).js
+  all inputs
+-- variant/module-nodenext/out/js/go/outcome --
+passed
+-- variant/module-nodenext/out/js/rust/declarationEmitDefaultImportPrivateClass(module=nodenext).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-nodenext/out/js/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).js
+  all inputs
+-- variant/module-nodenext/out/js/rust/outcome --
+passed
+-- variant/module-nodenext/out/parse/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-nodenext/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-nodenext/out/parse/go/outcome --
+passed
+-- variant/module-nodenext/out/parse/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-nodenext/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-nodenext/out/parse/rust/outcome --
+passed
+-- variant/module-nodenext/out/program/go/inputs --
+-- variant/module-nodenext/out/program/go/outcome --
+passed
+-- variant/module-nodenext/out/program/rust/inputs --
+-- variant/module-nodenext/out/program/rust/outcome --
+passed
+-- variant/module-nodenext/out/symbols/go/declarationEmitDefaultImportPrivateClass(module=nodenext).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-nodenext/out/symbols/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).symbols
+  all inputs
+-- variant/module-nodenext/out/symbols/go/outcome --
+passed
+-- variant/module-nodenext/out/symbols/rust/declarationEmitDefaultImportPrivateClass(module=nodenext).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-nodenext/out/symbols/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).symbols
+  all inputs
+-- variant/module-nodenext/out/symbols/rust/outcome --
+passed
+-- variant/module-nodenext/out/types/go/declarationEmitDefaultImportPrivateClass(module=nodenext).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-nodenext/out/types/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).types
+  all inputs
+-- variant/module-nodenext/out/types/go/outcome --
+passed
+-- variant/module-nodenext/out/types/rust/declarationEmitDefaultImportPrivateClass(module=nodenext).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-nodenext/out/types/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).types
+  all inputs
+-- variant/module-nodenext/out/types/rust/outcome --
+passed
+-- variant/module-nodenext/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-nodenext/out/units/go/outcome --
+passed
+-- variant/module-nodenext/out/units/go/units.txt --
+configuration module=nodenext
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-nodenext/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-nodenext/out/units/rust/outcome --
+passed
+-- variant/module-nodenext/out/units/rust/units.txt --
+configuration module=nodenext
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-preserve/about --
+The test in its configuration module=preserve, as upstream's harness names it.
+-- variant/module-preserve/in/configuration/name --
+module=preserve
+-- variant/module-preserve/out/ast/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-preserve/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/ast/go/outcome --
+passed
+-- variant/module-preserve/out/ast/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-preserve/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/ast/rust/outcome --
+passed
+-- variant/module-preserve/out/bind/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-preserve/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/bind/go/outcome --
+passed
+-- variant/module-preserve/out/bind/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-preserve/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/bind/rust/outcome --
+passed
+-- variant/module-preserve/out/binder/go/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-preserve/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/binder/go/outcome --
+passed
+-- variant/module-preserve/out/binder/rust/binder.txt --
+=== /.src/route.d.ts
+N 307 0 89 S("/.src/route" 200 1 307@0 X{Schema:80000 export=:200400}) L{Route:20 Schema:0} next=266@0
+N 266 0 29 S(Schema 80000 1 - p="/.src/route") LS(Schema 0 1 - x=80000)
+N 79 11 18 f=#1
+N 264 29 72 S(Route 20 1 264@29 X{prototype:400004} M{parts:4})
+N 79 43 49 f=#1
+N 173 51 70 S(parts 4 1 173@51 p=Route)
+N 79 63 69 f=#1
+N 278 72 88 S(export= 200400 1 278@72 p="/.src/route" X{Schema:80000})
+N 79 81 87 f=#1
+F #1 2 - - []
+C 7 0
+=== /.src/index.ts
+N 307 0 62 S("/.src/index" 200 1 307@0 X{route:2}) L{Route:200000 route:100000}
+N 274 6 12 S(Route 200000 1 -)
+N 79 6 12 f=#1
+N 244 28 62 f=#1
+N 261 41 61 S(route 2 1 261@41 p="/.src/index") LS(route 100000 1 - x=2)
+N 79 41 47 f=#1
+N 79 53 59 f=#1
+F #1 802 - - []
+C 4 0
+-- variant/module-preserve/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/module-preserve/out/binder/rust/outcome --
+passed
+-- variant/module-preserve/out/compile/go/inputs --
+-- variant/module-preserve/out/compile/go/outcome --
+passed
+-- variant/module-preserve/out/compile/rust/inputs --
+-- variant/module-preserve/out/compile/rust/outcome --
+passed
+-- variant/module-preserve/out/errors/go/inputs --
+-- variant/module-preserve/out/errors/go/outcome --
+passed
+-- variant/module-preserve/out/errors/rust/inputs --
+-- variant/module-preserve/out/errors/rust/outcome --
+passed
+-- variant/module-preserve/out/js/go/declarationEmitDefaultImportPrivateClass(module=preserve).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-preserve/out/js/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).js
+  all inputs
+-- variant/module-preserve/out/js/go/outcome --
+passed
+-- variant/module-preserve/out/js/rust/declarationEmitDefaultImportPrivateClass(module=preserve).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-preserve/out/js/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).js
+  all inputs
+-- variant/module-preserve/out/js/rust/outcome --
+passed
+-- variant/module-preserve/out/parse/go/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-preserve/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/parse/go/outcome --
+passed
+-- variant/module-preserve/out/parse/rust/ast.txt --
+=== /.src/route.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=14 texts=4
+N0 SourceFile 0 89 800000 sf=400001 Statements[0,88,3]
+N1 TypeAliasDeclaration 0 29 800000 sf=1 modifiers[0,6,1,20] TypeParameters-
+N2 ExportKeyword 0 6 800000 sf=1
+N2 Identifier 11 18 800000 sf=400000 Text="Schema"
+N2 UnknownKeyword 20 28 800000 sf=1
+N1 ClassDeclaration 29 72 800000 sf=1 modifiers[29,37,1,80] TypeParameters- HeritageClauses- Members[51,70,1]
+N2 DeclareKeyword 29 37 800000 sf=1
+N2 Identifier 43 49 800000 sf=400000 Text="Route"
+N2 PropertyDeclaration 51 70 800000 sf=500001 modifiers[51,63,1,2]
+N3 PrivateKeyword 51 63 800000 sf=1
+N3 Identifier 63 69 800000 sf=400000 Text="parts"
+N1 ExportAssignment 72 88 800000 sf=400001 modifiers- IsExportEquals=1
+N2 Identifier 81 87 802000 sf=400000 Text="Route"
+N1 EndOfFile 88 89 800000 sf=0
+CJS -
+EMI TypeAliasDeclaration@0:29
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=13 texts=4
+N0 SourceFile 0 62 0 sf=400001 Statements[0,62,2]
+N1 ImportDeclaration 0 28 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 Identifier 6 12 0 sf=400000 Text="Route"
+N2 StringLiteral 17 27 0 sf=0 Text="./route" TokenFlags=0
+N1 VariableStatement 28 62 0 sf=400001 modifiers[28,35,1,20]
+N2 ExportKeyword 28 35 0 sf=1
+N2 VariableDeclarationList 35 61 2 sf=400000 Declarations[41,61,1]
+N3 VariableDeclaration 41 61 0 sf=400000
+N4 Identifier 41 47 0 sf=400000 Text="route"
+N4 NewExpression 49 61 0 sf=400000 TypeArguments- Arguments[60,60,0]
+N5 Identifier 53 59 0 sf=400000 Text="Route"
+N1 EndOfFile 62 62 0 sf=0
+IMP StringLiteral@17:27 "./route"
+CJS -
+EMI ImportDeclaration@0:28
+-- variant/module-preserve/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/module-preserve/out/parse/rust/outcome --
+passed
+-- variant/module-preserve/out/program/go/inputs --
+-- variant/module-preserve/out/program/go/outcome --
+passed
+-- variant/module-preserve/out/program/rust/inputs --
+-- variant/module-preserve/out/program/rust/outcome --
+passed
+-- variant/module-preserve/out/symbols/go/declarationEmitDefaultImportPrivateClass(module=preserve).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-preserve/out/symbols/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).symbols
+  all inputs
+-- variant/module-preserve/out/symbols/go/outcome --
+passed
+-- variant/module-preserve/out/symbols/rust/declarationEmitDefaultImportPrivateClass(module=preserve).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-preserve/out/symbols/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).symbols
+  all inputs
+-- variant/module-preserve/out/symbols/rust/outcome --
+passed
+-- variant/module-preserve/out/types/go/declarationEmitDefaultImportPrivateClass(module=preserve).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-preserve/out/types/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).types
+  all inputs
+-- variant/module-preserve/out/types/go/outcome --
+passed
+-- variant/module-preserve/out/types/rust/declarationEmitDefaultImportPrivateClass(module=preserve).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-preserve/out/types/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).types
+  all inputs
+-- variant/module-preserve/out/types/rust/outcome --
+passed
+-- variant/module-preserve/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-preserve/out/units/go/outcome --
+passed
+-- variant/module-preserve/out/units/go/units.txt --
+configuration module=preserve
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-preserve/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-preserve/out/units/rust/outcome --
+passed
+-- variant/module-preserve/out/units/rust/units.txt --
+configuration module=preserve
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
