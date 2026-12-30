@@ -22,6 +22,7 @@ expected.txt
 passed
 -- out/tsc/rust/expected.txt --
 a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(4,20): error TS2532: Object is possibly 'undefined'.
 a.ts(8,20): error TS2532: Object is possibly 'undefined'.
 -- out/tsc/rust/inputs --
 expected.txt
@@ -42,6 +43,7 @@ passed
 { "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true, "types": [], "lib": ["es2022"] } }
 -- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
 a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(4,20): error TS2532: Object is possibly 'undefined'.
 a.ts(8,20): error TS2532: Object is possibly 'undefined'.
 -- perturbation/checkers-4/rust/out/tsc/rust/inputs --
 expected.txt
@@ -81,6 +83,7 @@ if (values[moved]) values[moved].length;
 export {};
 -- perturbation/mutated/rust/out/tsc/rust/expected.txt --
 a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(4,20): error TS2532: Object is possibly 'undefined'.
 a.ts(7,1): error TS2322: Type 'string' is not assignable to type 'number'.
 a.ts(8,20): error TS2532: Object is possibly 'undefined'.
 -- perturbation/mutated/rust/out/tsc/rust/inputs --
