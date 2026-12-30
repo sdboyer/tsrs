@@ -74,7 +74,7 @@ pub fn repo_root() -> PathBuf {
         .unwrap_or_else(|_| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))
 }
 
-pub(crate) fn testdata_path() -> PathBuf {
+pub fn testdata_path() -> PathBuf {
     match std::env::var_os("TSRS_TESTDATA") {
         Some(p) => PathBuf::from(p),
         None => repo_root().join("ts-ref/tsc/testdata"),
@@ -218,7 +218,7 @@ impl TestItem {
     }
 }
 
-fn configured_name(basename: &str, config_name: &str) -> String {
+pub fn configured_name(basename: &str, config_name: &str) -> String {
     if !config_name.is_empty() {
         let extname = tspath::get_any_extension_from_path(basename, &[], false);
         let extensionless = &basename[..basename.len() - extname.len()];
@@ -231,7 +231,7 @@ pub fn baseline_stem(configured_name: &str) -> String {
     crate::tsbaseline::TS_EXTENSION.replace(configured_name, "").into_owned()
 }
 
-fn get_configurations(
+pub fn get_configurations(
     content: &str,
     table: &OptionTable,
 ) -> Result<Vec<NamedTestConfiguration>, String> {
@@ -302,7 +302,7 @@ pub(crate) fn concurrent_skipped_test(basename: &str) -> Option<&'static str> {
 }
 
 // What running one variant produced.
-pub(crate) enum Outcome {
+pub enum Outcome {
     // The generated error baseline text (baseline.NoContent when there were no diagnostics), and the
     // `.types`/`.symbols` baselines when they were requested and the test does not set @noTypesAndSymbols.
     // The third element is the `.js` baseline when `--baselines js` asked for it and the test emits (Go
@@ -322,15 +322,15 @@ pub(crate) enum Outcome {
 
 // The generated `.js.map` (Go DoSourcemapBaseline) and `.sourcemap.txt` (DoSourcemapRecordBaseline) baselines; `None`
 // when Go writes no baseline, `Err` for a panic or a `t.Fatal`.
-pub(crate) struct SourceMapBaselines {
-    pub(crate) js_map: Option<Result<String, String>>,
-    pub(crate) sourcemap: Option<Result<String, String>>,
+pub struct SourceMapBaselines {
+    pub js_map: Option<Result<String, String>>,
+    pub sourcemap: Option<Result<String, String>>,
 }
 
 // The generated `.types` and `.symbols` baselines; `Err` holds the panic message of a walk that panicked.
-pub(crate) struct TypesAndSymbols {
-    pub(crate) types: Result<String, String>,
-    pub(crate) symbols: Result<String, String>,
+pub struct TypesAndSymbols {
+    pub types: Result<String, String>,
+    pub symbols: Result<String, String>,
 }
 
 fn create_harness_test_file(unit: &TestUnit, current_directory: &str) -> TestFile {

@@ -129,15 +129,15 @@ fn test_lib_folder_map() -> Vec<(String, String)> {
     out
 }
 
-enum Compiled {
+pub enum Compiled {
     Result(Box<CompilationResult>),
     Unsupported(String),
 }
 
-pub(crate) struct CompilationResult {
+pub struct CompilationResult {
     pub(crate) diagnostics: Vec<P<Diagnostic>>,
     options: &'static CompilerOptions,
-    pub(crate) program: &'static compiler::Program,
+    pub program: &'static compiler::Program,
     harness_options: HarnessOptions,
     pub(crate) host: Arc<dyn CompilerHost>,
     pub(crate) tsconfig: Option<P<ParsedCommandLine>>,
@@ -186,7 +186,7 @@ impl crate::emit_harness::Recompile for Recompiler<'_> {
     }
 }
 
-fn compile_files(
+pub fn compile_files(
     input_files: &[TestFile],
     other_files: &[TestFile],
     test_config: Option<&TestConfiguration>,
@@ -618,7 +618,7 @@ fn make_editor_requests(
 }
 
 // compiler_runner.go runSingleConfigTest: the skips, then the test with the errors it reports (Go `t.Error`).
-pub(crate) fn run(item: &TestItem, table: &OptionTable) -> Outcome {
+pub fn run(item: &TestItem, table: &OptionTable) -> Outcome {
     let basename = tspath::get_base_file_name(&item.path);
     if programs_have_several_checkers()
         && let Some(msg) = compiler_runner::concurrent_skipped_test(&basename)
