@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tsrs hypercase views</title>
+<style>
+  :root { --bg: #ffffff; --fg: #1d1f23; --muted: #5b616b; --link: #0b57d0; --rule: #e2e4e8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181c; --fg: #e6e7ea; --muted: #a2a7b0; --link: #8ab4f8; --rule: #2c2f35; }
+  }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 0.75rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--link); }
+  code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, monospace; }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0; }
+  li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+  li:last-child { border-bottom: 1px solid var(--rule); }
+  li a.view { font-weight: 600; font-size: 1.05rem; }
+  .what { color: var(--muted); margin: 0.25rem 0 0; }
+  ul.sub { list-style: disc; padding-left: 1.25rem; margin: 0.25rem 0 0; }
+  ul.sub li { border: 0; padding: 0.15rem 0; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>tsrs hypercase views</h1>
+<p>Each page is <code>hypercase view</code> output for the hypercase slice on <a href="https://github.com/sdboyer/tsrs/tree/hypercase-spike">sdboyer/tsrs</a>. The slice runs the same tests over the same inputs in tsgo (Go, TypeScript 7.1.2) and tsrs (Rust), and compares the two case by case. Its matrix has a row for each input and a column for each test, with each input's perturbed variants under it.</p>
+<ul>
+  <li>
+    <a class="view" href="slice.html">The slice</a>
+    <p class="what">Branch <code>hypercase-spike</code> as it is: 43 inputs, 366 cross-language comparisons. Nine differ:</p>
+    <ul class="what sub">
+      <li>five under the <code>fast-random-2</code> perturbation, which runs tsrs in fast mode on two checkers. One is the reproduction from <a href="https://github.com/oxc-project/tsrs/issues/1481">oxc-project/tsrs#1481</a>, where tsrs misses an error that tsgo reports. In the other four, tsrs's regressions keep an <code>expected.fast.txt</code>, and tsrs matches it.</li>
+      <li>four on one upstream test, a difference accepted by design.</li>
+    </ul>
+  </li>
+  <li>
+    <a class="view" href="fast-fix.html">oxc-project/tsrs#1503 fixes oxc-project/tsrs#1481</a>
+    <p class="what"><code>hypercase-spike</code> → <code>replay-fast-fix</code>: the open fix cherry-picked and the Rust update run. One case changes, and its comparison agrees again.</p>
+  </li>
+  <li>
+    <a class="view" href="shipped-bug.html">A fixed bug comes back</a>
+    <p class="what"><code>replay-shipped-bug</code>: oxc-project/tsrs#1395's fix undone, then the Rust update run as a contributor might run it. Three cases change, and each now differs from tsgo.</p>
+  </li>
+  <li>
+    <a class="view" href="pin-move.html">The pin moves to 7.1.2</a>
+    <p class="what"><code>replay-pin-move</code>, first step: the pin and the corpus move from 7.1.1-rc to 7.1.2 before tsrs is ported. Three new upstream tests come in, and nine comparisons differ: what the port has to change.</p>
+  </li>
+  <li>
+    <a class="view" href="port.html">The port lands</a>
+    <p class="what"><code>replay-pin-move</code>, second step: with oxc-project/tsrs#1426's port applied, the Rust update brings the nine comparisons back into agreement.</p>
+  </li>
+</ul>
+<p class="muted">Each page is about 17 MB, since it holds the slice's inputs and outputs. Generated with hypercase at <a href="https://github.com/sdboyer/hypercase/tree/9c15db54f8dc">9c15db54f8dc</a>.</p>
+</main>
+</body>
+</html>
