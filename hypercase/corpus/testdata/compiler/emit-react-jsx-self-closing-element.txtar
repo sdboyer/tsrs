@@ -1,0 +1,301 @@
+Upstream's compiler test emitReactJsxSelfClosingElement.tsx, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/emitReactJsxSelfClosingElement.tsx.
+-- in/test/tests/cases/compiler/emitReactJsxSelfClosingElement.tsx --
+// @jsx: react-jsx
+// @filename: a.tsx
+const app = <App />;
+-- out/ast/go/ast.txt --
+=== /.src/a.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=2 nodes=9 texts=2
+N0 SourceFile 0 21 0 sf=400002 Statements[0,20,1]
+N1 VariableStatement 0 20 0 sf=400002 modifiers-
+N2 VariableDeclarationList 0 19 2 sf=400002 Declarations[5,19,1]
+N3 VariableDeclaration 5 19 0 sf=400002
+N4 Identifier 5 9 0 sf=400000 Text="app"
+N4 JsxSelfClosingElement 11 19 0 sf=400002 TypeArguments-
+N5 Identifier 13 16 0 sf=400000 Text="App"
+N5 JsxAttributes 16 16 0 sf=2 Properties[16,16,0]
+N1 EndOfFile 20 21 0 sf=0
+CJS -
+EMI JsxSelfClosingElement@11:19
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/a.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=2 nodes=9 texts=2
+N0 SourceFile 0 21 0 sf=400002 Statements[0,20,1]
+N1 VariableStatement 0 20 0 sf=400002 modifiers-
+N2 VariableDeclarationList 0 19 2 sf=400002 Declarations[5,19,1]
+N3 VariableDeclaration 5 19 0 sf=400002
+N4 Identifier 5 9 0 sf=400000 Text="app"
+N4 JsxSelfClosingElement 11 19 0 sf=400002 TypeArguments-
+N5 Identifier 13 16 0 sf=400000 Text="App"
+N5 JsxAttributes 16 16 0 sf=2 Properties[16,16,0]
+N1 EndOfFile 20 21 0 sf=0
+CJS -
+EMI JsxSelfClosingElement@11:19
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/a.tsx
+N 307 0 21 S("/.src/a" 200 1 307@0) L{app:2}
+N 244 0 20 f=#1
+N 261 5 19 S(app 2 1 261@5)
+N 79 5 9 f=#1
+N 79 13 16 f=#1
+N 293 16 16 S(@@jsxAttributes 1000 1 293@16)
+F #1 802 - - []
+C 3 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/a.tsx
+N 307 0 21 S("/.src/a" 200 1 307@0) L{app:2}
+N 244 0 20 f=#1
+N 261 5 19 S(app 2 1 261@5)
+N 79 5 9 f=#1
+N 79 13 16 f=#1
+N 293 16 16 S(@@jsxAttributes 1000 1 293@16)
+F #1 802 - - []
+C 3 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/a.tsx
+N 307 0 21 S("/.src/a" 200 1 307@0) L{app:2}
+N 244 0 20 f=#1
+N 261 5 19 S(app 2 1 261@5)
+N 79 5 9 f=#1
+N 79 13 16 f=#1
+N 293 16 16 S(@@jsxAttributes 1000 1 293@16)
+F #1 802 - - []
+C 3 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/a.tsx
+N 307 0 21 S("/.src/a" 200 1 307@0) L{app:2}
+N 244 0 20 f=#1
+N 261 5 19 S(app 2 1 261@5)
+N 79 5 9 f=#1
+N 79 13 16 f=#1
+N 293 16 16 S(@@jsxAttributes 1000 1 293@16)
+F #1 802 - - []
+C 3 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/emitReactJsxSelfClosingElement.errors.txt --
+a.tsx(1,13): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+a.tsx(1,14): error TS2552: Cannot find name 'App'. Did you mean 'app'?
+
+
+==== a.tsx (2 errors) ====
+    const app = <App />;
+                ~~~~~~~
+!!! error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+                 ~~~
+!!! error TS2552: Cannot find name 'App'. Did you mean 'app'?
+!!! related TS2728 a.tsx:1:7: 'app' is declared here.
+    
+-- out/errors/go/inputs --
+emitReactJsxSelfClosingElement.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/emitReactJsxSelfClosingElement.errors.txt --
+a.tsx(1,13): error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+a.tsx(1,14): error TS2552: Cannot find name 'App'. Did you mean 'app'?
+
+
+==== a.tsx (2 errors) ====
+    const app = <App />;
+                ~~~~~~~
+!!! error TS2875: This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.
+                 ~~~
+!!! error TS2552: Cannot find name 'App'. Did you mean 'app'?
+!!! related TS2728 a.tsx:1:7: 'app' is declared here.
+    
+-- out/errors/rust/inputs --
+emitReactJsxSelfClosingElement.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/emitReactJsxSelfClosingElement.js --
+//// [tests/cases/compiler/emitReactJsxSelfClosingElement.tsx] ////
+
+//// [a.tsx]
+const app = <App />;
+
+
+//// [a.js]
+import { jsx as _jsx } from "react/jsx-runtime";
+const app = _jsx(App, {});
+
+-- out/js/go/inputs --
+emitReactJsxSelfClosingElement.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/emitReactJsxSelfClosingElement.js --
+//// [tests/cases/compiler/emitReactJsxSelfClosingElement.tsx] ////
+
+//// [a.tsx]
+const app = <App />;
+
+
+//// [a.js]
+import { jsx as _jsx } from "react/jsx-runtime";
+const app = _jsx(App, {});
+
+-- out/js/rust/inputs --
+emitReactJsxSelfClosingElement.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /.src/a.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=2 nodes=9 texts=2
+N0 SourceFile 0 21 0 sf=400002 Statements[0,20,1]
+N1 VariableStatement 0 20 0 sf=400002 modifiers-
+N2 VariableDeclarationList 0 19 2 sf=400002 Declarations[5,19,1]
+N3 VariableDeclaration 5 19 0 sf=400002
+N4 Identifier 5 9 0 sf=400000 Text="app"
+N4 JsxSelfClosingElement 11 19 0 sf=400002 TypeArguments-
+N5 Identifier 13 16 0 sf=400000 Text="App"
+N5 JsxAttributes 16 16 0 sf=2 Properties[16,16,0]
+N1 EndOfFile 20 21 0 sf=0
+CJS -
+EMI JsxSelfClosingElement@11:19
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/a.tsx
+FILE sk=4 lv=1 decl=false uri=0 ids=2 nodes=9 texts=2
+N0 SourceFile 0 21 0 sf=400002 Statements[0,20,1]
+N1 VariableStatement 0 20 0 sf=400002 modifiers-
+N2 VariableDeclarationList 0 19 2 sf=400002 Declarations[5,19,1]
+N3 VariableDeclaration 5 19 0 sf=400002
+N4 Identifier 5 9 0 sf=400000 Text="app"
+N4 JsxSelfClosingElement 11 19 0 sf=400002 TypeArguments-
+N5 Identifier 13 16 0 sf=400000 Text="App"
+N5 JsxAttributes 16 16 0 sf=2 Properties[16,16,0]
+N1 EndOfFile 20 21 0 sf=0
+CJS -
+EMI JsxSelfClosingElement@11:19
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/emitReactJsxSelfClosingElement.symbols --
+//// [tests/cases/compiler/emitReactJsxSelfClosingElement.tsx] ////
+
+=== a.tsx ===
+const app = <App />;
+>app : Symbol(app, Decl(a.tsx, 0, 5))
+
+
+-- out/symbols/go/inputs --
+emitReactJsxSelfClosingElement.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/emitReactJsxSelfClosingElement.symbols --
+//// [tests/cases/compiler/emitReactJsxSelfClosingElement.tsx] ////
+
+=== a.tsx ===
+const app = <App />;
+>app : Symbol(app, Decl(a.tsx, 0, 5))
+
+
+-- out/symbols/rust/inputs --
+emitReactJsxSelfClosingElement.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/emitReactJsxSelfClosingElement.types --
+//// [tests/cases/compiler/emitReactJsxSelfClosingElement.tsx] ////
+
+=== a.tsx ===
+const app = <App />;
+>app : any
+><App /> : any
+>App : any
+
+
+-- out/types/go/inputs --
+emitReactJsxSelfClosingElement.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/emitReactJsxSelfClosingElement.types --
+//// [tests/cases/compiler/emitReactJsxSelfClosingElement.tsx] ////
+
+=== a.tsx ===
+const app = <App />;
+>app : any
+><App /> : any
+>App : any
+
+
+-- out/types/rust/inputs --
+emitReactJsxSelfClosingElement.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option jsx=react-jsx
+unit a.tsx 21
+const app = <App />;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option jsx=react-jsx
+unit a.tsx 21
+const app = <App />;
+

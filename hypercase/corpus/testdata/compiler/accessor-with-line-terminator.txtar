@@ -1,0 +1,561 @@
+Upstream's compiler test accessorWithLineTerminator.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/accessorWithLineTerminator.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/accessorWithLineTerminator.ts --
+// @target: es5, es2015
+
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}
+-- out/ast/go/outcome --
+stopped program
+-- out/ast/rust/outcome --
+stopped program
+-- out/bind/go/binder.txt --
+=== /.src/accessorWithLineTerminator.ts
+N 307 0 63 L{C:20} next=178@9
+N 264 0 63 S(C 20 1 264@0 X{prototype:400004} M{x:18000})
+N 79 5 7 f=#1
+N 178 9 38 S(x 18000 2 178@9 p=C) next=179@38
+N 79 17 23 f=#2
+N 254 27 36 f=#2
+N 179 38 61 F100 S(x 18000 2 178@9 p=C) L{v:1} e=#3
+N 79 47 53 f=#3
+N 170 54 55 S(v 1 1 170@54)
+N 79 54 55 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 4 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/accessorWithLineTerminator.ts
+N 307 0 63 L{C:20} next=178@9
+N 264 0 63 S(C 20 1 264@0 X{prototype:400004} M{x:18000})
+N 79 5 7 f=#1
+N 178 9 38 S(x 18000 2 178@9 p=C) next=179@38
+N 79 17 23 f=#2
+N 254 27 36 f=#2
+N 179 38 61 F100 S(x 18000 2 178@9 p=C) L{v:1} e=#3
+N 79 47 53 f=#3
+N 170 54 55 S(v 1 1 170@54)
+N 79 54 55 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 4 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/outcome --
+stopped program
+-- out/binder/rust/outcome --
+stopped program
+-- out/compile/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/parse/go/ast.txt --
+=== /.src/accessorWithLineTerminator.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=14 texts=5
+N0 SourceFile 0 63 0 sf=400800 Statements[0,63,1]
+N1 ClassDeclaration 0 63 0 sf=400800 modifiers- TypeParameters- HeritageClauses- Members[9,61,2]
+N2 Identifier 5 7 0 sf=400000 Text="C"
+N2 GetAccessor 9 38 0 sf=400800 modifiers- TypeParameters- Parameters[24,24,0]
+N3 Identifier 17 23 0 sf=400000 Text="x"
+N3 Block 25 38 0 sf=800 Statements[27,36,1] MultiLine=0
+N4 ReturnStatement 27 36 0 sf=800
+N5 NumericLiteral 34 36 0 sf=0 Text="1" TokenFlags=0
+N2 SetAccessor 38 61 0 sf=400000 modifiers- TypeParameters- Parameters[54,55,1]
+N3 Identifier 47 53 0 sf=400000 Text="x"
+N3 Parameter 54 55 0 sf=400000 modifiers-
+N4 Identifier 54 55 0 sf=400000 Text="v"
+N3 Block 56 61 0 sf=0 Statements[58,58,0] MultiLine=0
+N1 EndOfFile 63 63 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/accessorWithLineTerminator.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=14 texts=5
+N0 SourceFile 0 63 0 sf=400800 Statements[0,63,1]
+N1 ClassDeclaration 0 63 0 sf=400800 modifiers- TypeParameters- HeritageClauses- Members[9,61,2]
+N2 Identifier 5 7 0 sf=400000 Text="C"
+N2 GetAccessor 9 38 0 sf=400800 modifiers- TypeParameters- Parameters[24,24,0]
+N3 Identifier 17 23 0 sf=400000 Text="x"
+N3 Block 25 38 0 sf=800 Statements[27,36,1] MultiLine=0
+N4 ReturnStatement 27 36 0 sf=800
+N5 NumericLiteral 34 36 0 sf=0 Text="1" TokenFlags=0
+N2 SetAccessor 38 61 0 sf=400000 modifiers- TypeParameters- Parameters[54,55,1]
+N3 Identifier 47 53 0 sf=400000 Text="x"
+N3 Parameter 54 55 0 sf=400000 modifiers-
+N4 Identifier 54 55 0 sf=400000 Text="v"
+N3 Block 56 61 0 sf=0 Statements[58,58,0] MultiLine=0
+N1 EndOfFile 63 63 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/program/go/inputs --
+error.txt
+  all inputs
+-- out/program/go/outcome --
+passed
+-- out/program/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/program/rust/inputs --
+error.txt
+  all inputs
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit accessorWithLineTerminator.ts 63
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit accessorWithLineTerminator.ts 63
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}
+-- variant/target-es2015/about --
+The test in its configuration target=es2015, as upstream's harness names it.
+-- variant/target-es2015/in/configuration/name --
+target=es2015
+-- variant/target-es2015/out/ast/go/ast.txt --
+=== /.src/accessorWithLineTerminator.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=14 texts=5
+N0 SourceFile 0 63 0 sf=400800 Statements[0,63,1]
+N1 ClassDeclaration 0 63 0 sf=400800 modifiers- TypeParameters- HeritageClauses- Members[9,61,2]
+N2 Identifier 5 7 0 sf=400000 Text="C"
+N2 GetAccessor 9 38 0 sf=400800 modifiers- TypeParameters- Parameters[24,24,0]
+N3 Identifier 17 23 0 sf=400000 Text="x"
+N3 Block 25 38 0 sf=800 Statements[27,36,1] MultiLine=0
+N4 ReturnStatement 27 36 0 sf=800
+N5 NumericLiteral 34 36 0 sf=0 Text="1" TokenFlags=0
+N2 SetAccessor 38 61 100 sf=400000 modifiers- TypeParameters- Parameters[54,55,1]
+N3 Identifier 47 53 0 sf=400000 Text="x"
+N3 Parameter 54 55 0 sf=400000 modifiers-
+N4 Identifier 54 55 0 sf=400000 Text="v"
+N3 Block 56 61 0 sf=0 Statements[58,58,0] MultiLine=0
+N1 EndOfFile 63 63 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/ast/go/outcome --
+passed
+-- variant/target-es2015/out/ast/rust/ast.txt --
+=== /.src/accessorWithLineTerminator.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=14 texts=5
+N0 SourceFile 0 63 0 sf=400800 Statements[0,63,1]
+N1 ClassDeclaration 0 63 0 sf=400800 modifiers- TypeParameters- HeritageClauses- Members[9,61,2]
+N2 Identifier 5 7 0 sf=400000 Text="C"
+N2 GetAccessor 9 38 0 sf=400800 modifiers- TypeParameters- Parameters[24,24,0]
+N3 Identifier 17 23 0 sf=400000 Text="x"
+N3 Block 25 38 0 sf=800 Statements[27,36,1] MultiLine=0
+N4 ReturnStatement 27 36 0 sf=800
+N5 NumericLiteral 34 36 0 sf=0 Text="1" TokenFlags=0
+N2 SetAccessor 38 61 100 sf=400000 modifiers- TypeParameters- Parameters[54,55,1]
+N3 Identifier 47 53 0 sf=400000 Text="x"
+N3 Parameter 54 55 0 sf=400000 modifiers-
+N4 Identifier 54 55 0 sf=400000 Text="v"
+N3 Block 56 61 0 sf=0 Statements[58,58,0] MultiLine=0
+N1 EndOfFile 63 63 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/ast/rust/outcome --
+passed
+-- variant/target-es2015/out/bind/go/binder.txt --
+=== /.src/accessorWithLineTerminator.ts
+N 307 0 63 L{C:20} next=178@9
+N 264 0 63 S(C 20 1 264@0 X{prototype:400004} M{x:18000})
+N 79 5 7 f=#1
+N 178 9 38 S(x 18000 2 178@9 p=C) next=179@38
+N 79 17 23 f=#2
+N 254 27 36 f=#2
+N 179 38 61 F100 S(x 18000 2 178@9 p=C) L{v:1} e=#3
+N 79 47 53 f=#3
+N 170 54 55 S(v 1 1 170@54)
+N 79 54 55 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 4 0
+-- variant/target-es2015/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/bind/go/outcome --
+passed
+-- variant/target-es2015/out/bind/rust/binder.txt --
+=== /.src/accessorWithLineTerminator.ts
+N 307 0 63 L{C:20} next=178@9
+N 264 0 63 S(C 20 1 264@0 X{prototype:400004} M{x:18000})
+N 79 5 7 f=#1
+N 178 9 38 S(x 18000 2 178@9 p=C) next=179@38
+N 79 17 23 f=#2
+N 254 27 36 f=#2
+N 179 38 61 F100 S(x 18000 2 178@9 p=C) L{v:1} e=#3
+N 79 47 53 f=#3
+N 170 54 55 S(v 1 1 170@54)
+N 79 54 55 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 4 0
+-- variant/target-es2015/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/bind/rust/outcome --
+passed
+-- variant/target-es2015/out/binder/go/binder.txt --
+=== /.src/accessorWithLineTerminator.ts
+N 307 0 63 L{C:20} next=178@9
+N 264 0 63 S(C 20 1 264@0 X{prototype:400004} M{x:18000})
+N 79 5 7 f=#1
+N 178 9 38 S(x 18000 2 178@9 p=C) next=179@38
+N 79 17 23 f=#2
+N 254 27 36 f=#2
+N 179 38 61 F100 S(x 18000 2 178@9 p=C) L{v:1} e=#3
+N 79 47 53 f=#3
+N 170 54 55 S(v 1 1 170@54)
+N 79 54 55 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 4 0
+-- variant/target-es2015/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/binder/go/outcome --
+passed
+-- variant/target-es2015/out/binder/rust/binder.txt --
+=== /.src/accessorWithLineTerminator.ts
+N 307 0 63 L{C:20} next=178@9
+N 264 0 63 S(C 20 1 264@0 X{prototype:400004} M{x:18000})
+N 79 5 7 f=#1
+N 178 9 38 S(x 18000 2 178@9 p=C) next=179@38
+N 79 17 23 f=#2
+N 254 27 36 f=#2
+N 179 38 61 F100 S(x 18000 2 178@9 p=C) L{v:1} e=#3
+N 79 47 53 f=#3
+N 170 54 55 S(v 1 1 170@54)
+N 79 54 55 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 4 0
+-- variant/target-es2015/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/binder/rust/outcome --
+passed
+-- variant/target-es2015/out/compile/go/inputs --
+-- variant/target-es2015/out/compile/go/outcome --
+passed
+-- variant/target-es2015/out/compile/rust/inputs --
+-- variant/target-es2015/out/compile/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/go/inputs --
+-- variant/target-es2015/out/errors/go/outcome --
+passed
+-- variant/target-es2015/out/errors/rust/inputs --
+-- variant/target-es2015/out/errors/rust/outcome --
+passed
+-- variant/target-es2015/out/js/go/accessorWithLineTerminator(target=es2015).js --
+//// [tests/cases/compiler/accessorWithLineTerminator.ts] ////
+
+//// [accessorWithLineTerminator.ts]
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}
+
+//// [accessorWithLineTerminator.js]
+"use strict";
+class C {
+    get x() { return 1; }
+    set x(v) { }
+}
+
+-- variant/target-es2015/out/js/go/inputs --
+accessorWithLineTerminator(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/go/outcome --
+passed
+-- variant/target-es2015/out/js/rust/accessorWithLineTerminator(target=es2015).js --
+//// [tests/cases/compiler/accessorWithLineTerminator.ts] ////
+
+//// [accessorWithLineTerminator.ts]
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}
+
+//// [accessorWithLineTerminator.js]
+"use strict";
+class C {
+    get x() { return 1; }
+    set x(v) { }
+}
+
+-- variant/target-es2015/out/js/rust/inputs --
+accessorWithLineTerminator(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/rust/outcome --
+passed
+-- variant/target-es2015/out/parse/go/ast.txt --
+=== /.src/accessorWithLineTerminator.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=14 texts=5
+N0 SourceFile 0 63 0 sf=400800 Statements[0,63,1]
+N1 ClassDeclaration 0 63 0 sf=400800 modifiers- TypeParameters- HeritageClauses- Members[9,61,2]
+N2 Identifier 5 7 0 sf=400000 Text="C"
+N2 GetAccessor 9 38 0 sf=400800 modifiers- TypeParameters- Parameters[24,24,0]
+N3 Identifier 17 23 0 sf=400000 Text="x"
+N3 Block 25 38 0 sf=800 Statements[27,36,1] MultiLine=0
+N4 ReturnStatement 27 36 0 sf=800
+N5 NumericLiteral 34 36 0 sf=0 Text="1" TokenFlags=0
+N2 SetAccessor 38 61 0 sf=400000 modifiers- TypeParameters- Parameters[54,55,1]
+N3 Identifier 47 53 0 sf=400000 Text="x"
+N3 Parameter 54 55 0 sf=400000 modifiers-
+N4 Identifier 54 55 0 sf=400000 Text="v"
+N3 Block 56 61 0 sf=0 Statements[58,58,0] MultiLine=0
+N1 EndOfFile 63 63 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/parse/go/outcome --
+passed
+-- variant/target-es2015/out/parse/rust/ast.txt --
+=== /.src/accessorWithLineTerminator.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=14 texts=5
+N0 SourceFile 0 63 0 sf=400800 Statements[0,63,1]
+N1 ClassDeclaration 0 63 0 sf=400800 modifiers- TypeParameters- HeritageClauses- Members[9,61,2]
+N2 Identifier 5 7 0 sf=400000 Text="C"
+N2 GetAccessor 9 38 0 sf=400800 modifiers- TypeParameters- Parameters[24,24,0]
+N3 Identifier 17 23 0 sf=400000 Text="x"
+N3 Block 25 38 0 sf=800 Statements[27,36,1] MultiLine=0
+N4 ReturnStatement 27 36 0 sf=800
+N5 NumericLiteral 34 36 0 sf=0 Text="1" TokenFlags=0
+N2 SetAccessor 38 61 0 sf=400000 modifiers- TypeParameters- Parameters[54,55,1]
+N3 Identifier 47 53 0 sf=400000 Text="x"
+N3 Parameter 54 55 0 sf=400000 modifiers-
+N4 Identifier 54 55 0 sf=400000 Text="v"
+N3 Block 56 61 0 sf=0 Statements[58,58,0] MultiLine=0
+N1 EndOfFile 63 63 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/parse/rust/outcome --
+passed
+-- variant/target-es2015/out/program/go/inputs --
+-- variant/target-es2015/out/program/go/outcome --
+passed
+-- variant/target-es2015/out/program/rust/inputs --
+-- variant/target-es2015/out/program/rust/outcome --
+passed
+-- variant/target-es2015/out/symbols/go/accessorWithLineTerminator(target=es2015).symbols --
+//// [tests/cases/compiler/accessorWithLineTerminator.ts] ////
+
+=== accessorWithLineTerminator.ts ===
+class C {
+>C : Symbol(C, Decl(accessorWithLineTerminator.ts, 0, 0))
+
+    get
+    x() { return 1 }
+>x : Symbol(C.x, Decl(accessorWithLineTerminator.ts, 0, 9), Decl(accessorWithLineTerminator.ts, 2, 20))
+
+    set
+    x(v) {  }
+>x : Symbol(C.x, Decl(accessorWithLineTerminator.ts, 0, 9), Decl(accessorWithLineTerminator.ts, 2, 20))
+>v : Symbol(v, Decl(accessorWithLineTerminator.ts, 5, 6))
+}
+
+-- variant/target-es2015/out/symbols/go/inputs --
+accessorWithLineTerminator(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/go/outcome --
+passed
+-- variant/target-es2015/out/symbols/rust/accessorWithLineTerminator(target=es2015).symbols --
+//// [tests/cases/compiler/accessorWithLineTerminator.ts] ////
+
+=== accessorWithLineTerminator.ts ===
+class C {
+>C : Symbol(C, Decl(accessorWithLineTerminator.ts, 0, 0))
+
+    get
+    x() { return 1 }
+>x : Symbol(C.x, Decl(accessorWithLineTerminator.ts, 0, 9), Decl(accessorWithLineTerminator.ts, 2, 20))
+
+    set
+    x(v) {  }
+>x : Symbol(C.x, Decl(accessorWithLineTerminator.ts, 0, 9), Decl(accessorWithLineTerminator.ts, 2, 20))
+>v : Symbol(v, Decl(accessorWithLineTerminator.ts, 5, 6))
+}
+
+-- variant/target-es2015/out/symbols/rust/inputs --
+accessorWithLineTerminator(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/rust/outcome --
+passed
+-- variant/target-es2015/out/types/go/accessorWithLineTerminator(target=es2015).types --
+//// [tests/cases/compiler/accessorWithLineTerminator.ts] ////
+
+=== accessorWithLineTerminator.ts ===
+class C {
+>C : C
+
+    get
+    x() { return 1 }
+>x : number
+>1 : 1
+
+    set
+    x(v) {  }
+>x : number
+>v : number
+}
+
+-- variant/target-es2015/out/types/go/inputs --
+accessorWithLineTerminator(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/go/outcome --
+passed
+-- variant/target-es2015/out/types/rust/accessorWithLineTerminator(target=es2015).types --
+//// [tests/cases/compiler/accessorWithLineTerminator.ts] ////
+
+=== accessorWithLineTerminator.ts ===
+class C {
+>C : C
+
+    get
+    x() { return 1 }
+>x : number
+>1 : 1
+
+    set
+    x(v) {  }
+>x : number
+>v : number
+}
+
+-- variant/target-es2015/out/types/rust/inputs --
+accessorWithLineTerminator(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/rust/outcome --
+passed
+-- variant/target-es2015/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/go/outcome --
+passed
+-- variant/target-es2015/out/units/go/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit accessorWithLineTerminator.ts 63
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}
+-- variant/target-es2015/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/rust/outcome --
+passed
+-- variant/target-es2015/out/units/rust/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit accessorWithLineTerminator.ts 63
+class C {
+    get
+    x() { return 1 }
+
+    set
+    x(v) {  }
+}

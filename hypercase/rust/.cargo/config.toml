@@ -1,0 +1,4 @@
+# Share tsrs's target directory: its crates build once for both, and mimalloc's build script (which needs cmake)
+# reuses the output tsrs's build already has.
+[build]
+target-dir = "../../target"

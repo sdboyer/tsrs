@@ -1,0 +1,1524 @@
+Upstream's compiler test referenceSatisfiesExpression.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/referenceSatisfiesExpression.ts.
+-- in/test/tests/cases/compiler/referenceSatisfiesExpression.ts --
+// @target: es2015
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+-- out/ast/go/ast.txt --
+=== /.src/referenceSatisfiesExpression.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=27 nodes=128 texts=36
+N0 SourceFile 0 418 0 sf=400001 Statements[0,417,15]
+N1 VariableStatement 0 11 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 10 1 sf=400000 Declarations[3,10,1]
+N3 VariableDeclaration 3 10 0 sf=400000
+N4 Identifier 3 5 0 sf=400000 Text="a"
+N4 NumericLiteral 7 10 0 sf=0 Text="10" TokenFlags=0
+N1 ExpressionStatement 11 35 0 sf=400001
+N2 PrefixUnaryExpression 11 34 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 14 34 0 sf=400001
+N4 SatisfiesExpression 15 33 0 sf=400001
+N5 Identifier 15 16 0 sf=400000 Text="a"
+N5 NumberKeyword 26 33 0 sf=1
+N1 ExpressionStatement 35 59 0 sf=400001
+N2 PrefixUnaryExpression 35 58 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 38 58 0 sf=400001
+N4 SatisfiesExpression 39 57 0 sf=400001
+N5 Identifier 39 40 0 sf=400000 Text="a"
+N5 NumberKeyword 50 57 0 sf=1
+N1 ExpressionStatement 59 84 0 sf=400001
+N2 PostfixUnaryExpression 59 83 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 59 81 0 sf=400001
+N4 SatisfiesExpression 62 80 0 sf=400001
+N5 Identifier 62 63 0 sf=400000 Text="a"
+N5 NumberKeyword 73 80 0 sf=1
+N1 ExpressionStatement 84 108 0 sf=400001
+N2 PostfixUnaryExpression 84 107 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 84 105 0 sf=400001
+N4 SatisfiesExpression 86 104 0 sf=400001
+N5 Identifier 86 87 0 sf=400000 Text="a"
+N5 NumberKeyword 97 104 0 sf=1
+N1 VariableStatement 108 124 0 sf=400001 modifiers-
+N2 VariableDeclarationList 108 123 1 sf=400001 Declarations[113,123,1]
+N3 VariableDeclaration 113 123 0 sf=400001
+N4 Identifier 113 115 0 sf=400000 Text="b"
+N4 NumberKeyword 116 123 0 sf=1
+N1 ExpressionStatement 124 151 0 sf=400001
+N2 BinaryExpression 124 150 0 sf=400001 modifiers-
+N3 ParenthesizedExpression 124 145 0 sf=400001
+N4 SatisfiesExpression 126 144 0 sf=400001
+N5 Identifier 126 127 0 sf=400000 Text="b"
+N5 NumberKeyword 137 144 0 sf=1
+N3 EqualsToken 145 147 0 sf=0
+N3 NumericLiteral 147 150 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 151 167 0 sf=400001 modifiers-
+N2 VariableDeclarationList 151 166 1 sf=400001 Declarations[156,166,1]
+N3 VariableDeclaration 156 166 0 sf=400001
+N4 Identifier 156 158 0 sf=400000 Text="c"
+N4 NumberKeyword 159 166 0 sf=1
+N1 ExpressionStatement 167 198 0 sf=400001
+N2 BinaryExpression 167 197 0 sf=400001 modifiers-
+N3 ArrayLiteralExpression 167 190 0 sf=400001 Elements[169,189,1] MultiLine=0
+N4 ParenthesizedExpression 169 189 0 sf=400001
+N5 SatisfiesExpression 170 188 0 sf=400001
+N6 Identifier 170 171 0 sf=400000 Text="c"
+N6 NumberKeyword 181 188 0 sf=1
+N3 EqualsToken 190 192 0 sf=0
+N3 ArrayLiteralExpression 192 197 0 sf=0 Elements[194,196,1] MultiLine=0
+N4 NumericLiteral 194 196 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 198 221 0 sf=400001 modifiers-
+N2 VariableDeclarationList 198 220 1 sf=400001 Declarations[203,220,2]
+N3 VariableDeclaration 203 213 0 sf=400001
+N4 Identifier 203 205 0 sf=400000 Text="d"
+N4 NumberKeyword 206 213 0 sf=1
+N3 VariableDeclaration 214 220 0 sf=400000
+N4 Identifier 214 216 0 sf=400000 Text="e"
+N4 NumericLiteral 218 220 0 sf=0 Text="1" TokenFlags=0
+N1 ExpressionStatement 221 264 0 sf=400001
+N2 ParenthesizedExpression 221 263 0 sf=400001
+N3 BinaryExpression 223 262 0 sf=400001 modifiers-
+N4 ObjectLiteralExpression 223 250 0 sf=400001 Properties[224,248,1] MultiLine=0
+N5 PropertyAssignment 224 248 0 sf=400001 modifiers-
+N6 Identifier 224 226 0 sf=400000 Text="d"
+N6 ParenthesizedExpression 227 248 0 sf=400001
+N7 SatisfiesExpression 229 247 0 sf=400001
+N8 Identifier 229 230 0 sf=400000 Text="e"
+N8 NumberKeyword 240 247 0 sf=1
+N4 EqualsToken 250 252 0 sf=0
+N4 ObjectLiteralExpression 252 262 0 sf=400000 Properties[254,260,1] MultiLine=0
+N5 PropertyAssignment 254 260 0 sf=400000 modifiers-
+N6 Identifier 254 256 0 sf=400000 Text="d"
+N6 NumericLiteral 257 260 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 264 275 0 sf=400000 modifiers-
+N2 VariableDeclarationList 264 275 1 sf=400000 Declarations[269,275,1]
+N3 VariableDeclaration 269 275 0 sf=400000
+N4 Identifier 269 271 0 sf=400000 Text="g"
+N4 NumericLiteral 273 275 0 sf=0 Text="1" TokenFlags=0
+N1 ForOfStatement 275 331 0 sf=400001
+N2 ParenthesizedExpression 281 301 400 sf=400001
+N3 SatisfiesExpression 282 300 0 sf=400001
+N4 Identifier 282 283 0 sf=400000 Text="g"
+N4 NumberKeyword 293 300 0 sf=1
+N2 ArrayLiteralExpression 304 309 0 sf=0 Elements[306,308,1] MultiLine=0
+N3 NumericLiteral 306 308 0 sf=0 Text="10" TokenFlags=0
+N2 Block 310 331 0 sf=400000 Statements[312,329,1] MultiLine=1
+N3 ExpressionStatement 312 329 0 sf=400000
+N4 CallExpression 312 329 0 sf=400000 TypeArguments- Arguments[327,328,1]
+N5 PropertyAccessExpression 312 326 0 sf=400000
+N6 Identifier 312 322 0 sf=400000 Text="console"
+N6 Identifier 323 326 0 sf=400000 Text="log"
+N5 Identifier 327 328 0 sf=400000 Text="g"
+N1 VariableStatement 331 356 0 sf=400001 modifiers-
+N2 VariableDeclarationList 331 356 1 sf=400001 Declarations[336,356,1]
+N3 VariableDeclaration 336 356 0 sf=400001
+N4 Identifier 336 338 0 sf=400000 Text="x"
+N4 StringKeyword 339 346 0 sf=1
+N4 StringLiteral 348 356 0 sf=0 Text="hello" TokenFlags=0
+N1 ForInStatement 356 417 0 sf=400001
+N2 ParenthesizedExpression 362 382 400 sf=400001
+N3 SatisfiesExpression 363 381 0 sf=400001
+N4 Identifier 363 364 0 sf=400000 Text="x"
+N4 StringKeyword 374 381 0 sf=1
+N2 ObjectLiteralExpression 385 395 0 sf=400000 Properties[387,393,1] MultiLine=0
+N3 PropertyAssignment 387 393 0 sf=400000 modifiers-
+N4 Identifier 387 389 0 sf=400000 Text="a"
+N4 NumericLiteral 390 393 0 sf=0 Text="10" TokenFlags=0
+N2 Block 396 417 0 sf=400000 Statements[398,415,1] MultiLine=1
+N3 ExpressionStatement 398 415 0 sf=400000
+N4 CallExpression 398 415 0 sf=400000 TypeArguments- Arguments[413,414,1]
+N5 PropertyAccessExpression 398 412 0 sf=400000
+N6 Identifier 398 408 0 sf=400000 Text="console"
+N6 Identifier 409 412 0 sf=400000 Text="log"
+N5 Identifier 413 414 0 sf=400000 Text="x"
+N1 EndOfFile 417 418 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/referenceSatisfiesExpression.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=27 nodes=128 texts=36
+N0 SourceFile 0 418 0 sf=400001 Statements[0,417,15]
+N1 VariableStatement 0 11 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 10 1 sf=400000 Declarations[3,10,1]
+N3 VariableDeclaration 3 10 0 sf=400000
+N4 Identifier 3 5 0 sf=400000 Text="a"
+N4 NumericLiteral 7 10 0 sf=0 Text="10" TokenFlags=0
+N1 ExpressionStatement 11 35 0 sf=400001
+N2 PrefixUnaryExpression 11 34 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 14 34 0 sf=400001
+N4 SatisfiesExpression 15 33 0 sf=400001
+N5 Identifier 15 16 0 sf=400000 Text="a"
+N5 NumberKeyword 26 33 0 sf=1
+N1 ExpressionStatement 35 59 0 sf=400001
+N2 PrefixUnaryExpression 35 58 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 38 58 0 sf=400001
+N4 SatisfiesExpression 39 57 0 sf=400001
+N5 Identifier 39 40 0 sf=400000 Text="a"
+N5 NumberKeyword 50 57 0 sf=1
+N1 ExpressionStatement 59 84 0 sf=400001
+N2 PostfixUnaryExpression 59 83 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 59 81 0 sf=400001
+N4 SatisfiesExpression 62 80 0 sf=400001
+N5 Identifier 62 63 0 sf=400000 Text="a"
+N5 NumberKeyword 73 80 0 sf=1
+N1 ExpressionStatement 84 108 0 sf=400001
+N2 PostfixUnaryExpression 84 107 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 84 105 0 sf=400001
+N4 SatisfiesExpression 86 104 0 sf=400001
+N5 Identifier 86 87 0 sf=400000 Text="a"
+N5 NumberKeyword 97 104 0 sf=1
+N1 VariableStatement 108 124 0 sf=400001 modifiers-
+N2 VariableDeclarationList 108 123 1 sf=400001 Declarations[113,123,1]
+N3 VariableDeclaration 113 123 0 sf=400001
+N4 Identifier 113 115 0 sf=400000 Text="b"
+N4 NumberKeyword 116 123 0 sf=1
+N1 ExpressionStatement 124 151 0 sf=400001
+N2 BinaryExpression 124 150 0 sf=400001 modifiers-
+N3 ParenthesizedExpression 124 145 0 sf=400001
+N4 SatisfiesExpression 126 144 0 sf=400001
+N5 Identifier 126 127 0 sf=400000 Text="b"
+N5 NumberKeyword 137 144 0 sf=1
+N3 EqualsToken 145 147 0 sf=0
+N3 NumericLiteral 147 150 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 151 167 0 sf=400001 modifiers-
+N2 VariableDeclarationList 151 166 1 sf=400001 Declarations[156,166,1]
+N3 VariableDeclaration 156 166 0 sf=400001
+N4 Identifier 156 158 0 sf=400000 Text="c"
+N4 NumberKeyword 159 166 0 sf=1
+N1 ExpressionStatement 167 198 0 sf=400001
+N2 BinaryExpression 167 197 0 sf=400001 modifiers-
+N3 ArrayLiteralExpression 167 190 0 sf=400001 Elements[169,189,1] MultiLine=0
+N4 ParenthesizedExpression 169 189 0 sf=400001
+N5 SatisfiesExpression 170 188 0 sf=400001
+N6 Identifier 170 171 0 sf=400000 Text="c"
+N6 NumberKeyword 181 188 0 sf=1
+N3 EqualsToken 190 192 0 sf=0
+N3 ArrayLiteralExpression 192 197 0 sf=0 Elements[194,196,1] MultiLine=0
+N4 NumericLiteral 194 196 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 198 221 0 sf=400001 modifiers-
+N2 VariableDeclarationList 198 220 1 sf=400001 Declarations[203,220,2]
+N3 VariableDeclaration 203 213 0 sf=400001
+N4 Identifier 203 205 0 sf=400000 Text="d"
+N4 NumberKeyword 206 213 0 sf=1
+N3 VariableDeclaration 214 220 0 sf=400000
+N4 Identifier 214 216 0 sf=400000 Text="e"
+N4 NumericLiteral 218 220 0 sf=0 Text="1" TokenFlags=0
+N1 ExpressionStatement 221 264 0 sf=400001
+N2 ParenthesizedExpression 221 263 0 sf=400001
+N3 BinaryExpression 223 262 0 sf=400001 modifiers-
+N4 ObjectLiteralExpression 223 250 0 sf=400001 Properties[224,248,1] MultiLine=0
+N5 PropertyAssignment 224 248 0 sf=400001 modifiers-
+N6 Identifier 224 226 0 sf=400000 Text="d"
+N6 ParenthesizedExpression 227 248 0 sf=400001
+N7 SatisfiesExpression 229 247 0 sf=400001
+N8 Identifier 229 230 0 sf=400000 Text="e"
+N8 NumberKeyword 240 247 0 sf=1
+N4 EqualsToken 250 252 0 sf=0
+N4 ObjectLiteralExpression 252 262 0 sf=400000 Properties[254,260,1] MultiLine=0
+N5 PropertyAssignment 254 260 0 sf=400000 modifiers-
+N6 Identifier 254 256 0 sf=400000 Text="d"
+N6 NumericLiteral 257 260 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 264 275 0 sf=400000 modifiers-
+N2 VariableDeclarationList 264 275 1 sf=400000 Declarations[269,275,1]
+N3 VariableDeclaration 269 275 0 sf=400000
+N4 Identifier 269 271 0 sf=400000 Text="g"
+N4 NumericLiteral 273 275 0 sf=0 Text="1" TokenFlags=0
+N1 ForOfStatement 275 331 0 sf=400001
+N2 ParenthesizedExpression 281 301 400 sf=400001
+N3 SatisfiesExpression 282 300 0 sf=400001
+N4 Identifier 282 283 0 sf=400000 Text="g"
+N4 NumberKeyword 293 300 0 sf=1
+N2 ArrayLiteralExpression 304 309 0 sf=0 Elements[306,308,1] MultiLine=0
+N3 NumericLiteral 306 308 0 sf=0 Text="10" TokenFlags=0
+N2 Block 310 331 0 sf=400000 Statements[312,329,1] MultiLine=1
+N3 ExpressionStatement 312 329 0 sf=400000
+N4 CallExpression 312 329 0 sf=400000 TypeArguments- Arguments[327,328,1]
+N5 PropertyAccessExpression 312 326 0 sf=400000
+N6 Identifier 312 322 0 sf=400000 Text="console"
+N6 Identifier 323 326 0 sf=400000 Text="log"
+N5 Identifier 327 328 0 sf=400000 Text="g"
+N1 VariableStatement 331 356 0 sf=400001 modifiers-
+N2 VariableDeclarationList 331 356 1 sf=400001 Declarations[336,356,1]
+N3 VariableDeclaration 336 356 0 sf=400001
+N4 Identifier 336 338 0 sf=400000 Text="x"
+N4 StringKeyword 339 346 0 sf=1
+N4 StringLiteral 348 356 0 sf=0 Text="hello" TokenFlags=0
+N1 ForInStatement 356 417 0 sf=400001
+N2 ParenthesizedExpression 362 382 400 sf=400001
+N3 SatisfiesExpression 363 381 0 sf=400001
+N4 Identifier 363 364 0 sf=400000 Text="x"
+N4 StringKeyword 374 381 0 sf=1
+N2 ObjectLiteralExpression 385 395 0 sf=400000 Properties[387,393,1] MultiLine=0
+N3 PropertyAssignment 387 393 0 sf=400000 modifiers-
+N4 Identifier 387 389 0 sf=400000 Text="a"
+N4 NumericLiteral 390 393 0 sf=0 Text="10" TokenFlags=0
+N2 Block 396 417 0 sf=400000 Statements[398,415,1] MultiLine=1
+N3 ExpressionStatement 398 415 0 sf=400000
+N4 CallExpression 398 415 0 sf=400000 TypeArguments- Arguments[413,414,1]
+N5 PropertyAccessExpression 398 412 0 sf=400000
+N6 Identifier 398 408 0 sf=400000 Text="console"
+N6 Identifier 409 412 0 sf=400000 Text="log"
+N5 Identifier 413 414 0 sf=400000 Text="x"
+N1 EndOfFile 417 418 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/referenceSatisfiesExpression.ts
+N 307 0 418 L{a:2 b:2 c:2 d:2 e:2 g:2 x:2} next=251@275
+N 244 0 11 f=#1
+N 261 3 10 S(a 2 1 261@3)
+N 79 3 5 f=#1
+N 245 11 35 f=#2
+N 79 15 16 f=#2
+N 245 35 59 f=#2
+N 79 39 40 f=#2
+N 245 59 84 f=#2
+N 79 62 63 f=#2
+N 245 84 108 f=#2
+N 79 86 87 f=#2
+N 244 108 124 f=#2
+N 261 113 123 S(b 2 1 261@113)
+N 79 113 115 f=#2
+N 245 124 151 f=#2
+N 79 126 127 f=#2
+N 244 151 167 f=#2
+N 261 156 166 S(c 2 1 261@156)
+N 79 156 158 f=#2
+N 245 167 198 f=#2
+N 79 170 171 f=#2
+N 244 198 221 f=#2
+N 261 203 213 S(d 2 1 261@203)
+N 79 203 205 f=#2
+N 261 214 220 S(e 2 1 261@214)
+N 79 214 216 f=#2
+N 245 221 264 f=#3
+N 211 223 250 S(@@object 1000 1 211@223 M{d:4})
+N 303 224 248 S(d 4 1 303@224 p=@@object)
+N 79 224 226 f=#3
+N 79 229 230 f=#3
+N 211 252 262 S(@@object 1000 1 211@252 M{d:4})
+N 303 254 260 S(d 4 1 303@254 p=@@object)
+N 79 254 256 f=#3
+N 244 264 275 f=#3
+N 261 269 275 S(g 2 1 261@269)
+N 79 269 271 f=#3
+N 251 275 331 next=242@310 f=#4
+N 79 282 283 f=#5
+N 242 310 331 next=250@356
+N 245 312 329 f=#5
+N 212 312 326 f=#5
+N 79 312 322 f=#5
+N 79 323 326 f=#5
+N 79 327 328 f=#5
+N 244 331 356 f=#5
+N 261 336 356 S(x 2 1 261@336)
+N 79 336 338 f=#5
+N 250 356 417 next=242@396 f=#6
+N 79 363 364 f=#7
+N 211 385 395 S(@@object 1000 1 211@385 M{a:4})
+N 303 387 393 S(a 4 1 303@387 p=@@object)
+N 79 387 389 f=#6
+N 245 398 415 f=#7
+N 212 398 412 f=#7
+N 79 398 408 f=#7
+N 79 409 412 f=#7
+N 79 413 414 f=#7
+F #1 802 - - []
+F #2 810 261@3 #1 []
+F #3 810 261@214 #2 []
+F #4 810 261@269 #3 []
+F #5 1808 - - [#4,#8]
+F #6 810 261@336 #5 []
+F #7 1808 - - [#6,#9]
+F #8 a00 214@312 #5 []
+F #9 a00 214@398 #7 []
+C 13 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/referenceSatisfiesExpression.ts
+N 307 0 418 L{a:2 b:2 c:2 d:2 e:2 g:2 x:2} next=251@275
+N 244 0 11 f=#1
+N 261 3 10 S(a 2 1 261@3)
+N 79 3 5 f=#1
+N 245 11 35 f=#2
+N 79 15 16 f=#2
+N 245 35 59 f=#2
+N 79 39 40 f=#2
+N 245 59 84 f=#2
+N 79 62 63 f=#2
+N 245 84 108 f=#2
+N 79 86 87 f=#2
+N 244 108 124 f=#2
+N 261 113 123 S(b 2 1 261@113)
+N 79 113 115 f=#2
+N 245 124 151 f=#2
+N 79 126 127 f=#2
+N 244 151 167 f=#2
+N 261 156 166 S(c 2 1 261@156)
+N 79 156 158 f=#2
+N 245 167 198 f=#2
+N 79 170 171 f=#2
+N 244 198 221 f=#2
+N 261 203 213 S(d 2 1 261@203)
+N 79 203 205 f=#2
+N 261 214 220 S(e 2 1 261@214)
+N 79 214 216 f=#2
+N 245 221 264 f=#3
+N 211 223 250 S(@@object 1000 1 211@223 M{d:4})
+N 303 224 248 S(d 4 1 303@224 p=@@object)
+N 79 224 226 f=#3
+N 79 229 230 f=#3
+N 211 252 262 S(@@object 1000 1 211@252 M{d:4})
+N 303 254 260 S(d 4 1 303@254 p=@@object)
+N 79 254 256 f=#3
+N 244 264 275 f=#3
+N 261 269 275 S(g 2 1 261@269)
+N 79 269 271 f=#3
+N 251 275 331 next=242@310 f=#4
+N 79 282 283 f=#5
+N 242 310 331 next=250@356
+N 245 312 329 f=#5
+N 212 312 326 f=#5
+N 79 312 322 f=#5
+N 79 323 326 f=#5
+N 79 327 328 f=#5
+N 244 331 356 f=#5
+N 261 336 356 S(x 2 1 261@336)
+N 79 336 338 f=#5
+N 250 356 417 next=242@396 f=#6
+N 79 363 364 f=#7
+N 211 385 395 S(@@object 1000 1 211@385 M{a:4})
+N 303 387 393 S(a 4 1 303@387 p=@@object)
+N 79 387 389 f=#6
+N 245 398 415 f=#7
+N 212 398 412 f=#7
+N 79 398 408 f=#7
+N 79 409 412 f=#7
+N 79 413 414 f=#7
+F #1 802 - - []
+F #2 810 261@3 #1 []
+F #3 810 261@214 #2 []
+F #4 810 261@269 #3 []
+F #5 1808 - - [#4,#8]
+F #6 810 261@336 #5 []
+F #7 1808 - - [#6,#9]
+F #8 a00 214@312 #5 []
+F #9 a00 214@398 #7 []
+C 13 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/referenceSatisfiesExpression.ts
+N 307 0 418 L{a:2 b:2 c:2 d:2 e:2 g:2 x:2} next=251@275
+N 244 0 11 f=#1
+N 261 3 10 S(a 2 1 261@3)
+N 79 3 5 f=#1
+N 245 11 35 f=#2
+N 79 15 16 f=#2
+N 245 35 59 f=#2
+N 79 39 40 f=#2
+N 245 59 84 f=#2
+N 79 62 63 f=#2
+N 245 84 108 f=#2
+N 79 86 87 f=#2
+N 244 108 124 f=#2
+N 261 113 123 S(b 2 1 261@113)
+N 79 113 115 f=#2
+N 245 124 151 f=#2
+N 79 126 127 f=#2
+N 244 151 167 f=#2
+N 261 156 166 S(c 2 1 261@156)
+N 79 156 158 f=#2
+N 245 167 198 f=#2
+N 79 170 171 f=#2
+N 244 198 221 f=#2
+N 261 203 213 S(d 2 1 261@203)
+N 79 203 205 f=#2
+N 261 214 220 S(e 2 1 261@214)
+N 79 214 216 f=#2
+N 245 221 264 f=#3
+N 211 223 250 S(@@object 1000 1 211@223 M{d:4})
+N 303 224 248 S(d 4 1 303@224 p=@@object)
+N 79 224 226 f=#3
+N 79 229 230 f=#3
+N 211 252 262 S(@@object 1000 1 211@252 M{d:4})
+N 303 254 260 S(d 4 1 303@254 p=@@object)
+N 79 254 256 f=#3
+N 244 264 275 f=#3
+N 261 269 275 S(g 2 1 261@269)
+N 79 269 271 f=#3
+N 251 275 331 next=242@310 f=#4
+N 79 282 283 f=#5
+N 242 310 331 next=250@356
+N 245 312 329 f=#5
+N 212 312 326 f=#5
+N 79 312 322 f=#5
+N 79 323 326 f=#5
+N 79 327 328 f=#5
+N 244 331 356 f=#5
+N 261 336 356 S(x 2 1 261@336)
+N 79 336 338 f=#5
+N 250 356 417 next=242@396 f=#6
+N 79 363 364 f=#7
+N 211 385 395 S(@@object 1000 1 211@385 M{a:4})
+N 303 387 393 S(a 4 1 303@387 p=@@object)
+N 79 387 389 f=#6
+N 245 398 415 f=#7
+N 212 398 412 f=#7
+N 79 398 408 f=#7
+N 79 409 412 f=#7
+N 79 413 414 f=#7
+F #1 802 - - []
+F #2 810 261@3 #1 []
+F #3 810 261@214 #2 []
+F #4 810 261@269 #3 []
+F #5 1808 - - [#4,#8]
+F #6 810 261@336 #5 []
+F #7 1808 - - [#6,#9]
+F #8 a00 214@312 #5 []
+F #9 a00 214@398 #7 []
+C 13 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/referenceSatisfiesExpression.ts
+N 307 0 418 L{a:2 b:2 c:2 d:2 e:2 g:2 x:2} next=251@275
+N 244 0 11 f=#1
+N 261 3 10 S(a 2 1 261@3)
+N 79 3 5 f=#1
+N 245 11 35 f=#2
+N 79 15 16 f=#2
+N 245 35 59 f=#2
+N 79 39 40 f=#2
+N 245 59 84 f=#2
+N 79 62 63 f=#2
+N 245 84 108 f=#2
+N 79 86 87 f=#2
+N 244 108 124 f=#2
+N 261 113 123 S(b 2 1 261@113)
+N 79 113 115 f=#2
+N 245 124 151 f=#2
+N 79 126 127 f=#2
+N 244 151 167 f=#2
+N 261 156 166 S(c 2 1 261@156)
+N 79 156 158 f=#2
+N 245 167 198 f=#2
+N 79 170 171 f=#2
+N 244 198 221 f=#2
+N 261 203 213 S(d 2 1 261@203)
+N 79 203 205 f=#2
+N 261 214 220 S(e 2 1 261@214)
+N 79 214 216 f=#2
+N 245 221 264 f=#3
+N 211 223 250 S(@@object 1000 1 211@223 M{d:4})
+N 303 224 248 S(d 4 1 303@224 p=@@object)
+N 79 224 226 f=#3
+N 79 229 230 f=#3
+N 211 252 262 S(@@object 1000 1 211@252 M{d:4})
+N 303 254 260 S(d 4 1 303@254 p=@@object)
+N 79 254 256 f=#3
+N 244 264 275 f=#3
+N 261 269 275 S(g 2 1 261@269)
+N 79 269 271 f=#3
+N 251 275 331 next=242@310 f=#4
+N 79 282 283 f=#5
+N 242 310 331 next=250@356
+N 245 312 329 f=#5
+N 212 312 326 f=#5
+N 79 312 322 f=#5
+N 79 323 326 f=#5
+N 79 327 328 f=#5
+N 244 331 356 f=#5
+N 261 336 356 S(x 2 1 261@336)
+N 79 336 338 f=#5
+N 250 356 417 next=242@396 f=#6
+N 79 363 364 f=#7
+N 211 385 395 S(@@object 1000 1 211@385 M{a:4})
+N 303 387 393 S(a 4 1 303@387 p=@@object)
+N 79 387 389 f=#6
+N 245 398 415 f=#7
+N 212 398 412 f=#7
+N 79 398 408 f=#7
+N 79 409 412 f=#7
+N 79 413 414 f=#7
+F #1 802 - - []
+F #2 810 261@3 #1 []
+F #3 810 261@214 #2 []
+F #4 810 261@269 #3 []
+F #5 1808 - - [#4,#8]
+F #6 810 261@336 #5 []
+F #7 1808 - - [#6,#9]
+F #8 a00 214@312 #5 []
+F #9 a00 214@398 #7 []
+C 13 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+referenceSatisfiesExpression.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/referenceSatisfiesExpression.errors.txt --
+referenceSatisfiesExpression.ts(9,2): error TS2454: Variable 'b' is used before being assigned.
+referenceSatisfiesExpression.ts(12,3): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== referenceSatisfiesExpression.ts (2 errors) ====
+    let a = 10;
+    --(a satisfies number);
+    ++(a satisfies number);
+    
+    (a satisfies number)++;
+    (a satisfies number)--;
+    
+    let b: number;
+    (b satisfies number) = 10;
+     ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    let c: number;
+    [(c satisfies number)] = [10];
+      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+    let d: number, e = 1;
+    ({ d: (e satisfies number) } = { d: 10 });
+    
+    let g = 1
+    for ((g satisfies number) of [10]) {
+      console.log(g)
+    }
+    
+    let x: string = "hello"
+    for ((x satisfies string) in { a: 10 }) {
+      console.log(x)
+    }
+    
+-- out/errors/rust/inputs --
+referenceSatisfiesExpression.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/referenceSatisfiesExpression.errors.txt --
+referenceSatisfiesExpression.ts(9,2): error TS2454: Variable 'b' is used before being assigned.
+referenceSatisfiesExpression.ts(12,3): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== referenceSatisfiesExpression.ts (2 errors) ====
+    let a = 10;
+    --(a satisfies number);
+    ++(a satisfies number);
+    
+    (a satisfies number)++;
+    (a satisfies number)--;
+    
+    let b: number;
+    (b satisfies number) = 10;
+     ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    let c: number;
+    [(c satisfies number)] = [10];
+      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+    let d: number, e = 1;
+    ({ d: (e satisfies number) } = { d: 10 });
+    
+    let g = 1
+    for ((g satisfies number) of [10]) {
+      console.log(g)
+    }
+    
+    let x: string = "hello"
+    for ((x satisfies string) in { a: 10 }) {
+      console.log(x)
+    }
+    
+-- out/js/go/inputs --
+referenceSatisfiesExpression.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/referenceSatisfiesExpression.js --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+//// [referenceSatisfiesExpression.ts]
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+
+
+//// [referenceSatisfiesExpression.js]
+"use strict";
+let a = 10;
+--a;
+++a;
+a++;
+a--;
+let b;
+b = 10;
+let c;
+[c] = [10];
+let d, e = 1;
+({ d: e } = { d: 10 });
+let g = 1;
+for (g of [10]) {
+    console.log(g);
+}
+let x = "hello";
+for (x in { a: 10 }) {
+    console.log(x);
+}
+
+-- out/js/rust/inputs --
+referenceSatisfiesExpression.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/referenceSatisfiesExpression.js --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+//// [referenceSatisfiesExpression.ts]
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+
+
+//// [referenceSatisfiesExpression.js]
+"use strict";
+let a = 10;
+--a;
+++a;
+a++;
+a--;
+let b;
+b = 10;
+let c;
+[c] = [10];
+let d, e = 1;
+({ d: e } = { d: 10 });
+let g = 1;
+for (g of [10]) {
+    console.log(g);
+}
+let x = "hello";
+for (x in { a: 10 }) {
+    console.log(x);
+}
+
+-- out/parse/go/ast.txt --
+=== /.src/referenceSatisfiesExpression.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=27 nodes=128 texts=36
+N0 SourceFile 0 418 0 sf=400001 Statements[0,417,15]
+N1 VariableStatement 0 11 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 10 1 sf=400000 Declarations[3,10,1]
+N3 VariableDeclaration 3 10 0 sf=400000
+N4 Identifier 3 5 0 sf=400000 Text="a"
+N4 NumericLiteral 7 10 0 sf=0 Text="10" TokenFlags=0
+N1 ExpressionStatement 11 35 0 sf=400001
+N2 PrefixUnaryExpression 11 34 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 14 34 0 sf=400001
+N4 SatisfiesExpression 15 33 0 sf=400001
+N5 Identifier 15 16 0 sf=400000 Text="a"
+N5 NumberKeyword 26 33 0 sf=1
+N1 ExpressionStatement 35 59 0 sf=400001
+N2 PrefixUnaryExpression 35 58 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 38 58 0 sf=400001
+N4 SatisfiesExpression 39 57 0 sf=400001
+N5 Identifier 39 40 0 sf=400000 Text="a"
+N5 NumberKeyword 50 57 0 sf=1
+N1 ExpressionStatement 59 84 0 sf=400001
+N2 PostfixUnaryExpression 59 83 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 59 81 0 sf=400001
+N4 SatisfiesExpression 62 80 0 sf=400001
+N5 Identifier 62 63 0 sf=400000 Text="a"
+N5 NumberKeyword 73 80 0 sf=1
+N1 ExpressionStatement 84 108 0 sf=400001
+N2 PostfixUnaryExpression 84 107 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 84 105 0 sf=400001
+N4 SatisfiesExpression 86 104 0 sf=400001
+N5 Identifier 86 87 0 sf=400000 Text="a"
+N5 NumberKeyword 97 104 0 sf=1
+N1 VariableStatement 108 124 0 sf=400001 modifiers-
+N2 VariableDeclarationList 108 123 1 sf=400001 Declarations[113,123,1]
+N3 VariableDeclaration 113 123 0 sf=400001
+N4 Identifier 113 115 0 sf=400000 Text="b"
+N4 NumberKeyword 116 123 0 sf=1
+N1 ExpressionStatement 124 151 0 sf=400001
+N2 BinaryExpression 124 150 0 sf=400001 modifiers-
+N3 ParenthesizedExpression 124 145 0 sf=400001
+N4 SatisfiesExpression 126 144 0 sf=400001
+N5 Identifier 126 127 0 sf=400000 Text="b"
+N5 NumberKeyword 137 144 0 sf=1
+N3 EqualsToken 145 147 0 sf=0
+N3 NumericLiteral 147 150 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 151 167 0 sf=400001 modifiers-
+N2 VariableDeclarationList 151 166 1 sf=400001 Declarations[156,166,1]
+N3 VariableDeclaration 156 166 0 sf=400001
+N4 Identifier 156 158 0 sf=400000 Text="c"
+N4 NumberKeyword 159 166 0 sf=1
+N1 ExpressionStatement 167 198 0 sf=400001
+N2 BinaryExpression 167 197 0 sf=400001 modifiers-
+N3 ArrayLiteralExpression 167 190 0 sf=400001 Elements[169,189,1] MultiLine=0
+N4 ParenthesizedExpression 169 189 0 sf=400001
+N5 SatisfiesExpression 170 188 0 sf=400001
+N6 Identifier 170 171 0 sf=400000 Text="c"
+N6 NumberKeyword 181 188 0 sf=1
+N3 EqualsToken 190 192 0 sf=0
+N3 ArrayLiteralExpression 192 197 0 sf=0 Elements[194,196,1] MultiLine=0
+N4 NumericLiteral 194 196 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 198 221 0 sf=400001 modifiers-
+N2 VariableDeclarationList 198 220 1 sf=400001 Declarations[203,220,2]
+N3 VariableDeclaration 203 213 0 sf=400001
+N4 Identifier 203 205 0 sf=400000 Text="d"
+N4 NumberKeyword 206 213 0 sf=1
+N3 VariableDeclaration 214 220 0 sf=400000
+N4 Identifier 214 216 0 sf=400000 Text="e"
+N4 NumericLiteral 218 220 0 sf=0 Text="1" TokenFlags=0
+N1 ExpressionStatement 221 264 0 sf=400001
+N2 ParenthesizedExpression 221 263 0 sf=400001
+N3 BinaryExpression 223 262 0 sf=400001 modifiers-
+N4 ObjectLiteralExpression 223 250 0 sf=400001 Properties[224,248,1] MultiLine=0
+N5 PropertyAssignment 224 248 0 sf=400001 modifiers-
+N6 Identifier 224 226 0 sf=400000 Text="d"
+N6 ParenthesizedExpression 227 248 0 sf=400001
+N7 SatisfiesExpression 229 247 0 sf=400001
+N8 Identifier 229 230 0 sf=400000 Text="e"
+N8 NumberKeyword 240 247 0 sf=1
+N4 EqualsToken 250 252 0 sf=0
+N4 ObjectLiteralExpression 252 262 0 sf=400000 Properties[254,260,1] MultiLine=0
+N5 PropertyAssignment 254 260 0 sf=400000 modifiers-
+N6 Identifier 254 256 0 sf=400000 Text="d"
+N6 NumericLiteral 257 260 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 264 275 0 sf=400000 modifiers-
+N2 VariableDeclarationList 264 275 1 sf=400000 Declarations[269,275,1]
+N3 VariableDeclaration 269 275 0 sf=400000
+N4 Identifier 269 271 0 sf=400000 Text="g"
+N4 NumericLiteral 273 275 0 sf=0 Text="1" TokenFlags=0
+N1 ForOfStatement 275 331 0 sf=400001
+N2 ParenthesizedExpression 281 301 400 sf=400001
+N3 SatisfiesExpression 282 300 0 sf=400001
+N4 Identifier 282 283 0 sf=400000 Text="g"
+N4 NumberKeyword 293 300 0 sf=1
+N2 ArrayLiteralExpression 304 309 0 sf=0 Elements[306,308,1] MultiLine=0
+N3 NumericLiteral 306 308 0 sf=0 Text="10" TokenFlags=0
+N2 Block 310 331 0 sf=400000 Statements[312,329,1] MultiLine=1
+N3 ExpressionStatement 312 329 0 sf=400000
+N4 CallExpression 312 329 0 sf=400000 TypeArguments- Arguments[327,328,1]
+N5 PropertyAccessExpression 312 326 0 sf=400000
+N6 Identifier 312 322 0 sf=400000 Text="console"
+N6 Identifier 323 326 0 sf=400000 Text="log"
+N5 Identifier 327 328 0 sf=400000 Text="g"
+N1 VariableStatement 331 356 0 sf=400001 modifiers-
+N2 VariableDeclarationList 331 356 1 sf=400001 Declarations[336,356,1]
+N3 VariableDeclaration 336 356 0 sf=400001
+N4 Identifier 336 338 0 sf=400000 Text="x"
+N4 StringKeyword 339 346 0 sf=1
+N4 StringLiteral 348 356 0 sf=0 Text="hello" TokenFlags=0
+N1 ForInStatement 356 417 0 sf=400001
+N2 ParenthesizedExpression 362 382 400 sf=400001
+N3 SatisfiesExpression 363 381 0 sf=400001
+N4 Identifier 363 364 0 sf=400000 Text="x"
+N4 StringKeyword 374 381 0 sf=1
+N2 ObjectLiteralExpression 385 395 0 sf=400000 Properties[387,393,1] MultiLine=0
+N3 PropertyAssignment 387 393 0 sf=400000 modifiers-
+N4 Identifier 387 389 0 sf=400000 Text="a"
+N4 NumericLiteral 390 393 0 sf=0 Text="10" TokenFlags=0
+N2 Block 396 417 0 sf=400000 Statements[398,415,1] MultiLine=1
+N3 ExpressionStatement 398 415 0 sf=400000
+N4 CallExpression 398 415 0 sf=400000 TypeArguments- Arguments[413,414,1]
+N5 PropertyAccessExpression 398 412 0 sf=400000
+N6 Identifier 398 408 0 sf=400000 Text="console"
+N6 Identifier 409 412 0 sf=400000 Text="log"
+N5 Identifier 413 414 0 sf=400000 Text="x"
+N1 EndOfFile 417 418 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/referenceSatisfiesExpression.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=27 nodes=128 texts=36
+N0 SourceFile 0 418 0 sf=400001 Statements[0,417,15]
+N1 VariableStatement 0 11 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 10 1 sf=400000 Declarations[3,10,1]
+N3 VariableDeclaration 3 10 0 sf=400000
+N4 Identifier 3 5 0 sf=400000 Text="a"
+N4 NumericLiteral 7 10 0 sf=0 Text="10" TokenFlags=0
+N1 ExpressionStatement 11 35 0 sf=400001
+N2 PrefixUnaryExpression 11 34 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 14 34 0 sf=400001
+N4 SatisfiesExpression 15 33 0 sf=400001
+N5 Identifier 15 16 0 sf=400000 Text="a"
+N5 NumberKeyword 26 33 0 sf=1
+N1 ExpressionStatement 35 59 0 sf=400001
+N2 PrefixUnaryExpression 35 58 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 38 58 0 sf=400001
+N4 SatisfiesExpression 39 57 0 sf=400001
+N5 Identifier 39 40 0 sf=400000 Text="a"
+N5 NumberKeyword 50 57 0 sf=1
+N1 ExpressionStatement 59 84 0 sf=400001
+N2 PostfixUnaryExpression 59 83 0 sf=400001 Operator=PlusPlusToken
+N3 ParenthesizedExpression 59 81 0 sf=400001
+N4 SatisfiesExpression 62 80 0 sf=400001
+N5 Identifier 62 63 0 sf=400000 Text="a"
+N5 NumberKeyword 73 80 0 sf=1
+N1 ExpressionStatement 84 108 0 sf=400001
+N2 PostfixUnaryExpression 84 107 0 sf=400001 Operator=MinusMinusToken
+N3 ParenthesizedExpression 84 105 0 sf=400001
+N4 SatisfiesExpression 86 104 0 sf=400001
+N5 Identifier 86 87 0 sf=400000 Text="a"
+N5 NumberKeyword 97 104 0 sf=1
+N1 VariableStatement 108 124 0 sf=400001 modifiers-
+N2 VariableDeclarationList 108 123 1 sf=400001 Declarations[113,123,1]
+N3 VariableDeclaration 113 123 0 sf=400001
+N4 Identifier 113 115 0 sf=400000 Text="b"
+N4 NumberKeyword 116 123 0 sf=1
+N1 ExpressionStatement 124 151 0 sf=400001
+N2 BinaryExpression 124 150 0 sf=400001 modifiers-
+N3 ParenthesizedExpression 124 145 0 sf=400001
+N4 SatisfiesExpression 126 144 0 sf=400001
+N5 Identifier 126 127 0 sf=400000 Text="b"
+N5 NumberKeyword 137 144 0 sf=1
+N3 EqualsToken 145 147 0 sf=0
+N3 NumericLiteral 147 150 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 151 167 0 sf=400001 modifiers-
+N2 VariableDeclarationList 151 166 1 sf=400001 Declarations[156,166,1]
+N3 VariableDeclaration 156 166 0 sf=400001
+N4 Identifier 156 158 0 sf=400000 Text="c"
+N4 NumberKeyword 159 166 0 sf=1
+N1 ExpressionStatement 167 198 0 sf=400001
+N2 BinaryExpression 167 197 0 sf=400001 modifiers-
+N3 ArrayLiteralExpression 167 190 0 sf=400001 Elements[169,189,1] MultiLine=0
+N4 ParenthesizedExpression 169 189 0 sf=400001
+N5 SatisfiesExpression 170 188 0 sf=400001
+N6 Identifier 170 171 0 sf=400000 Text="c"
+N6 NumberKeyword 181 188 0 sf=1
+N3 EqualsToken 190 192 0 sf=0
+N3 ArrayLiteralExpression 192 197 0 sf=0 Elements[194,196,1] MultiLine=0
+N4 NumericLiteral 194 196 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 198 221 0 sf=400001 modifiers-
+N2 VariableDeclarationList 198 220 1 sf=400001 Declarations[203,220,2]
+N3 VariableDeclaration 203 213 0 sf=400001
+N4 Identifier 203 205 0 sf=400000 Text="d"
+N4 NumberKeyword 206 213 0 sf=1
+N3 VariableDeclaration 214 220 0 sf=400000
+N4 Identifier 214 216 0 sf=400000 Text="e"
+N4 NumericLiteral 218 220 0 sf=0 Text="1" TokenFlags=0
+N1 ExpressionStatement 221 264 0 sf=400001
+N2 ParenthesizedExpression 221 263 0 sf=400001
+N3 BinaryExpression 223 262 0 sf=400001 modifiers-
+N4 ObjectLiteralExpression 223 250 0 sf=400001 Properties[224,248,1] MultiLine=0
+N5 PropertyAssignment 224 248 0 sf=400001 modifiers-
+N6 Identifier 224 226 0 sf=400000 Text="d"
+N6 ParenthesizedExpression 227 248 0 sf=400001
+N7 SatisfiesExpression 229 247 0 sf=400001
+N8 Identifier 229 230 0 sf=400000 Text="e"
+N8 NumberKeyword 240 247 0 sf=1
+N4 EqualsToken 250 252 0 sf=0
+N4 ObjectLiteralExpression 252 262 0 sf=400000 Properties[254,260,1] MultiLine=0
+N5 PropertyAssignment 254 260 0 sf=400000 modifiers-
+N6 Identifier 254 256 0 sf=400000 Text="d"
+N6 NumericLiteral 257 260 0 sf=0 Text="10" TokenFlags=0
+N1 VariableStatement 264 275 0 sf=400000 modifiers-
+N2 VariableDeclarationList 264 275 1 sf=400000 Declarations[269,275,1]
+N3 VariableDeclaration 269 275 0 sf=400000
+N4 Identifier 269 271 0 sf=400000 Text="g"
+N4 NumericLiteral 273 275 0 sf=0 Text="1" TokenFlags=0
+N1 ForOfStatement 275 331 0 sf=400001
+N2 ParenthesizedExpression 281 301 400 sf=400001
+N3 SatisfiesExpression 282 300 0 sf=400001
+N4 Identifier 282 283 0 sf=400000 Text="g"
+N4 NumberKeyword 293 300 0 sf=1
+N2 ArrayLiteralExpression 304 309 0 sf=0 Elements[306,308,1] MultiLine=0
+N3 NumericLiteral 306 308 0 sf=0 Text="10" TokenFlags=0
+N2 Block 310 331 0 sf=400000 Statements[312,329,1] MultiLine=1
+N3 ExpressionStatement 312 329 0 sf=400000
+N4 CallExpression 312 329 0 sf=400000 TypeArguments- Arguments[327,328,1]
+N5 PropertyAccessExpression 312 326 0 sf=400000
+N6 Identifier 312 322 0 sf=400000 Text="console"
+N6 Identifier 323 326 0 sf=400000 Text="log"
+N5 Identifier 327 328 0 sf=400000 Text="g"
+N1 VariableStatement 331 356 0 sf=400001 modifiers-
+N2 VariableDeclarationList 331 356 1 sf=400001 Declarations[336,356,1]
+N3 VariableDeclaration 336 356 0 sf=400001
+N4 Identifier 336 338 0 sf=400000 Text="x"
+N4 StringKeyword 339 346 0 sf=1
+N4 StringLiteral 348 356 0 sf=0 Text="hello" TokenFlags=0
+N1 ForInStatement 356 417 0 sf=400001
+N2 ParenthesizedExpression 362 382 400 sf=400001
+N3 SatisfiesExpression 363 381 0 sf=400001
+N4 Identifier 363 364 0 sf=400000 Text="x"
+N4 StringKeyword 374 381 0 sf=1
+N2 ObjectLiteralExpression 385 395 0 sf=400000 Properties[387,393,1] MultiLine=0
+N3 PropertyAssignment 387 393 0 sf=400000 modifiers-
+N4 Identifier 387 389 0 sf=400000 Text="a"
+N4 NumericLiteral 390 393 0 sf=0 Text="10" TokenFlags=0
+N2 Block 396 417 0 sf=400000 Statements[398,415,1] MultiLine=1
+N3 ExpressionStatement 398 415 0 sf=400000
+N4 CallExpression 398 415 0 sf=400000 TypeArguments- Arguments[413,414,1]
+N5 PropertyAccessExpression 398 412 0 sf=400000
+N6 Identifier 398 408 0 sf=400000 Text="console"
+N6 Identifier 409 412 0 sf=400000 Text="log"
+N5 Identifier 413 414 0 sf=400000 Text="x"
+N1 EndOfFile 417 418 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+referenceSatisfiesExpression.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/referenceSatisfiesExpression.symbols --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+--(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+++(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)++;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)--;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+let b: number;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+(b satisfies number) = 10;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+let c: number;
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+[(c satisfies number)] = [10];
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+let d: number, e = 1;
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 13, 3))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+
+({ d: (e satisfies number) } = { d: 10 });
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 2))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 32))
+
+let g = 1
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+for ((g satisfies number) of [10]) {
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+  console.log(g)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+}
+
+let x: string = "hello"
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+
+for ((x satisfies string) in { a: 10 }) {
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 22, 30))
+
+  console.log(x)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+}
+
+
+-- out/symbols/rust/inputs --
+referenceSatisfiesExpression.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/referenceSatisfiesExpression.symbols --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+--(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+++(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)++;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)--;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+let b: number;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+(b satisfies number) = 10;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+let c: number;
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+[(c satisfies number)] = [10];
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+let d: number, e = 1;
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 13, 3))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+
+({ d: (e satisfies number) } = { d: 10 });
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 2))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 32))
+
+let g = 1
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+for ((g satisfies number) of [10]) {
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+  console.log(g)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+}
+
+let x: string = "hello"
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+
+for ((x satisfies string) in { a: 10 }) {
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 22, 30))
+
+  console.log(x)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+}
+
+
+-- out/types/go/inputs --
+referenceSatisfiesExpression.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/referenceSatisfiesExpression.types --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : number
+>10 : 10
+
+--(a satisfies number);
+>--(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+++(a satisfies number);
+>++(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)++;
+>(a satisfies number)++ : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)--;
+>(a satisfies number)-- : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+let b: number;
+>b : number
+
+(b satisfies number) = 10;
+>(b satisfies number) = 10 : 10
+>(b satisfies number) : number
+>b satisfies number : number
+>b : number
+>10 : 10
+
+let c: number;
+>c : number
+
+[(c satisfies number)] = [10];
+>[(c satisfies number)] = [10] : [number]
+>[(c satisfies number)] : [number]
+>(c satisfies number) : number
+>c satisfies number : number
+>c : number
+>[10] : [number]
+>10 : 10
+
+let d: number, e = 1;
+>d : number
+>e : number
+>1 : 1
+
+({ d: (e satisfies number) } = { d: 10 });
+>({ d: (e satisfies number) } = { d: 10 }) : { d: number; }
+>{ d: (e satisfies number) } = { d: 10 } : { d: number; }
+>{ d: (e satisfies number) } : { d: number; }
+>d : number
+>(e satisfies number) : number
+>e satisfies number : number
+>e : number
+>{ d: 10 } : { d: number; }
+>d : number
+>10 : 10
+
+let g = 1
+>g : number
+>1 : 1
+
+for ((g satisfies number) of [10]) {
+>(g satisfies number) : number
+>g satisfies number : number
+>g : number
+>[10] : number[]
+>10 : 10
+
+  console.log(g)
+>console.log(g) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>g : number
+}
+
+let x: string = "hello"
+>x : string
+>"hello" : "hello"
+
+for ((x satisfies string) in { a: 10 }) {
+>(x satisfies string) : string
+>x satisfies string : string
+>x : string
+>{ a: 10 } : { a: number; }
+>a : number
+>10 : 10
+
+  console.log(x)
+>console.log(x) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>x : string
+}
+
+
+-- out/types/rust/inputs --
+referenceSatisfiesExpression.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/referenceSatisfiesExpression.types --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : number
+>10 : 10
+
+--(a satisfies number);
+>--(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+++(a satisfies number);
+>++(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)++;
+>(a satisfies number)++ : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)--;
+>(a satisfies number)-- : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+let b: number;
+>b : number
+
+(b satisfies number) = 10;
+>(b satisfies number) = 10 : 10
+>(b satisfies number) : number
+>b satisfies number : number
+>b : number
+>10 : 10
+
+let c: number;
+>c : number
+
+[(c satisfies number)] = [10];
+>[(c satisfies number)] = [10] : [number]
+>[(c satisfies number)] : [number]
+>(c satisfies number) : number
+>c satisfies number : number
+>c : number
+>[10] : [number]
+>10 : 10
+
+let d: number, e = 1;
+>d : number
+>e : number
+>1 : 1
+
+({ d: (e satisfies number) } = { d: 10 });
+>({ d: (e satisfies number) } = { d: 10 }) : { d: number; }
+>{ d: (e satisfies number) } = { d: 10 } : { d: number; }
+>{ d: (e satisfies number) } : { d: number; }
+>d : number
+>(e satisfies number) : number
+>e satisfies number : number
+>e : number
+>{ d: 10 } : { d: number; }
+>d : number
+>10 : 10
+
+let g = 1
+>g : number
+>1 : 1
+
+for ((g satisfies number) of [10]) {
+>(g satisfies number) : number
+>g satisfies number : number
+>g : number
+>[10] : number[]
+>10 : 10
+
+  console.log(g)
+>console.log(g) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>g : number
+}
+
+let x: string = "hello"
+>x : string
+>"hello" : "hello"
+
+for ((x satisfies string) in { a: 10 }) {
+>(x satisfies string) : string
+>x satisfies string : string
+>x : string
+>{ a: 10 } : { a: number; }
+>a : number
+>10 : 10
+
+  console.log(x)
+>console.log(x) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>x : string
+}
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit referenceSatisfiesExpression.ts 418
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit referenceSatisfiesExpression.ts 418
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+

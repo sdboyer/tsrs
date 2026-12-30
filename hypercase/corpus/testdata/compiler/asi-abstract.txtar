@@ -1,0 +1,596 @@
+Upstream's compiler test asiAbstract.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/asiAbstract.ts.
+-- in/test/tests/cases/compiler/asiAbstract.ts --
+// @target: es2015
+// @strict: false
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+-- out/ast/go/ast.txt --
+=== /.src/asiAbstract.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=20 texts=8
+N0 SourceFile 0 140 0 sf=500001 Statements[0,139,4]
+N1 ExpressionStatement 0 8 0 sf=400000
+N2 Identifier 0 8 0 sf=400000 Text="abstract"
+N1 ClassDeclaration 8 51 0 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[33,49,1]
+N2 Identifier 14 31 0 sf=400000 Text="NonAbstractClass"
+N2 MethodDeclaration 33 49 0 sf=1 modifiers[33,44,1,40] TypeParameters- Parameters[47,47,0]
+N3 AbstractKeyword 33 44 0 sf=1
+N3 Identifier 44 46 0 sf=400000 Text="s"
+N1 ClassDeclaration 51 112 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[63,110,2]
+N2 Identifier 58 61 0 sf=400000 Text="C2"
+N2 PropertyDeclaration 63 76 0 sf=500000 modifiers-
+N3 Identifier 63 76 0 sf=400000 Text="abstract"
+N2 MethodDeclaration 76 110 100 sf=400000 modifiers- TypeParameters- Parameters[101,101,0]
+N3 Identifier 76 100 0 sf=400000 Text="nonAbstractFunction"
+N3 Block 102 110 0 sf=0 Statements[104,104,0] MultiLine=1
+N1 ClassDeclaration 112 139 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[124,137,1]
+N2 Identifier 119 122 0 sf=400000 Text="C3"
+N2 PropertyDeclaration 124 137 0 sf=500000 modifiers-
+N3 Identifier 124 137 0 sf=400000 Text="abstract"
+N1 EndOfFile 139 140 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/asiAbstract.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=20 texts=8
+N0 SourceFile 0 140 0 sf=500001 Statements[0,139,4]
+N1 ExpressionStatement 0 8 0 sf=400000
+N2 Identifier 0 8 0 sf=400000 Text="abstract"
+N1 ClassDeclaration 8 51 0 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[33,49,1]
+N2 Identifier 14 31 0 sf=400000 Text="NonAbstractClass"
+N2 MethodDeclaration 33 49 0 sf=1 modifiers[33,44,1,40] TypeParameters- Parameters[47,47,0]
+N3 AbstractKeyword 33 44 0 sf=1
+N3 Identifier 44 46 0 sf=400000 Text="s"
+N1 ClassDeclaration 51 112 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[63,110,2]
+N2 Identifier 58 61 0 sf=400000 Text="C2"
+N2 PropertyDeclaration 63 76 0 sf=500000 modifiers-
+N3 Identifier 63 76 0 sf=400000 Text="abstract"
+N2 MethodDeclaration 76 110 100 sf=400000 modifiers- TypeParameters- Parameters[101,101,0]
+N3 Identifier 76 100 0 sf=400000 Text="nonAbstractFunction"
+N3 Block 102 110 0 sf=0 Statements[104,104,0] MultiLine=1
+N1 ClassDeclaration 112 139 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[124,137,1]
+N2 Identifier 119 122 0 sf=400000 Text="C3"
+N2 PropertyDeclaration 124 137 0 sf=500000 modifiers-
+N3 Identifier 124 137 0 sf=400000 Text="abstract"
+N1 EndOfFile 139 140 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/asiAbstract.ts
+N 307 0 140 L{C2:20 C3:20 NonAbstractClass:20} next=175@33
+N 245 0 8 f=#1
+N 79 0 8 f=#1
+N 264 8 51 S(NonAbstractClass 20 1 264@8 X{prototype:400004} M{s:2000})
+N 79 14 31 f=#1
+N 175 33 49 S(s 2000 1 175@33 p=NonAbstractClass) next=175@76
+N 79 44 46 f=#2
+N 264 51 112 S(C2 20 1 264@51 X{prototype:400004} M{abstract:4 nonAbstractFunction:2000})
+N 79 58 61 f=#1
+N 173 63 76 S(abstract 4 1 173@63 p=C2)
+N 79 63 76 f=#1
+N 175 76 110 F100 S(nonAbstractFunction 2000 1 175@76 p=C2) e=#3
+N 79 76 100 f=#3
+N 264 112 139 S(C3 20 1 264@112 X{prototype:400004} M{abstract:4})
+N 79 119 122 f=#1
+N 173 124 137 S(abstract 4 1 173@124 p=C3)
+N 79 124 137 f=#1
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 10 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/asiAbstract.ts
+N 307 0 140 L{C2:20 C3:20 NonAbstractClass:20} next=175@33
+N 245 0 8 f=#1
+N 79 0 8 f=#1
+N 264 8 51 S(NonAbstractClass 20 1 264@8 X{prototype:400004} M{s:2000})
+N 79 14 31 f=#1
+N 175 33 49 S(s 2000 1 175@33 p=NonAbstractClass) next=175@76
+N 79 44 46 f=#2
+N 264 51 112 S(C2 20 1 264@51 X{prototype:400004} M{abstract:4 nonAbstractFunction:2000})
+N 79 58 61 f=#1
+N 173 63 76 S(abstract 4 1 173@63 p=C2)
+N 79 63 76 f=#1
+N 175 76 110 F100 S(nonAbstractFunction 2000 1 175@76 p=C2) e=#3
+N 79 76 100 f=#3
+N 264 112 139 S(C3 20 1 264@112 X{prototype:400004} M{abstract:4})
+N 79 119 122 f=#1
+N 173 124 137 S(abstract 4 1 173@124 p=C3)
+N 79 124 137 f=#1
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 10 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/asiAbstract.ts
+N 307 0 140 L{C2:20 C3:20 NonAbstractClass:20} next=175@33
+N 245 0 8 f=#1
+N 79 0 8 f=#1
+N 264 8 51 S(NonAbstractClass 20 1 264@8 X{prototype:400004} M{s:2000})
+N 79 14 31 f=#1
+N 175 33 49 S(s 2000 1 175@33 p=NonAbstractClass) next=175@76
+N 79 44 46 f=#2
+N 264 51 112 S(C2 20 1 264@51 X{prototype:400004} M{abstract:4 nonAbstractFunction:2000})
+N 79 58 61 f=#1
+N 173 63 76 S(abstract 4 1 173@63 p=C2)
+N 79 63 76 f=#1
+N 175 76 110 F100 S(nonAbstractFunction 2000 1 175@76 p=C2) e=#3
+N 79 76 100 f=#3
+N 264 112 139 S(C3 20 1 264@112 X{prototype:400004} M{abstract:4})
+N 79 119 122 f=#1
+N 173 124 137 S(abstract 4 1 173@124 p=C3)
+N 79 124 137 f=#1
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 10 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/asiAbstract.ts
+N 307 0 140 L{C2:20 C3:20 NonAbstractClass:20} next=175@33
+N 245 0 8 f=#1
+N 79 0 8 f=#1
+N 264 8 51 S(NonAbstractClass 20 1 264@8 X{prototype:400004} M{s:2000})
+N 79 14 31 f=#1
+N 175 33 49 S(s 2000 1 175@33 p=NonAbstractClass) next=175@76
+N 79 44 46 f=#2
+N 264 51 112 S(C2 20 1 264@51 X{prototype:400004} M{abstract:4 nonAbstractFunction:2000})
+N 79 58 61 f=#1
+N 173 63 76 S(abstract 4 1 173@63 p=C2)
+N 79 63 76 f=#1
+N 175 76 110 F100 S(nonAbstractFunction 2000 1 175@76 p=C2) e=#3
+N 79 76 100 f=#3
+N 264 112 139 S(C3 20 1 264@112 X{prototype:400004} M{abstract:4})
+N 79 119 122 f=#1
+N 173 124 137 S(abstract 4 1 173@124 p=C3)
+N 79 124 137 f=#1
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 10 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/asiAbstract.errors.txt --
+asiAbstract.ts(1,1): error TS2304: Cannot find name 'abstract'.
+asiAbstract.ts(3,3): error TS1244: Abstract methods can only appear within an abstract class.
+
+
+==== asiAbstract.ts (2 errors) ====
+    abstract
+    ~~~~~~~~
+!!! error TS2304: Cannot find name 'abstract'.
+    class NonAbstractClass {
+      abstract s();
+      ~~~~~~~~
+!!! error TS1244: Abstract methods can only appear within an abstract class.
+    }
+    
+    class C2 {
+        abstract
+        nonAbstractFunction() {
+        }
+    }
+    
+    class C3 {
+        abstract
+    }
+    
+-- out/errors/go/inputs --
+asiAbstract.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/asiAbstract.errors.txt --
+asiAbstract.ts(1,1): error TS2304: Cannot find name 'abstract'.
+asiAbstract.ts(3,3): error TS1244: Abstract methods can only appear within an abstract class.
+
+
+==== asiAbstract.ts (2 errors) ====
+    abstract
+    ~~~~~~~~
+!!! error TS2304: Cannot find name 'abstract'.
+    class NonAbstractClass {
+      abstract s();
+      ~~~~~~~~
+!!! error TS1244: Abstract methods can only appear within an abstract class.
+    }
+    
+    class C2 {
+        abstract
+        nonAbstractFunction() {
+        }
+    }
+    
+    class C3 {
+        abstract
+    }
+    
+-- out/errors/rust/inputs --
+asiAbstract.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/asiAbstract.js --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+//// [asiAbstract.ts]
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+
+
+//// [asiAbstract.js]
+"use strict";
+abstract;
+class NonAbstractClass {
+}
+class C2 {
+    nonAbstractFunction() {
+    }
+}
+class C3 {
+}
+
+-- out/js/go/inputs --
+asiAbstract.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/asiAbstract.js --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+//// [asiAbstract.ts]
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+
+
+//// [asiAbstract.js]
+"use strict";
+abstract;
+class NonAbstractClass {
+}
+class C2 {
+    nonAbstractFunction() {
+    }
+}
+class C3 {
+}
+
+-- out/js/rust/inputs --
+asiAbstract.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /.src/asiAbstract.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=20 texts=8
+N0 SourceFile 0 140 0 sf=500001 Statements[0,139,4]
+N1 ExpressionStatement 0 8 0 sf=400000
+N2 Identifier 0 8 0 sf=400000 Text="abstract"
+N1 ClassDeclaration 8 51 0 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[33,49,1]
+N2 Identifier 14 31 0 sf=400000 Text="NonAbstractClass"
+N2 MethodDeclaration 33 49 0 sf=1 modifiers[33,44,1,40] TypeParameters- Parameters[47,47,0]
+N3 AbstractKeyword 33 44 0 sf=1
+N3 Identifier 44 46 0 sf=400000 Text="s"
+N1 ClassDeclaration 51 112 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[63,110,2]
+N2 Identifier 58 61 0 sf=400000 Text="C2"
+N2 PropertyDeclaration 63 76 0 sf=500000 modifiers-
+N3 Identifier 63 76 0 sf=400000 Text="abstract"
+N2 MethodDeclaration 76 110 0 sf=400000 modifiers- TypeParameters- Parameters[101,101,0]
+N3 Identifier 76 100 0 sf=400000 Text="nonAbstractFunction"
+N3 Block 102 110 0 sf=0 Statements[104,104,0] MultiLine=1
+N1 ClassDeclaration 112 139 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[124,137,1]
+N2 Identifier 119 122 0 sf=400000 Text="C3"
+N2 PropertyDeclaration 124 137 0 sf=500000 modifiers-
+N3 Identifier 124 137 0 sf=400000 Text="abstract"
+N1 EndOfFile 139 140 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/asiAbstract.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=20 texts=8
+N0 SourceFile 0 140 0 sf=500001 Statements[0,139,4]
+N1 ExpressionStatement 0 8 0 sf=400000
+N2 Identifier 0 8 0 sf=400000 Text="abstract"
+N1 ClassDeclaration 8 51 0 sf=400001 modifiers- TypeParameters- HeritageClauses- Members[33,49,1]
+N2 Identifier 14 31 0 sf=400000 Text="NonAbstractClass"
+N2 MethodDeclaration 33 49 0 sf=1 modifiers[33,44,1,40] TypeParameters- Parameters[47,47,0]
+N3 AbstractKeyword 33 44 0 sf=1
+N3 Identifier 44 46 0 sf=400000 Text="s"
+N1 ClassDeclaration 51 112 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[63,110,2]
+N2 Identifier 58 61 0 sf=400000 Text="C2"
+N2 PropertyDeclaration 63 76 0 sf=500000 modifiers-
+N3 Identifier 63 76 0 sf=400000 Text="abstract"
+N2 MethodDeclaration 76 110 0 sf=400000 modifiers- TypeParameters- Parameters[101,101,0]
+N3 Identifier 76 100 0 sf=400000 Text="nonAbstractFunction"
+N3 Block 102 110 0 sf=0 Statements[104,104,0] MultiLine=1
+N1 ClassDeclaration 112 139 0 sf=500000 modifiers- TypeParameters- HeritageClauses- Members[124,137,1]
+N2 Identifier 119 122 0 sf=400000 Text="C3"
+N2 PropertyDeclaration 124 137 0 sf=500000 modifiers-
+N3 Identifier 124 137 0 sf=400000 Text="abstract"
+N1 EndOfFile 139 140 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/asiAbstract.symbols --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+class NonAbstractClass {
+>NonAbstractClass : Symbol(NonAbstractClass, Decl(asiAbstract.ts, 0, 8))
+
+  abstract s();
+>s : Symbol(NonAbstractClass.s, Decl(asiAbstract.ts, 1, 24))
+}
+
+class C2 {
+>C2 : Symbol(C2, Decl(asiAbstract.ts, 3, 1))
+
+    abstract
+>abstract : Symbol(C2.abstract, Decl(asiAbstract.ts, 5, 10))
+
+    nonAbstractFunction() {
+>nonAbstractFunction : Symbol(C2.nonAbstractFunction, Decl(asiAbstract.ts, 6, 12))
+    }
+}
+
+class C3 {
+>C3 : Symbol(C3, Decl(asiAbstract.ts, 9, 1))
+
+    abstract
+>abstract : Symbol(C3.abstract, Decl(asiAbstract.ts, 11, 10))
+}
+
+
+-- out/symbols/go/inputs --
+asiAbstract.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/asiAbstract.symbols --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+class NonAbstractClass {
+>NonAbstractClass : Symbol(NonAbstractClass, Decl(asiAbstract.ts, 0, 8))
+
+  abstract s();
+>s : Symbol(NonAbstractClass.s, Decl(asiAbstract.ts, 1, 24))
+}
+
+class C2 {
+>C2 : Symbol(C2, Decl(asiAbstract.ts, 3, 1))
+
+    abstract
+>abstract : Symbol(C2.abstract, Decl(asiAbstract.ts, 5, 10))
+
+    nonAbstractFunction() {
+>nonAbstractFunction : Symbol(C2.nonAbstractFunction, Decl(asiAbstract.ts, 6, 12))
+    }
+}
+
+class C3 {
+>C3 : Symbol(C3, Decl(asiAbstract.ts, 9, 1))
+
+    abstract
+>abstract : Symbol(C3.abstract, Decl(asiAbstract.ts, 11, 10))
+}
+
+
+-- out/symbols/rust/inputs --
+asiAbstract.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/asiAbstract.types --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+>abstract : any
+
+class NonAbstractClass {
+>NonAbstractClass : NonAbstractClass
+
+  abstract s();
+>s : () => any
+}
+
+class C2 {
+>C2 : C2
+
+    abstract
+>abstract : any
+
+    nonAbstractFunction() {
+>nonAbstractFunction : () => void
+    }
+}
+
+class C3 {
+>C3 : C3
+
+    abstract
+>abstract : any
+}
+
+
+-- out/types/go/inputs --
+asiAbstract.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/asiAbstract.types --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+>abstract : any
+
+class NonAbstractClass {
+>NonAbstractClass : NonAbstractClass
+
+  abstract s();
+>s : () => any
+}
+
+class C2 {
+>C2 : C2
+
+    abstract
+>abstract : any
+
+    nonAbstractFunction() {
+>nonAbstractFunction : () => void
+    }
+}
+
+class C3 {
+>C3 : C3
+
+    abstract
+>abstract : any
+}
+
+
+-- out/types/rust/inputs --
+asiAbstract.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit asiAbstract.ts 140
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit asiAbstract.ts 140
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+

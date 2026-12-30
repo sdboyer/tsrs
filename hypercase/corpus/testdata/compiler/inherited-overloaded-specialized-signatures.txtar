@@ -1,0 +1,2389 @@
+Upstream's compiler test inheritedOverloadedSpecializedSignatures.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts.
+-- in/test/tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts --
+// @target: es2015
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+-- out/ast/go/ast.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=57 nodes=207 texts=76
+N0 SourceFile 0 774 0 sf=400001 Statements[0,773,21]
+N1 InterfaceDeclaration 0 36 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,34,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 CallSignature 13 34 0 sf=1 TypeParameters- Parameters[17,27,1]
+N3 Parameter 17 27 0 sf=400001 modifiers-
+N4 Identifier 17 20 0 sf=400000 Text="key"
+N4 StringKeyword 21 27 0 sf=1
+N3 VoidKeyword 29 33 0 sf=1
+N1 InterfaceDeclaration 36 85 0 sf=1 modifiers- TypeParameters- HeritageClauses[49,59,1] Members[61,83,1]
+N2 Identifier 47 49 0 sf=400000 Text="B"
+N2 HeritageClause 49 59 0 sf=1 Token=ExtendsKeyword Types[57,59,1]
+N3 TypeReference 57 59 0 sf=1 TypeArguments-
+N4 Identifier 57 59 0 sf=400000 Text="A"
+N2 CallSignature 61 83 0 sf=1 TypeParameters- Parameters[65,74,1]
+N3 Parameter 65 74 0 sf=400001 modifiers-
+N4 Identifier 65 68 0 sf=400000 Text="key"
+N4 LiteralType 69 74 0 sf=1
+N5 StringLiteral 69 74 0 sf=0 Text="foo" TokenFlags=10000
+N3 StringKeyword 76 82 0 sf=1
+N1 VariableStatement 85 95 0 sf=400001 modifiers-
+N2 VariableDeclarationList 85 94 0 sf=400001 Declarations[90,94,1]
+N3 VariableDeclaration 90 94 0 sf=400001
+N4 Identifier 90 92 0 sf=400000 Text="b"
+N4 TypeReference 93 94 0 sf=1 TypeArguments-
+N5 Identifier 93 94 0 sf=400000 Text="B"
+N1 ExpressionStatement 95 135 0 sf=400000
+N2 CallExpression 95 134 0 sf=400000 TypeArguments- Arguments[132,133,1]
+N3 PropertyAccessExpression 95 131 0 sf=400000
+N4 CallExpression 95 124 0 sf=400000 TypeArguments- Arguments[118,123,1]
+N5 Identifier 95 117 0 sf=400000 Text="b"
+N5 StringLiteral 118 123 0 sf=0 Text="foo" TokenFlags=10000
+N4 Identifier 125 131 0 sf=400000 Text="charAt"
+N3 NumericLiteral 132 133 0 sf=0 Text="0" TokenFlags=0
+N1 InterfaceDeclaration 135 198 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[150,196,2]
+N2 Identifier 146 148 0 sf=400000 Text="A"
+N2 CallSignature 150 173 0 sf=1 TypeParameters- Parameters[156,163,1]
+N3 Parameter 156 163 0 sf=400001 modifiers-
+N4 Identifier 156 157 0 sf=400000 Text="x"
+N4 LiteralType 158 163 0 sf=1
+N5 StringLiteral 158 163 0 sf=0 Text="A1" TokenFlags=10000
+N3 StringKeyword 165 172 0 sf=1
+N2 CallSignature 173 196 0 sf=1 TypeParameters- Parameters[179,188,1]
+N3 Parameter 179 188 0 sf=400001 modifiers-
+N4 Identifier 179 180 0 sf=400000 Text="x"
+N4 StringKeyword 181 188 0 sf=1
+N3 VoidKeyword 190 195 0 sf=1
+N1 InterfaceDeclaration 198 248 0 sf=1 modifiers- TypeParameters- HeritageClauses[211,221,1] Members[223,246,1]
+N2 Identifier 209 211 0 sf=400000 Text="B"
+N2 HeritageClause 211 221 0 sf=1 Token=ExtendsKeyword Types[219,221,1]
+N3 TypeReference 219 221 0 sf=1 TypeArguments-
+N4 Identifier 219 221 0 sf=400000 Text="A"
+N2 CallSignature 223 246 0 sf=1 TypeParameters- Parameters[229,236,1]
+N3 Parameter 229 236 0 sf=400001 modifiers-
+N4 Identifier 229 230 0 sf=400000 Text="x"
+N4 LiteralType 231 236 0 sf=1
+N5 StringLiteral 231 236 0 sf=0 Text="B1" TokenFlags=10000
+N3 NumberKeyword 238 245 0 sf=1
+N1 InterfaceDeclaration 248 289 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[263,287,1]
+N2 Identifier 259 261 0 sf=400000 Text="A"
+N2 CallSignature 263 287 0 sf=1 TypeParameters- Parameters[269,276,1]
+N3 Parameter 269 276 0 sf=400001 modifiers-
+N4 Identifier 269 270 0 sf=400000 Text="x"
+N4 LiteralType 271 276 0 sf=1
+N5 StringLiteral 271 276 0 sf=0 Text="A2" TokenFlags=10000
+N3 BooleanKeyword 278 286 0 sf=1
+N1 InterfaceDeclaration 289 332 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[305,330,1]
+N2 Identifier 300 302 0 sf=400000 Text="B"
+N2 CallSignature 305 330 0 sf=1 TypeParameters- Parameters[311,318,1]
+N3 Parameter 311 318 0 sf=400001 modifiers-
+N4 Identifier 311 312 0 sf=400000 Text="x"
+N4 LiteralType 313 318 0 sf=1
+N5 StringLiteral 313 318 0 sf=0 Text="B2" TokenFlags=10000
+N3 ArrayType 320 329 0 sf=1
+N4 StringKeyword 320 327 0 sf=1
+N1 InterfaceDeclaration 332 382 0 sf=1 modifiers- TypeParameters- HeritageClauses[346,356,1] Members[358,380,1]
+N2 Identifier 343 346 0 sf=400000 Text="C1"
+N2 HeritageClause 346 356 0 sf=1 Token=ExtendsKeyword Types[354,356,1]
+N3 TypeReference 354 356 0 sf=1 TypeArguments-
+N4 Identifier 354 356 0 sf=400000 Text="B"
+N2 CallSignature 358 380 0 sf=1 TypeParameters- Parameters[361,368,1]
+N3 Parameter 361 368 0 sf=400001 modifiers-
+N4 Identifier 361 362 0 sf=400000 Text="x"
+N4 LiteralType 363 368 0 sf=1
+N5 StringLiteral 363 368 0 sf=0 Text="C1" TokenFlags=10000
+N3 ArrayType 370 379 0 sf=1
+N4 NumberKeyword 370 377 0 sf=1
+N1 InterfaceDeclaration 382 433 0 sf=1 modifiers- TypeParameters- HeritageClauses[396,406,1] Members[408,431,1]
+N2 Identifier 393 396 0 sf=400000 Text="C2"
+N2 HeritageClause 396 406 0 sf=1 Token=ExtendsKeyword Types[404,406,1]
+N3 TypeReference 404 406 0 sf=1 TypeArguments-
+N4 Identifier 404 406 0 sf=400000 Text="B"
+N2 CallSignature 408 431 0 sf=1 TypeParameters- Parameters[411,418,1]
+N3 Parameter 411 418 0 sf=400001 modifiers-
+N4 Identifier 411 412 0 sf=400000 Text="x"
+N4 LiteralType 413 418 0 sf=1
+N5 StringLiteral 413 418 0 sf=0 Text="C2" TokenFlags=10000
+N3 ArrayType 420 430 0 sf=1
+N4 BooleanKeyword 420 428 0 sf=1
+N1 InterfaceDeclaration 433 484 0 sf=1 modifiers- TypeParameters- HeritageClauses[446,461,1] Members[463,482,1]
+N2 Identifier 444 446 0 sf=400000 Text="C"
+N2 HeritageClause 446 461 0 sf=1 Token=ExtendsKeyword Types[454,461,2]
+N3 TypeReference 454 457 0 sf=1 TypeArguments-
+N4 Identifier 454 457 0 sf=400000 Text="C1"
+N3 TypeReference 458 461 0 sf=1 TypeArguments-
+N4 Identifier 458 461 0 sf=400000 Text="C2"
+N2 CallSignature 463 482 0 sf=1 TypeParameters- Parameters[466,472,1]
+N3 Parameter 466 472 0 sf=400001 modifiers-
+N4 Identifier 466 467 0 sf=400000 Text="x"
+N4 LiteralType 468 472 0 sf=1
+N5 StringLiteral 468 472 0 sf=0 Text="C" TokenFlags=10000
+N3 StringKeyword 474 481 0 sf=1
+N1 VariableStatement 484 495 0 sf=400001 modifiers-
+N2 VariableDeclarationList 484 494 0 sf=400001 Declarations[489,494,1]
+N3 VariableDeclaration 489 494 0 sf=400001
+N4 Identifier 489 491 0 sf=400000 Text="c"
+N4 TypeReference 492 494 0 sf=1 TypeArguments-
+N5 Identifier 492 494 0 sf=400000 Text="C"
+N1 VariableStatement 495 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 495 558 0 sf=400001 Declarations[535,558,1]
+N3 VariableDeclaration 535 558 0 sf=400001
+N4 Identifier 535 538 0 sf=400000 Text="x1"
+N4 ArrayType 539 548 0 sf=1
+N5 StringKeyword 539 546 0 sf=1
+N4 CallExpression 550 558 0 sf=400000 TypeArguments- Arguments[553,557,1]
+N5 Identifier 550 552 0 sf=400000 Text="c"
+N5 StringLiteral 553 557 0 sf=0 Text="B2" TokenFlags=10000
+N1 VariableStatement 559 585 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 584 0 sf=400001 Declarations[563,584,1]
+N3 VariableDeclaration 563 584 0 sf=400001
+N4 Identifier 563 566 0 sf=400000 Text="x2"
+N4 NumberKeyword 567 574 0 sf=1
+N4 CallExpression 576 584 0 sf=400000 TypeArguments- Arguments[579,583,1]
+N5 Identifier 576 578 0 sf=400000 Text="c"
+N5 StringLiteral 579 583 0 sf=0 Text="B1" TokenFlags=10000
+N1 VariableStatement 585 612 0 sf=400001 modifiers-
+N2 VariableDeclarationList 585 611 0 sf=400001 Declarations[589,611,1]
+N3 VariableDeclaration 589 611 0 sf=400001
+N4 Identifier 589 592 0 sf=400000 Text="x3"
+N4 BooleanKeyword 593 601 0 sf=1
+N4 CallExpression 603 611 0 sf=400000 TypeArguments- Arguments[606,610,1]
+N5 Identifier 603 605 0 sf=400000 Text="c"
+N5 StringLiteral 606 610 0 sf=0 Text="A2" TokenFlags=10000
+N1 VariableStatement 612 638 0 sf=400001 modifiers-
+N2 VariableDeclarationList 612 637 0 sf=400001 Declarations[616,637,1]
+N3 VariableDeclaration 616 637 0 sf=400001
+N4 Identifier 616 619 0 sf=400000 Text="x4"
+N4 StringKeyword 620 627 0 sf=1
+N4 CallExpression 629 637 0 sf=400000 TypeArguments- Arguments[632,636,1]
+N5 Identifier 629 631 0 sf=400000 Text="c"
+N5 StringLiteral 632 636 0 sf=0 Text="A1" TokenFlags=10000
+N1 VariableStatement 638 662 0 sf=400001 modifiers-
+N2 VariableDeclarationList 638 661 0 sf=400001 Declarations[642,661,1]
+N3 VariableDeclaration 642 661 0 sf=400001
+N4 Identifier 642 645 0 sf=400000 Text="x5"
+N4 VoidKeyword 646 651 0 sf=1
+N4 CallExpression 653 661 0 sf=400000 TypeArguments- Arguments[656,660,1]
+N5 Identifier 653 655 0 sf=400000 Text="c"
+N5 StringLiteral 656 660 0 sf=0 Text="A0" TokenFlags=10000
+N1 VariableStatement 662 690 0 sf=400001 modifiers-
+N2 VariableDeclarationList 662 689 0 sf=400001 Declarations[666,689,1]
+N3 VariableDeclaration 666 689 0 sf=400001
+N4 Identifier 666 669 0 sf=400000 Text="x6"
+N4 ArrayType 670 679 0 sf=1
+N5 NumberKeyword 670 677 0 sf=1
+N4 CallExpression 681 689 0 sf=400000 TypeArguments- Arguments[684,688,1]
+N5 Identifier 681 683 0 sf=400000 Text="c"
+N5 StringLiteral 684 688 0 sf=0 Text="C1" TokenFlags=10000
+N1 VariableStatement 690 719 0 sf=400001 modifiers-
+N2 VariableDeclarationList 690 718 0 sf=400001 Declarations[694,718,1]
+N3 VariableDeclaration 694 718 0 sf=400001
+N4 Identifier 694 697 0 sf=400000 Text="x7"
+N4 ArrayType 698 708 0 sf=1
+N5 BooleanKeyword 698 706 0 sf=1
+N4 CallExpression 710 718 0 sf=400000 TypeArguments- Arguments[713,717,1]
+N5 Identifier 710 712 0 sf=400000 Text="c"
+N5 StringLiteral 713 717 0 sf=0 Text="C2" TokenFlags=10000
+N1 VariableStatement 719 744 0 sf=400001 modifiers-
+N2 VariableDeclarationList 719 743 0 sf=400001 Declarations[723,743,1]
+N3 VariableDeclaration 723 743 0 sf=400001
+N4 Identifier 723 726 0 sf=400000 Text="x8"
+N4 StringKeyword 727 734 0 sf=1
+N4 CallExpression 736 743 0 sf=400000 TypeArguments- Arguments[739,742,1]
+N5 Identifier 736 738 0 sf=400000 Text="c"
+N5 StringLiteral 739 742 0 sf=0 Text="C" TokenFlags=10000
+N1 VariableStatement 744 773 0 sf=400001 modifiers-
+N2 VariableDeclarationList 744 772 0 sf=400001 Declarations[748,772,1]
+N3 VariableDeclaration 748 772 0 sf=400001
+N4 Identifier 748 751 0 sf=400000 Text="x9"
+N4 VoidKeyword 752 757 0 sf=1
+N4 CallExpression 759 772 0 sf=400000 TypeArguments- Arguments[762,771,1]
+N5 Identifier 759 761 0 sf=400000 Text="c"
+N5 StringLiteral 762 771 0 sf=0 Text="generic" TokenFlags=10000
+N1 EndOfFile 773 774 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=57 nodes=207 texts=76
+N0 SourceFile 0 774 0 sf=400001 Statements[0,773,21]
+N1 InterfaceDeclaration 0 36 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,34,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 CallSignature 13 34 0 sf=1 TypeParameters- Parameters[17,27,1]
+N3 Parameter 17 27 0 sf=400001 modifiers-
+N4 Identifier 17 20 0 sf=400000 Text="key"
+N4 StringKeyword 21 27 0 sf=1
+N3 VoidKeyword 29 33 0 sf=1
+N1 InterfaceDeclaration 36 85 0 sf=1 modifiers- TypeParameters- HeritageClauses[49,59,1] Members[61,83,1]
+N2 Identifier 47 49 0 sf=400000 Text="B"
+N2 HeritageClause 49 59 0 sf=1 Token=ExtendsKeyword Types[57,59,1]
+N3 TypeReference 57 59 0 sf=1 TypeArguments-
+N4 Identifier 57 59 0 sf=400000 Text="A"
+N2 CallSignature 61 83 0 sf=1 TypeParameters- Parameters[65,74,1]
+N3 Parameter 65 74 0 sf=400001 modifiers-
+N4 Identifier 65 68 0 sf=400000 Text="key"
+N4 LiteralType 69 74 0 sf=1
+N5 StringLiteral 69 74 0 sf=0 Text="foo" TokenFlags=10000
+N3 StringKeyword 76 82 0 sf=1
+N1 VariableStatement 85 95 0 sf=400001 modifiers-
+N2 VariableDeclarationList 85 94 0 sf=400001 Declarations[90,94,1]
+N3 VariableDeclaration 90 94 0 sf=400001
+N4 Identifier 90 92 0 sf=400000 Text="b"
+N4 TypeReference 93 94 0 sf=1 TypeArguments-
+N5 Identifier 93 94 0 sf=400000 Text="B"
+N1 ExpressionStatement 95 135 0 sf=400000
+N2 CallExpression 95 134 0 sf=400000 TypeArguments- Arguments[132,133,1]
+N3 PropertyAccessExpression 95 131 0 sf=400000
+N4 CallExpression 95 124 0 sf=400000 TypeArguments- Arguments[118,123,1]
+N5 Identifier 95 117 0 sf=400000 Text="b"
+N5 StringLiteral 118 123 0 sf=0 Text="foo" TokenFlags=10000
+N4 Identifier 125 131 0 sf=400000 Text="charAt"
+N3 NumericLiteral 132 133 0 sf=0 Text="0" TokenFlags=0
+N1 InterfaceDeclaration 135 198 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[150,196,2]
+N2 Identifier 146 148 0 sf=400000 Text="A"
+N2 CallSignature 150 173 0 sf=1 TypeParameters- Parameters[156,163,1]
+N3 Parameter 156 163 0 sf=400001 modifiers-
+N4 Identifier 156 157 0 sf=400000 Text="x"
+N4 LiteralType 158 163 0 sf=1
+N5 StringLiteral 158 163 0 sf=0 Text="A1" TokenFlags=10000
+N3 StringKeyword 165 172 0 sf=1
+N2 CallSignature 173 196 0 sf=1 TypeParameters- Parameters[179,188,1]
+N3 Parameter 179 188 0 sf=400001 modifiers-
+N4 Identifier 179 180 0 sf=400000 Text="x"
+N4 StringKeyword 181 188 0 sf=1
+N3 VoidKeyword 190 195 0 sf=1
+N1 InterfaceDeclaration 198 248 0 sf=1 modifiers- TypeParameters- HeritageClauses[211,221,1] Members[223,246,1]
+N2 Identifier 209 211 0 sf=400000 Text="B"
+N2 HeritageClause 211 221 0 sf=1 Token=ExtendsKeyword Types[219,221,1]
+N3 TypeReference 219 221 0 sf=1 TypeArguments-
+N4 Identifier 219 221 0 sf=400000 Text="A"
+N2 CallSignature 223 246 0 sf=1 TypeParameters- Parameters[229,236,1]
+N3 Parameter 229 236 0 sf=400001 modifiers-
+N4 Identifier 229 230 0 sf=400000 Text="x"
+N4 LiteralType 231 236 0 sf=1
+N5 StringLiteral 231 236 0 sf=0 Text="B1" TokenFlags=10000
+N3 NumberKeyword 238 245 0 sf=1
+N1 InterfaceDeclaration 248 289 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[263,287,1]
+N2 Identifier 259 261 0 sf=400000 Text="A"
+N2 CallSignature 263 287 0 sf=1 TypeParameters- Parameters[269,276,1]
+N3 Parameter 269 276 0 sf=400001 modifiers-
+N4 Identifier 269 270 0 sf=400000 Text="x"
+N4 LiteralType 271 276 0 sf=1
+N5 StringLiteral 271 276 0 sf=0 Text="A2" TokenFlags=10000
+N3 BooleanKeyword 278 286 0 sf=1
+N1 InterfaceDeclaration 289 332 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[305,330,1]
+N2 Identifier 300 302 0 sf=400000 Text="B"
+N2 CallSignature 305 330 0 sf=1 TypeParameters- Parameters[311,318,1]
+N3 Parameter 311 318 0 sf=400001 modifiers-
+N4 Identifier 311 312 0 sf=400000 Text="x"
+N4 LiteralType 313 318 0 sf=1
+N5 StringLiteral 313 318 0 sf=0 Text="B2" TokenFlags=10000
+N3 ArrayType 320 329 0 sf=1
+N4 StringKeyword 320 327 0 sf=1
+N1 InterfaceDeclaration 332 382 0 sf=1 modifiers- TypeParameters- HeritageClauses[346,356,1] Members[358,380,1]
+N2 Identifier 343 346 0 sf=400000 Text="C1"
+N2 HeritageClause 346 356 0 sf=1 Token=ExtendsKeyword Types[354,356,1]
+N3 TypeReference 354 356 0 sf=1 TypeArguments-
+N4 Identifier 354 356 0 sf=400000 Text="B"
+N2 CallSignature 358 380 0 sf=1 TypeParameters- Parameters[361,368,1]
+N3 Parameter 361 368 0 sf=400001 modifiers-
+N4 Identifier 361 362 0 sf=400000 Text="x"
+N4 LiteralType 363 368 0 sf=1
+N5 StringLiteral 363 368 0 sf=0 Text="C1" TokenFlags=10000
+N3 ArrayType 370 379 0 sf=1
+N4 NumberKeyword 370 377 0 sf=1
+N1 InterfaceDeclaration 382 433 0 sf=1 modifiers- TypeParameters- HeritageClauses[396,406,1] Members[408,431,1]
+N2 Identifier 393 396 0 sf=400000 Text="C2"
+N2 HeritageClause 396 406 0 sf=1 Token=ExtendsKeyword Types[404,406,1]
+N3 TypeReference 404 406 0 sf=1 TypeArguments-
+N4 Identifier 404 406 0 sf=400000 Text="B"
+N2 CallSignature 408 431 0 sf=1 TypeParameters- Parameters[411,418,1]
+N3 Parameter 411 418 0 sf=400001 modifiers-
+N4 Identifier 411 412 0 sf=400000 Text="x"
+N4 LiteralType 413 418 0 sf=1
+N5 StringLiteral 413 418 0 sf=0 Text="C2" TokenFlags=10000
+N3 ArrayType 420 430 0 sf=1
+N4 BooleanKeyword 420 428 0 sf=1
+N1 InterfaceDeclaration 433 484 0 sf=1 modifiers- TypeParameters- HeritageClauses[446,461,1] Members[463,482,1]
+N2 Identifier 444 446 0 sf=400000 Text="C"
+N2 HeritageClause 446 461 0 sf=1 Token=ExtendsKeyword Types[454,461,2]
+N3 TypeReference 454 457 0 sf=1 TypeArguments-
+N4 Identifier 454 457 0 sf=400000 Text="C1"
+N3 TypeReference 458 461 0 sf=1 TypeArguments-
+N4 Identifier 458 461 0 sf=400000 Text="C2"
+N2 CallSignature 463 482 0 sf=1 TypeParameters- Parameters[466,472,1]
+N3 Parameter 466 472 0 sf=400001 modifiers-
+N4 Identifier 466 467 0 sf=400000 Text="x"
+N4 LiteralType 468 472 0 sf=1
+N5 StringLiteral 468 472 0 sf=0 Text="C" TokenFlags=10000
+N3 StringKeyword 474 481 0 sf=1
+N1 VariableStatement 484 495 0 sf=400001 modifiers-
+N2 VariableDeclarationList 484 494 0 sf=400001 Declarations[489,494,1]
+N3 VariableDeclaration 489 494 0 sf=400001
+N4 Identifier 489 491 0 sf=400000 Text="c"
+N4 TypeReference 492 494 0 sf=1 TypeArguments-
+N5 Identifier 492 494 0 sf=400000 Text="C"
+N1 VariableStatement 495 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 495 558 0 sf=400001 Declarations[535,558,1]
+N3 VariableDeclaration 535 558 0 sf=400001
+N4 Identifier 535 538 0 sf=400000 Text="x1"
+N4 ArrayType 539 548 0 sf=1
+N5 StringKeyword 539 546 0 sf=1
+N4 CallExpression 550 558 0 sf=400000 TypeArguments- Arguments[553,557,1]
+N5 Identifier 550 552 0 sf=400000 Text="c"
+N5 StringLiteral 553 557 0 sf=0 Text="B2" TokenFlags=10000
+N1 VariableStatement 559 585 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 584 0 sf=400001 Declarations[563,584,1]
+N3 VariableDeclaration 563 584 0 sf=400001
+N4 Identifier 563 566 0 sf=400000 Text="x2"
+N4 NumberKeyword 567 574 0 sf=1
+N4 CallExpression 576 584 0 sf=400000 TypeArguments- Arguments[579,583,1]
+N5 Identifier 576 578 0 sf=400000 Text="c"
+N5 StringLiteral 579 583 0 sf=0 Text="B1" TokenFlags=10000
+N1 VariableStatement 585 612 0 sf=400001 modifiers-
+N2 VariableDeclarationList 585 611 0 sf=400001 Declarations[589,611,1]
+N3 VariableDeclaration 589 611 0 sf=400001
+N4 Identifier 589 592 0 sf=400000 Text="x3"
+N4 BooleanKeyword 593 601 0 sf=1
+N4 CallExpression 603 611 0 sf=400000 TypeArguments- Arguments[606,610,1]
+N5 Identifier 603 605 0 sf=400000 Text="c"
+N5 StringLiteral 606 610 0 sf=0 Text="A2" TokenFlags=10000
+N1 VariableStatement 612 638 0 sf=400001 modifiers-
+N2 VariableDeclarationList 612 637 0 sf=400001 Declarations[616,637,1]
+N3 VariableDeclaration 616 637 0 sf=400001
+N4 Identifier 616 619 0 sf=400000 Text="x4"
+N4 StringKeyword 620 627 0 sf=1
+N4 CallExpression 629 637 0 sf=400000 TypeArguments- Arguments[632,636,1]
+N5 Identifier 629 631 0 sf=400000 Text="c"
+N5 StringLiteral 632 636 0 sf=0 Text="A1" TokenFlags=10000
+N1 VariableStatement 638 662 0 sf=400001 modifiers-
+N2 VariableDeclarationList 638 661 0 sf=400001 Declarations[642,661,1]
+N3 VariableDeclaration 642 661 0 sf=400001
+N4 Identifier 642 645 0 sf=400000 Text="x5"
+N4 VoidKeyword 646 651 0 sf=1
+N4 CallExpression 653 661 0 sf=400000 TypeArguments- Arguments[656,660,1]
+N5 Identifier 653 655 0 sf=400000 Text="c"
+N5 StringLiteral 656 660 0 sf=0 Text="A0" TokenFlags=10000
+N1 VariableStatement 662 690 0 sf=400001 modifiers-
+N2 VariableDeclarationList 662 689 0 sf=400001 Declarations[666,689,1]
+N3 VariableDeclaration 666 689 0 sf=400001
+N4 Identifier 666 669 0 sf=400000 Text="x6"
+N4 ArrayType 670 679 0 sf=1
+N5 NumberKeyword 670 677 0 sf=1
+N4 CallExpression 681 689 0 sf=400000 TypeArguments- Arguments[684,688,1]
+N5 Identifier 681 683 0 sf=400000 Text="c"
+N5 StringLiteral 684 688 0 sf=0 Text="C1" TokenFlags=10000
+N1 VariableStatement 690 719 0 sf=400001 modifiers-
+N2 VariableDeclarationList 690 718 0 sf=400001 Declarations[694,718,1]
+N3 VariableDeclaration 694 718 0 sf=400001
+N4 Identifier 694 697 0 sf=400000 Text="x7"
+N4 ArrayType 698 708 0 sf=1
+N5 BooleanKeyword 698 706 0 sf=1
+N4 CallExpression 710 718 0 sf=400000 TypeArguments- Arguments[713,717,1]
+N5 Identifier 710 712 0 sf=400000 Text="c"
+N5 StringLiteral 713 717 0 sf=0 Text="C2" TokenFlags=10000
+N1 VariableStatement 719 744 0 sf=400001 modifiers-
+N2 VariableDeclarationList 719 743 0 sf=400001 Declarations[723,743,1]
+N3 VariableDeclaration 723 743 0 sf=400001
+N4 Identifier 723 726 0 sf=400000 Text="x8"
+N4 StringKeyword 727 734 0 sf=1
+N4 CallExpression 736 743 0 sf=400000 TypeArguments- Arguments[739,742,1]
+N5 Identifier 736 738 0 sf=400000 Text="c"
+N5 StringLiteral 739 742 0 sf=0 Text="C" TokenFlags=10000
+N1 VariableStatement 744 773 0 sf=400001 modifiers-
+N2 VariableDeclarationList 744 772 0 sf=400001 Declarations[748,772,1]
+N3 VariableDeclaration 748 772 0 sf=400001
+N4 Identifier 748 751 0 sf=400000 Text="x9"
+N4 VoidKeyword 752 757 0 sf=1
+N4 CallExpression 759 772 0 sf=400000 TypeArguments- Arguments[762,771,1]
+N5 Identifier 759 761 0 sf=400000 Text="c"
+N5 StringLiteral 762 771 0 sf=0 Text="generic" TokenFlags=10000
+N1 EndOfFile 773 774 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+N 307 0 774 L{A:40 B:40 C:40 C1:40 C2:40 b:1 c:1 x1:1 x2:1 x3:1 x4:1 x5:1 x6:1 x7:1 x8:1 x9:1} next=180@13
+N 265 0 36 S(A 40 3 - M{@@call:20000})
+N 79 9 11 f=#1
+N 180 13 34 S(@@call 20000 4 - p=A) L{key:1} next=180@61
+N 170 17 27 S(key 1 1 170@17)
+N 79 17 20 f=#2
+N 265 36 85 S(B 40 3 - M{@@call:20000})
+N 79 47 49 f=#1
+N 79 57 59 f=#1
+N 180 61 83 S(@@call 20000 3 - p=B) L{key:1} next=180@150
+N 170 65 74 S(key 1 1 170@65)
+N 79 65 68 f=#3
+N 244 85 95 f=#1
+N 261 90 94 S(b 1 1 261@90)
+N 79 90 92 f=#1
+N 79 93 94 f=#1
+N 245 95 135 f=#1
+N 79 95 117 f=#1
+N 79 125 131 f=#1
+N 265 135 198 S(A 40 3 - M{@@call:20000})
+N 79 146 148 f=#1
+N 180 150 173 S(@@call 20000 4 - p=A) L{x:1} next=180@173
+N 170 156 163 S(x 1 1 170@156)
+N 79 156 157 f=#4
+N 180 173 196 S(@@call 20000 4 - p=A) L{x:1} next=180@223
+N 170 179 188 S(x 1 1 170@179)
+N 79 179 180 f=#5
+N 265 198 248 S(B 40 3 - M{@@call:20000})
+N 79 209 211 f=#1
+N 79 219 221 f=#1
+N 180 223 246 S(@@call 20000 3 - p=B) L{x:1} next=180@263
+N 170 229 236 S(x 1 1 170@229)
+N 79 229 230 f=#6
+N 265 248 289 S(A 40 3 - M{@@call:20000})
+N 79 259 261 f=#1
+N 180 263 287 S(@@call 20000 4 - p=A) L{x:1} next=180@305
+N 170 269 276 S(x 1 1 170@269)
+N 79 269 270 f=#7
+N 265 289 332 S(B 40 3 - M{@@call:20000})
+N 79 300 302 f=#1
+N 180 305 330 S(@@call 20000 3 - p=B) L{x:1} next=180@358
+N 170 311 318 S(x 1 1 170@311)
+N 79 311 312 f=#8
+N 265 332 382 S(C1 40 1 - M{@@call:20000})
+N 79 343 346 f=#1
+N 79 354 356 f=#1
+N 180 358 380 S(@@call 20000 1 - p=C1) L{x:1} next=180@408
+N 170 361 368 S(x 1 1 170@361)
+N 79 361 362 f=#9
+N 265 382 433 S(C2 40 1 - M{@@call:20000})
+N 79 393 396 f=#1
+N 79 404 406 f=#1
+N 180 408 431 S(@@call 20000 1 - p=C2) L{x:1} next=180@463
+N 170 411 418 S(x 1 1 170@411)
+N 79 411 412 f=#10
+N 265 433 484 S(C 40 1 - M{@@call:20000})
+N 79 444 446 f=#1
+N 79 454 457 f=#1
+N 79 458 461 f=#1
+N 180 463 482 S(@@call 20000 1 - p=C) L{x:1}
+N 170 466 472 S(x 1 1 170@466)
+N 79 466 467 f=#11
+N 244 484 495 f=#1
+N 261 489 494 S(c 1 1 261@489)
+N 79 489 491 f=#1
+N 79 492 494 f=#1
+N 244 495 559 f=#1
+N 261 535 558 S(x1 1 1 261@535)
+N 79 535 538 f=#1
+N 79 550 552 f=#1
+N 244 559 585 f=#12
+N 261 563 584 S(x2 1 1 261@563)
+N 79 563 566 f=#12
+N 79 576 578 f=#12
+N 244 585 612 f=#13
+N 261 589 611 S(x3 1 1 261@589)
+N 79 589 592 f=#13
+N 79 603 605 f=#13
+N 244 612 638 f=#14
+N 261 616 637 S(x4 1 1 261@616)
+N 79 616 619 f=#14
+N 79 629 631 f=#14
+N 244 638 662 f=#15
+N 261 642 661 S(x5 1 1 261@642)
+N 79 642 645 f=#15
+N 79 653 655 f=#15
+N 244 662 690 f=#16
+N 261 666 689 S(x6 1 1 261@666)
+N 79 666 669 f=#16
+N 79 681 683 f=#16
+N 244 690 719 f=#17
+N 261 694 718 S(x7 1 1 261@694)
+N 79 694 697 f=#17
+N 79 710 712 f=#17
+N 244 719 744 f=#18
+N 261 723 743 S(x8 1 1 261@723)
+N 79 723 726 f=#18
+N 79 736 738 f=#18
+N 244 744 773 f=#19
+N 261 748 772 S(x9 1 1 261@748)
+N 79 748 751 f=#19
+N 79 759 761 f=#19
+F #1 802 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 810 261@535 #1 []
+F #13 810 261@563 #12 []
+F #14 810 261@589 #13 []
+F #15 810 261@616 #14 []
+F #16 810 261@642 #15 []
+F #17 810 261@666 #16 []
+F #18 810 261@694 #17 []
+F #19 810 261@723 #18 []
+C 31 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+N 307 0 774 L{A:40 B:40 C:40 C1:40 C2:40 b:1 c:1 x1:1 x2:1 x3:1 x4:1 x5:1 x6:1 x7:1 x8:1 x9:1} next=180@13
+N 265 0 36 S(A 40 3 - M{@@call:20000})
+N 79 9 11 f=#1
+N 180 13 34 S(@@call 20000 4 - p=A) L{key:1} next=180@61
+N 170 17 27 S(key 1 1 170@17)
+N 79 17 20 f=#2
+N 265 36 85 S(B 40 3 - M{@@call:20000})
+N 79 47 49 f=#1
+N 79 57 59 f=#1
+N 180 61 83 S(@@call 20000 3 - p=B) L{key:1} next=180@150
+N 170 65 74 S(key 1 1 170@65)
+N 79 65 68 f=#3
+N 244 85 95 f=#1
+N 261 90 94 S(b 1 1 261@90)
+N 79 90 92 f=#1
+N 79 93 94 f=#1
+N 245 95 135 f=#1
+N 79 95 117 f=#1
+N 79 125 131 f=#1
+N 265 135 198 S(A 40 3 - M{@@call:20000})
+N 79 146 148 f=#1
+N 180 150 173 S(@@call 20000 4 - p=A) L{x:1} next=180@173
+N 170 156 163 S(x 1 1 170@156)
+N 79 156 157 f=#4
+N 180 173 196 S(@@call 20000 4 - p=A) L{x:1} next=180@223
+N 170 179 188 S(x 1 1 170@179)
+N 79 179 180 f=#5
+N 265 198 248 S(B 40 3 - M{@@call:20000})
+N 79 209 211 f=#1
+N 79 219 221 f=#1
+N 180 223 246 S(@@call 20000 3 - p=B) L{x:1} next=180@263
+N 170 229 236 S(x 1 1 170@229)
+N 79 229 230 f=#6
+N 265 248 289 S(A 40 3 - M{@@call:20000})
+N 79 259 261 f=#1
+N 180 263 287 S(@@call 20000 4 - p=A) L{x:1} next=180@305
+N 170 269 276 S(x 1 1 170@269)
+N 79 269 270 f=#7
+N 265 289 332 S(B 40 3 - M{@@call:20000})
+N 79 300 302 f=#1
+N 180 305 330 S(@@call 20000 3 - p=B) L{x:1} next=180@358
+N 170 311 318 S(x 1 1 170@311)
+N 79 311 312 f=#8
+N 265 332 382 S(C1 40 1 - M{@@call:20000})
+N 79 343 346 f=#1
+N 79 354 356 f=#1
+N 180 358 380 S(@@call 20000 1 - p=C1) L{x:1} next=180@408
+N 170 361 368 S(x 1 1 170@361)
+N 79 361 362 f=#9
+N 265 382 433 S(C2 40 1 - M{@@call:20000})
+N 79 393 396 f=#1
+N 79 404 406 f=#1
+N 180 408 431 S(@@call 20000 1 - p=C2) L{x:1} next=180@463
+N 170 411 418 S(x 1 1 170@411)
+N 79 411 412 f=#10
+N 265 433 484 S(C 40 1 - M{@@call:20000})
+N 79 444 446 f=#1
+N 79 454 457 f=#1
+N 79 458 461 f=#1
+N 180 463 482 S(@@call 20000 1 - p=C) L{x:1}
+N 170 466 472 S(x 1 1 170@466)
+N 79 466 467 f=#11
+N 244 484 495 f=#1
+N 261 489 494 S(c 1 1 261@489)
+N 79 489 491 f=#1
+N 79 492 494 f=#1
+N 244 495 559 f=#1
+N 261 535 558 S(x1 1 1 261@535)
+N 79 535 538 f=#1
+N 79 550 552 f=#1
+N 244 559 585 f=#12
+N 261 563 584 S(x2 1 1 261@563)
+N 79 563 566 f=#12
+N 79 576 578 f=#12
+N 244 585 612 f=#13
+N 261 589 611 S(x3 1 1 261@589)
+N 79 589 592 f=#13
+N 79 603 605 f=#13
+N 244 612 638 f=#14
+N 261 616 637 S(x4 1 1 261@616)
+N 79 616 619 f=#14
+N 79 629 631 f=#14
+N 244 638 662 f=#15
+N 261 642 661 S(x5 1 1 261@642)
+N 79 642 645 f=#15
+N 79 653 655 f=#15
+N 244 662 690 f=#16
+N 261 666 689 S(x6 1 1 261@666)
+N 79 666 669 f=#16
+N 79 681 683 f=#16
+N 244 690 719 f=#17
+N 261 694 718 S(x7 1 1 261@694)
+N 79 694 697 f=#17
+N 79 710 712 f=#17
+N 244 719 744 f=#18
+N 261 723 743 S(x8 1 1 261@723)
+N 79 723 726 f=#18
+N 79 736 738 f=#18
+N 244 744 773 f=#19
+N 261 748 772 S(x9 1 1 261@748)
+N 79 748 751 f=#19
+N 79 759 761 f=#19
+F #1 802 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 810 261@535 #1 []
+F #13 810 261@563 #12 []
+F #14 810 261@589 #13 []
+F #15 810 261@616 #14 []
+F #16 810 261@642 #15 []
+F #17 810 261@666 #16 []
+F #18 810 261@694 #17 []
+F #19 810 261@723 #18 []
+C 31 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+N 307 0 774 L{A:40 B:40 C:40 C1:40 C2:40 b:1 c:1 x1:1 x2:1 x3:1 x4:1 x5:1 x6:1 x7:1 x8:1 x9:1} next=180@13
+N 265 0 36 S(A 40 3 - M{@@call:20000})
+N 79 9 11 f=#1
+N 180 13 34 S(@@call 20000 4 - p=A) L{key:1} next=180@61
+N 170 17 27 S(key 1 1 170@17)
+N 79 17 20 f=#2
+N 265 36 85 S(B 40 3 - M{@@call:20000})
+N 79 47 49 f=#1
+N 79 57 59 f=#1
+N 180 61 83 S(@@call 20000 3 - p=B) L{key:1} next=180@150
+N 170 65 74 S(key 1 1 170@65)
+N 79 65 68 f=#3
+N 244 85 95 f=#1
+N 261 90 94 S(b 1 1 261@90)
+N 79 90 92 f=#1
+N 79 93 94 f=#1
+N 245 95 135 f=#1
+N 79 95 117 f=#1
+N 79 125 131 f=#1
+N 265 135 198 S(A 40 3 - M{@@call:20000})
+N 79 146 148 f=#1
+N 180 150 173 S(@@call 20000 4 - p=A) L{x:1} next=180@173
+N 170 156 163 S(x 1 1 170@156)
+N 79 156 157 f=#4
+N 180 173 196 S(@@call 20000 4 - p=A) L{x:1} next=180@223
+N 170 179 188 S(x 1 1 170@179)
+N 79 179 180 f=#5
+N 265 198 248 S(B 40 3 - M{@@call:20000})
+N 79 209 211 f=#1
+N 79 219 221 f=#1
+N 180 223 246 S(@@call 20000 3 - p=B) L{x:1} next=180@263
+N 170 229 236 S(x 1 1 170@229)
+N 79 229 230 f=#6
+N 265 248 289 S(A 40 3 - M{@@call:20000})
+N 79 259 261 f=#1
+N 180 263 287 S(@@call 20000 4 - p=A) L{x:1} next=180@305
+N 170 269 276 S(x 1 1 170@269)
+N 79 269 270 f=#7
+N 265 289 332 S(B 40 3 - M{@@call:20000})
+N 79 300 302 f=#1
+N 180 305 330 S(@@call 20000 3 - p=B) L{x:1} next=180@358
+N 170 311 318 S(x 1 1 170@311)
+N 79 311 312 f=#8
+N 265 332 382 S(C1 40 1 - M{@@call:20000})
+N 79 343 346 f=#1
+N 79 354 356 f=#1
+N 180 358 380 S(@@call 20000 1 - p=C1) L{x:1} next=180@408
+N 170 361 368 S(x 1 1 170@361)
+N 79 361 362 f=#9
+N 265 382 433 S(C2 40 1 - M{@@call:20000})
+N 79 393 396 f=#1
+N 79 404 406 f=#1
+N 180 408 431 S(@@call 20000 1 - p=C2) L{x:1} next=180@463
+N 170 411 418 S(x 1 1 170@411)
+N 79 411 412 f=#10
+N 265 433 484 S(C 40 1 - M{@@call:20000})
+N 79 444 446 f=#1
+N 79 454 457 f=#1
+N 79 458 461 f=#1
+N 180 463 482 S(@@call 20000 1 - p=C) L{x:1}
+N 170 466 472 S(x 1 1 170@466)
+N 79 466 467 f=#11
+N 244 484 495 f=#1
+N 261 489 494 S(c 1 1 261@489)
+N 79 489 491 f=#1
+N 79 492 494 f=#1
+N 244 495 559 f=#1
+N 261 535 558 S(x1 1 1 261@535)
+N 79 535 538 f=#1
+N 79 550 552 f=#1
+N 244 559 585 f=#12
+N 261 563 584 S(x2 1 1 261@563)
+N 79 563 566 f=#12
+N 79 576 578 f=#12
+N 244 585 612 f=#13
+N 261 589 611 S(x3 1 1 261@589)
+N 79 589 592 f=#13
+N 79 603 605 f=#13
+N 244 612 638 f=#14
+N 261 616 637 S(x4 1 1 261@616)
+N 79 616 619 f=#14
+N 79 629 631 f=#14
+N 244 638 662 f=#15
+N 261 642 661 S(x5 1 1 261@642)
+N 79 642 645 f=#15
+N 79 653 655 f=#15
+N 244 662 690 f=#16
+N 261 666 689 S(x6 1 1 261@666)
+N 79 666 669 f=#16
+N 79 681 683 f=#16
+N 244 690 719 f=#17
+N 261 694 718 S(x7 1 1 261@694)
+N 79 694 697 f=#17
+N 79 710 712 f=#17
+N 244 719 744 f=#18
+N 261 723 743 S(x8 1 1 261@723)
+N 79 723 726 f=#18
+N 79 736 738 f=#18
+N 244 744 773 f=#19
+N 261 748 772 S(x9 1 1 261@748)
+N 79 748 751 f=#19
+N 79 759 761 f=#19
+F #1 802 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 810 261@535 #1 []
+F #13 810 261@563 #12 []
+F #14 810 261@589 #13 []
+F #15 810 261@616 #14 []
+F #16 810 261@642 #15 []
+F #17 810 261@666 #16 []
+F #18 810 261@694 #17 []
+F #19 810 261@723 #18 []
+C 31 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+N 307 0 774 L{A:40 B:40 C:40 C1:40 C2:40 b:1 c:1 x1:1 x2:1 x3:1 x4:1 x5:1 x6:1 x7:1 x8:1 x9:1} next=180@13
+N 265 0 36 S(A 40 3 - M{@@call:20000})
+N 79 9 11 f=#1
+N 180 13 34 S(@@call 20000 4 - p=A) L{key:1} next=180@61
+N 170 17 27 S(key 1 1 170@17)
+N 79 17 20 f=#2
+N 265 36 85 S(B 40 3 - M{@@call:20000})
+N 79 47 49 f=#1
+N 79 57 59 f=#1
+N 180 61 83 S(@@call 20000 3 - p=B) L{key:1} next=180@150
+N 170 65 74 S(key 1 1 170@65)
+N 79 65 68 f=#3
+N 244 85 95 f=#1
+N 261 90 94 S(b 1 1 261@90)
+N 79 90 92 f=#1
+N 79 93 94 f=#1
+N 245 95 135 f=#1
+N 79 95 117 f=#1
+N 79 125 131 f=#1
+N 265 135 198 S(A 40 3 - M{@@call:20000})
+N 79 146 148 f=#1
+N 180 150 173 S(@@call 20000 4 - p=A) L{x:1} next=180@173
+N 170 156 163 S(x 1 1 170@156)
+N 79 156 157 f=#4
+N 180 173 196 S(@@call 20000 4 - p=A) L{x:1} next=180@223
+N 170 179 188 S(x 1 1 170@179)
+N 79 179 180 f=#5
+N 265 198 248 S(B 40 3 - M{@@call:20000})
+N 79 209 211 f=#1
+N 79 219 221 f=#1
+N 180 223 246 S(@@call 20000 3 - p=B) L{x:1} next=180@263
+N 170 229 236 S(x 1 1 170@229)
+N 79 229 230 f=#6
+N 265 248 289 S(A 40 3 - M{@@call:20000})
+N 79 259 261 f=#1
+N 180 263 287 S(@@call 20000 4 - p=A) L{x:1} next=180@305
+N 170 269 276 S(x 1 1 170@269)
+N 79 269 270 f=#7
+N 265 289 332 S(B 40 3 - M{@@call:20000})
+N 79 300 302 f=#1
+N 180 305 330 S(@@call 20000 3 - p=B) L{x:1} next=180@358
+N 170 311 318 S(x 1 1 170@311)
+N 79 311 312 f=#8
+N 265 332 382 S(C1 40 1 - M{@@call:20000})
+N 79 343 346 f=#1
+N 79 354 356 f=#1
+N 180 358 380 S(@@call 20000 1 - p=C1) L{x:1} next=180@408
+N 170 361 368 S(x 1 1 170@361)
+N 79 361 362 f=#9
+N 265 382 433 S(C2 40 1 - M{@@call:20000})
+N 79 393 396 f=#1
+N 79 404 406 f=#1
+N 180 408 431 S(@@call 20000 1 - p=C2) L{x:1} next=180@463
+N 170 411 418 S(x 1 1 170@411)
+N 79 411 412 f=#10
+N 265 433 484 S(C 40 1 - M{@@call:20000})
+N 79 444 446 f=#1
+N 79 454 457 f=#1
+N 79 458 461 f=#1
+N 180 463 482 S(@@call 20000 1 - p=C) L{x:1}
+N 170 466 472 S(x 1 1 170@466)
+N 79 466 467 f=#11
+N 244 484 495 f=#1
+N 261 489 494 S(c 1 1 261@489)
+N 79 489 491 f=#1
+N 79 492 494 f=#1
+N 244 495 559 f=#1
+N 261 535 558 S(x1 1 1 261@535)
+N 79 535 538 f=#1
+N 79 550 552 f=#1
+N 244 559 585 f=#12
+N 261 563 584 S(x2 1 1 261@563)
+N 79 563 566 f=#12
+N 79 576 578 f=#12
+N 244 585 612 f=#13
+N 261 589 611 S(x3 1 1 261@589)
+N 79 589 592 f=#13
+N 79 603 605 f=#13
+N 244 612 638 f=#14
+N 261 616 637 S(x4 1 1 261@616)
+N 79 616 619 f=#14
+N 79 629 631 f=#14
+N 244 638 662 f=#15
+N 261 642 661 S(x5 1 1 261@642)
+N 79 642 645 f=#15
+N 79 653 655 f=#15
+N 244 662 690 f=#16
+N 261 666 689 S(x6 1 1 261@666)
+N 79 666 669 f=#16
+N 79 681 683 f=#16
+N 244 690 719 f=#17
+N 261 694 718 S(x7 1 1 261@694)
+N 79 694 697 f=#17
+N 79 710 712 f=#17
+N 244 719 744 f=#18
+N 261 723 743 S(x8 1 1 261@723)
+N 79 723 726 f=#18
+N 79 736 738 f=#18
+N 244 744 773 f=#19
+N 261 748 772 S(x9 1 1 261@748)
+N 79 748 751 f=#19
+N 79 759 761 f=#19
+F #1 802 - - []
+F #2 2 - - []
+F #3 2 - - []
+F #4 2 - - []
+F #5 2 - - []
+F #6 2 - - []
+F #7 2 - - []
+F #8 2 - - []
+F #9 2 - - []
+F #10 2 - - []
+F #11 2 - - []
+F #12 810 261@535 #1 []
+F #13 810 261@563 #12 []
+F #14 810 261@589 #13 []
+F #15 810 261@616 #14 []
+F #16 810 261@642 #15 []
+F #17 810 261@666 #16 []
+F #18 810 261@694 #17 []
+F #19 810 261@723 #18 []
+C 31 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inheritedOverloadedSpecializedSignatures.errors.txt --
+inheritedOverloadedSpecializedSignatures.ts(11,1): error TS2454: Variable 'b' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(44,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(45,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(46,19): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(47,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(48,16): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(49,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(50,21): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(51,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(52,16): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== inheritedOverloadedSpecializedSignatures.ts (10 errors) ====
+    interface A {
+      (key:string):void;
+    }
+    
+    interface B extends A {
+      (key:'foo'):string;
+    }
+    
+    var b:B;
+    // Should not error
+    b('foo').charAt(0);
+    ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    interface A {
+        (x: 'A1'): string;
+        (x: string): void;
+    }
+    
+    interface B extends A {
+        (x: 'B1'): number;
+    }
+    
+    interface A {
+        (x: 'A2'): boolean;
+    }
+    
+    interface B  {
+        (x: 'B2'): string[];
+    }
+    
+    interface C1 extends B {
+    	(x: 'C1'): number[];
+    }
+    
+    interface C2 extends B {
+    	(x: 'C2'): boolean[];
+    }
+    
+    interface C extends C1, C2 {
+    	(x: 'C'): string;
+    }
+    
+    var c: C;
+    // none of these lines should error
+    var x1: string[] = c('B2');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x2: number = c('B1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x3: boolean = c('A2');
+                      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x4: string = c('A1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x5: void = c('A0');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x6: number[] = c('C1');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x7: boolean[] = c('C2');
+                        ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x8: string = c('C');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x9: void = c('generic');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+-- out/errors/go/inputs --
+inheritedOverloadedSpecializedSignatures.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inheritedOverloadedSpecializedSignatures.errors.txt --
+inheritedOverloadedSpecializedSignatures.ts(11,1): error TS2454: Variable 'b' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(44,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(45,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(46,19): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(47,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(48,16): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(49,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(50,21): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(51,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(52,16): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== inheritedOverloadedSpecializedSignatures.ts (10 errors) ====
+    interface A {
+      (key:string):void;
+    }
+    
+    interface B extends A {
+      (key:'foo'):string;
+    }
+    
+    var b:B;
+    // Should not error
+    b('foo').charAt(0);
+    ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    interface A {
+        (x: 'A1'): string;
+        (x: string): void;
+    }
+    
+    interface B extends A {
+        (x: 'B1'): number;
+    }
+    
+    interface A {
+        (x: 'A2'): boolean;
+    }
+    
+    interface B  {
+        (x: 'B2'): string[];
+    }
+    
+    interface C1 extends B {
+    	(x: 'C1'): number[];
+    }
+    
+    interface C2 extends B {
+    	(x: 'C2'): boolean[];
+    }
+    
+    interface C extends C1, C2 {
+    	(x: 'C'): string;
+    }
+    
+    var c: C;
+    // none of these lines should error
+    var x1: string[] = c('B2');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x2: number = c('B1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x3: boolean = c('A2');
+                      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x4: string = c('A1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x5: void = c('A0');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x6: number[] = c('C1');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x7: boolean[] = c('C2');
+                        ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x8: string = c('C');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x9: void = c('generic');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+-- out/errors/rust/inputs --
+inheritedOverloadedSpecializedSignatures.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inheritedOverloadedSpecializedSignatures.js --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+//// [inheritedOverloadedSpecializedSignatures.ts]
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
+
+//// [inheritedOverloadedSpecializedSignatures.js]
+"use strict";
+var b;
+// Should not error
+b('foo').charAt(0);
+var c;
+// none of these lines should error
+var x1 = c('B2');
+var x2 = c('B1');
+var x3 = c('A2');
+var x4 = c('A1');
+var x5 = c('A0');
+var x6 = c('C1');
+var x7 = c('C2');
+var x8 = c('C');
+var x9 = c('generic');
+
+-- out/js/go/inputs --
+inheritedOverloadedSpecializedSignatures.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inheritedOverloadedSpecializedSignatures.js --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+//// [inheritedOverloadedSpecializedSignatures.ts]
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
+
+//// [inheritedOverloadedSpecializedSignatures.js]
+"use strict";
+var b;
+// Should not error
+b('foo').charAt(0);
+var c;
+// none of these lines should error
+var x1 = c('B2');
+var x2 = c('B1');
+var x3 = c('A2');
+var x4 = c('A1');
+var x5 = c('A0');
+var x6 = c('C1');
+var x7 = c('C2');
+var x8 = c('C');
+var x9 = c('generic');
+
+-- out/js/rust/inputs --
+inheritedOverloadedSpecializedSignatures.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=57 nodes=207 texts=76
+N0 SourceFile 0 774 0 sf=400001 Statements[0,773,21]
+N1 InterfaceDeclaration 0 36 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,34,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 CallSignature 13 34 0 sf=1 TypeParameters- Parameters[17,27,1]
+N3 Parameter 17 27 0 sf=400001 modifiers-
+N4 Identifier 17 20 0 sf=400000 Text="key"
+N4 StringKeyword 21 27 0 sf=1
+N3 VoidKeyword 29 33 0 sf=1
+N1 InterfaceDeclaration 36 85 0 sf=1 modifiers- TypeParameters- HeritageClauses[49,59,1] Members[61,83,1]
+N2 Identifier 47 49 0 sf=400000 Text="B"
+N2 HeritageClause 49 59 0 sf=1 Token=ExtendsKeyword Types[57,59,1]
+N3 TypeReference 57 59 0 sf=1 TypeArguments-
+N4 Identifier 57 59 0 sf=400000 Text="A"
+N2 CallSignature 61 83 0 sf=1 TypeParameters- Parameters[65,74,1]
+N3 Parameter 65 74 0 sf=400001 modifiers-
+N4 Identifier 65 68 0 sf=400000 Text="key"
+N4 LiteralType 69 74 0 sf=1
+N5 StringLiteral 69 74 0 sf=0 Text="foo" TokenFlags=10000
+N3 StringKeyword 76 82 0 sf=1
+N1 VariableStatement 85 95 0 sf=400001 modifiers-
+N2 VariableDeclarationList 85 94 0 sf=400001 Declarations[90,94,1]
+N3 VariableDeclaration 90 94 0 sf=400001
+N4 Identifier 90 92 0 sf=400000 Text="b"
+N4 TypeReference 93 94 0 sf=1 TypeArguments-
+N5 Identifier 93 94 0 sf=400000 Text="B"
+N1 ExpressionStatement 95 135 0 sf=400000
+N2 CallExpression 95 134 0 sf=400000 TypeArguments- Arguments[132,133,1]
+N3 PropertyAccessExpression 95 131 0 sf=400000
+N4 CallExpression 95 124 0 sf=400000 TypeArguments- Arguments[118,123,1]
+N5 Identifier 95 117 0 sf=400000 Text="b"
+N5 StringLiteral 118 123 0 sf=0 Text="foo" TokenFlags=10000
+N4 Identifier 125 131 0 sf=400000 Text="charAt"
+N3 NumericLiteral 132 133 0 sf=0 Text="0" TokenFlags=0
+N1 InterfaceDeclaration 135 198 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[150,196,2]
+N2 Identifier 146 148 0 sf=400000 Text="A"
+N2 CallSignature 150 173 0 sf=1 TypeParameters- Parameters[156,163,1]
+N3 Parameter 156 163 0 sf=400001 modifiers-
+N4 Identifier 156 157 0 sf=400000 Text="x"
+N4 LiteralType 158 163 0 sf=1
+N5 StringLiteral 158 163 0 sf=0 Text="A1" TokenFlags=10000
+N3 StringKeyword 165 172 0 sf=1
+N2 CallSignature 173 196 0 sf=1 TypeParameters- Parameters[179,188,1]
+N3 Parameter 179 188 0 sf=400001 modifiers-
+N4 Identifier 179 180 0 sf=400000 Text="x"
+N4 StringKeyword 181 188 0 sf=1
+N3 VoidKeyword 190 195 0 sf=1
+N1 InterfaceDeclaration 198 248 0 sf=1 modifiers- TypeParameters- HeritageClauses[211,221,1] Members[223,246,1]
+N2 Identifier 209 211 0 sf=400000 Text="B"
+N2 HeritageClause 211 221 0 sf=1 Token=ExtendsKeyword Types[219,221,1]
+N3 TypeReference 219 221 0 sf=1 TypeArguments-
+N4 Identifier 219 221 0 sf=400000 Text="A"
+N2 CallSignature 223 246 0 sf=1 TypeParameters- Parameters[229,236,1]
+N3 Parameter 229 236 0 sf=400001 modifiers-
+N4 Identifier 229 230 0 sf=400000 Text="x"
+N4 LiteralType 231 236 0 sf=1
+N5 StringLiteral 231 236 0 sf=0 Text="B1" TokenFlags=10000
+N3 NumberKeyword 238 245 0 sf=1
+N1 InterfaceDeclaration 248 289 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[263,287,1]
+N2 Identifier 259 261 0 sf=400000 Text="A"
+N2 CallSignature 263 287 0 sf=1 TypeParameters- Parameters[269,276,1]
+N3 Parameter 269 276 0 sf=400001 modifiers-
+N4 Identifier 269 270 0 sf=400000 Text="x"
+N4 LiteralType 271 276 0 sf=1
+N5 StringLiteral 271 276 0 sf=0 Text="A2" TokenFlags=10000
+N3 BooleanKeyword 278 286 0 sf=1
+N1 InterfaceDeclaration 289 332 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[305,330,1]
+N2 Identifier 300 302 0 sf=400000 Text="B"
+N2 CallSignature 305 330 0 sf=1 TypeParameters- Parameters[311,318,1]
+N3 Parameter 311 318 0 sf=400001 modifiers-
+N4 Identifier 311 312 0 sf=400000 Text="x"
+N4 LiteralType 313 318 0 sf=1
+N5 StringLiteral 313 318 0 sf=0 Text="B2" TokenFlags=10000
+N3 ArrayType 320 329 0 sf=1
+N4 StringKeyword 320 327 0 sf=1
+N1 InterfaceDeclaration 332 382 0 sf=1 modifiers- TypeParameters- HeritageClauses[346,356,1] Members[358,380,1]
+N2 Identifier 343 346 0 sf=400000 Text="C1"
+N2 HeritageClause 346 356 0 sf=1 Token=ExtendsKeyword Types[354,356,1]
+N3 TypeReference 354 356 0 sf=1 TypeArguments-
+N4 Identifier 354 356 0 sf=400000 Text="B"
+N2 CallSignature 358 380 0 sf=1 TypeParameters- Parameters[361,368,1]
+N3 Parameter 361 368 0 sf=400001 modifiers-
+N4 Identifier 361 362 0 sf=400000 Text="x"
+N4 LiteralType 363 368 0 sf=1
+N5 StringLiteral 363 368 0 sf=0 Text="C1" TokenFlags=10000
+N3 ArrayType 370 379 0 sf=1
+N4 NumberKeyword 370 377 0 sf=1
+N1 InterfaceDeclaration 382 433 0 sf=1 modifiers- TypeParameters- HeritageClauses[396,406,1] Members[408,431,1]
+N2 Identifier 393 396 0 sf=400000 Text="C2"
+N2 HeritageClause 396 406 0 sf=1 Token=ExtendsKeyword Types[404,406,1]
+N3 TypeReference 404 406 0 sf=1 TypeArguments-
+N4 Identifier 404 406 0 sf=400000 Text="B"
+N2 CallSignature 408 431 0 sf=1 TypeParameters- Parameters[411,418,1]
+N3 Parameter 411 418 0 sf=400001 modifiers-
+N4 Identifier 411 412 0 sf=400000 Text="x"
+N4 LiteralType 413 418 0 sf=1
+N5 StringLiteral 413 418 0 sf=0 Text="C2" TokenFlags=10000
+N3 ArrayType 420 430 0 sf=1
+N4 BooleanKeyword 420 428 0 sf=1
+N1 InterfaceDeclaration 433 484 0 sf=1 modifiers- TypeParameters- HeritageClauses[446,461,1] Members[463,482,1]
+N2 Identifier 444 446 0 sf=400000 Text="C"
+N2 HeritageClause 446 461 0 sf=1 Token=ExtendsKeyword Types[454,461,2]
+N3 TypeReference 454 457 0 sf=1 TypeArguments-
+N4 Identifier 454 457 0 sf=400000 Text="C1"
+N3 TypeReference 458 461 0 sf=1 TypeArguments-
+N4 Identifier 458 461 0 sf=400000 Text="C2"
+N2 CallSignature 463 482 0 sf=1 TypeParameters- Parameters[466,472,1]
+N3 Parameter 466 472 0 sf=400001 modifiers-
+N4 Identifier 466 467 0 sf=400000 Text="x"
+N4 LiteralType 468 472 0 sf=1
+N5 StringLiteral 468 472 0 sf=0 Text="C" TokenFlags=10000
+N3 StringKeyword 474 481 0 sf=1
+N1 VariableStatement 484 495 0 sf=400001 modifiers-
+N2 VariableDeclarationList 484 494 0 sf=400001 Declarations[489,494,1]
+N3 VariableDeclaration 489 494 0 sf=400001
+N4 Identifier 489 491 0 sf=400000 Text="c"
+N4 TypeReference 492 494 0 sf=1 TypeArguments-
+N5 Identifier 492 494 0 sf=400000 Text="C"
+N1 VariableStatement 495 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 495 558 0 sf=400001 Declarations[535,558,1]
+N3 VariableDeclaration 535 558 0 sf=400001
+N4 Identifier 535 538 0 sf=400000 Text="x1"
+N4 ArrayType 539 548 0 sf=1
+N5 StringKeyword 539 546 0 sf=1
+N4 CallExpression 550 558 0 sf=400000 TypeArguments- Arguments[553,557,1]
+N5 Identifier 550 552 0 sf=400000 Text="c"
+N5 StringLiteral 553 557 0 sf=0 Text="B2" TokenFlags=10000
+N1 VariableStatement 559 585 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 584 0 sf=400001 Declarations[563,584,1]
+N3 VariableDeclaration 563 584 0 sf=400001
+N4 Identifier 563 566 0 sf=400000 Text="x2"
+N4 NumberKeyword 567 574 0 sf=1
+N4 CallExpression 576 584 0 sf=400000 TypeArguments- Arguments[579,583,1]
+N5 Identifier 576 578 0 sf=400000 Text="c"
+N5 StringLiteral 579 583 0 sf=0 Text="B1" TokenFlags=10000
+N1 VariableStatement 585 612 0 sf=400001 modifiers-
+N2 VariableDeclarationList 585 611 0 sf=400001 Declarations[589,611,1]
+N3 VariableDeclaration 589 611 0 sf=400001
+N4 Identifier 589 592 0 sf=400000 Text="x3"
+N4 BooleanKeyword 593 601 0 sf=1
+N4 CallExpression 603 611 0 sf=400000 TypeArguments- Arguments[606,610,1]
+N5 Identifier 603 605 0 sf=400000 Text="c"
+N5 StringLiteral 606 610 0 sf=0 Text="A2" TokenFlags=10000
+N1 VariableStatement 612 638 0 sf=400001 modifiers-
+N2 VariableDeclarationList 612 637 0 sf=400001 Declarations[616,637,1]
+N3 VariableDeclaration 616 637 0 sf=400001
+N4 Identifier 616 619 0 sf=400000 Text="x4"
+N4 StringKeyword 620 627 0 sf=1
+N4 CallExpression 629 637 0 sf=400000 TypeArguments- Arguments[632,636,1]
+N5 Identifier 629 631 0 sf=400000 Text="c"
+N5 StringLiteral 632 636 0 sf=0 Text="A1" TokenFlags=10000
+N1 VariableStatement 638 662 0 sf=400001 modifiers-
+N2 VariableDeclarationList 638 661 0 sf=400001 Declarations[642,661,1]
+N3 VariableDeclaration 642 661 0 sf=400001
+N4 Identifier 642 645 0 sf=400000 Text="x5"
+N4 VoidKeyword 646 651 0 sf=1
+N4 CallExpression 653 661 0 sf=400000 TypeArguments- Arguments[656,660,1]
+N5 Identifier 653 655 0 sf=400000 Text="c"
+N5 StringLiteral 656 660 0 sf=0 Text="A0" TokenFlags=10000
+N1 VariableStatement 662 690 0 sf=400001 modifiers-
+N2 VariableDeclarationList 662 689 0 sf=400001 Declarations[666,689,1]
+N3 VariableDeclaration 666 689 0 sf=400001
+N4 Identifier 666 669 0 sf=400000 Text="x6"
+N4 ArrayType 670 679 0 sf=1
+N5 NumberKeyword 670 677 0 sf=1
+N4 CallExpression 681 689 0 sf=400000 TypeArguments- Arguments[684,688,1]
+N5 Identifier 681 683 0 sf=400000 Text="c"
+N5 StringLiteral 684 688 0 sf=0 Text="C1" TokenFlags=10000
+N1 VariableStatement 690 719 0 sf=400001 modifiers-
+N2 VariableDeclarationList 690 718 0 sf=400001 Declarations[694,718,1]
+N3 VariableDeclaration 694 718 0 sf=400001
+N4 Identifier 694 697 0 sf=400000 Text="x7"
+N4 ArrayType 698 708 0 sf=1
+N5 BooleanKeyword 698 706 0 sf=1
+N4 CallExpression 710 718 0 sf=400000 TypeArguments- Arguments[713,717,1]
+N5 Identifier 710 712 0 sf=400000 Text="c"
+N5 StringLiteral 713 717 0 sf=0 Text="C2" TokenFlags=10000
+N1 VariableStatement 719 744 0 sf=400001 modifiers-
+N2 VariableDeclarationList 719 743 0 sf=400001 Declarations[723,743,1]
+N3 VariableDeclaration 723 743 0 sf=400001
+N4 Identifier 723 726 0 sf=400000 Text="x8"
+N4 StringKeyword 727 734 0 sf=1
+N4 CallExpression 736 743 0 sf=400000 TypeArguments- Arguments[739,742,1]
+N5 Identifier 736 738 0 sf=400000 Text="c"
+N5 StringLiteral 739 742 0 sf=0 Text="C" TokenFlags=10000
+N1 VariableStatement 744 773 0 sf=400001 modifiers-
+N2 VariableDeclarationList 744 772 0 sf=400001 Declarations[748,772,1]
+N3 VariableDeclaration 748 772 0 sf=400001
+N4 Identifier 748 751 0 sf=400000 Text="x9"
+N4 VoidKeyword 752 757 0 sf=1
+N4 CallExpression 759 772 0 sf=400000 TypeArguments- Arguments[762,771,1]
+N5 Identifier 759 761 0 sf=400000 Text="c"
+N5 StringLiteral 762 771 0 sf=0 Text="generic" TokenFlags=10000
+N1 EndOfFile 773 774 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/inheritedOverloadedSpecializedSignatures.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=57 nodes=207 texts=76
+N0 SourceFile 0 774 0 sf=400001 Statements[0,773,21]
+N1 InterfaceDeclaration 0 36 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,34,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 CallSignature 13 34 0 sf=1 TypeParameters- Parameters[17,27,1]
+N3 Parameter 17 27 0 sf=400001 modifiers-
+N4 Identifier 17 20 0 sf=400000 Text="key"
+N4 StringKeyword 21 27 0 sf=1
+N3 VoidKeyword 29 33 0 sf=1
+N1 InterfaceDeclaration 36 85 0 sf=1 modifiers- TypeParameters- HeritageClauses[49,59,1] Members[61,83,1]
+N2 Identifier 47 49 0 sf=400000 Text="B"
+N2 HeritageClause 49 59 0 sf=1 Token=ExtendsKeyword Types[57,59,1]
+N3 TypeReference 57 59 0 sf=1 TypeArguments-
+N4 Identifier 57 59 0 sf=400000 Text="A"
+N2 CallSignature 61 83 0 sf=1 TypeParameters- Parameters[65,74,1]
+N3 Parameter 65 74 0 sf=400001 modifiers-
+N4 Identifier 65 68 0 sf=400000 Text="key"
+N4 LiteralType 69 74 0 sf=1
+N5 StringLiteral 69 74 0 sf=0 Text="foo" TokenFlags=10000
+N3 StringKeyword 76 82 0 sf=1
+N1 VariableStatement 85 95 0 sf=400001 modifiers-
+N2 VariableDeclarationList 85 94 0 sf=400001 Declarations[90,94,1]
+N3 VariableDeclaration 90 94 0 sf=400001
+N4 Identifier 90 92 0 sf=400000 Text="b"
+N4 TypeReference 93 94 0 sf=1 TypeArguments-
+N5 Identifier 93 94 0 sf=400000 Text="B"
+N1 ExpressionStatement 95 135 0 sf=400000
+N2 CallExpression 95 134 0 sf=400000 TypeArguments- Arguments[132,133,1]
+N3 PropertyAccessExpression 95 131 0 sf=400000
+N4 CallExpression 95 124 0 sf=400000 TypeArguments- Arguments[118,123,1]
+N5 Identifier 95 117 0 sf=400000 Text="b"
+N5 StringLiteral 118 123 0 sf=0 Text="foo" TokenFlags=10000
+N4 Identifier 125 131 0 sf=400000 Text="charAt"
+N3 NumericLiteral 132 133 0 sf=0 Text="0" TokenFlags=0
+N1 InterfaceDeclaration 135 198 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[150,196,2]
+N2 Identifier 146 148 0 sf=400000 Text="A"
+N2 CallSignature 150 173 0 sf=1 TypeParameters- Parameters[156,163,1]
+N3 Parameter 156 163 0 sf=400001 modifiers-
+N4 Identifier 156 157 0 sf=400000 Text="x"
+N4 LiteralType 158 163 0 sf=1
+N5 StringLiteral 158 163 0 sf=0 Text="A1" TokenFlags=10000
+N3 StringKeyword 165 172 0 sf=1
+N2 CallSignature 173 196 0 sf=1 TypeParameters- Parameters[179,188,1]
+N3 Parameter 179 188 0 sf=400001 modifiers-
+N4 Identifier 179 180 0 sf=400000 Text="x"
+N4 StringKeyword 181 188 0 sf=1
+N3 VoidKeyword 190 195 0 sf=1
+N1 InterfaceDeclaration 198 248 0 sf=1 modifiers- TypeParameters- HeritageClauses[211,221,1] Members[223,246,1]
+N2 Identifier 209 211 0 sf=400000 Text="B"
+N2 HeritageClause 211 221 0 sf=1 Token=ExtendsKeyword Types[219,221,1]
+N3 TypeReference 219 221 0 sf=1 TypeArguments-
+N4 Identifier 219 221 0 sf=400000 Text="A"
+N2 CallSignature 223 246 0 sf=1 TypeParameters- Parameters[229,236,1]
+N3 Parameter 229 236 0 sf=400001 modifiers-
+N4 Identifier 229 230 0 sf=400000 Text="x"
+N4 LiteralType 231 236 0 sf=1
+N5 StringLiteral 231 236 0 sf=0 Text="B1" TokenFlags=10000
+N3 NumberKeyword 238 245 0 sf=1
+N1 InterfaceDeclaration 248 289 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[263,287,1]
+N2 Identifier 259 261 0 sf=400000 Text="A"
+N2 CallSignature 263 287 0 sf=1 TypeParameters- Parameters[269,276,1]
+N3 Parameter 269 276 0 sf=400001 modifiers-
+N4 Identifier 269 270 0 sf=400000 Text="x"
+N4 LiteralType 271 276 0 sf=1
+N5 StringLiteral 271 276 0 sf=0 Text="A2" TokenFlags=10000
+N3 BooleanKeyword 278 286 0 sf=1
+N1 InterfaceDeclaration 289 332 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[305,330,1]
+N2 Identifier 300 302 0 sf=400000 Text="B"
+N2 CallSignature 305 330 0 sf=1 TypeParameters- Parameters[311,318,1]
+N3 Parameter 311 318 0 sf=400001 modifiers-
+N4 Identifier 311 312 0 sf=400000 Text="x"
+N4 LiteralType 313 318 0 sf=1
+N5 StringLiteral 313 318 0 sf=0 Text="B2" TokenFlags=10000
+N3 ArrayType 320 329 0 sf=1
+N4 StringKeyword 320 327 0 sf=1
+N1 InterfaceDeclaration 332 382 0 sf=1 modifiers- TypeParameters- HeritageClauses[346,356,1] Members[358,380,1]
+N2 Identifier 343 346 0 sf=400000 Text="C1"
+N2 HeritageClause 346 356 0 sf=1 Token=ExtendsKeyword Types[354,356,1]
+N3 TypeReference 354 356 0 sf=1 TypeArguments-
+N4 Identifier 354 356 0 sf=400000 Text="B"
+N2 CallSignature 358 380 0 sf=1 TypeParameters- Parameters[361,368,1]
+N3 Parameter 361 368 0 sf=400001 modifiers-
+N4 Identifier 361 362 0 sf=400000 Text="x"
+N4 LiteralType 363 368 0 sf=1
+N5 StringLiteral 363 368 0 sf=0 Text="C1" TokenFlags=10000
+N3 ArrayType 370 379 0 sf=1
+N4 NumberKeyword 370 377 0 sf=1
+N1 InterfaceDeclaration 382 433 0 sf=1 modifiers- TypeParameters- HeritageClauses[396,406,1] Members[408,431,1]
+N2 Identifier 393 396 0 sf=400000 Text="C2"
+N2 HeritageClause 396 406 0 sf=1 Token=ExtendsKeyword Types[404,406,1]
+N3 TypeReference 404 406 0 sf=1 TypeArguments-
+N4 Identifier 404 406 0 sf=400000 Text="B"
+N2 CallSignature 408 431 0 sf=1 TypeParameters- Parameters[411,418,1]
+N3 Parameter 411 418 0 sf=400001 modifiers-
+N4 Identifier 411 412 0 sf=400000 Text="x"
+N4 LiteralType 413 418 0 sf=1
+N5 StringLiteral 413 418 0 sf=0 Text="C2" TokenFlags=10000
+N3 ArrayType 420 430 0 sf=1
+N4 BooleanKeyword 420 428 0 sf=1
+N1 InterfaceDeclaration 433 484 0 sf=1 modifiers- TypeParameters- HeritageClauses[446,461,1] Members[463,482,1]
+N2 Identifier 444 446 0 sf=400000 Text="C"
+N2 HeritageClause 446 461 0 sf=1 Token=ExtendsKeyword Types[454,461,2]
+N3 TypeReference 454 457 0 sf=1 TypeArguments-
+N4 Identifier 454 457 0 sf=400000 Text="C1"
+N3 TypeReference 458 461 0 sf=1 TypeArguments-
+N4 Identifier 458 461 0 sf=400000 Text="C2"
+N2 CallSignature 463 482 0 sf=1 TypeParameters- Parameters[466,472,1]
+N3 Parameter 466 472 0 sf=400001 modifiers-
+N4 Identifier 466 467 0 sf=400000 Text="x"
+N4 LiteralType 468 472 0 sf=1
+N5 StringLiteral 468 472 0 sf=0 Text="C" TokenFlags=10000
+N3 StringKeyword 474 481 0 sf=1
+N1 VariableStatement 484 495 0 sf=400001 modifiers-
+N2 VariableDeclarationList 484 494 0 sf=400001 Declarations[489,494,1]
+N3 VariableDeclaration 489 494 0 sf=400001
+N4 Identifier 489 491 0 sf=400000 Text="c"
+N4 TypeReference 492 494 0 sf=1 TypeArguments-
+N5 Identifier 492 494 0 sf=400000 Text="C"
+N1 VariableStatement 495 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 495 558 0 sf=400001 Declarations[535,558,1]
+N3 VariableDeclaration 535 558 0 sf=400001
+N4 Identifier 535 538 0 sf=400000 Text="x1"
+N4 ArrayType 539 548 0 sf=1
+N5 StringKeyword 539 546 0 sf=1
+N4 CallExpression 550 558 0 sf=400000 TypeArguments- Arguments[553,557,1]
+N5 Identifier 550 552 0 sf=400000 Text="c"
+N5 StringLiteral 553 557 0 sf=0 Text="B2" TokenFlags=10000
+N1 VariableStatement 559 585 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 584 0 sf=400001 Declarations[563,584,1]
+N3 VariableDeclaration 563 584 0 sf=400001
+N4 Identifier 563 566 0 sf=400000 Text="x2"
+N4 NumberKeyword 567 574 0 sf=1
+N4 CallExpression 576 584 0 sf=400000 TypeArguments- Arguments[579,583,1]
+N5 Identifier 576 578 0 sf=400000 Text="c"
+N5 StringLiteral 579 583 0 sf=0 Text="B1" TokenFlags=10000
+N1 VariableStatement 585 612 0 sf=400001 modifiers-
+N2 VariableDeclarationList 585 611 0 sf=400001 Declarations[589,611,1]
+N3 VariableDeclaration 589 611 0 sf=400001
+N4 Identifier 589 592 0 sf=400000 Text="x3"
+N4 BooleanKeyword 593 601 0 sf=1
+N4 CallExpression 603 611 0 sf=400000 TypeArguments- Arguments[606,610,1]
+N5 Identifier 603 605 0 sf=400000 Text="c"
+N5 StringLiteral 606 610 0 sf=0 Text="A2" TokenFlags=10000
+N1 VariableStatement 612 638 0 sf=400001 modifiers-
+N2 VariableDeclarationList 612 637 0 sf=400001 Declarations[616,637,1]
+N3 VariableDeclaration 616 637 0 sf=400001
+N4 Identifier 616 619 0 sf=400000 Text="x4"
+N4 StringKeyword 620 627 0 sf=1
+N4 CallExpression 629 637 0 sf=400000 TypeArguments- Arguments[632,636,1]
+N5 Identifier 629 631 0 sf=400000 Text="c"
+N5 StringLiteral 632 636 0 sf=0 Text="A1" TokenFlags=10000
+N1 VariableStatement 638 662 0 sf=400001 modifiers-
+N2 VariableDeclarationList 638 661 0 sf=400001 Declarations[642,661,1]
+N3 VariableDeclaration 642 661 0 sf=400001
+N4 Identifier 642 645 0 sf=400000 Text="x5"
+N4 VoidKeyword 646 651 0 sf=1
+N4 CallExpression 653 661 0 sf=400000 TypeArguments- Arguments[656,660,1]
+N5 Identifier 653 655 0 sf=400000 Text="c"
+N5 StringLiteral 656 660 0 sf=0 Text="A0" TokenFlags=10000
+N1 VariableStatement 662 690 0 sf=400001 modifiers-
+N2 VariableDeclarationList 662 689 0 sf=400001 Declarations[666,689,1]
+N3 VariableDeclaration 666 689 0 sf=400001
+N4 Identifier 666 669 0 sf=400000 Text="x6"
+N4 ArrayType 670 679 0 sf=1
+N5 NumberKeyword 670 677 0 sf=1
+N4 CallExpression 681 689 0 sf=400000 TypeArguments- Arguments[684,688,1]
+N5 Identifier 681 683 0 sf=400000 Text="c"
+N5 StringLiteral 684 688 0 sf=0 Text="C1" TokenFlags=10000
+N1 VariableStatement 690 719 0 sf=400001 modifiers-
+N2 VariableDeclarationList 690 718 0 sf=400001 Declarations[694,718,1]
+N3 VariableDeclaration 694 718 0 sf=400001
+N4 Identifier 694 697 0 sf=400000 Text="x7"
+N4 ArrayType 698 708 0 sf=1
+N5 BooleanKeyword 698 706 0 sf=1
+N4 CallExpression 710 718 0 sf=400000 TypeArguments- Arguments[713,717,1]
+N5 Identifier 710 712 0 sf=400000 Text="c"
+N5 StringLiteral 713 717 0 sf=0 Text="C2" TokenFlags=10000
+N1 VariableStatement 719 744 0 sf=400001 modifiers-
+N2 VariableDeclarationList 719 743 0 sf=400001 Declarations[723,743,1]
+N3 VariableDeclaration 723 743 0 sf=400001
+N4 Identifier 723 726 0 sf=400000 Text="x8"
+N4 StringKeyword 727 734 0 sf=1
+N4 CallExpression 736 743 0 sf=400000 TypeArguments- Arguments[739,742,1]
+N5 Identifier 736 738 0 sf=400000 Text="c"
+N5 StringLiteral 739 742 0 sf=0 Text="C" TokenFlags=10000
+N1 VariableStatement 744 773 0 sf=400001 modifiers-
+N2 VariableDeclarationList 744 772 0 sf=400001 Declarations[748,772,1]
+N3 VariableDeclaration 748 772 0 sf=400001
+N4 Identifier 748 751 0 sf=400000 Text="x9"
+N4 VoidKeyword 752 757 0 sf=1
+N4 CallExpression 759 772 0 sf=400000 TypeArguments- Arguments[762,771,1]
+N5 Identifier 759 761 0 sf=400000 Text="c"
+N5 StringLiteral 762 771 0 sf=0 Text="generic" TokenFlags=10000
+N1 EndOfFile 773 774 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/inheritedOverloadedSpecializedSignatures.symbols --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:string):void;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 1, 3))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:'foo'):string;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 5, 3))
+}
+
+var b:B;
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A1'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 13, 5))
+
+    (x: string): void;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 14, 5))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'B1'): number;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 18, 5))
+}
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A2'): boolean;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 22, 5))
+}
+
+interface B  {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+    (x: 'B2'): string[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 26, 5))
+}
+
+interface C1 extends B {
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C1'): number[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 30, 2))
+}
+
+interface C2 extends B {
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C2'): boolean[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 34, 2))
+}
+
+interface C extends C1, C2 {
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+
+	(x: 'C'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 38, 2))
+}
+
+var c: C;
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : Symbol(x1, Decl(inheritedOverloadedSpecializedSignatures.ts, 43, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x2: number = c('B1');
+>x2 : Symbol(x2, Decl(inheritedOverloadedSpecializedSignatures.ts, 44, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x3: boolean = c('A2');
+>x3 : Symbol(x3, Decl(inheritedOverloadedSpecializedSignatures.ts, 45, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x4: string = c('A1');
+>x4 : Symbol(x4, Decl(inheritedOverloadedSpecializedSignatures.ts, 46, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x5: void = c('A0');
+>x5 : Symbol(x5, Decl(inheritedOverloadedSpecializedSignatures.ts, 47, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x6: number[] = c('C1');
+>x6 : Symbol(x6, Decl(inheritedOverloadedSpecializedSignatures.ts, 48, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x7: boolean[] = c('C2');
+>x7 : Symbol(x7, Decl(inheritedOverloadedSpecializedSignatures.ts, 49, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x8: string = c('C');
+>x8 : Symbol(x8, Decl(inheritedOverloadedSpecializedSignatures.ts, 50, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x9: void = c('generic');
+>x9 : Symbol(x9, Decl(inheritedOverloadedSpecializedSignatures.ts, 51, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+
+-- out/symbols/go/inputs --
+inheritedOverloadedSpecializedSignatures.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inheritedOverloadedSpecializedSignatures.symbols --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:string):void;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 1, 3))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:'foo'):string;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 5, 3))
+}
+
+var b:B;
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A1'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 13, 5))
+
+    (x: string): void;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 14, 5))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'B1'): number;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 18, 5))
+}
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A2'): boolean;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 22, 5))
+}
+
+interface B  {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+    (x: 'B2'): string[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 26, 5))
+}
+
+interface C1 extends B {
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C1'): number[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 30, 2))
+}
+
+interface C2 extends B {
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C2'): boolean[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 34, 2))
+}
+
+interface C extends C1, C2 {
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+
+	(x: 'C'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 38, 2))
+}
+
+var c: C;
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : Symbol(x1, Decl(inheritedOverloadedSpecializedSignatures.ts, 43, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x2: number = c('B1');
+>x2 : Symbol(x2, Decl(inheritedOverloadedSpecializedSignatures.ts, 44, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x3: boolean = c('A2');
+>x3 : Symbol(x3, Decl(inheritedOverloadedSpecializedSignatures.ts, 45, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x4: string = c('A1');
+>x4 : Symbol(x4, Decl(inheritedOverloadedSpecializedSignatures.ts, 46, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x5: void = c('A0');
+>x5 : Symbol(x5, Decl(inheritedOverloadedSpecializedSignatures.ts, 47, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x6: number[] = c('C1');
+>x6 : Symbol(x6, Decl(inheritedOverloadedSpecializedSignatures.ts, 48, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x7: boolean[] = c('C2');
+>x7 : Symbol(x7, Decl(inheritedOverloadedSpecializedSignatures.ts, 49, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x8: string = c('C');
+>x8 : Symbol(x8, Decl(inheritedOverloadedSpecializedSignatures.ts, 50, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x9: void = c('generic');
+>x9 : Symbol(x9, Decl(inheritedOverloadedSpecializedSignatures.ts, 51, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+
+-- out/symbols/rust/inputs --
+inheritedOverloadedSpecializedSignatures.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inheritedOverloadedSpecializedSignatures.types --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+  (key:string):void;
+>key : string
+}
+
+interface B extends A {
+  (key:'foo'):string;
+>key : "foo"
+}
+
+var b:B;
+>b : B
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt(0) : string
+>b('foo').charAt : (pos: number) => string
+>b('foo') : string
+>b : B
+>'foo' : "foo"
+>charAt : (pos: number) => string
+>0 : 0
+
+interface A {
+    (x: 'A1'): string;
+>x : "A1"
+
+    (x: string): void;
+>x : string
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+>x : "B1"
+}
+
+interface A {
+    (x: 'A2'): boolean;
+>x : "A2"
+}
+
+interface B  {
+    (x: 'B2'): string[];
+>x : "B2"
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+>x : "C1"
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+>x : "C2"
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+>x : "C"
+}
+
+var c: C;
+>c : C
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : string[]
+>c('B2') : string[]
+>c : C
+>'B2' : "B2"
+
+var x2: number = c('B1');
+>x2 : number
+>c('B1') : number
+>c : C
+>'B1' : "B1"
+
+var x3: boolean = c('A2');
+>x3 : boolean
+>c('A2') : boolean
+>c : C
+>'A2' : "A2"
+
+var x4: string = c('A1');
+>x4 : string
+>c('A1') : string
+>c : C
+>'A1' : "A1"
+
+var x5: void = c('A0');
+>x5 : void
+>c('A0') : void
+>c : C
+>'A0' : "A0"
+
+var x6: number[] = c('C1');
+>x6 : number[]
+>c('C1') : number[]
+>c : C
+>'C1' : "C1"
+
+var x7: boolean[] = c('C2');
+>x7 : boolean[]
+>c('C2') : boolean[]
+>c : C
+>'C2' : "C2"
+
+var x8: string = c('C');
+>x8 : string
+>c('C') : string
+>c : C
+>'C' : "C"
+
+var x9: void = c('generic');
+>x9 : void
+>c('generic') : void
+>c : C
+>'generic' : "generic"
+
+
+-- out/types/go/inputs --
+inheritedOverloadedSpecializedSignatures.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inheritedOverloadedSpecializedSignatures.types --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+  (key:string):void;
+>key : string
+}
+
+interface B extends A {
+  (key:'foo'):string;
+>key : "foo"
+}
+
+var b:B;
+>b : B
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt(0) : string
+>b('foo').charAt : (pos: number) => string
+>b('foo') : string
+>b : B
+>'foo' : "foo"
+>charAt : (pos: number) => string
+>0 : 0
+
+interface A {
+    (x: 'A1'): string;
+>x : "A1"
+
+    (x: string): void;
+>x : string
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+>x : "B1"
+}
+
+interface A {
+    (x: 'A2'): boolean;
+>x : "A2"
+}
+
+interface B  {
+    (x: 'B2'): string[];
+>x : "B2"
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+>x : "C1"
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+>x : "C2"
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+>x : "C"
+}
+
+var c: C;
+>c : C
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : string[]
+>c('B2') : string[]
+>c : C
+>'B2' : "B2"
+
+var x2: number = c('B1');
+>x2 : number
+>c('B1') : number
+>c : C
+>'B1' : "B1"
+
+var x3: boolean = c('A2');
+>x3 : boolean
+>c('A2') : boolean
+>c : C
+>'A2' : "A2"
+
+var x4: string = c('A1');
+>x4 : string
+>c('A1') : string
+>c : C
+>'A1' : "A1"
+
+var x5: void = c('A0');
+>x5 : void
+>c('A0') : void
+>c : C
+>'A0' : "A0"
+
+var x6: number[] = c('C1');
+>x6 : number[]
+>c('C1') : number[]
+>c : C
+>'C1' : "C1"
+
+var x7: boolean[] = c('C2');
+>x7 : boolean[]
+>c('C2') : boolean[]
+>c : C
+>'C2' : "C2"
+
+var x8: string = c('C');
+>x8 : string
+>c('C') : string
+>c : C
+>'C' : "C"
+
+var x9: void = c('generic');
+>x9 : void
+>c('generic') : void
+>c : C
+>'generic' : "generic"
+
+
+-- out/types/rust/inputs --
+inheritedOverloadedSpecializedSignatures.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit inheritedOverloadedSpecializedSignatures.ts 774
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit inheritedOverloadedSpecializedSignatures.ts 774
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+

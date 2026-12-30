@@ -1,0 +1,600 @@
+Upstream's compiler test promiseDefinitionTest.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/promiseDefinitionTest.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/promiseDefinitionTest.ts --
+// @target: es5, es2015
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+-- out/ast/go/outcome --
+stopped program
+-- out/ast/rust/outcome --
+stopped program
+-- out/bind/go/binder.txt --
+=== /.src/promiseDefinitionTest.ts
+N 307 0 61 F40000 L{Promise:20 foo:10 x:2} next=263@19
+N 264 0 19 S(Promise 20 1 264@0 X{prototype:400004} M{T:40000})
+N 79 5 13 f=#1
+N 169 14 15 S(T 40000 1 - p=Promise)
+N 79 14 15 f=#1
+N 263 19 43 F100 S(foo 10 1 263@19) e=#2
+N 79 34 38 f=#2
+N 244 43 60 f=#1
+N 261 49 59 S(x 2 1 261@49)
+N 79 49 51 f=#1
+N 79 53 57 f=#1
+F #1 802 - - []
+F #2 2 - - []
+C 5 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/promiseDefinitionTest.ts
+N 307 0 61 F40000 L{Promise:20 foo:10 x:2} next=263@19
+N 264 0 19 S(Promise 20 1 264@0 X{prototype:400004} M{T:40000})
+N 79 5 13 f=#1
+N 169 14 15 S(T 40000 1 - p=Promise)
+N 79 14 15 f=#1
+N 263 19 43 F100 S(foo 10 1 263@19) e=#2
+N 79 34 38 f=#2
+N 244 43 60 f=#1
+N 261 49 59 S(x 2 1 261@49)
+N 79 49 51 f=#1
+N 79 53 57 f=#1
+F #1 802 - - []
+F #2 2 - - []
+C 5 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/outcome --
+stopped program
+-- out/binder/rust/outcome --
+stopped program
+-- out/compile/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/parse/go/ast.txt --
+=== /.src/promiseDefinitionTest.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=5 nodes=16 texts=5
+N0 SourceFile 0 61 0 sf=401001 Statements[0,60,3]
+N1 ClassDeclaration 0 19 0 sf=400001 modifiers- TypeParameters[14,15,1] HeritageClauses- Members[18,18,0]
+N2 Identifier 5 13 0 sf=400000 Text="Promise"
+N2 TypeParameter 14 15 0 sf=1 modifiers-
+N3 Identifier 14 15 0 sf=400000 Text="T"
+N1 FunctionDeclaration 19 43 0 sf=401000 modifiers[19,25,1,400] TypeParameters- Parameters[39,39,0]
+N2 AsyncKeyword 19 25 0 sf=1000
+N2 Identifier 34 38 0 sf=400000 Text="foo"
+N2 Block 40 43 2000 sf=0 Statements[42,42,0] MultiLine=0
+N1 VariableStatement 43 60 0 sf=400000 modifiers-
+N2 VariableDeclarationList 43 59 2 sf=400000 Declarations[49,59,1]
+N3 VariableDeclaration 49 59 0 sf=400000
+N4 Identifier 49 51 0 sf=400000 Text="x"
+N4 CallExpression 53 59 0 sf=400000 TypeArguments- Arguments[58,58,0]
+N5 Identifier 53 57 0 sf=400000 Text="foo"
+N1 EndOfFile 60 61 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/promiseDefinitionTest.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=5 nodes=16 texts=5
+N0 SourceFile 0 61 0 sf=401001 Statements[0,60,3]
+N1 ClassDeclaration 0 19 0 sf=400001 modifiers- TypeParameters[14,15,1] HeritageClauses- Members[18,18,0]
+N2 Identifier 5 13 0 sf=400000 Text="Promise"
+N2 TypeParameter 14 15 0 sf=1 modifiers-
+N3 Identifier 14 15 0 sf=400000 Text="T"
+N1 FunctionDeclaration 19 43 0 sf=401000 modifiers[19,25,1,400] TypeParameters- Parameters[39,39,0]
+N2 AsyncKeyword 19 25 0 sf=1000
+N2 Identifier 34 38 0 sf=400000 Text="foo"
+N2 Block 40 43 2000 sf=0 Statements[42,42,0] MultiLine=0
+N1 VariableStatement 43 60 0 sf=400000 modifiers-
+N2 VariableDeclarationList 43 59 2 sf=400000 Declarations[49,59,1]
+N3 VariableDeclaration 49 59 0 sf=400000
+N4 Identifier 49 51 0 sf=400000 Text="x"
+N4 CallExpression 53 59 0 sf=400000 TypeArguments- Arguments[58,58,0]
+N5 Identifier 53 57 0 sf=400000 Text="foo"
+N1 EndOfFile 60 61 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/program/go/inputs --
+error.txt
+  all inputs
+-- out/program/go/outcome --
+passed
+-- out/program/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/program/rust/inputs --
+error.txt
+  all inputs
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit promiseDefinitionTest.ts 61
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit promiseDefinitionTest.ts 61
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+
+-- variant/target-es2015/about --
+The test in its configuration target=es2015, as upstream's harness names it.
+-- variant/target-es2015/in/configuration/name --
+target=es2015
+-- variant/target-es2015/out/ast/go/ast.txt --
+=== /.src/promiseDefinitionTest.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=5 nodes=16 texts=5
+N0 SourceFile 0 61 40000 sf=401001 Statements[0,60,3]
+N1 ClassDeclaration 0 19 0 sf=400001 modifiers- TypeParameters[14,15,1] HeritageClauses- Members[18,18,0]
+N2 Identifier 5 13 0 sf=400000 Text="Promise"
+N2 TypeParameter 14 15 0 sf=1 modifiers-
+N3 Identifier 14 15 0 sf=400000 Text="T"
+N1 FunctionDeclaration 19 43 100 sf=401000 modifiers[19,25,1,400] TypeParameters- Parameters[39,39,0]
+N2 AsyncKeyword 19 25 0 sf=1000
+N2 Identifier 34 38 0 sf=400000 Text="foo"
+N2 Block 40 43 2000 sf=0 Statements[42,42,0] MultiLine=0
+N1 VariableStatement 43 60 0 sf=400000 modifiers-
+N2 VariableDeclarationList 43 59 2 sf=400000 Declarations[49,59,1]
+N3 VariableDeclaration 49 59 0 sf=400000
+N4 Identifier 49 51 0 sf=400000 Text="x"
+N4 CallExpression 53 59 0 sf=400000 TypeArguments- Arguments[58,58,0]
+N5 Identifier 53 57 0 sf=400000 Text="foo"
+N1 EndOfFile 60 61 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/ast/go/outcome --
+passed
+-- variant/target-es2015/out/ast/rust/ast.txt --
+=== /.src/promiseDefinitionTest.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=5 nodes=16 texts=5
+N0 SourceFile 0 61 40000 sf=401001 Statements[0,60,3]
+N1 ClassDeclaration 0 19 0 sf=400001 modifiers- TypeParameters[14,15,1] HeritageClauses- Members[18,18,0]
+N2 Identifier 5 13 0 sf=400000 Text="Promise"
+N2 TypeParameter 14 15 0 sf=1 modifiers-
+N3 Identifier 14 15 0 sf=400000 Text="T"
+N1 FunctionDeclaration 19 43 100 sf=401000 modifiers[19,25,1,400] TypeParameters- Parameters[39,39,0]
+N2 AsyncKeyword 19 25 0 sf=1000
+N2 Identifier 34 38 0 sf=400000 Text="foo"
+N2 Block 40 43 2000 sf=0 Statements[42,42,0] MultiLine=0
+N1 VariableStatement 43 60 0 sf=400000 modifiers-
+N2 VariableDeclarationList 43 59 2 sf=400000 Declarations[49,59,1]
+N3 VariableDeclaration 49 59 0 sf=400000
+N4 Identifier 49 51 0 sf=400000 Text="x"
+N4 CallExpression 53 59 0 sf=400000 TypeArguments- Arguments[58,58,0]
+N5 Identifier 53 57 0 sf=400000 Text="foo"
+N1 EndOfFile 60 61 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/ast/rust/outcome --
+passed
+-- variant/target-es2015/out/bind/go/binder.txt --
+=== /.src/promiseDefinitionTest.ts
+N 307 0 61 F40000 L{Promise:20 foo:10 x:2} next=263@19
+N 264 0 19 S(Promise 20 1 264@0 X{prototype:400004} M{T:40000})
+N 79 5 13 f=#1
+N 169 14 15 S(T 40000 1 - p=Promise)
+N 79 14 15 f=#1
+N 263 19 43 F100 S(foo 10 1 263@19) e=#2
+N 79 34 38 f=#2
+N 244 43 60 f=#1
+N 261 49 59 S(x 2 1 261@49)
+N 79 49 51 f=#1
+N 79 53 57 f=#1
+F #1 802 - - []
+F #2 2 - - []
+C 5 0
+-- variant/target-es2015/out/bind/go/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/bind/go/outcome --
+passed
+-- variant/target-es2015/out/bind/rust/binder.txt --
+=== /.src/promiseDefinitionTest.ts
+N 307 0 61 F40000 L{Promise:20 foo:10 x:2} next=263@19
+N 264 0 19 S(Promise 20 1 264@0 X{prototype:400004} M{T:40000})
+N 79 5 13 f=#1
+N 169 14 15 S(T 40000 1 - p=Promise)
+N 79 14 15 f=#1
+N 263 19 43 F100 S(foo 10 1 263@19) e=#2
+N 79 34 38 f=#2
+N 244 43 60 f=#1
+N 261 49 59 S(x 2 1 261@49)
+N 79 49 51 f=#1
+N 79 53 57 f=#1
+F #1 802 - - []
+F #2 2 - - []
+C 5 0
+-- variant/target-es2015/out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/bind/rust/outcome --
+passed
+-- variant/target-es2015/out/binder/go/binder.txt --
+=== /.src/promiseDefinitionTest.ts
+N 307 0 61 F40000 L{Promise:20 foo:10 x:2} next=263@19
+N 264 0 19 S(Promise 20 1 264@0 X{prototype:400004} M{T:40000})
+N 79 5 13 f=#1
+N 169 14 15 S(T 40000 1 - p=Promise)
+N 79 14 15 f=#1
+N 263 19 43 F100 S(foo 10 1 263@19) e=#2
+N 79 34 38 f=#2
+N 244 43 60 f=#1
+N 261 49 59 S(x 2 1 261@49)
+N 79 49 51 f=#1
+N 79 53 57 f=#1
+F #1 802 - - []
+F #2 2 - - []
+C 5 0
+-- variant/target-es2015/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/binder/go/outcome --
+passed
+-- variant/target-es2015/out/binder/rust/binder.txt --
+=== /.src/promiseDefinitionTest.ts
+N 307 0 61 F40000 L{Promise:20 foo:10 x:2} next=263@19
+N 264 0 19 S(Promise 20 1 264@0 X{prototype:400004} M{T:40000})
+N 79 5 13 f=#1
+N 169 14 15 S(T 40000 1 - p=Promise)
+N 79 14 15 f=#1
+N 263 19 43 F100 S(foo 10 1 263@19) e=#2
+N 79 34 38 f=#2
+N 244 43 60 f=#1
+N 261 49 59 S(x 2 1 261@49)
+N 79 49 51 f=#1
+N 79 53 57 f=#1
+F #1 802 - - []
+F #2 2 - - []
+C 5 0
+-- variant/target-es2015/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- variant/target-es2015/out/binder/rust/outcome --
+passed
+-- variant/target-es2015/out/compile/go/inputs --
+-- variant/target-es2015/out/compile/go/outcome --
+passed
+-- variant/target-es2015/out/compile/rust/inputs --
+-- variant/target-es2015/out/compile/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/go/inputs --
+promiseDefinitionTest(target=es2015).errors.txt
+  all inputs
+-- variant/target-es2015/out/errors/go/outcome --
+passed
+-- variant/target-es2015/out/errors/go/promiseDefinitionTest(target=es2015).errors.txt --
+promiseDefinitionTest.ts(1,7): error TS2300: Duplicate identifier 'Promise'.
+
+
+==== promiseDefinitionTest.ts (1 errors) ====
+    class Promise<T> {}
+          ~~~~~~~
+!!! error TS2300: Duplicate identifier 'Promise'.
+!!! related TS6203 lib.es5.d.ts:--:--: 'Promise' was also declared here.
+!!! related TS6204 lib.es2015.iterable.d.ts:--:--: and here.
+!!! related TS6204 lib.es2015.promise.d.ts:--:--: and here.
+!!! related TS6204 lib.es2015.symbol.wellknown.d.ts:--:--: and here.
+    async function foo() {}
+    const x = foo();
+    
+-- variant/target-es2015/out/errors/rust/inputs --
+promiseDefinitionTest(target=es2015).errors.txt
+  all inputs
+-- variant/target-es2015/out/errors/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/rust/promiseDefinitionTest(target=es2015).errors.txt --
+promiseDefinitionTest.ts(1,7): error TS2300: Duplicate identifier 'Promise'.
+
+
+==== promiseDefinitionTest.ts (1 errors) ====
+    class Promise<T> {}
+          ~~~~~~~
+!!! error TS2300: Duplicate identifier 'Promise'.
+!!! related TS6203 lib.es5.d.ts:--:--: 'Promise' was also declared here.
+!!! related TS6204 lib.es2015.iterable.d.ts:--:--: and here.
+!!! related TS6204 lib.es2015.promise.d.ts:--:--: and here.
+!!! related TS6204 lib.es2015.symbol.wellknown.d.ts:--:--: and here.
+    async function foo() {}
+    const x = foo();
+    
+-- variant/target-es2015/out/js/go/inputs --
+promiseDefinitionTest(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/go/outcome --
+passed
+-- variant/target-es2015/out/js/go/promiseDefinitionTest(target=es2015).js --
+//// [tests/cases/compiler/promiseDefinitionTest.ts] ////
+
+//// [promiseDefinitionTest.ts]
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+
+
+//// [promiseDefinitionTest.js]
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+class Promise {
+}
+function foo() {
+    return __awaiter(this, void 0, void 0, function* () { });
+}
+const x = foo();
+
+-- variant/target-es2015/out/js/rust/inputs --
+promiseDefinitionTest(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/rust/outcome --
+passed
+-- variant/target-es2015/out/js/rust/promiseDefinitionTest(target=es2015).js --
+//// [tests/cases/compiler/promiseDefinitionTest.ts] ////
+
+//// [promiseDefinitionTest.ts]
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+
+
+//// [promiseDefinitionTest.js]
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+class Promise {
+}
+function foo() {
+    return __awaiter(this, void 0, void 0, function* () { });
+}
+const x = foo();
+
+-- variant/target-es2015/out/parse/go/ast.txt --
+=== /.src/promiseDefinitionTest.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=5 nodes=16 texts=5
+N0 SourceFile 0 61 0 sf=401001 Statements[0,60,3]
+N1 ClassDeclaration 0 19 0 sf=400001 modifiers- TypeParameters[14,15,1] HeritageClauses- Members[18,18,0]
+N2 Identifier 5 13 0 sf=400000 Text="Promise"
+N2 TypeParameter 14 15 0 sf=1 modifiers-
+N3 Identifier 14 15 0 sf=400000 Text="T"
+N1 FunctionDeclaration 19 43 0 sf=401000 modifiers[19,25,1,400] TypeParameters- Parameters[39,39,0]
+N2 AsyncKeyword 19 25 0 sf=1000
+N2 Identifier 34 38 0 sf=400000 Text="foo"
+N2 Block 40 43 2000 sf=0 Statements[42,42,0] MultiLine=0
+N1 VariableStatement 43 60 0 sf=400000 modifiers-
+N2 VariableDeclarationList 43 59 2 sf=400000 Declarations[49,59,1]
+N3 VariableDeclaration 49 59 0 sf=400000
+N4 Identifier 49 51 0 sf=400000 Text="x"
+N4 CallExpression 53 59 0 sf=400000 TypeArguments- Arguments[58,58,0]
+N5 Identifier 53 57 0 sf=400000 Text="foo"
+N1 EndOfFile 60 61 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/parse/go/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/parse/go/outcome --
+passed
+-- variant/target-es2015/out/parse/rust/ast.txt --
+=== /.src/promiseDefinitionTest.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=5 nodes=16 texts=5
+N0 SourceFile 0 61 0 sf=401001 Statements[0,60,3]
+N1 ClassDeclaration 0 19 0 sf=400001 modifiers- TypeParameters[14,15,1] HeritageClauses- Members[18,18,0]
+N2 Identifier 5 13 0 sf=400000 Text="Promise"
+N2 TypeParameter 14 15 0 sf=1 modifiers-
+N3 Identifier 14 15 0 sf=400000 Text="T"
+N1 FunctionDeclaration 19 43 0 sf=401000 modifiers[19,25,1,400] TypeParameters- Parameters[39,39,0]
+N2 AsyncKeyword 19 25 0 sf=1000
+N2 Identifier 34 38 0 sf=400000 Text="foo"
+N2 Block 40 43 2000 sf=0 Statements[42,42,0] MultiLine=0
+N1 VariableStatement 43 60 0 sf=400000 modifiers-
+N2 VariableDeclarationList 43 59 2 sf=400000 Declarations[49,59,1]
+N3 VariableDeclaration 49 59 0 sf=400000
+N4 Identifier 49 51 0 sf=400000 Text="x"
+N4 CallExpression 53 59 0 sf=400000 TypeArguments- Arguments[58,58,0]
+N5 Identifier 53 57 0 sf=400000 Text="foo"
+N1 EndOfFile 60 61 0 sf=0
+CJS -
+EMI -
+-- variant/target-es2015/out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- variant/target-es2015/out/parse/rust/outcome --
+passed
+-- variant/target-es2015/out/program/go/inputs --
+-- variant/target-es2015/out/program/go/outcome --
+passed
+-- variant/target-es2015/out/program/rust/inputs --
+-- variant/target-es2015/out/program/rust/outcome --
+passed
+-- variant/target-es2015/out/symbols/go/inputs --
+promiseDefinitionTest(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/go/outcome --
+passed
+-- variant/target-es2015/out/symbols/go/promiseDefinitionTest(target=es2015).symbols --
+//// [tests/cases/compiler/promiseDefinitionTest.ts] ////
+
+=== promiseDefinitionTest.ts ===
+class Promise<T> {}
+>Promise : Symbol(Promise, Decl(promiseDefinitionTest.ts, 0, 0))
+>T : Symbol(T, Decl(promiseDefinitionTest.ts, 0, 14))
+
+async function foo() {}
+>foo : Symbol(foo, Decl(promiseDefinitionTest.ts, 0, 19))
+
+const x = foo();
+>x : Symbol(x, Decl(promiseDefinitionTest.ts, 2, 5))
+>foo : Symbol(foo, Decl(promiseDefinitionTest.ts, 0, 19))
+
+
+-- variant/target-es2015/out/symbols/rust/inputs --
+promiseDefinitionTest(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/rust/outcome --
+passed
+-- variant/target-es2015/out/symbols/rust/promiseDefinitionTest(target=es2015).symbols --
+//// [tests/cases/compiler/promiseDefinitionTest.ts] ////
+
+=== promiseDefinitionTest.ts ===
+class Promise<T> {}
+>Promise : Symbol(Promise, Decl(promiseDefinitionTest.ts, 0, 0))
+>T : Symbol(T, Decl(promiseDefinitionTest.ts, 0, 14))
+
+async function foo() {}
+>foo : Symbol(foo, Decl(promiseDefinitionTest.ts, 0, 19))
+
+const x = foo();
+>x : Symbol(x, Decl(promiseDefinitionTest.ts, 2, 5))
+>foo : Symbol(foo, Decl(promiseDefinitionTest.ts, 0, 19))
+
+
+-- variant/target-es2015/out/types/go/inputs --
+promiseDefinitionTest(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/go/outcome --
+passed
+-- variant/target-es2015/out/types/go/promiseDefinitionTest(target=es2015).types --
+//// [tests/cases/compiler/promiseDefinitionTest.ts] ////
+
+=== promiseDefinitionTest.ts ===
+class Promise<T> {}
+>Promise : Promise<T>
+
+async function foo() {}
+>foo : () => Promise<void>
+
+const x = foo();
+>x : Promise<void>
+>foo() : Promise<void>
+>foo : () => Promise<void>
+
+
+-- variant/target-es2015/out/types/rust/inputs --
+promiseDefinitionTest(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/rust/outcome --
+passed
+-- variant/target-es2015/out/types/rust/promiseDefinitionTest(target=es2015).types --
+//// [tests/cases/compiler/promiseDefinitionTest.ts] ////
+
+=== promiseDefinitionTest.ts ===
+class Promise<T> {}
+>Promise : Promise<T>
+
+async function foo() {}
+>foo : () => Promise<void>
+
+const x = foo();
+>x : Promise<void>
+>foo() : Promise<void>
+>foo : () => Promise<void>
+
+
+-- variant/target-es2015/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/go/outcome --
+passed
+-- variant/target-es2015/out/units/go/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit promiseDefinitionTest.ts 61
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+
+-- variant/target-es2015/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/rust/outcome --
+passed
+-- variant/target-es2015/out/units/rust/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit promiseDefinitionTest.ts 61
+class Promise<T> {}
+async function foo() {}
+const x = foo();
+

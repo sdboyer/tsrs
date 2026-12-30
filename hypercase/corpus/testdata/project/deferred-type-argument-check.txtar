@@ -1,0 +1,813 @@
+tsrs's regression deferred-type-argument-check: checking a.ts computes the type of b.ts's `make`, which checks the arrow function's signature, including the constraint of `Box<number>` (TS2344, located in b.ts). A checker that has not started b.ts leaves that check to its own check of b.ts (`defer_type_argument_constraints`), and a checker that never checks b.ts never runs it. The error must be reported once whichever checker checks which file in which order: if the deferred check were not run when b.ts is checked, the error would be lost, because the signature is checked once per checker.
+-- in/project/a.ts --
+// Checking this file first computes the type of `make`, which checks the signature of b.ts's arrow function, including
+// the constraint of `Box<number>`. That check's error belongs to b.ts and must still be reported once b.ts is checked.
+const made = make();
+-- in/project/b.ts --
+type Box<T extends string> = { value: T };
+const make = (): Box<number> => ({ value: 1 }) as any;
+-- in/project/tsconfig.json --
+{
+  "compilerOptions": { "strict": true, "noEmit": true },
+  "files": ["a.ts", "b.ts"]
+}
+-- out/ast/go/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=2 nodes=8 texts=2
+N0 SourceFile 0 261 0 sf=400000 Statements[0,260,1]
+N1 VariableStatement 0 260 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 259 2 sf=400000 Declarations[245,259,1]
+N3 VariableDeclaration 245 259 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 259 0 sf=400000 TypeArguments- Arguments[258,258,0]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N1 EndOfFile 260 261 0 sf=0
+CJS -
+EMI -
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 98 0 sf=400001 Statements[0,97,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 97 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 96 2 sf=400001 Declarations[48,96,1]
+N3 VariableDeclaration 48 96 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 96 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 96 0 sf=400001
+N6 ParenthesizedExpression 74 89 0 sf=400000
+N7 ObjectLiteralExpression 76 88 0 sf=400000 Properties[77,86,1] MultiLine=0
+N8 PropertyAssignment 77 86 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 NumericLiteral 84 86 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 92 96 0 sf=1
+N1 EndOfFile 97 98 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=2 nodes=8 texts=2
+N0 SourceFile 0 261 0 sf=400000 Statements[0,260,1]
+N1 VariableStatement 0 260 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 259 2 sf=400000 Declarations[245,259,1]
+N3 VariableDeclaration 245 259 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 259 0 sf=400000 TypeArguments- Arguments[258,258,0]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N1 EndOfFile 260 261 0 sf=0
+CJS -
+EMI -
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 98 0 sf=400001 Statements[0,97,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 97 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 96 2 sf=400001 Declarations[48,96,1]
+N3 VariableDeclaration 48 96 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 96 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 96 0 sf=400001
+N6 ParenthesizedExpression 74 89 0 sf=400000
+N7 ObjectLiteralExpression 76 88 0 sf=400000 Properties[77,86,1] MultiLine=0
+N8 PropertyAssignment 77 86 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 NumericLiteral 84 86 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 92 96 0 sf=1
+N1 EndOfFile 97 98 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /project/a.ts
+N 307 0 261 L{made:2}
+N 244 0 260 f=#1
+N 261 245 259 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+F #1 802 - - []
+C 1 0
+=== /project/b.ts
+N 307 0 98 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 97 f=#1
+N 261 48 96 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 96 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 88 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 86 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /project/a.ts
+N 307 0 261 L{made:2}
+N 244 0 260 f=#1
+N 261 245 259 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+F #1 802 - - []
+C 1 0
+=== /project/b.ts
+N 307 0 98 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 97 f=#1
+N 261 48 96 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 96 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 88 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 86 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/load/go/inputs --
+-- out/load/go/outcome --
+passed
+-- out/load/rust/inputs --
+-- out/load/rust/outcome --
+passed
+-- out/tsc/go/expected.txt --
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{
+  "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true },
+  "files": ["a.ts", "b.ts"]
+}
+-- perturbation/checkers-4/go/out/ast/go/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=2 nodes=8 texts=2
+N0 SourceFile 0 261 0 sf=400000 Statements[0,260,1]
+N1 VariableStatement 0 260 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 259 2 sf=400000 Declarations[245,259,1]
+N3 VariableDeclaration 245 259 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 259 0 sf=400000 TypeArguments- Arguments[258,258,0]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N1 EndOfFile 260 261 0 sf=0
+CJS -
+EMI -
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 98 0 sf=400001 Statements[0,97,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 97 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 96 2 sf=400001 Declarations[48,96,1]
+N3 VariableDeclaration 48 96 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 96 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 96 0 sf=400001
+N6 ParenthesizedExpression 74 89 0 sf=400000
+N7 ObjectLiteralExpression 76 88 0 sf=400000 Properties[77,86,1] MultiLine=0
+N8 PropertyAssignment 77 86 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 NumericLiteral 84 86 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 92 96 0 sf=1
+N1 EndOfFile 97 98 0 sf=0
+CJS -
+EMI -
+-- perturbation/checkers-4/go/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- perturbation/checkers-4/go/out/ast/go/outcome --
+passed
+-- perturbation/checkers-4/go/out/binder/go/binder.txt --
+=== /project/a.ts
+N 307 0 261 L{made:2}
+N 244 0 260 f=#1
+N 261 245 259 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+F #1 802 - - []
+C 1 0
+=== /project/b.ts
+N 307 0 98 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 97 f=#1
+N 261 48 96 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 96 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 88 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 86 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+-- perturbation/checkers-4/go/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- perturbation/checkers-4/go/out/binder/go/outcome --
+passed
+-- perturbation/checkers-4/go/out/load/go/inputs --
+-- perturbation/checkers-4/go/out/load/go/outcome --
+passed
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{
+  "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true },
+  "files": ["a.ts", "b.ts"]
+}
+-- perturbation/checkers-4/rust/out/ast/rust/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=2 nodes=8 texts=2
+N0 SourceFile 0 261 0 sf=400000 Statements[0,260,1]
+N1 VariableStatement 0 260 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 259 2 sf=400000 Declarations[245,259,1]
+N3 VariableDeclaration 245 259 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 259 0 sf=400000 TypeArguments- Arguments[258,258,0]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N1 EndOfFile 260 261 0 sf=0
+CJS -
+EMI -
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 98 0 sf=400001 Statements[0,97,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 97 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 96 2 sf=400001 Declarations[48,96,1]
+N3 VariableDeclaration 48 96 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 96 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 96 0 sf=400001
+N6 ParenthesizedExpression 74 89 0 sf=400000
+N7 ObjectLiteralExpression 76 88 0 sf=400000 Properties[77,86,1] MultiLine=0
+N8 PropertyAssignment 77 86 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 NumericLiteral 84 86 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 92 96 0 sf=1
+N1 EndOfFile 97 98 0 sf=0
+CJS -
+EMI -
+-- perturbation/checkers-4/rust/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/ast/rust/outcome --
+passed
+-- perturbation/checkers-4/rust/out/binder/rust/binder.txt --
+=== /project/a.ts
+N 307 0 261 L{made:2}
+N 244 0 260 f=#1
+N 261 245 259 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+F #1 802 - - []
+C 1 0
+=== /project/b.ts
+N 307 0 98 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 97 f=#1
+N 261 48 96 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 96 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 88 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 86 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+-- perturbation/checkers-4/rust/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/binder/rust/outcome --
+passed
+-- perturbation/checkers-4/rust/out/load/rust/inputs --
+-- perturbation/checkers-4/rust/out/load/rust/outcome --
+passed
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/a.ts --
+// Checking this file first computes the type of `make`, which checks the signature of b.ts's arrow function, including
+// the constraint of `Box<number>`. That check's error belongs to b.ts and must still be reported once b.ts is checked.
+const made = make(undefined);
+-- perturbation/mutated/go/in/project/b.ts --
+type Box<T extends string> = { value: T };
+const make = (): Box<number> => ({ value: "1" }) as any;
+-- perturbation/mutated/go/out/ast/go/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=9 texts=3
+N0 SourceFile 0 270 0 sf=400000 Statements[0,269,1]
+N1 VariableStatement 0 269 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 268 2 sf=400000 Declarations[245,268,1]
+N3 VariableDeclaration 245 268 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 268 0 sf=400000 TypeArguments- Arguments[258,267,1]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N5 Identifier 258 267 0 sf=400000 Text="undefined"
+N1 EndOfFile 269 270 0 sf=0
+CJS -
+EMI -
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 100 0 sf=400001 Statements[0,99,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 99 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 98 2 sf=400001 Declarations[48,98,1]
+N3 VariableDeclaration 48 98 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 98 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 98 0 sf=400001
+N6 ParenthesizedExpression 74 91 0 sf=400000
+N7 ObjectLiteralExpression 76 90 0 sf=400000 Properties[77,88,1] MultiLine=0
+N8 PropertyAssignment 77 88 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 StringLiteral 84 88 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 94 98 0 sf=1
+N1 EndOfFile 99 100 0 sf=0
+CJS -
+EMI -
+-- perturbation/mutated/go/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- perturbation/mutated/go/out/ast/go/outcome --
+passed
+-- perturbation/mutated/go/out/binder/go/binder.txt --
+=== /project/a.ts
+N 307 0 270 L{made:2}
+N 244 0 269 f=#1
+N 261 245 268 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+N 79 258 267 f=#1
+F #1 802 - - []
+C 1 0
+=== /project/b.ts
+N 307 0 100 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 99 f=#1
+N 261 48 98 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 98 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 90 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 88 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+-- perturbation/mutated/go/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- perturbation/mutated/go/out/binder/go/outcome --
+passed
+-- perturbation/mutated/go/out/load/go/inputs --
+-- perturbation/mutated/go/out/load/go/outcome --
+passed
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+a.ts(3,19): error TS2554: Expected 0 arguments, but got 1.
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/a.ts --
+// Checking this file first computes the type of `make`, which checks the signature of b.ts's arrow function, including
+// the constraint of `Box<number>`. That check's error belongs to b.ts and must still be reported once b.ts is checked.
+const made = make(undefined);
+-- perturbation/mutated/rust/in/project/b.ts --
+type Box<T extends string> = { value: T };
+const make = (): Box<number> => ({ value: "1" }) as any;
+-- perturbation/mutated/rust/out/ast/rust/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=9 texts=3
+N0 SourceFile 0 270 0 sf=400000 Statements[0,269,1]
+N1 VariableStatement 0 269 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 268 2 sf=400000 Declarations[245,268,1]
+N3 VariableDeclaration 245 268 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 268 0 sf=400000 TypeArguments- Arguments[258,267,1]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N5 Identifier 258 267 0 sf=400000 Text="undefined"
+N1 EndOfFile 269 270 0 sf=0
+CJS -
+EMI -
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 100 0 sf=400001 Statements[0,99,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 99 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 98 2 sf=400001 Declarations[48,98,1]
+N3 VariableDeclaration 48 98 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 98 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 98 0 sf=400001
+N6 ParenthesizedExpression 74 91 0 sf=400000
+N7 ObjectLiteralExpression 76 90 0 sf=400000 Properties[77,88,1] MultiLine=0
+N8 PropertyAssignment 77 88 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 StringLiteral 84 88 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 94 98 0 sf=1
+N1 EndOfFile 99 100 0 sf=0
+CJS -
+EMI -
+-- perturbation/mutated/rust/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- perturbation/mutated/rust/out/ast/rust/outcome --
+passed
+-- perturbation/mutated/rust/out/binder/rust/binder.txt --
+=== /project/a.ts
+N 307 0 270 L{made:2}
+N 244 0 269 f=#1
+N 261 245 268 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+N 79 258 267 f=#1
+F #1 802 - - []
+C 1 0
+=== /project/b.ts
+N 307 0 100 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 99 f=#1
+N 261 48 98 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 98 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 90 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 88 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+-- perturbation/mutated/rust/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- perturbation/mutated/rust/out/binder/rust/outcome --
+passed
+-- perturbation/mutated/rust/out/load/rust/inputs --
+-- perturbation/mutated/rust/out/load/rust/outcome --
+passed
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+a.ts(3,19): error TS2554: Expected 0 arguments, but got 1.
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/in/project/tsconfig.json --
+{
+  "compilerOptions": { "strict": true, "noEmit": true },
+  "files": ["b.ts", "a.ts"]
+}
+-- perturbation/reversed-files/go/out/ast/go/ast.txt --
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 98 0 sf=400001 Statements[0,97,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 97 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 96 2 sf=400001 Declarations[48,96,1]
+N3 VariableDeclaration 48 96 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 96 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 96 0 sf=400001
+N6 ParenthesizedExpression 74 89 0 sf=400000
+N7 ObjectLiteralExpression 76 88 0 sf=400000 Properties[77,86,1] MultiLine=0
+N8 PropertyAssignment 77 86 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 NumericLiteral 84 86 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 92 96 0 sf=1
+N1 EndOfFile 97 98 0 sf=0
+CJS -
+EMI -
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=2 nodes=8 texts=2
+N0 SourceFile 0 261 0 sf=400000 Statements[0,260,1]
+N1 VariableStatement 0 260 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 259 2 sf=400000 Declarations[245,259,1]
+N3 VariableDeclaration 245 259 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 259 0 sf=400000 TypeArguments- Arguments[258,258,0]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N1 EndOfFile 260 261 0 sf=0
+CJS -
+EMI -
+-- perturbation/reversed-files/go/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- perturbation/reversed-files/go/out/ast/go/outcome --
+passed
+-- perturbation/reversed-files/go/out/binder/go/binder.txt --
+=== /project/b.ts
+N 307 0 98 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 97 f=#1
+N 261 48 96 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 96 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 88 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 86 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+=== /project/a.ts
+N 307 0 261 L{made:2}
+N 244 0 260 f=#1
+N 261 245 259 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+F #1 802 - - []
+C 1 0
+-- perturbation/reversed-files/go/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- perturbation/reversed-files/go/out/binder/go/outcome --
+passed
+-- perturbation/reversed-files/go/out/load/go/inputs --
+-- perturbation/reversed-files/go/out/load/go/outcome --
+passed
+-- perturbation/reversed-files/go/out/tsc/go/expected.txt --
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- perturbation/reversed-files/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/go/out/tsc/go/outcome --
+passed
+-- perturbation/reversed-files/rust/in/project/tsconfig.json --
+{
+  "compilerOptions": { "strict": true, "noEmit": true },
+  "files": ["b.ts", "a.ts"]
+}
+-- perturbation/reversed-files/rust/out/ast/rust/ast.txt --
+=== /project/b.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=37 texts=13
+N0 SourceFile 0 98 0 sf=400001 Statements[0,97,2]
+N1 TypeAliasDeclaration 0 42 0 sf=1 modifiers- TypeParameters[9,25,1]
+N2 Identifier 4 8 0 sf=400000 Text="Box"
+N2 TypeParameter 9 25 0 sf=1 modifiers-
+N3 Identifier 9 10 0 sf=400000 Text="T"
+N3 StringKeyword 18 25 0 sf=1
+N2 TypeLiteral 28 41 0 sf=1 Members[30,39,1]
+N3 PropertySignature 30 39 0 sf=1 modifiers-
+N4 Identifier 30 36 0 sf=400000 Text="value"
+N4 TypeReference 37 39 0 sf=1 TypeArguments-
+N5 Identifier 37 39 0 sf=400000 Text="T"
+N1 VariableStatement 42 97 0 sf=400001 modifiers-
+N2 VariableDeclarationList 42 96 2 sf=400001 Declarations[48,96,1]
+N3 VariableDeclaration 48 96 0 sf=400001
+N4 Identifier 48 53 0 sf=400000 Text="make"
+N4 ArrowFunction 55 96 100 sf=400001 modifiers- TypeParameters- Parameters[57,57,0]
+N5 TypeReference 59 71 0 sf=1 TypeArguments[64,70,1]
+N6 Identifier 59 63 0 sf=400000 Text="Box"
+N6 NumberKeyword 64 70 0 sf=1
+N5 EqualsGreaterThanToken 71 74 0 sf=0
+N5 AsExpression 74 96 0 sf=400001
+N6 ParenthesizedExpression 74 89 0 sf=400000
+N7 ObjectLiteralExpression 76 88 0 sf=400000 Properties[77,86,1] MultiLine=0
+N8 PropertyAssignment 77 86 0 sf=400000 modifiers-
+N9 Identifier 77 83 0 sf=400000 Text="value"
+N9 NumericLiteral 84 86 0 sf=0 Text="1" TokenFlags=0
+N6 AnyKeyword 92 96 0 sf=1
+N1 EndOfFile 97 98 0 sf=0
+CJS -
+EMI -
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=2 nodes=8 texts=2
+N0 SourceFile 0 261 0 sf=400000 Statements[0,260,1]
+N1 VariableStatement 0 260 0 sf=400000 modifiers-
+N2 VariableDeclarationList 0 259 2 sf=400000 Declarations[245,259,1]
+N3 VariableDeclaration 245 259 0 sf=400000
+N4 Identifier 245 250 0 sf=400000 Text="made"
+N4 CallExpression 252 259 0 sf=400000 TypeArguments- Arguments[258,258,0]
+N5 Identifier 252 257 0 sf=400000 Text="make"
+N1 EndOfFile 260 261 0 sf=0
+CJS -
+EMI -
+-- perturbation/reversed-files/rust/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/ast/rust/outcome --
+passed
+-- perturbation/reversed-files/rust/out/binder/rust/binder.txt --
+=== /project/b.ts
+N 307 0 98 L{Box:80000 make:2} next=266@0
+N 266 0 42 S(Box 80000 1 -) L{T:40000} next=220@55
+N 79 4 8 f=#1
+N 169 9 25 S(T 40000 1 -)
+N 79 9 10 f=#1
+N 188 28 41 S(@@type 800 1 - M{value:4})
+N 172 30 39 S(value 4 1 172@30 p=@@type)
+N 79 30 36 f=#1
+N 79 37 39 f=#1
+N 244 42 97 f=#1
+N 261 48 96 S(make 2 1 261@48)
+N 79 48 53 f=#1
+N 220 55 96 F100 S(@@function 10 1 220@55) f=#1 e=#2
+N 79 59 63 f=#2
+N 211 76 88 S(@@object 1000 1 211@76 M{value:4})
+N 303 77 86 S(value 4 1 303@77 p=@@object)
+N 79 77 83 f=#2
+F #1 802 - - []
+F #2 2 220@55 - []
+C 8 0
+=== /project/a.ts
+N 307 0 261 L{made:2}
+N 244 0 260 f=#1
+N 261 245 259 S(made 2 1 261@245)
+N 79 245 250 f=#1
+N 79 252 257 f=#1
+F #1 802 - - []
+C 1 0
+-- perturbation/reversed-files/rust/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/binder/rust/outcome --
+passed
+-- perturbation/reversed-files/rust/out/load/rust/inputs --
+-- perturbation/reversed-files/rust/out/load/rust/outcome --
+passed
+-- perturbation/reversed-files/rust/out/tsc/rust/expected.txt --
+b.ts(2,22): error TS2344: Type 'number' does not satisfy the constraint 'string'.
+-- perturbation/reversed-files/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/tsc/rust/outcome --
+passed

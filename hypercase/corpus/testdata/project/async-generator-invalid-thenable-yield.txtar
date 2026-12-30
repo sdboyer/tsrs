@@ -1,0 +1,1535 @@
+tsrs's regression async-generator-invalid-thenable-yield: Async generators that yield, or delegate with yield*, objects with a callable then member that is no valid promise, including a then whose callback takes its own type: tsc reports TS1321, TS1322 and TS1062 at each such yield, and the generators' inferred types where they are assigned to string.
+-- in/project/a.ts --
+async function* one() {
+    yield { then() {} };
+}
+
+async function* twice() {
+    yield { then() {} };
+    yield { then() {} };
+}
+
+const contextual: () => AsyncGenerator<number> = async function* () {
+    yield { then() {} };
+};
+
+interface SelfThenable {
+    then(onfulfilled: (value: SelfThenable) => void): void;
+}
+declare const selfThenable: SelfThenable;
+async function* circular() {
+    yield selfThenable;
+}
+
+declare const thenables: AsyncIterable<{ then(): void }>;
+async function* delegated() {
+    yield* thenables;
+}
+
+const inferred: string = one();
+const inferredCircular: string = circular();
+const inferredDelegated: string = delegated();
+-- in/project/tsconfig.json --
+{"compilerOptions":{"target":"es2018","strict":true,"noEmit":true,"types":[]},"files":["a.ts"]}
+-- out/ast/go/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=29 nodes=118 texts=29
+N0 SourceFile 0 652 0 sf=401801 Statements[0,651,11]
+N1 FunctionDeclaration 0 50 100 sf=401800 modifiers[0,5,1,400] TypeParameters- Parameters[20,20,0]
+N2 AsyncKeyword 0 5 0 sf=1000
+N2 AsteriskToken 14 15 0 sf=0
+N2 Identifier 15 19 0 sf=400000 Text="one"
+N2 Block 21 50 2800 sf=400800 Statements[23,48,1] MultiLine=1
+N3 ExpressionStatement 23 48 2800 sf=400800
+N4 YieldExpression 23 47 2800 sf=400800
+N5 ObjectLiteralExpression 33 47 2800 sf=400000 Properties[35,45,1] MultiLine=0
+N6 MethodDeclaration 35 45 2900 sf=400000 modifiers- TypeParameters- Parameters[41,41,0]
+N7 Identifier 35 40 2800 sf=400000 Text="then"
+N7 Block 42 45 0 sf=0 Statements[44,44,0] MultiLine=0
+N1 FunctionDeclaration 50 129 100 sf=401800 modifiers[50,57,1,400] TypeParameters- Parameters[74,74,0]
+N2 AsyncKeyword 50 57 0 sf=1000
+N2 AsteriskToken 66 67 0 sf=0
+N2 Identifier 67 73 0 sf=400000 Text="twice"
+N2 Block 75 129 2800 sf=400800 Statements[77,127,2] MultiLine=1
+N3 ExpressionStatement 77 102 2800 sf=400800
+N4 YieldExpression 77 101 2800 sf=400800
+N5 ObjectLiteralExpression 87 101 2800 sf=400000 Properties[89,99,1] MultiLine=0
+N6 MethodDeclaration 89 99 2900 sf=400000 modifiers- TypeParameters- Parameters[95,95,0]
+N7 Identifier 89 94 2800 sf=400000 Text="then"
+N7 Block 96 99 0 sf=0 Statements[98,98,0] MultiLine=0
+N3 ExpressionStatement 102 127 2800 sf=400800
+N4 YieldExpression 102 126 2800 sf=400800
+N5 ObjectLiteralExpression 112 126 2800 sf=400000 Properties[114,124,1] MultiLine=0
+N6 MethodDeclaration 114 124 2900 sf=400000 modifiers- TypeParameters- Parameters[120,120,0]
+N7 Identifier 114 119 2800 sf=400000 Text="then"
+N7 Block 121 124 0 sf=0 Statements[123,123,0] MultiLine=0
+N1 VariableStatement 129 228 0 sf=401801 modifiers-
+N2 VariableDeclarationList 129 227 2 sf=401801 Declarations[136,227,1]
+N3 VariableDeclaration 136 227 0 sf=401801
+N4 Identifier 136 147 0 sf=400000 Text="contextual"
+N4 FunctionType 148 177 0 sf=1 TypeParameters- Parameters[150,150,0]
+N5 TypeReference 154 177 0 sf=1 TypeArguments[170,176,1]
+N6 Identifier 154 169 0 sf=400000 Text="AsyncGenerator"
+N6 NumberKeyword 170 176 0 sf=1
+N4 FunctionExpression 179 227 100 sf=401800 modifiers[179,185,1,400] TypeParameters- Parameters[197,197,0]
+N5 AsyncKeyword 179 185 0 sf=1000
+N5 AsteriskToken 194 195 0 sf=0
+N5 Block 198 227 2800 sf=400800 Statements[200,225,1] MultiLine=1
+N6 ExpressionStatement 200 225 2800 sf=400800
+N7 YieldExpression 200 224 2800 sf=400800
+N8 ObjectLiteralExpression 210 224 2800 sf=400000 Properties[212,222,1] MultiLine=0
+N9 MethodDeclaration 212 222 2900 sf=400000 modifiers- TypeParameters- Parameters[218,218,0]
+N10 Identifier 212 217 2800 sf=400000 Text="then"
+N10 Block 219 222 0 sf=0 Statements[221,221,0] MultiLine=0
+N1 InterfaceDeclaration 228 316 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[254,314,1]
+N2 Identifier 239 252 0 sf=400000 Text="SelfThenable"
+N2 MethodSignature 254 314 0 sf=1 modifiers- TypeParameters- Parameters[264,306,1]
+N3 Identifier 254 263 0 sf=400000 Text="then"
+N3 Parameter 264 306 0 sf=400001 modifiers-
+N4 Identifier 264 275 0 sf=400000 Text="onfulfilled"
+N4 FunctionType 276 306 0 sf=1 TypeParameters- Parameters[278,297,1]
+N5 Parameter 278 297 0 sf=400001 modifiers-
+N6 Identifier 278 283 0 sf=400000 Text="value"
+N6 TypeReference 284 297 0 sf=1 TypeArguments-
+N7 Identifier 284 297 0 sf=400000 Text="SelfThenable"
+N5 VoidKeyword 301 306 0 sf=1
+N3 VoidKeyword 308 313 0 sf=1
+N1 VariableStatement 316 358 800000 sf=1 modifiers[316,324,1,80]
+N2 DeclareKeyword 316 324 800000 sf=1
+N2 VariableDeclarationList 324 357 800002 sf=400001 Declarations[330,357,1]
+N3 VariableDeclaration 330 357 800000 sf=400001
+N4 Identifier 330 343 800000 sf=400000 Text="selfThenable"
+N4 TypeReference 344 357 800000 sf=1 TypeArguments-
+N5 Identifier 344 357 800000 sf=400000 Text="SelfThenable"
+N1 FunctionDeclaration 358 413 100 sf=401800 modifiers[358,364,1,400] TypeParameters- Parameters[384,384,0]
+N2 AsyncKeyword 358 364 0 sf=1000
+N2 AsteriskToken 373 374 0 sf=0
+N2 Identifier 374 383 0 sf=400000 Text="circular"
+N2 Block 385 413 2800 sf=400800 Statements[387,411,1] MultiLine=1
+N3 ExpressionStatement 387 411 2800 sf=400800
+N4 YieldExpression 387 410 2800 sf=400800
+N5 Identifier 397 410 2800 sf=400000 Text="selfThenable"
+N1 VariableStatement 413 472 800000 sf=1 modifiers[413,422,1,80]
+N2 DeclareKeyword 413 422 800000 sf=1
+N2 VariableDeclarationList 422 471 800002 sf=400001 Declarations[428,471,1]
+N3 VariableDeclaration 428 471 800000 sf=400001
+N4 Identifier 428 438 800000 sf=400000 Text="thenables"
+N4 TypeReference 439 471 800000 sf=1 TypeArguments[454,470,1]
+N5 Identifier 439 453 800000 sf=400000 Text="AsyncIterable"
+N5 TypeLiteral 454 470 800000 sf=1 Members[455,468,1]
+N6 MethodSignature 455 468 800000 sf=1 modifiers- TypeParameters- Parameters[461,461,0]
+N7 Identifier 455 460 800000 sf=400000 Text="then"
+N7 VoidKeyword 463 468 800000 sf=1
+N1 FunctionDeclaration 472 526 100 sf=401800 modifiers[472,478,1,400] TypeParameters- Parameters[499,499,0]
+N2 AsyncKeyword 472 478 0 sf=1000
+N2 AsteriskToken 487 488 0 sf=0
+N2 Identifier 488 498 0 sf=400000 Text="delegated"
+N2 Block 500 526 2800 sf=400800 Statements[502,524,1] MultiLine=1
+N3 ExpressionStatement 502 524 2800 sf=400800
+N4 YieldExpression 502 523 2800 sf=400800
+N5 AsteriskToken 512 513 2800 sf=0
+N5 Identifier 513 523 2800 sf=400000 Text="thenables"
+N1 VariableStatement 526 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 526 558 2 sf=400001 Declarations[533,558,1]
+N3 VariableDeclaration 533 558 0 sf=400001
+N4 Identifier 533 542 0 sf=400000 Text="inferred"
+N4 StringKeyword 543 550 0 sf=1
+N4 CallExpression 552 558 0 sf=400000 TypeArguments- Arguments[557,557,0]
+N5 Identifier 552 556 0 sf=400000 Text="one"
+N1 VariableStatement 559 604 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 603 2 sf=400001 Declarations[565,603,1]
+N3 VariableDeclaration 565 603 0 sf=400001
+N4 Identifier 565 582 0 sf=400000 Text="inferredCircular"
+N4 StringKeyword 583 590 0 sf=1
+N4 CallExpression 592 603 0 sf=400000 TypeArguments- Arguments[602,602,0]
+N5 Identifier 592 601 0 sf=400000 Text="circular"
+N1 VariableStatement 604 651 0 sf=400001 modifiers-
+N2 VariableDeclarationList 604 650 2 sf=400001 Declarations[610,650,1]
+N3 VariableDeclaration 610 650 0 sf=400001
+N4 Identifier 610 628 0 sf=400000 Text="inferredDelegated"
+N4 StringKeyword 629 636 0 sf=1
+N4 CallExpression 638 650 0 sf=400000 TypeArguments- Arguments[649,649,0]
+N5 Identifier 638 648 0 sf=400000 Text="delegated"
+N1 EndOfFile 651 652 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=29 nodes=118 texts=29
+N0 SourceFile 0 652 0 sf=401801 Statements[0,651,11]
+N1 FunctionDeclaration 0 50 100 sf=401800 modifiers[0,5,1,400] TypeParameters- Parameters[20,20,0]
+N2 AsyncKeyword 0 5 0 sf=1000
+N2 AsteriskToken 14 15 0 sf=0
+N2 Identifier 15 19 0 sf=400000 Text="one"
+N2 Block 21 50 2800 sf=400800 Statements[23,48,1] MultiLine=1
+N3 ExpressionStatement 23 48 2800 sf=400800
+N4 YieldExpression 23 47 2800 sf=400800
+N5 ObjectLiteralExpression 33 47 2800 sf=400000 Properties[35,45,1] MultiLine=0
+N6 MethodDeclaration 35 45 2900 sf=400000 modifiers- TypeParameters- Parameters[41,41,0]
+N7 Identifier 35 40 2800 sf=400000 Text="then"
+N7 Block 42 45 0 sf=0 Statements[44,44,0] MultiLine=0
+N1 FunctionDeclaration 50 129 100 sf=401800 modifiers[50,57,1,400] TypeParameters- Parameters[74,74,0]
+N2 AsyncKeyword 50 57 0 sf=1000
+N2 AsteriskToken 66 67 0 sf=0
+N2 Identifier 67 73 0 sf=400000 Text="twice"
+N2 Block 75 129 2800 sf=400800 Statements[77,127,2] MultiLine=1
+N3 ExpressionStatement 77 102 2800 sf=400800
+N4 YieldExpression 77 101 2800 sf=400800
+N5 ObjectLiteralExpression 87 101 2800 sf=400000 Properties[89,99,1] MultiLine=0
+N6 MethodDeclaration 89 99 2900 sf=400000 modifiers- TypeParameters- Parameters[95,95,0]
+N7 Identifier 89 94 2800 sf=400000 Text="then"
+N7 Block 96 99 0 sf=0 Statements[98,98,0] MultiLine=0
+N3 ExpressionStatement 102 127 2800 sf=400800
+N4 YieldExpression 102 126 2800 sf=400800
+N5 ObjectLiteralExpression 112 126 2800 sf=400000 Properties[114,124,1] MultiLine=0
+N6 MethodDeclaration 114 124 2900 sf=400000 modifiers- TypeParameters- Parameters[120,120,0]
+N7 Identifier 114 119 2800 sf=400000 Text="then"
+N7 Block 121 124 0 sf=0 Statements[123,123,0] MultiLine=0
+N1 VariableStatement 129 228 0 sf=401801 modifiers-
+N2 VariableDeclarationList 129 227 2 sf=401801 Declarations[136,227,1]
+N3 VariableDeclaration 136 227 0 sf=401801
+N4 Identifier 136 147 0 sf=400000 Text="contextual"
+N4 FunctionType 148 177 0 sf=1 TypeParameters- Parameters[150,150,0]
+N5 TypeReference 154 177 0 sf=1 TypeArguments[170,176,1]
+N6 Identifier 154 169 0 sf=400000 Text="AsyncGenerator"
+N6 NumberKeyword 170 176 0 sf=1
+N4 FunctionExpression 179 227 100 sf=401800 modifiers[179,185,1,400] TypeParameters- Parameters[197,197,0]
+N5 AsyncKeyword 179 185 0 sf=1000
+N5 AsteriskToken 194 195 0 sf=0
+N5 Block 198 227 2800 sf=400800 Statements[200,225,1] MultiLine=1
+N6 ExpressionStatement 200 225 2800 sf=400800
+N7 YieldExpression 200 224 2800 sf=400800
+N8 ObjectLiteralExpression 210 224 2800 sf=400000 Properties[212,222,1] MultiLine=0
+N9 MethodDeclaration 212 222 2900 sf=400000 modifiers- TypeParameters- Parameters[218,218,0]
+N10 Identifier 212 217 2800 sf=400000 Text="then"
+N10 Block 219 222 0 sf=0 Statements[221,221,0] MultiLine=0
+N1 InterfaceDeclaration 228 316 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[254,314,1]
+N2 Identifier 239 252 0 sf=400000 Text="SelfThenable"
+N2 MethodSignature 254 314 0 sf=1 modifiers- TypeParameters- Parameters[264,306,1]
+N3 Identifier 254 263 0 sf=400000 Text="then"
+N3 Parameter 264 306 0 sf=400001 modifiers-
+N4 Identifier 264 275 0 sf=400000 Text="onfulfilled"
+N4 FunctionType 276 306 0 sf=1 TypeParameters- Parameters[278,297,1]
+N5 Parameter 278 297 0 sf=400001 modifiers-
+N6 Identifier 278 283 0 sf=400000 Text="value"
+N6 TypeReference 284 297 0 sf=1 TypeArguments-
+N7 Identifier 284 297 0 sf=400000 Text="SelfThenable"
+N5 VoidKeyword 301 306 0 sf=1
+N3 VoidKeyword 308 313 0 sf=1
+N1 VariableStatement 316 358 800000 sf=1 modifiers[316,324,1,80]
+N2 DeclareKeyword 316 324 800000 sf=1
+N2 VariableDeclarationList 324 357 800002 sf=400001 Declarations[330,357,1]
+N3 VariableDeclaration 330 357 800000 sf=400001
+N4 Identifier 330 343 800000 sf=400000 Text="selfThenable"
+N4 TypeReference 344 357 800000 sf=1 TypeArguments-
+N5 Identifier 344 357 800000 sf=400000 Text="SelfThenable"
+N1 FunctionDeclaration 358 413 100 sf=401800 modifiers[358,364,1,400] TypeParameters- Parameters[384,384,0]
+N2 AsyncKeyword 358 364 0 sf=1000
+N2 AsteriskToken 373 374 0 sf=0
+N2 Identifier 374 383 0 sf=400000 Text="circular"
+N2 Block 385 413 2800 sf=400800 Statements[387,411,1] MultiLine=1
+N3 ExpressionStatement 387 411 2800 sf=400800
+N4 YieldExpression 387 410 2800 sf=400800
+N5 Identifier 397 410 2800 sf=400000 Text="selfThenable"
+N1 VariableStatement 413 472 800000 sf=1 modifiers[413,422,1,80]
+N2 DeclareKeyword 413 422 800000 sf=1
+N2 VariableDeclarationList 422 471 800002 sf=400001 Declarations[428,471,1]
+N3 VariableDeclaration 428 471 800000 sf=400001
+N4 Identifier 428 438 800000 sf=400000 Text="thenables"
+N4 TypeReference 439 471 800000 sf=1 TypeArguments[454,470,1]
+N5 Identifier 439 453 800000 sf=400000 Text="AsyncIterable"
+N5 TypeLiteral 454 470 800000 sf=1 Members[455,468,1]
+N6 MethodSignature 455 468 800000 sf=1 modifiers- TypeParameters- Parameters[461,461,0]
+N7 Identifier 455 460 800000 sf=400000 Text="then"
+N7 VoidKeyword 463 468 800000 sf=1
+N1 FunctionDeclaration 472 526 100 sf=401800 modifiers[472,478,1,400] TypeParameters- Parameters[499,499,0]
+N2 AsyncKeyword 472 478 0 sf=1000
+N2 AsteriskToken 487 488 0 sf=0
+N2 Identifier 488 498 0 sf=400000 Text="delegated"
+N2 Block 500 526 2800 sf=400800 Statements[502,524,1] MultiLine=1
+N3 ExpressionStatement 502 524 2800 sf=400800
+N4 YieldExpression 502 523 2800 sf=400800
+N5 AsteriskToken 512 513 2800 sf=0
+N5 Identifier 513 523 2800 sf=400000 Text="thenables"
+N1 VariableStatement 526 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 526 558 2 sf=400001 Declarations[533,558,1]
+N3 VariableDeclaration 533 558 0 sf=400001
+N4 Identifier 533 542 0 sf=400000 Text="inferred"
+N4 StringKeyword 543 550 0 sf=1
+N4 CallExpression 552 558 0 sf=400000 TypeArguments- Arguments[557,557,0]
+N5 Identifier 552 556 0 sf=400000 Text="one"
+N1 VariableStatement 559 604 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 603 2 sf=400001 Declarations[565,603,1]
+N3 VariableDeclaration 565 603 0 sf=400001
+N4 Identifier 565 582 0 sf=400000 Text="inferredCircular"
+N4 StringKeyword 583 590 0 sf=1
+N4 CallExpression 592 603 0 sf=400000 TypeArguments- Arguments[602,602,0]
+N5 Identifier 592 601 0 sf=400000 Text="circular"
+N1 VariableStatement 604 651 0 sf=400001 modifiers-
+N2 VariableDeclarationList 604 650 2 sf=400001 Declarations[610,650,1]
+N3 VariableDeclaration 610 650 0 sf=400001
+N4 Identifier 610 628 0 sf=400000 Text="inferredDelegated"
+N4 StringKeyword 629 636 0 sf=1
+N4 CallExpression 638 650 0 sf=400000 TypeArguments- Arguments[649,649,0]
+N5 Identifier 638 648 0 sf=400000 Text="delegated"
+N1 EndOfFile 651 652 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /project/a.ts
+N 307 0 652 L{SelfThenable:40 circular:10 contextual:2 delegated:10 inferred:2 inferredCircular:2 inferredDelegated:2 one:10 selfThenable:2 thenables:2 twice:10} next=263@0
+N 263 0 50 F100 S(one 10 1 263@0) next=175@35 e=#1
+N 79 15 19 f=#1
+N 245 23 48 f=#1
+N 211 33 47 S(@@object 1000 1 211@33 M{then:2000})
+N 175 35 45 F100 S(then 2000 1 175@35 p=@@object) next=263@50 f=#1 e=#2
+N 79 35 40 f=#2
+N 263 50 129 F100 S(twice 10 1 263@50) next=175@89 e=#3
+N 79 67 73 f=#3
+N 245 77 102 f=#3
+N 211 87 101 S(@@object 1000 1 211@87 M{then:2000})
+N 175 89 99 F100 S(then 2000 1 175@89 p=@@object) next=175@114 f=#3 e=#4
+N 79 89 94 f=#4
+N 245 102 127 f=#3
+N 211 112 126 S(@@object 1000 1 211@112 M{then:2000})
+N 175 114 124 F100 S(then 2000 1 175@114 p=@@object) next=263@358 f=#3 e=#5
+N 79 114 119 f=#5
+N 244 129 228 f=#6
+N 261 136 227 S(contextual 2 1 261@136)
+N 79 136 147 f=#6
+N 185 148 177 S(@@type 800 1 - M{@@call:20000}) next=219@179
+N 79 154 169 f=#7
+N 219 179 227 F100 S(@@function 10 1 219@179) next=175@212 f=#6 e=#8
+N 245 200 225 f=#8
+N 211 210 224 S(@@object 1000 1 211@210 M{then:2000})
+N 175 212 222 F100 S(then 2000 1 175@212 p=@@object) next=174@254 f=#8 e=#9
+N 79 212 217 f=#9
+N 265 228 316 S(SelfThenable 40 1 - M{then:2000})
+N 79 239 252 f=#10
+N 174 254 314 S(then 2000 1 174@254 p=SelfThenable) L{onfulfilled:1} next=185@276
+N 79 254 263 f=#11
+N 170 264 306 S(onfulfilled 1 1 170@264)
+N 79 264 275 f=#11
+N 185 276 306 S(@@type 800 1 - M{@@call:20000}) L{value:1} next=174@455
+N 170 278 297 S(value 1 1 170@278)
+N 79 278 283 f=#12
+N 79 284 297 f=#12
+N 244 316 358 f=#10
+N 261 330 357 S(selfThenable 2 1 261@330)
+N 79 330 343 f=#10
+N 79 344 357 f=#10
+N 263 358 413 F100 S(circular 10 1 263@358) next=263@472 e=#13
+N 79 374 383 f=#13
+N 245 387 411 f=#13
+N 79 397 410 f=#13
+N 244 413 472 f=#10
+N 261 428 471 S(thenables 2 1 261@428)
+N 79 428 438 f=#10
+N 79 439 453 f=#10
+N 188 454 470 S(@@type 800 1 - M{then:2000})
+N 174 455 468 S(then 2000 1 174@455 p=@@type)
+N 79 455 460 f=#14
+N 263 472 526 F100 S(delegated 10 1 263@472) next=185@148 e=#15
+N 79 488 498 f=#15
+N 245 502 524 f=#15
+N 79 513 523 f=#15
+N 244 526 559 f=#10
+N 261 533 558 S(inferred 2 1 261@533)
+N 79 533 542 f=#10
+N 79 552 556 f=#10
+N 244 559 604 f=#16
+N 261 565 603 S(inferredCircular 2 1 261@565)
+N 79 565 582 f=#16
+N 79 592 601 f=#16
+N 244 604 651 f=#17
+N 261 610 650 S(inferredDelegated 2 1 261@610)
+N 79 610 628 f=#17
+N 79 638 648 f=#17
+F #1 2 - - []
+F #2 2 175@35 - []
+F #3 2 - - []
+F #4 2 175@89 - []
+F #5 2 175@114 - []
+F #6 802 - - []
+F #7 2 - - []
+F #8 2 219@179 - []
+F #9 2 175@212 - []
+F #10 810 261@136 #6 []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+F #14 2 - - []
+F #15 2 - - []
+F #16 810 261@533 #10 []
+F #17 810 261@565 #16 []
+C 29 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /project/a.ts
+N 307 0 652 L{SelfThenable:40 circular:10 contextual:2 delegated:10 inferred:2 inferredCircular:2 inferredDelegated:2 one:10 selfThenable:2 thenables:2 twice:10} next=263@0
+N 263 0 50 F100 S(one 10 1 263@0) next=175@35 e=#1
+N 79 15 19 f=#1
+N 245 23 48 f=#1
+N 211 33 47 S(@@object 1000 1 211@33 M{then:2000})
+N 175 35 45 F100 S(then 2000 1 175@35 p=@@object) next=263@50 f=#1 e=#2
+N 79 35 40 f=#2
+N 263 50 129 F100 S(twice 10 1 263@50) next=175@89 e=#3
+N 79 67 73 f=#3
+N 245 77 102 f=#3
+N 211 87 101 S(@@object 1000 1 211@87 M{then:2000})
+N 175 89 99 F100 S(then 2000 1 175@89 p=@@object) next=175@114 f=#3 e=#4
+N 79 89 94 f=#4
+N 245 102 127 f=#3
+N 211 112 126 S(@@object 1000 1 211@112 M{then:2000})
+N 175 114 124 F100 S(then 2000 1 175@114 p=@@object) next=263@358 f=#3 e=#5
+N 79 114 119 f=#5
+N 244 129 228 f=#6
+N 261 136 227 S(contextual 2 1 261@136)
+N 79 136 147 f=#6
+N 185 148 177 S(@@type 800 1 - M{@@call:20000}) next=219@179
+N 79 154 169 f=#7
+N 219 179 227 F100 S(@@function 10 1 219@179) next=175@212 f=#6 e=#8
+N 245 200 225 f=#8
+N 211 210 224 S(@@object 1000 1 211@210 M{then:2000})
+N 175 212 222 F100 S(then 2000 1 175@212 p=@@object) next=174@254 f=#8 e=#9
+N 79 212 217 f=#9
+N 265 228 316 S(SelfThenable 40 1 - M{then:2000})
+N 79 239 252 f=#10
+N 174 254 314 S(then 2000 1 174@254 p=SelfThenable) L{onfulfilled:1} next=185@276
+N 79 254 263 f=#11
+N 170 264 306 S(onfulfilled 1 1 170@264)
+N 79 264 275 f=#11
+N 185 276 306 S(@@type 800 1 - M{@@call:20000}) L{value:1} next=174@455
+N 170 278 297 S(value 1 1 170@278)
+N 79 278 283 f=#12
+N 79 284 297 f=#12
+N 244 316 358 f=#10
+N 261 330 357 S(selfThenable 2 1 261@330)
+N 79 330 343 f=#10
+N 79 344 357 f=#10
+N 263 358 413 F100 S(circular 10 1 263@358) next=263@472 e=#13
+N 79 374 383 f=#13
+N 245 387 411 f=#13
+N 79 397 410 f=#13
+N 244 413 472 f=#10
+N 261 428 471 S(thenables 2 1 261@428)
+N 79 428 438 f=#10
+N 79 439 453 f=#10
+N 188 454 470 S(@@type 800 1 - M{then:2000})
+N 174 455 468 S(then 2000 1 174@455 p=@@type)
+N 79 455 460 f=#14
+N 263 472 526 F100 S(delegated 10 1 263@472) next=185@148 e=#15
+N 79 488 498 f=#15
+N 245 502 524 f=#15
+N 79 513 523 f=#15
+N 244 526 559 f=#10
+N 261 533 558 S(inferred 2 1 261@533)
+N 79 533 542 f=#10
+N 79 552 556 f=#10
+N 244 559 604 f=#16
+N 261 565 603 S(inferredCircular 2 1 261@565)
+N 79 565 582 f=#16
+N 79 592 601 f=#16
+N 244 604 651 f=#17
+N 261 610 650 S(inferredDelegated 2 1 261@610)
+N 79 610 628 f=#17
+N 79 638 648 f=#17
+F #1 2 - - []
+F #2 2 175@35 - []
+F #3 2 - - []
+F #4 2 175@89 - []
+F #5 2 175@114 - []
+F #6 802 - - []
+F #7 2 - - []
+F #8 2 219@179 - []
+F #9 2 175@212 - []
+F #10 810 261@136 #6 []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+F #14 2 - - []
+F #15 2 - - []
+F #16 810 261@533 #10 []
+F #17 810 261@565 #16 []
+C 29 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/load/go/inputs --
+-- out/load/go/outcome --
+passed
+-- out/load/rust/inputs --
+-- out/load/rust/outcome --
+passed
+-- out/tsc/go/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "target":"es2018","strict":true,"noEmit":true,"types":[]},"files":["a.ts"]}
+-- perturbation/checkers-4/go/out/ast/go/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=29 nodes=118 texts=29
+N0 SourceFile 0 652 0 sf=401801 Statements[0,651,11]
+N1 FunctionDeclaration 0 50 100 sf=401800 modifiers[0,5,1,400] TypeParameters- Parameters[20,20,0]
+N2 AsyncKeyword 0 5 0 sf=1000
+N2 AsteriskToken 14 15 0 sf=0
+N2 Identifier 15 19 0 sf=400000 Text="one"
+N2 Block 21 50 2800 sf=400800 Statements[23,48,1] MultiLine=1
+N3 ExpressionStatement 23 48 2800 sf=400800
+N4 YieldExpression 23 47 2800 sf=400800
+N5 ObjectLiteralExpression 33 47 2800 sf=400000 Properties[35,45,1] MultiLine=0
+N6 MethodDeclaration 35 45 2900 sf=400000 modifiers- TypeParameters- Parameters[41,41,0]
+N7 Identifier 35 40 2800 sf=400000 Text="then"
+N7 Block 42 45 0 sf=0 Statements[44,44,0] MultiLine=0
+N1 FunctionDeclaration 50 129 100 sf=401800 modifiers[50,57,1,400] TypeParameters- Parameters[74,74,0]
+N2 AsyncKeyword 50 57 0 sf=1000
+N2 AsteriskToken 66 67 0 sf=0
+N2 Identifier 67 73 0 sf=400000 Text="twice"
+N2 Block 75 129 2800 sf=400800 Statements[77,127,2] MultiLine=1
+N3 ExpressionStatement 77 102 2800 sf=400800
+N4 YieldExpression 77 101 2800 sf=400800
+N5 ObjectLiteralExpression 87 101 2800 sf=400000 Properties[89,99,1] MultiLine=0
+N6 MethodDeclaration 89 99 2900 sf=400000 modifiers- TypeParameters- Parameters[95,95,0]
+N7 Identifier 89 94 2800 sf=400000 Text="then"
+N7 Block 96 99 0 sf=0 Statements[98,98,0] MultiLine=0
+N3 ExpressionStatement 102 127 2800 sf=400800
+N4 YieldExpression 102 126 2800 sf=400800
+N5 ObjectLiteralExpression 112 126 2800 sf=400000 Properties[114,124,1] MultiLine=0
+N6 MethodDeclaration 114 124 2900 sf=400000 modifiers- TypeParameters- Parameters[120,120,0]
+N7 Identifier 114 119 2800 sf=400000 Text="then"
+N7 Block 121 124 0 sf=0 Statements[123,123,0] MultiLine=0
+N1 VariableStatement 129 228 0 sf=401801 modifiers-
+N2 VariableDeclarationList 129 227 2 sf=401801 Declarations[136,227,1]
+N3 VariableDeclaration 136 227 0 sf=401801
+N4 Identifier 136 147 0 sf=400000 Text="contextual"
+N4 FunctionType 148 177 0 sf=1 TypeParameters- Parameters[150,150,0]
+N5 TypeReference 154 177 0 sf=1 TypeArguments[170,176,1]
+N6 Identifier 154 169 0 sf=400000 Text="AsyncGenerator"
+N6 NumberKeyword 170 176 0 sf=1
+N4 FunctionExpression 179 227 100 sf=401800 modifiers[179,185,1,400] TypeParameters- Parameters[197,197,0]
+N5 AsyncKeyword 179 185 0 sf=1000
+N5 AsteriskToken 194 195 0 sf=0
+N5 Block 198 227 2800 sf=400800 Statements[200,225,1] MultiLine=1
+N6 ExpressionStatement 200 225 2800 sf=400800
+N7 YieldExpression 200 224 2800 sf=400800
+N8 ObjectLiteralExpression 210 224 2800 sf=400000 Properties[212,222,1] MultiLine=0
+N9 MethodDeclaration 212 222 2900 sf=400000 modifiers- TypeParameters- Parameters[218,218,0]
+N10 Identifier 212 217 2800 sf=400000 Text="then"
+N10 Block 219 222 0 sf=0 Statements[221,221,0] MultiLine=0
+N1 InterfaceDeclaration 228 316 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[254,314,1]
+N2 Identifier 239 252 0 sf=400000 Text="SelfThenable"
+N2 MethodSignature 254 314 0 sf=1 modifiers- TypeParameters- Parameters[264,306,1]
+N3 Identifier 254 263 0 sf=400000 Text="then"
+N3 Parameter 264 306 0 sf=400001 modifiers-
+N4 Identifier 264 275 0 sf=400000 Text="onfulfilled"
+N4 FunctionType 276 306 0 sf=1 TypeParameters- Parameters[278,297,1]
+N5 Parameter 278 297 0 sf=400001 modifiers-
+N6 Identifier 278 283 0 sf=400000 Text="value"
+N6 TypeReference 284 297 0 sf=1 TypeArguments-
+N7 Identifier 284 297 0 sf=400000 Text="SelfThenable"
+N5 VoidKeyword 301 306 0 sf=1
+N3 VoidKeyword 308 313 0 sf=1
+N1 VariableStatement 316 358 800000 sf=1 modifiers[316,324,1,80]
+N2 DeclareKeyword 316 324 800000 sf=1
+N2 VariableDeclarationList 324 357 800002 sf=400001 Declarations[330,357,1]
+N3 VariableDeclaration 330 357 800000 sf=400001
+N4 Identifier 330 343 800000 sf=400000 Text="selfThenable"
+N4 TypeReference 344 357 800000 sf=1 TypeArguments-
+N5 Identifier 344 357 800000 sf=400000 Text="SelfThenable"
+N1 FunctionDeclaration 358 413 100 sf=401800 modifiers[358,364,1,400] TypeParameters- Parameters[384,384,0]
+N2 AsyncKeyword 358 364 0 sf=1000
+N2 AsteriskToken 373 374 0 sf=0
+N2 Identifier 374 383 0 sf=400000 Text="circular"
+N2 Block 385 413 2800 sf=400800 Statements[387,411,1] MultiLine=1
+N3 ExpressionStatement 387 411 2800 sf=400800
+N4 YieldExpression 387 410 2800 sf=400800
+N5 Identifier 397 410 2800 sf=400000 Text="selfThenable"
+N1 VariableStatement 413 472 800000 sf=1 modifiers[413,422,1,80]
+N2 DeclareKeyword 413 422 800000 sf=1
+N2 VariableDeclarationList 422 471 800002 sf=400001 Declarations[428,471,1]
+N3 VariableDeclaration 428 471 800000 sf=400001
+N4 Identifier 428 438 800000 sf=400000 Text="thenables"
+N4 TypeReference 439 471 800000 sf=1 TypeArguments[454,470,1]
+N5 Identifier 439 453 800000 sf=400000 Text="AsyncIterable"
+N5 TypeLiteral 454 470 800000 sf=1 Members[455,468,1]
+N6 MethodSignature 455 468 800000 sf=1 modifiers- TypeParameters- Parameters[461,461,0]
+N7 Identifier 455 460 800000 sf=400000 Text="then"
+N7 VoidKeyword 463 468 800000 sf=1
+N1 FunctionDeclaration 472 526 100 sf=401800 modifiers[472,478,1,400] TypeParameters- Parameters[499,499,0]
+N2 AsyncKeyword 472 478 0 sf=1000
+N2 AsteriskToken 487 488 0 sf=0
+N2 Identifier 488 498 0 sf=400000 Text="delegated"
+N2 Block 500 526 2800 sf=400800 Statements[502,524,1] MultiLine=1
+N3 ExpressionStatement 502 524 2800 sf=400800
+N4 YieldExpression 502 523 2800 sf=400800
+N5 AsteriskToken 512 513 2800 sf=0
+N5 Identifier 513 523 2800 sf=400000 Text="thenables"
+N1 VariableStatement 526 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 526 558 2 sf=400001 Declarations[533,558,1]
+N3 VariableDeclaration 533 558 0 sf=400001
+N4 Identifier 533 542 0 sf=400000 Text="inferred"
+N4 StringKeyword 543 550 0 sf=1
+N4 CallExpression 552 558 0 sf=400000 TypeArguments- Arguments[557,557,0]
+N5 Identifier 552 556 0 sf=400000 Text="one"
+N1 VariableStatement 559 604 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 603 2 sf=400001 Declarations[565,603,1]
+N3 VariableDeclaration 565 603 0 sf=400001
+N4 Identifier 565 582 0 sf=400000 Text="inferredCircular"
+N4 StringKeyword 583 590 0 sf=1
+N4 CallExpression 592 603 0 sf=400000 TypeArguments- Arguments[602,602,0]
+N5 Identifier 592 601 0 sf=400000 Text="circular"
+N1 VariableStatement 604 651 0 sf=400001 modifiers-
+N2 VariableDeclarationList 604 650 2 sf=400001 Declarations[610,650,1]
+N3 VariableDeclaration 610 650 0 sf=400001
+N4 Identifier 610 628 0 sf=400000 Text="inferredDelegated"
+N4 StringKeyword 629 636 0 sf=1
+N4 CallExpression 638 650 0 sf=400000 TypeArguments- Arguments[649,649,0]
+N5 Identifier 638 648 0 sf=400000 Text="delegated"
+N1 EndOfFile 651 652 0 sf=0
+CJS -
+EMI -
+-- perturbation/checkers-4/go/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- perturbation/checkers-4/go/out/ast/go/outcome --
+passed
+-- perturbation/checkers-4/go/out/binder/go/binder.txt --
+=== /project/a.ts
+N 307 0 652 L{SelfThenable:40 circular:10 contextual:2 delegated:10 inferred:2 inferredCircular:2 inferredDelegated:2 one:10 selfThenable:2 thenables:2 twice:10} next=263@0
+N 263 0 50 F100 S(one 10 1 263@0) next=175@35 e=#1
+N 79 15 19 f=#1
+N 245 23 48 f=#1
+N 211 33 47 S(@@object 1000 1 211@33 M{then:2000})
+N 175 35 45 F100 S(then 2000 1 175@35 p=@@object) next=263@50 f=#1 e=#2
+N 79 35 40 f=#2
+N 263 50 129 F100 S(twice 10 1 263@50) next=175@89 e=#3
+N 79 67 73 f=#3
+N 245 77 102 f=#3
+N 211 87 101 S(@@object 1000 1 211@87 M{then:2000})
+N 175 89 99 F100 S(then 2000 1 175@89 p=@@object) next=175@114 f=#3 e=#4
+N 79 89 94 f=#4
+N 245 102 127 f=#3
+N 211 112 126 S(@@object 1000 1 211@112 M{then:2000})
+N 175 114 124 F100 S(then 2000 1 175@114 p=@@object) next=263@358 f=#3 e=#5
+N 79 114 119 f=#5
+N 244 129 228 f=#6
+N 261 136 227 S(contextual 2 1 261@136)
+N 79 136 147 f=#6
+N 185 148 177 S(@@type 800 1 - M{@@call:20000}) next=219@179
+N 79 154 169 f=#7
+N 219 179 227 F100 S(@@function 10 1 219@179) next=175@212 f=#6 e=#8
+N 245 200 225 f=#8
+N 211 210 224 S(@@object 1000 1 211@210 M{then:2000})
+N 175 212 222 F100 S(then 2000 1 175@212 p=@@object) next=174@254 f=#8 e=#9
+N 79 212 217 f=#9
+N 265 228 316 S(SelfThenable 40 1 - M{then:2000})
+N 79 239 252 f=#10
+N 174 254 314 S(then 2000 1 174@254 p=SelfThenable) L{onfulfilled:1} next=185@276
+N 79 254 263 f=#11
+N 170 264 306 S(onfulfilled 1 1 170@264)
+N 79 264 275 f=#11
+N 185 276 306 S(@@type 800 1 - M{@@call:20000}) L{value:1} next=174@455
+N 170 278 297 S(value 1 1 170@278)
+N 79 278 283 f=#12
+N 79 284 297 f=#12
+N 244 316 358 f=#10
+N 261 330 357 S(selfThenable 2 1 261@330)
+N 79 330 343 f=#10
+N 79 344 357 f=#10
+N 263 358 413 F100 S(circular 10 1 263@358) next=263@472 e=#13
+N 79 374 383 f=#13
+N 245 387 411 f=#13
+N 79 397 410 f=#13
+N 244 413 472 f=#10
+N 261 428 471 S(thenables 2 1 261@428)
+N 79 428 438 f=#10
+N 79 439 453 f=#10
+N 188 454 470 S(@@type 800 1 - M{then:2000})
+N 174 455 468 S(then 2000 1 174@455 p=@@type)
+N 79 455 460 f=#14
+N 263 472 526 F100 S(delegated 10 1 263@472) next=185@148 e=#15
+N 79 488 498 f=#15
+N 245 502 524 f=#15
+N 79 513 523 f=#15
+N 244 526 559 f=#10
+N 261 533 558 S(inferred 2 1 261@533)
+N 79 533 542 f=#10
+N 79 552 556 f=#10
+N 244 559 604 f=#16
+N 261 565 603 S(inferredCircular 2 1 261@565)
+N 79 565 582 f=#16
+N 79 592 601 f=#16
+N 244 604 651 f=#17
+N 261 610 650 S(inferredDelegated 2 1 261@610)
+N 79 610 628 f=#17
+N 79 638 648 f=#17
+F #1 2 - - []
+F #2 2 175@35 - []
+F #3 2 - - []
+F #4 2 175@89 - []
+F #5 2 175@114 - []
+F #6 802 - - []
+F #7 2 - - []
+F #8 2 219@179 - []
+F #9 2 175@212 - []
+F #10 810 261@136 #6 []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+F #14 2 - - []
+F #15 2 - - []
+F #16 810 261@533 #10 []
+F #17 810 261@565 #16 []
+C 29 0
+-- perturbation/checkers-4/go/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- perturbation/checkers-4/go/out/binder/go/outcome --
+passed
+-- perturbation/checkers-4/go/out/load/go/inputs --
+-- perturbation/checkers-4/go/out/load/go/outcome --
+passed
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "target":"es2018","strict":true,"noEmit":true,"types":[]},"files":["a.ts"]}
+-- perturbation/checkers-4/rust/out/ast/rust/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=29 nodes=118 texts=29
+N0 SourceFile 0 652 0 sf=401801 Statements[0,651,11]
+N1 FunctionDeclaration 0 50 100 sf=401800 modifiers[0,5,1,400] TypeParameters- Parameters[20,20,0]
+N2 AsyncKeyword 0 5 0 sf=1000
+N2 AsteriskToken 14 15 0 sf=0
+N2 Identifier 15 19 0 sf=400000 Text="one"
+N2 Block 21 50 2800 sf=400800 Statements[23,48,1] MultiLine=1
+N3 ExpressionStatement 23 48 2800 sf=400800
+N4 YieldExpression 23 47 2800 sf=400800
+N5 ObjectLiteralExpression 33 47 2800 sf=400000 Properties[35,45,1] MultiLine=0
+N6 MethodDeclaration 35 45 2900 sf=400000 modifiers- TypeParameters- Parameters[41,41,0]
+N7 Identifier 35 40 2800 sf=400000 Text="then"
+N7 Block 42 45 0 sf=0 Statements[44,44,0] MultiLine=0
+N1 FunctionDeclaration 50 129 100 sf=401800 modifiers[50,57,1,400] TypeParameters- Parameters[74,74,0]
+N2 AsyncKeyword 50 57 0 sf=1000
+N2 AsteriskToken 66 67 0 sf=0
+N2 Identifier 67 73 0 sf=400000 Text="twice"
+N2 Block 75 129 2800 sf=400800 Statements[77,127,2] MultiLine=1
+N3 ExpressionStatement 77 102 2800 sf=400800
+N4 YieldExpression 77 101 2800 sf=400800
+N5 ObjectLiteralExpression 87 101 2800 sf=400000 Properties[89,99,1] MultiLine=0
+N6 MethodDeclaration 89 99 2900 sf=400000 modifiers- TypeParameters- Parameters[95,95,0]
+N7 Identifier 89 94 2800 sf=400000 Text="then"
+N7 Block 96 99 0 sf=0 Statements[98,98,0] MultiLine=0
+N3 ExpressionStatement 102 127 2800 sf=400800
+N4 YieldExpression 102 126 2800 sf=400800
+N5 ObjectLiteralExpression 112 126 2800 sf=400000 Properties[114,124,1] MultiLine=0
+N6 MethodDeclaration 114 124 2900 sf=400000 modifiers- TypeParameters- Parameters[120,120,0]
+N7 Identifier 114 119 2800 sf=400000 Text="then"
+N7 Block 121 124 0 sf=0 Statements[123,123,0] MultiLine=0
+N1 VariableStatement 129 228 0 sf=401801 modifiers-
+N2 VariableDeclarationList 129 227 2 sf=401801 Declarations[136,227,1]
+N3 VariableDeclaration 136 227 0 sf=401801
+N4 Identifier 136 147 0 sf=400000 Text="contextual"
+N4 FunctionType 148 177 0 sf=1 TypeParameters- Parameters[150,150,0]
+N5 TypeReference 154 177 0 sf=1 TypeArguments[170,176,1]
+N6 Identifier 154 169 0 sf=400000 Text="AsyncGenerator"
+N6 NumberKeyword 170 176 0 sf=1
+N4 FunctionExpression 179 227 100 sf=401800 modifiers[179,185,1,400] TypeParameters- Parameters[197,197,0]
+N5 AsyncKeyword 179 185 0 sf=1000
+N5 AsteriskToken 194 195 0 sf=0
+N5 Block 198 227 2800 sf=400800 Statements[200,225,1] MultiLine=1
+N6 ExpressionStatement 200 225 2800 sf=400800
+N7 YieldExpression 200 224 2800 sf=400800
+N8 ObjectLiteralExpression 210 224 2800 sf=400000 Properties[212,222,1] MultiLine=0
+N9 MethodDeclaration 212 222 2900 sf=400000 modifiers- TypeParameters- Parameters[218,218,0]
+N10 Identifier 212 217 2800 sf=400000 Text="then"
+N10 Block 219 222 0 sf=0 Statements[221,221,0] MultiLine=0
+N1 InterfaceDeclaration 228 316 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[254,314,1]
+N2 Identifier 239 252 0 sf=400000 Text="SelfThenable"
+N2 MethodSignature 254 314 0 sf=1 modifiers- TypeParameters- Parameters[264,306,1]
+N3 Identifier 254 263 0 sf=400000 Text="then"
+N3 Parameter 264 306 0 sf=400001 modifiers-
+N4 Identifier 264 275 0 sf=400000 Text="onfulfilled"
+N4 FunctionType 276 306 0 sf=1 TypeParameters- Parameters[278,297,1]
+N5 Parameter 278 297 0 sf=400001 modifiers-
+N6 Identifier 278 283 0 sf=400000 Text="value"
+N6 TypeReference 284 297 0 sf=1 TypeArguments-
+N7 Identifier 284 297 0 sf=400000 Text="SelfThenable"
+N5 VoidKeyword 301 306 0 sf=1
+N3 VoidKeyword 308 313 0 sf=1
+N1 VariableStatement 316 358 800000 sf=1 modifiers[316,324,1,80]
+N2 DeclareKeyword 316 324 800000 sf=1
+N2 VariableDeclarationList 324 357 800002 sf=400001 Declarations[330,357,1]
+N3 VariableDeclaration 330 357 800000 sf=400001
+N4 Identifier 330 343 800000 sf=400000 Text="selfThenable"
+N4 TypeReference 344 357 800000 sf=1 TypeArguments-
+N5 Identifier 344 357 800000 sf=400000 Text="SelfThenable"
+N1 FunctionDeclaration 358 413 100 sf=401800 modifiers[358,364,1,400] TypeParameters- Parameters[384,384,0]
+N2 AsyncKeyword 358 364 0 sf=1000
+N2 AsteriskToken 373 374 0 sf=0
+N2 Identifier 374 383 0 sf=400000 Text="circular"
+N2 Block 385 413 2800 sf=400800 Statements[387,411,1] MultiLine=1
+N3 ExpressionStatement 387 411 2800 sf=400800
+N4 YieldExpression 387 410 2800 sf=400800
+N5 Identifier 397 410 2800 sf=400000 Text="selfThenable"
+N1 VariableStatement 413 472 800000 sf=1 modifiers[413,422,1,80]
+N2 DeclareKeyword 413 422 800000 sf=1
+N2 VariableDeclarationList 422 471 800002 sf=400001 Declarations[428,471,1]
+N3 VariableDeclaration 428 471 800000 sf=400001
+N4 Identifier 428 438 800000 sf=400000 Text="thenables"
+N4 TypeReference 439 471 800000 sf=1 TypeArguments[454,470,1]
+N5 Identifier 439 453 800000 sf=400000 Text="AsyncIterable"
+N5 TypeLiteral 454 470 800000 sf=1 Members[455,468,1]
+N6 MethodSignature 455 468 800000 sf=1 modifiers- TypeParameters- Parameters[461,461,0]
+N7 Identifier 455 460 800000 sf=400000 Text="then"
+N7 VoidKeyword 463 468 800000 sf=1
+N1 FunctionDeclaration 472 526 100 sf=401800 modifiers[472,478,1,400] TypeParameters- Parameters[499,499,0]
+N2 AsyncKeyword 472 478 0 sf=1000
+N2 AsteriskToken 487 488 0 sf=0
+N2 Identifier 488 498 0 sf=400000 Text="delegated"
+N2 Block 500 526 2800 sf=400800 Statements[502,524,1] MultiLine=1
+N3 ExpressionStatement 502 524 2800 sf=400800
+N4 YieldExpression 502 523 2800 sf=400800
+N5 AsteriskToken 512 513 2800 sf=0
+N5 Identifier 513 523 2800 sf=400000 Text="thenables"
+N1 VariableStatement 526 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 526 558 2 sf=400001 Declarations[533,558,1]
+N3 VariableDeclaration 533 558 0 sf=400001
+N4 Identifier 533 542 0 sf=400000 Text="inferred"
+N4 StringKeyword 543 550 0 sf=1
+N4 CallExpression 552 558 0 sf=400000 TypeArguments- Arguments[557,557,0]
+N5 Identifier 552 556 0 sf=400000 Text="one"
+N1 VariableStatement 559 604 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 603 2 sf=400001 Declarations[565,603,1]
+N3 VariableDeclaration 565 603 0 sf=400001
+N4 Identifier 565 582 0 sf=400000 Text="inferredCircular"
+N4 StringKeyword 583 590 0 sf=1
+N4 CallExpression 592 603 0 sf=400000 TypeArguments- Arguments[602,602,0]
+N5 Identifier 592 601 0 sf=400000 Text="circular"
+N1 VariableStatement 604 651 0 sf=400001 modifiers-
+N2 VariableDeclarationList 604 650 2 sf=400001 Declarations[610,650,1]
+N3 VariableDeclaration 610 650 0 sf=400001
+N4 Identifier 610 628 0 sf=400000 Text="inferredDelegated"
+N4 StringKeyword 629 636 0 sf=1
+N4 CallExpression 638 650 0 sf=400000 TypeArguments- Arguments[649,649,0]
+N5 Identifier 638 648 0 sf=400000 Text="delegated"
+N1 EndOfFile 651 652 0 sf=0
+CJS -
+EMI -
+-- perturbation/checkers-4/rust/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/ast/rust/outcome --
+passed
+-- perturbation/checkers-4/rust/out/binder/rust/binder.txt --
+=== /project/a.ts
+N 307 0 652 L{SelfThenable:40 circular:10 contextual:2 delegated:10 inferred:2 inferredCircular:2 inferredDelegated:2 one:10 selfThenable:2 thenables:2 twice:10} next=263@0
+N 263 0 50 F100 S(one 10 1 263@0) next=175@35 e=#1
+N 79 15 19 f=#1
+N 245 23 48 f=#1
+N 211 33 47 S(@@object 1000 1 211@33 M{then:2000})
+N 175 35 45 F100 S(then 2000 1 175@35 p=@@object) next=263@50 f=#1 e=#2
+N 79 35 40 f=#2
+N 263 50 129 F100 S(twice 10 1 263@50) next=175@89 e=#3
+N 79 67 73 f=#3
+N 245 77 102 f=#3
+N 211 87 101 S(@@object 1000 1 211@87 M{then:2000})
+N 175 89 99 F100 S(then 2000 1 175@89 p=@@object) next=175@114 f=#3 e=#4
+N 79 89 94 f=#4
+N 245 102 127 f=#3
+N 211 112 126 S(@@object 1000 1 211@112 M{then:2000})
+N 175 114 124 F100 S(then 2000 1 175@114 p=@@object) next=263@358 f=#3 e=#5
+N 79 114 119 f=#5
+N 244 129 228 f=#6
+N 261 136 227 S(contextual 2 1 261@136)
+N 79 136 147 f=#6
+N 185 148 177 S(@@type 800 1 - M{@@call:20000}) next=219@179
+N 79 154 169 f=#7
+N 219 179 227 F100 S(@@function 10 1 219@179) next=175@212 f=#6 e=#8
+N 245 200 225 f=#8
+N 211 210 224 S(@@object 1000 1 211@210 M{then:2000})
+N 175 212 222 F100 S(then 2000 1 175@212 p=@@object) next=174@254 f=#8 e=#9
+N 79 212 217 f=#9
+N 265 228 316 S(SelfThenable 40 1 - M{then:2000})
+N 79 239 252 f=#10
+N 174 254 314 S(then 2000 1 174@254 p=SelfThenable) L{onfulfilled:1} next=185@276
+N 79 254 263 f=#11
+N 170 264 306 S(onfulfilled 1 1 170@264)
+N 79 264 275 f=#11
+N 185 276 306 S(@@type 800 1 - M{@@call:20000}) L{value:1} next=174@455
+N 170 278 297 S(value 1 1 170@278)
+N 79 278 283 f=#12
+N 79 284 297 f=#12
+N 244 316 358 f=#10
+N 261 330 357 S(selfThenable 2 1 261@330)
+N 79 330 343 f=#10
+N 79 344 357 f=#10
+N 263 358 413 F100 S(circular 10 1 263@358) next=263@472 e=#13
+N 79 374 383 f=#13
+N 245 387 411 f=#13
+N 79 397 410 f=#13
+N 244 413 472 f=#10
+N 261 428 471 S(thenables 2 1 261@428)
+N 79 428 438 f=#10
+N 79 439 453 f=#10
+N 188 454 470 S(@@type 800 1 - M{then:2000})
+N 174 455 468 S(then 2000 1 174@455 p=@@type)
+N 79 455 460 f=#14
+N 263 472 526 F100 S(delegated 10 1 263@472) next=185@148 e=#15
+N 79 488 498 f=#15
+N 245 502 524 f=#15
+N 79 513 523 f=#15
+N 244 526 559 f=#10
+N 261 533 558 S(inferred 2 1 261@533)
+N 79 533 542 f=#10
+N 79 552 556 f=#10
+N 244 559 604 f=#16
+N 261 565 603 S(inferredCircular 2 1 261@565)
+N 79 565 582 f=#16
+N 79 592 601 f=#16
+N 244 604 651 f=#17
+N 261 610 650 S(inferredDelegated 2 1 261@610)
+N 79 610 628 f=#17
+N 79 638 648 f=#17
+F #1 2 - - []
+F #2 2 175@35 - []
+F #3 2 - - []
+F #4 2 175@89 - []
+F #5 2 175@114 - []
+F #6 802 - - []
+F #7 2 - - []
+F #8 2 219@179 - []
+F #9 2 175@212 - []
+F #10 810 261@136 #6 []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+F #14 2 - - []
+F #15 2 - - []
+F #16 810 261@533 #10 []
+F #17 810 261@565 #16 []
+C 29 0
+-- perturbation/checkers-4/rust/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/binder/rust/outcome --
+passed
+-- perturbation/checkers-4/rust/out/load/rust/inputs --
+-- perturbation/checkers-4/rust/out/load/rust/outcome --
+passed
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/a.ts --
+async function* one() {
+    yield { then() {} };
+}
+
+async function* twice() {
+    yield { then() {} };
+    yield { then() {} };
+}
+
+const contextual: () => AsyncGenerator<number> = async function* () {
+    yield { then() {} };
+};
+
+interface SelfThenable {
+    then(onfulfilled: (value: SelfThenable) => void): void;
+}
+declare const selfThenable: SelfThenable;
+async function* circular() {
+    yield selfThenable;
+}
+
+declare const thenables: AsyncIterable<{ then(): void }>;
+async function* delegated() {
+    yield* thenables;
+}
+
+const inferred: string = one();
+const inferredCircular: string = circular(undefined);
+const inferredDelegated: string = delegated();
+-- perturbation/mutated/go/out/ast/go/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=30 nodes=119 texts=30
+N0 SourceFile 0 661 0 sf=401801 Statements[0,660,11]
+N1 FunctionDeclaration 0 50 100 sf=401800 modifiers[0,5,1,400] TypeParameters- Parameters[20,20,0]
+N2 AsyncKeyword 0 5 0 sf=1000
+N2 AsteriskToken 14 15 0 sf=0
+N2 Identifier 15 19 0 sf=400000 Text="one"
+N2 Block 21 50 2800 sf=400800 Statements[23,48,1] MultiLine=1
+N3 ExpressionStatement 23 48 2800 sf=400800
+N4 YieldExpression 23 47 2800 sf=400800
+N5 ObjectLiteralExpression 33 47 2800 sf=400000 Properties[35,45,1] MultiLine=0
+N6 MethodDeclaration 35 45 2900 sf=400000 modifiers- TypeParameters- Parameters[41,41,0]
+N7 Identifier 35 40 2800 sf=400000 Text="then"
+N7 Block 42 45 0 sf=0 Statements[44,44,0] MultiLine=0
+N1 FunctionDeclaration 50 129 100 sf=401800 modifiers[50,57,1,400] TypeParameters- Parameters[74,74,0]
+N2 AsyncKeyword 50 57 0 sf=1000
+N2 AsteriskToken 66 67 0 sf=0
+N2 Identifier 67 73 0 sf=400000 Text="twice"
+N2 Block 75 129 2800 sf=400800 Statements[77,127,2] MultiLine=1
+N3 ExpressionStatement 77 102 2800 sf=400800
+N4 YieldExpression 77 101 2800 sf=400800
+N5 ObjectLiteralExpression 87 101 2800 sf=400000 Properties[89,99,1] MultiLine=0
+N6 MethodDeclaration 89 99 2900 sf=400000 modifiers- TypeParameters- Parameters[95,95,0]
+N7 Identifier 89 94 2800 sf=400000 Text="then"
+N7 Block 96 99 0 sf=0 Statements[98,98,0] MultiLine=0
+N3 ExpressionStatement 102 127 2800 sf=400800
+N4 YieldExpression 102 126 2800 sf=400800
+N5 ObjectLiteralExpression 112 126 2800 sf=400000 Properties[114,124,1] MultiLine=0
+N6 MethodDeclaration 114 124 2900 sf=400000 modifiers- TypeParameters- Parameters[120,120,0]
+N7 Identifier 114 119 2800 sf=400000 Text="then"
+N7 Block 121 124 0 sf=0 Statements[123,123,0] MultiLine=0
+N1 VariableStatement 129 228 0 sf=401801 modifiers-
+N2 VariableDeclarationList 129 227 2 sf=401801 Declarations[136,227,1]
+N3 VariableDeclaration 136 227 0 sf=401801
+N4 Identifier 136 147 0 sf=400000 Text="contextual"
+N4 FunctionType 148 177 0 sf=1 TypeParameters- Parameters[150,150,0]
+N5 TypeReference 154 177 0 sf=1 TypeArguments[170,176,1]
+N6 Identifier 154 169 0 sf=400000 Text="AsyncGenerator"
+N6 NumberKeyword 170 176 0 sf=1
+N4 FunctionExpression 179 227 100 sf=401800 modifiers[179,185,1,400] TypeParameters- Parameters[197,197,0]
+N5 AsyncKeyword 179 185 0 sf=1000
+N5 AsteriskToken 194 195 0 sf=0
+N5 Block 198 227 2800 sf=400800 Statements[200,225,1] MultiLine=1
+N6 ExpressionStatement 200 225 2800 sf=400800
+N7 YieldExpression 200 224 2800 sf=400800
+N8 ObjectLiteralExpression 210 224 2800 sf=400000 Properties[212,222,1] MultiLine=0
+N9 MethodDeclaration 212 222 2900 sf=400000 modifiers- TypeParameters- Parameters[218,218,0]
+N10 Identifier 212 217 2800 sf=400000 Text="then"
+N10 Block 219 222 0 sf=0 Statements[221,221,0] MultiLine=0
+N1 InterfaceDeclaration 228 316 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[254,314,1]
+N2 Identifier 239 252 0 sf=400000 Text="SelfThenable"
+N2 MethodSignature 254 314 0 sf=1 modifiers- TypeParameters- Parameters[264,306,1]
+N3 Identifier 254 263 0 sf=400000 Text="then"
+N3 Parameter 264 306 0 sf=400001 modifiers-
+N4 Identifier 264 275 0 sf=400000 Text="onfulfilled"
+N4 FunctionType 276 306 0 sf=1 TypeParameters- Parameters[278,297,1]
+N5 Parameter 278 297 0 sf=400001 modifiers-
+N6 Identifier 278 283 0 sf=400000 Text="value"
+N6 TypeReference 284 297 0 sf=1 TypeArguments-
+N7 Identifier 284 297 0 sf=400000 Text="SelfThenable"
+N5 VoidKeyword 301 306 0 sf=1
+N3 VoidKeyword 308 313 0 sf=1
+N1 VariableStatement 316 358 800000 sf=1 modifiers[316,324,1,80]
+N2 DeclareKeyword 316 324 800000 sf=1
+N2 VariableDeclarationList 324 357 800002 sf=400001 Declarations[330,357,1]
+N3 VariableDeclaration 330 357 800000 sf=400001
+N4 Identifier 330 343 800000 sf=400000 Text="selfThenable"
+N4 TypeReference 344 357 800000 sf=1 TypeArguments-
+N5 Identifier 344 357 800000 sf=400000 Text="SelfThenable"
+N1 FunctionDeclaration 358 413 100 sf=401800 modifiers[358,364,1,400] TypeParameters- Parameters[384,384,0]
+N2 AsyncKeyword 358 364 0 sf=1000
+N2 AsteriskToken 373 374 0 sf=0
+N2 Identifier 374 383 0 sf=400000 Text="circular"
+N2 Block 385 413 2800 sf=400800 Statements[387,411,1] MultiLine=1
+N3 ExpressionStatement 387 411 2800 sf=400800
+N4 YieldExpression 387 410 2800 sf=400800
+N5 Identifier 397 410 2800 sf=400000 Text="selfThenable"
+N1 VariableStatement 413 472 800000 sf=1 modifiers[413,422,1,80]
+N2 DeclareKeyword 413 422 800000 sf=1
+N2 VariableDeclarationList 422 471 800002 sf=400001 Declarations[428,471,1]
+N3 VariableDeclaration 428 471 800000 sf=400001
+N4 Identifier 428 438 800000 sf=400000 Text="thenables"
+N4 TypeReference 439 471 800000 sf=1 TypeArguments[454,470,1]
+N5 Identifier 439 453 800000 sf=400000 Text="AsyncIterable"
+N5 TypeLiteral 454 470 800000 sf=1 Members[455,468,1]
+N6 MethodSignature 455 468 800000 sf=1 modifiers- TypeParameters- Parameters[461,461,0]
+N7 Identifier 455 460 800000 sf=400000 Text="then"
+N7 VoidKeyword 463 468 800000 sf=1
+N1 FunctionDeclaration 472 526 100 sf=401800 modifiers[472,478,1,400] TypeParameters- Parameters[499,499,0]
+N2 AsyncKeyword 472 478 0 sf=1000
+N2 AsteriskToken 487 488 0 sf=0
+N2 Identifier 488 498 0 sf=400000 Text="delegated"
+N2 Block 500 526 2800 sf=400800 Statements[502,524,1] MultiLine=1
+N3 ExpressionStatement 502 524 2800 sf=400800
+N4 YieldExpression 502 523 2800 sf=400800
+N5 AsteriskToken 512 513 2800 sf=0
+N5 Identifier 513 523 2800 sf=400000 Text="thenables"
+N1 VariableStatement 526 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 526 558 2 sf=400001 Declarations[533,558,1]
+N3 VariableDeclaration 533 558 0 sf=400001
+N4 Identifier 533 542 0 sf=400000 Text="inferred"
+N4 StringKeyword 543 550 0 sf=1
+N4 CallExpression 552 558 0 sf=400000 TypeArguments- Arguments[557,557,0]
+N5 Identifier 552 556 0 sf=400000 Text="one"
+N1 VariableStatement 559 613 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 612 2 sf=400001 Declarations[565,612,1]
+N3 VariableDeclaration 565 612 0 sf=400001
+N4 Identifier 565 582 0 sf=400000 Text="inferredCircular"
+N4 StringKeyword 583 590 0 sf=1
+N4 CallExpression 592 612 0 sf=400000 TypeArguments- Arguments[602,611,1]
+N5 Identifier 592 601 0 sf=400000 Text="circular"
+N5 Identifier 602 611 0 sf=400000 Text="undefined"
+N1 VariableStatement 613 660 0 sf=400001 modifiers-
+N2 VariableDeclarationList 613 659 2 sf=400001 Declarations[619,659,1]
+N3 VariableDeclaration 619 659 0 sf=400001
+N4 Identifier 619 637 0 sf=400000 Text="inferredDelegated"
+N4 StringKeyword 638 645 0 sf=1
+N4 CallExpression 647 659 0 sf=400000 TypeArguments- Arguments[658,658,0]
+N5 Identifier 647 657 0 sf=400000 Text="delegated"
+N1 EndOfFile 660 661 0 sf=0
+CJS -
+EMI -
+-- perturbation/mutated/go/out/ast/go/inputs --
+ast.txt
+  all inputs
+-- perturbation/mutated/go/out/ast/go/outcome --
+passed
+-- perturbation/mutated/go/out/binder/go/binder.txt --
+=== /project/a.ts
+N 307 0 661 L{SelfThenable:40 circular:10 contextual:2 delegated:10 inferred:2 inferredCircular:2 inferredDelegated:2 one:10 selfThenable:2 thenables:2 twice:10} next=263@0
+N 263 0 50 F100 S(one 10 1 263@0) next=175@35 e=#1
+N 79 15 19 f=#1
+N 245 23 48 f=#1
+N 211 33 47 S(@@object 1000 1 211@33 M{then:2000})
+N 175 35 45 F100 S(then 2000 1 175@35 p=@@object) next=263@50 f=#1 e=#2
+N 79 35 40 f=#2
+N 263 50 129 F100 S(twice 10 1 263@50) next=175@89 e=#3
+N 79 67 73 f=#3
+N 245 77 102 f=#3
+N 211 87 101 S(@@object 1000 1 211@87 M{then:2000})
+N 175 89 99 F100 S(then 2000 1 175@89 p=@@object) next=175@114 f=#3 e=#4
+N 79 89 94 f=#4
+N 245 102 127 f=#3
+N 211 112 126 S(@@object 1000 1 211@112 M{then:2000})
+N 175 114 124 F100 S(then 2000 1 175@114 p=@@object) next=263@358 f=#3 e=#5
+N 79 114 119 f=#5
+N 244 129 228 f=#6
+N 261 136 227 S(contextual 2 1 261@136)
+N 79 136 147 f=#6
+N 185 148 177 S(@@type 800 1 - M{@@call:20000}) next=219@179
+N 79 154 169 f=#7
+N 219 179 227 F100 S(@@function 10 1 219@179) next=175@212 f=#6 e=#8
+N 245 200 225 f=#8
+N 211 210 224 S(@@object 1000 1 211@210 M{then:2000})
+N 175 212 222 F100 S(then 2000 1 175@212 p=@@object) next=174@254 f=#8 e=#9
+N 79 212 217 f=#9
+N 265 228 316 S(SelfThenable 40 1 - M{then:2000})
+N 79 239 252 f=#10
+N 174 254 314 S(then 2000 1 174@254 p=SelfThenable) L{onfulfilled:1} next=185@276
+N 79 254 263 f=#11
+N 170 264 306 S(onfulfilled 1 1 170@264)
+N 79 264 275 f=#11
+N 185 276 306 S(@@type 800 1 - M{@@call:20000}) L{value:1} next=174@455
+N 170 278 297 S(value 1 1 170@278)
+N 79 278 283 f=#12
+N 79 284 297 f=#12
+N 244 316 358 f=#10
+N 261 330 357 S(selfThenable 2 1 261@330)
+N 79 330 343 f=#10
+N 79 344 357 f=#10
+N 263 358 413 F100 S(circular 10 1 263@358) next=263@472 e=#13
+N 79 374 383 f=#13
+N 245 387 411 f=#13
+N 79 397 410 f=#13
+N 244 413 472 f=#10
+N 261 428 471 S(thenables 2 1 261@428)
+N 79 428 438 f=#10
+N 79 439 453 f=#10
+N 188 454 470 S(@@type 800 1 - M{then:2000})
+N 174 455 468 S(then 2000 1 174@455 p=@@type)
+N 79 455 460 f=#14
+N 263 472 526 F100 S(delegated 10 1 263@472) next=185@148 e=#15
+N 79 488 498 f=#15
+N 245 502 524 f=#15
+N 79 513 523 f=#15
+N 244 526 559 f=#10
+N 261 533 558 S(inferred 2 1 261@533)
+N 79 533 542 f=#10
+N 79 552 556 f=#10
+N 244 559 613 f=#16
+N 261 565 612 S(inferredCircular 2 1 261@565)
+N 79 565 582 f=#16
+N 79 592 601 f=#16
+N 79 602 611 f=#16
+N 244 613 660 f=#17
+N 261 619 659 S(inferredDelegated 2 1 261@619)
+N 79 619 637 f=#17
+N 79 647 657 f=#17
+F #1 2 - - []
+F #2 2 175@35 - []
+F #3 2 - - []
+F #4 2 175@89 - []
+F #5 2 175@114 - []
+F #6 802 - - []
+F #7 2 - - []
+F #8 2 219@179 - []
+F #9 2 175@212 - []
+F #10 810 261@136 #6 []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+F #14 2 - - []
+F #15 2 - - []
+F #16 810 261@533 #10 []
+F #17 810 261@565 #16 []
+C 29 0
+-- perturbation/mutated/go/out/binder/go/inputs --
+binder.txt
+  all inputs
+-- perturbation/mutated/go/out/binder/go/outcome --
+passed
+-- perturbation/mutated/go/out/load/go/inputs --
+-- perturbation/mutated/go/out/load/go/outcome --
+passed
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,43): error TS2554: Expected 0 arguments, but got 1.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/a.ts --
+async function* one() {
+    yield { then() {} };
+}
+
+async function* twice() {
+    yield { then() {} };
+    yield { then() {} };
+}
+
+const contextual: () => AsyncGenerator<number> = async function* () {
+    yield { then() {} };
+};
+
+interface SelfThenable {
+    then(onfulfilled: (value: SelfThenable) => void): void;
+}
+declare const selfThenable: SelfThenable;
+async function* circular() {
+    yield selfThenable;
+}
+
+declare const thenables: AsyncIterable<{ then(): void }>;
+async function* delegated() {
+    yield* thenables;
+}
+
+const inferred: string = one();
+const inferredCircular: string = circular(undefined);
+const inferredDelegated: string = delegated();
+-- perturbation/mutated/rust/out/ast/rust/ast.txt --
+=== /project/a.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=30 nodes=119 texts=30
+N0 SourceFile 0 661 0 sf=401801 Statements[0,660,11]
+N1 FunctionDeclaration 0 50 100 sf=401800 modifiers[0,5,1,400] TypeParameters- Parameters[20,20,0]
+N2 AsyncKeyword 0 5 0 sf=1000
+N2 AsteriskToken 14 15 0 sf=0
+N2 Identifier 15 19 0 sf=400000 Text="one"
+N2 Block 21 50 2800 sf=400800 Statements[23,48,1] MultiLine=1
+N3 ExpressionStatement 23 48 2800 sf=400800
+N4 YieldExpression 23 47 2800 sf=400800
+N5 ObjectLiteralExpression 33 47 2800 sf=400000 Properties[35,45,1] MultiLine=0
+N6 MethodDeclaration 35 45 2900 sf=400000 modifiers- TypeParameters- Parameters[41,41,0]
+N7 Identifier 35 40 2800 sf=400000 Text="then"
+N7 Block 42 45 0 sf=0 Statements[44,44,0] MultiLine=0
+N1 FunctionDeclaration 50 129 100 sf=401800 modifiers[50,57,1,400] TypeParameters- Parameters[74,74,0]
+N2 AsyncKeyword 50 57 0 sf=1000
+N2 AsteriskToken 66 67 0 sf=0
+N2 Identifier 67 73 0 sf=400000 Text="twice"
+N2 Block 75 129 2800 sf=400800 Statements[77,127,2] MultiLine=1
+N3 ExpressionStatement 77 102 2800 sf=400800
+N4 YieldExpression 77 101 2800 sf=400800
+N5 ObjectLiteralExpression 87 101 2800 sf=400000 Properties[89,99,1] MultiLine=0
+N6 MethodDeclaration 89 99 2900 sf=400000 modifiers- TypeParameters- Parameters[95,95,0]
+N7 Identifier 89 94 2800 sf=400000 Text="then"
+N7 Block 96 99 0 sf=0 Statements[98,98,0] MultiLine=0
+N3 ExpressionStatement 102 127 2800 sf=400800
+N4 YieldExpression 102 126 2800 sf=400800
+N5 ObjectLiteralExpression 112 126 2800 sf=400000 Properties[114,124,1] MultiLine=0
+N6 MethodDeclaration 114 124 2900 sf=400000 modifiers- TypeParameters- Parameters[120,120,0]
+N7 Identifier 114 119 2800 sf=400000 Text="then"
+N7 Block 121 124 0 sf=0 Statements[123,123,0] MultiLine=0
+N1 VariableStatement 129 228 0 sf=401801 modifiers-
+N2 VariableDeclarationList 129 227 2 sf=401801 Declarations[136,227,1]
+N3 VariableDeclaration 136 227 0 sf=401801
+N4 Identifier 136 147 0 sf=400000 Text="contextual"
+N4 FunctionType 148 177 0 sf=1 TypeParameters- Parameters[150,150,0]
+N5 TypeReference 154 177 0 sf=1 TypeArguments[170,176,1]
+N6 Identifier 154 169 0 sf=400000 Text="AsyncGenerator"
+N6 NumberKeyword 170 176 0 sf=1
+N4 FunctionExpression 179 227 100 sf=401800 modifiers[179,185,1,400] TypeParameters- Parameters[197,197,0]
+N5 AsyncKeyword 179 185 0 sf=1000
+N5 AsteriskToken 194 195 0 sf=0
+N5 Block 198 227 2800 sf=400800 Statements[200,225,1] MultiLine=1
+N6 ExpressionStatement 200 225 2800 sf=400800
+N7 YieldExpression 200 224 2800 sf=400800
+N8 ObjectLiteralExpression 210 224 2800 sf=400000 Properties[212,222,1] MultiLine=0
+N9 MethodDeclaration 212 222 2900 sf=400000 modifiers- TypeParameters- Parameters[218,218,0]
+N10 Identifier 212 217 2800 sf=400000 Text="then"
+N10 Block 219 222 0 sf=0 Statements[221,221,0] MultiLine=0
+N1 InterfaceDeclaration 228 316 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[254,314,1]
+N2 Identifier 239 252 0 sf=400000 Text="SelfThenable"
+N2 MethodSignature 254 314 0 sf=1 modifiers- TypeParameters- Parameters[264,306,1]
+N3 Identifier 254 263 0 sf=400000 Text="then"
+N3 Parameter 264 306 0 sf=400001 modifiers-
+N4 Identifier 264 275 0 sf=400000 Text="onfulfilled"
+N4 FunctionType 276 306 0 sf=1 TypeParameters- Parameters[278,297,1]
+N5 Parameter 278 297 0 sf=400001 modifiers-
+N6 Identifier 278 283 0 sf=400000 Text="value"
+N6 TypeReference 284 297 0 sf=1 TypeArguments-
+N7 Identifier 284 297 0 sf=400000 Text="SelfThenable"
+N5 VoidKeyword 301 306 0 sf=1
+N3 VoidKeyword 308 313 0 sf=1
+N1 VariableStatement 316 358 800000 sf=1 modifiers[316,324,1,80]
+N2 DeclareKeyword 316 324 800000 sf=1
+N2 VariableDeclarationList 324 357 800002 sf=400001 Declarations[330,357,1]
+N3 VariableDeclaration 330 357 800000 sf=400001
+N4 Identifier 330 343 800000 sf=400000 Text="selfThenable"
+N4 TypeReference 344 357 800000 sf=1 TypeArguments-
+N5 Identifier 344 357 800000 sf=400000 Text="SelfThenable"
+N1 FunctionDeclaration 358 413 100 sf=401800 modifiers[358,364,1,400] TypeParameters- Parameters[384,384,0]
+N2 AsyncKeyword 358 364 0 sf=1000
+N2 AsteriskToken 373 374 0 sf=0
+N2 Identifier 374 383 0 sf=400000 Text="circular"
+N2 Block 385 413 2800 sf=400800 Statements[387,411,1] MultiLine=1
+N3 ExpressionStatement 387 411 2800 sf=400800
+N4 YieldExpression 387 410 2800 sf=400800
+N5 Identifier 397 410 2800 sf=400000 Text="selfThenable"
+N1 VariableStatement 413 472 800000 sf=1 modifiers[413,422,1,80]
+N2 DeclareKeyword 413 422 800000 sf=1
+N2 VariableDeclarationList 422 471 800002 sf=400001 Declarations[428,471,1]
+N3 VariableDeclaration 428 471 800000 sf=400001
+N4 Identifier 428 438 800000 sf=400000 Text="thenables"
+N4 TypeReference 439 471 800000 sf=1 TypeArguments[454,470,1]
+N5 Identifier 439 453 800000 sf=400000 Text="AsyncIterable"
+N5 TypeLiteral 454 470 800000 sf=1 Members[455,468,1]
+N6 MethodSignature 455 468 800000 sf=1 modifiers- TypeParameters- Parameters[461,461,0]
+N7 Identifier 455 460 800000 sf=400000 Text="then"
+N7 VoidKeyword 463 468 800000 sf=1
+N1 FunctionDeclaration 472 526 100 sf=401800 modifiers[472,478,1,400] TypeParameters- Parameters[499,499,0]
+N2 AsyncKeyword 472 478 0 sf=1000
+N2 AsteriskToken 487 488 0 sf=0
+N2 Identifier 488 498 0 sf=400000 Text="delegated"
+N2 Block 500 526 2800 sf=400800 Statements[502,524,1] MultiLine=1
+N3 ExpressionStatement 502 524 2800 sf=400800
+N4 YieldExpression 502 523 2800 sf=400800
+N5 AsteriskToken 512 513 2800 sf=0
+N5 Identifier 513 523 2800 sf=400000 Text="thenables"
+N1 VariableStatement 526 559 0 sf=400001 modifiers-
+N2 VariableDeclarationList 526 558 2 sf=400001 Declarations[533,558,1]
+N3 VariableDeclaration 533 558 0 sf=400001
+N4 Identifier 533 542 0 sf=400000 Text="inferred"
+N4 StringKeyword 543 550 0 sf=1
+N4 CallExpression 552 558 0 sf=400000 TypeArguments- Arguments[557,557,0]
+N5 Identifier 552 556 0 sf=400000 Text="one"
+N1 VariableStatement 559 613 0 sf=400001 modifiers-
+N2 VariableDeclarationList 559 612 2 sf=400001 Declarations[565,612,1]
+N3 VariableDeclaration 565 612 0 sf=400001
+N4 Identifier 565 582 0 sf=400000 Text="inferredCircular"
+N4 StringKeyword 583 590 0 sf=1
+N4 CallExpression 592 612 0 sf=400000 TypeArguments- Arguments[602,611,1]
+N5 Identifier 592 601 0 sf=400000 Text="circular"
+N5 Identifier 602 611 0 sf=400000 Text="undefined"
+N1 VariableStatement 613 660 0 sf=400001 modifiers-
+N2 VariableDeclarationList 613 659 2 sf=400001 Declarations[619,659,1]
+N3 VariableDeclaration 619 659 0 sf=400001
+N4 Identifier 619 637 0 sf=400000 Text="inferredDelegated"
+N4 StringKeyword 638 645 0 sf=1
+N4 CallExpression 647 659 0 sf=400000 TypeArguments- Arguments[658,658,0]
+N5 Identifier 647 657 0 sf=400000 Text="delegated"
+N1 EndOfFile 660 661 0 sf=0
+CJS -
+EMI -
+-- perturbation/mutated/rust/out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- perturbation/mutated/rust/out/ast/rust/outcome --
+passed
+-- perturbation/mutated/rust/out/binder/rust/binder.txt --
+=== /project/a.ts
+N 307 0 661 L{SelfThenable:40 circular:10 contextual:2 delegated:10 inferred:2 inferredCircular:2 inferredDelegated:2 one:10 selfThenable:2 thenables:2 twice:10} next=263@0
+N 263 0 50 F100 S(one 10 1 263@0) next=175@35 e=#1
+N 79 15 19 f=#1
+N 245 23 48 f=#1
+N 211 33 47 S(@@object 1000 1 211@33 M{then:2000})
+N 175 35 45 F100 S(then 2000 1 175@35 p=@@object) next=263@50 f=#1 e=#2
+N 79 35 40 f=#2
+N 263 50 129 F100 S(twice 10 1 263@50) next=175@89 e=#3
+N 79 67 73 f=#3
+N 245 77 102 f=#3
+N 211 87 101 S(@@object 1000 1 211@87 M{then:2000})
+N 175 89 99 F100 S(then 2000 1 175@89 p=@@object) next=175@114 f=#3 e=#4
+N 79 89 94 f=#4
+N 245 102 127 f=#3
+N 211 112 126 S(@@object 1000 1 211@112 M{then:2000})
+N 175 114 124 F100 S(then 2000 1 175@114 p=@@object) next=263@358 f=#3 e=#5
+N 79 114 119 f=#5
+N 244 129 228 f=#6
+N 261 136 227 S(contextual 2 1 261@136)
+N 79 136 147 f=#6
+N 185 148 177 S(@@type 800 1 - M{@@call:20000}) next=219@179
+N 79 154 169 f=#7
+N 219 179 227 F100 S(@@function 10 1 219@179) next=175@212 f=#6 e=#8
+N 245 200 225 f=#8
+N 211 210 224 S(@@object 1000 1 211@210 M{then:2000})
+N 175 212 222 F100 S(then 2000 1 175@212 p=@@object) next=174@254 f=#8 e=#9
+N 79 212 217 f=#9
+N 265 228 316 S(SelfThenable 40 1 - M{then:2000})
+N 79 239 252 f=#10
+N 174 254 314 S(then 2000 1 174@254 p=SelfThenable) L{onfulfilled:1} next=185@276
+N 79 254 263 f=#11
+N 170 264 306 S(onfulfilled 1 1 170@264)
+N 79 264 275 f=#11
+N 185 276 306 S(@@type 800 1 - M{@@call:20000}) L{value:1} next=174@455
+N 170 278 297 S(value 1 1 170@278)
+N 79 278 283 f=#12
+N 79 284 297 f=#12
+N 244 316 358 f=#10
+N 261 330 357 S(selfThenable 2 1 261@330)
+N 79 330 343 f=#10
+N 79 344 357 f=#10
+N 263 358 413 F100 S(circular 10 1 263@358) next=263@472 e=#13
+N 79 374 383 f=#13
+N 245 387 411 f=#13
+N 79 397 410 f=#13
+N 244 413 472 f=#10
+N 261 428 471 S(thenables 2 1 261@428)
+N 79 428 438 f=#10
+N 79 439 453 f=#10
+N 188 454 470 S(@@type 800 1 - M{then:2000})
+N 174 455 468 S(then 2000 1 174@455 p=@@type)
+N 79 455 460 f=#14
+N 263 472 526 F100 S(delegated 10 1 263@472) next=185@148 e=#15
+N 79 488 498 f=#15
+N 245 502 524 f=#15
+N 79 513 523 f=#15
+N 244 526 559 f=#10
+N 261 533 558 S(inferred 2 1 261@533)
+N 79 533 542 f=#10
+N 79 552 556 f=#10
+N 244 559 613 f=#16
+N 261 565 612 S(inferredCircular 2 1 261@565)
+N 79 565 582 f=#16
+N 79 592 601 f=#16
+N 79 602 611 f=#16
+N 244 613 660 f=#17
+N 261 619 659 S(inferredDelegated 2 1 261@619)
+N 79 619 637 f=#17
+N 79 647 657 f=#17
+F #1 2 - - []
+F #2 2 175@35 - []
+F #3 2 - - []
+F #4 2 175@89 - []
+F #5 2 175@114 - []
+F #6 802 - - []
+F #7 2 - - []
+F #8 2 219@179 - []
+F #9 2 175@212 - []
+F #10 810 261@136 #6 []
+F #11 2 - - []
+F #12 2 - - []
+F #13 2 - - []
+F #14 2 - - []
+F #15 2 - - []
+F #16 810 261@533 #10 []
+F #17 810 261@565 #16 []
+C 29 0
+-- perturbation/mutated/rust/out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- perturbation/mutated/rust/out/binder/rust/outcome --
+passed
+-- perturbation/mutated/rust/out/load/rust/inputs --
+-- perturbation/mutated/rust/out/load/rust/outcome --
+passed
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,43): error TS2554: Expected 0 arguments, but got 1.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/declined --
+its tsconfig.json lists fewer than two files
+-- perturbation/reversed-files/rust/declined --
+its tsconfig.json lists fewer than two files

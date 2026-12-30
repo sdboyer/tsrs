@@ -1,0 +1,2360 @@
+Upstream's compiler test uncalledFunctionChecksInConditional.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/uncalledFunctionChecksInConditional.ts.
+-- in/test/tests/cases/compiler/uncalledFunctionChecksInConditional.ts --
+// @target: es2015
+// @strictNullChecks: true
+
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+-- out/ast/go/ast.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=42 nodes=155 texts=42
+N0 SourceFile 0 870 0 sf=400001 Statements[0,870,20]
+N1 FunctionDeclaration 0 34 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[23,23,0]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 22 800000 sf=400000 Text="isFoo"
+N2 BooleanKeyword 25 33 800000 sf=1
+N1 FunctionDeclaration 34 69 800000 sf=1 modifiers[34,42,1,80] TypeParameters- Parameters[58,58,0]
+N2 DeclareKeyword 34 42 800000 sf=1
+N2 Identifier 51 57 800000 sf=400000 Text="isBar"
+N2 BooleanKeyword 60 68 800000 sf=1
+N1 VariableStatement 69 128 800000 sf=1 modifiers[69,77,1,80]
+N2 DeclareKeyword 69 77 800000 sf=1
+N2 VariableDeclarationList 77 127 800002 sf=400001 Declarations[83,127,1]
+N3 VariableDeclaration 83 127 800000 sf=400001
+N4 Identifier 83 98 800000 sf=400000 Text="isUndefinedFoo"
+N4 UnionType 99 127 800000 sf=1 Types[99,127,2]
+N5 ParenthesizedType 99 115 800000 sf=1
+N6 FunctionType 101 114 800000 sf=1 TypeParameters- Parameters[102,102,0]
+N7 BooleanKeyword 106 114 800000 sf=1
+N5 UndefinedKeyword 117 127 800000 sf=1
+N1 IfStatement 128 166 0 sf=400000
+N2 Identifier 134 139 0 sf=400000 Text="isFoo"
+N2 Block 140 166 0 sf=0 Statements[142,142,0] MultiLine=1
+N1 IfStatement 166 220 0 sf=400000
+N2 BinaryExpression 172 186 0 sf=400000 modifiers-
+N3 Identifier 172 177 0 sf=400000 Text="isFoo"
+N3 BarBarToken 177 180 0 sf=0
+N3 Identifier 180 186 0 sf=400000 Text="isBar"
+N2 Block 187 220 0 sf=0 Statements[189,189,0] MultiLine=1
+N1 IfStatement 220 269 0 sf=400000
+N2 BinaryExpression 226 242 0 sf=400000 modifiers-
+N3 Identifier 226 231 0 sf=400000 Text="isFoo"
+N3 BarBarToken 231 234 0 sf=0
+N3 CallExpression 234 242 0 sf=400000 TypeArguments- Arguments[241,241,0]
+N4 Identifier 234 240 0 sf=400000 Text="isFoo"
+N2 Block 243 269 0 sf=0 Statements[245,245,0] MultiLine=1
+N1 IfStatement 269 321 0 sf=400000
+N2 BinaryExpression 275 300 0 sf=400000 modifiers-
+N3 Identifier 275 289 0 sf=400000 Text="isUndefinedFoo"
+N3 BarBarToken 289 292 0 sf=0
+N3 CallExpression 292 300 0 sf=400000 TypeArguments- Arguments[299,299,0]
+N4 Identifier 292 298 0 sf=400000 Text="isFoo"
+N2 Block 301 321 0 sf=0 Statements[303,303,0] MultiLine=1
+N1 IfStatement 321 364 0 sf=400000
+N2 BinaryExpression 327 343 0 sf=400000 modifiers-
+N3 Identifier 327 332 0 sf=400000 Text="isFoo"
+N3 AmpersandAmpersandToken 332 335 0 sf=0
+N3 CallExpression 335 343 0 sf=400000 TypeArguments- Arguments[342,342,0]
+N4 Identifier 335 341 0 sf=400000 Text="isFoo"
+N2 Block 344 364 0 sf=0 Statements[346,346,0] MultiLine=1
+N1 VariableStatement 364 391 800000 sf=1 modifiers[364,373,1,80]
+N2 DeclareKeyword 364 373 800000 sf=1
+N2 VariableDeclarationList 373 390 800002 sf=400001 Declarations[379,390,1]
+N3 VariableDeclaration 379 390 800000 sf=400001
+N4 Identifier 379 381 800000 sf=400000 Text="x"
+N4 BooleanKeyword 382 390 800000 sf=1
+N1 VariableStatement 391 430 800000 sf=1 modifiers[391,399,1,80]
+N2 DeclareKeyword 391 399 800000 sf=1
+N2 VariableDeclarationList 399 429 800002 sf=400001 Declarations[405,429,1]
+N3 VariableDeclaration 405 429 800000 sf=400001
+N4 Identifier 405 408 800000 sf=400000 Text="ux"
+N4 UnionType 409 429 800000 sf=1 Types[409,429,2]
+N5 BooleanKeyword 409 417 800000 sf=1
+N5 UndefinedKeyword 419 429 800000 sf=1
+N1 VariableStatement 430 456 800000 sf=1 modifiers[430,438,1,80]
+N2 DeclareKeyword 430 438 800000 sf=1
+N2 VariableDeclarationList 438 455 800002 sf=400001 Declarations[444,455,1]
+N3 VariableDeclaration 444 455 800000 sf=400001
+N4 Identifier 444 446 800000 sf=400000 Text="y"
+N4 BooleanKeyword 447 455 800000 sf=1
+N1 VariableStatement 456 495 800000 sf=1 modifiers[456,464,1,80]
+N2 DeclareKeyword 456 464 800000 sf=1
+N2 VariableDeclarationList 464 494 800002 sf=400001 Declarations[470,494,1]
+N3 VariableDeclaration 470 494 800000 sf=400001
+N4 Identifier 470 473 800000 sf=400000 Text="uy"
+N4 UnionType 474 494 800000 sf=1 Types[474,494,2]
+N5 BooleanKeyword 474 482 800000 sf=1
+N5 UndefinedKeyword 484 494 800000 sf=1
+N1 FunctionDeclaration 495 526 800000 sf=1 modifiers[495,503,1,80] TypeParameters- Parameters[515,515,0]
+N2 DeclareKeyword 495 503 800000 sf=1
+N2 Identifier 512 514 800000 sf=400000 Text="z"
+N2 BooleanKeyword 517 525 800000 sf=1
+N1 VariableStatement 526 573 800000 sf=1 modifiers[526,534,1,80]
+N2 DeclareKeyword 526 534 800000 sf=1
+N2 VariableDeclarationList 534 572 800002 sf=400001 Declarations[540,572,1]
+N3 VariableDeclaration 540 572 800000 sf=400001
+N4 Identifier 540 543 800000 sf=400000 Text="uz"
+N4 UnionType 544 572 800000 sf=1 Types[544,572,2]
+N5 ParenthesizedType 544 560 800000 sf=1
+N6 FunctionType 546 559 800000 sf=1 TypeParameters- Parameters[547,547,0]
+N7 BooleanKeyword 551 559 800000 sf=1
+N5 UndefinedKeyword 562 572 800000 sf=1
+N1 IfStatement 573 616 0 sf=400000
+N2 BinaryExpression 579 589 0 sf=400000 modifiers-
+N3 Identifier 579 580 0 sf=400000 Text="x"
+N3 BarBarToken 580 583 0 sf=0
+N3 Identifier 583 589 0 sf=400000 Text="isFoo"
+N2 Block 590 616 0 sf=0 Statements[592,592,0] MultiLine=1
+N1 IfStatement 616 659 0 sf=400000
+N2 BinaryExpression 622 632 0 sf=400000 modifiers-
+N3 Identifier 622 627 0 sf=400000 Text="isFoo"
+N3 BarBarToken 627 630 0 sf=0
+N3 Identifier 630 632 0 sf=400000 Text="x"
+N2 Block 633 659 0 sf=0 Statements[635,635,0] MultiLine=1
+N1 IfStatement 659 714 0 sf=400000
+N2 BinaryExpression 665 687 0 sf=400000 modifiers-
+N3 BinaryExpression 665 678 0 sf=400000 modifiers-
+N4 BinaryExpression 665 671 0 sf=400000 modifiers-
+N5 Identifier 665 666 0 sf=400000 Text="x"
+N5 BarBarToken 666 669 0 sf=0
+N5 Identifier 669 671 0 sf=400000 Text="y"
+N4 BarBarToken 671 674 0 sf=0
+N4 CallExpression 674 678 0 sf=400000 TypeArguments- Arguments[677,677,0]
+N5 Identifier 674 676 0 sf=400000 Text="z"
+N3 BarBarToken 678 681 0 sf=0
+N3 Identifier 681 687 0 sf=400000 Text="isFoo"
+N2 Block 688 714 0 sf=0 Statements[690,690,0] MultiLine=1
+N1 IfStatement 714 773 0 sf=400000
+N2 BinaryExpression 720 750 0 sf=400000 modifiers-
+N3 BinaryExpression 720 732 0 sf=400000 modifiers-
+N4 BinaryExpression 720 727 0 sf=400000 modifiers-
+N5 Identifier 720 721 0 sf=400000 Text="x"
+N5 BarBarToken 721 724 0 sf=0
+N5 Identifier 724 727 0 sf=400000 Text="uy"
+N4 BarBarToken 727 730 0 sf=0
+N4 Identifier 730 732 0 sf=400000 Text="z"
+N3 BarBarToken 732 735 0 sf=0
+N3 Identifier 735 750 0 sf=400000 Text="isUndefinedFoo"
+N2 Block 751 773 0 sf=0 Statements[753,753,0] MultiLine=1
+N1 IfStatement 773 828 0 sf=400000
+N2 BinaryExpression 779 801 0 sf=400000 modifiers-
+N3 BinaryExpression 779 792 0 sf=400000 modifiers-
+N4 BinaryExpression 779 786 0 sf=400000 modifiers-
+N5 Identifier 779 781 0 sf=400000 Text="ux"
+N5 BarBarToken 781 784 0 sf=0
+N5 Identifier 784 786 0 sf=400000 Text="y"
+N4 BarBarToken 786 789 0 sf=0
+N4 Identifier 789 792 0 sf=400000 Text="uz"
+N3 BarBarToken 792 795 0 sf=0
+N3 Identifier 795 801 0 sf=400000 Text="isFoo"
+N2 Block 802 828 0 sf=0 Statements[804,804,0] MultiLine=1
+N1 IfStatement 828 870 0 sf=400000
+N2 BinaryExpression 834 840 0 sf=400000 modifiers-
+N3 Identifier 834 835 0 sf=400000 Text="x"
+N3 AmpersandAmpersandToken 835 838 0 sf=0
+N3 Identifier 838 840 0 sf=400000 Text="z"
+N2 Block 841 870 0 sf=400000 Statements[843,868,1] MultiLine=1
+N3 ExpressionStatement 843 868 0 sf=400000
+N4 CallExpression 843 867 0 sf=400000 TypeArguments- Arguments[866,866,0]
+N5 Identifier 843 865 0 sf=400000 Text="z"
+N1 EndOfFile 870 870 0 sf=0
+CJS -
+EMI -
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=42 nodes=155 texts=42
+N0 SourceFile 0 870 0 sf=400001 Statements[0,870,20]
+N1 FunctionDeclaration 0 34 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[23,23,0]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 22 800000 sf=400000 Text="isFoo"
+N2 BooleanKeyword 25 33 800000 sf=1
+N1 FunctionDeclaration 34 69 800000 sf=1 modifiers[34,42,1,80] TypeParameters- Parameters[58,58,0]
+N2 DeclareKeyword 34 42 800000 sf=1
+N2 Identifier 51 57 800000 sf=400000 Text="isBar"
+N2 BooleanKeyword 60 68 800000 sf=1
+N1 VariableStatement 69 128 800000 sf=1 modifiers[69,77,1,80]
+N2 DeclareKeyword 69 77 800000 sf=1
+N2 VariableDeclarationList 77 127 800002 sf=400001 Declarations[83,127,1]
+N3 VariableDeclaration 83 127 800000 sf=400001
+N4 Identifier 83 98 800000 sf=400000 Text="isUndefinedFoo"
+N4 UnionType 99 127 800000 sf=1 Types[99,127,2]
+N5 ParenthesizedType 99 115 800000 sf=1
+N6 FunctionType 101 114 800000 sf=1 TypeParameters- Parameters[102,102,0]
+N7 BooleanKeyword 106 114 800000 sf=1
+N5 UndefinedKeyword 117 127 800000 sf=1
+N1 IfStatement 128 166 0 sf=400000
+N2 Identifier 134 139 0 sf=400000 Text="isFoo"
+N2 Block 140 166 0 sf=0 Statements[142,142,0] MultiLine=1
+N1 IfStatement 166 220 0 sf=400000
+N2 BinaryExpression 172 186 0 sf=400000 modifiers-
+N3 Identifier 172 177 0 sf=400000 Text="isFoo"
+N3 BarBarToken 177 180 0 sf=0
+N3 Identifier 180 186 0 sf=400000 Text="isBar"
+N2 Block 187 220 0 sf=0 Statements[189,189,0] MultiLine=1
+N1 IfStatement 220 269 0 sf=400000
+N2 BinaryExpression 226 242 0 sf=400000 modifiers-
+N3 Identifier 226 231 0 sf=400000 Text="isFoo"
+N3 BarBarToken 231 234 0 sf=0
+N3 CallExpression 234 242 0 sf=400000 TypeArguments- Arguments[241,241,0]
+N4 Identifier 234 240 0 sf=400000 Text="isFoo"
+N2 Block 243 269 0 sf=0 Statements[245,245,0] MultiLine=1
+N1 IfStatement 269 321 0 sf=400000
+N2 BinaryExpression 275 300 0 sf=400000 modifiers-
+N3 Identifier 275 289 0 sf=400000 Text="isUndefinedFoo"
+N3 BarBarToken 289 292 0 sf=0
+N3 CallExpression 292 300 0 sf=400000 TypeArguments- Arguments[299,299,0]
+N4 Identifier 292 298 0 sf=400000 Text="isFoo"
+N2 Block 301 321 0 sf=0 Statements[303,303,0] MultiLine=1
+N1 IfStatement 321 364 0 sf=400000
+N2 BinaryExpression 327 343 0 sf=400000 modifiers-
+N3 Identifier 327 332 0 sf=400000 Text="isFoo"
+N3 AmpersandAmpersandToken 332 335 0 sf=0
+N3 CallExpression 335 343 0 sf=400000 TypeArguments- Arguments[342,342,0]
+N4 Identifier 335 341 0 sf=400000 Text="isFoo"
+N2 Block 344 364 0 sf=0 Statements[346,346,0] MultiLine=1
+N1 VariableStatement 364 391 800000 sf=1 modifiers[364,373,1,80]
+N2 DeclareKeyword 364 373 800000 sf=1
+N2 VariableDeclarationList 373 390 800002 sf=400001 Declarations[379,390,1]
+N3 VariableDeclaration 379 390 800000 sf=400001
+N4 Identifier 379 381 800000 sf=400000 Text="x"
+N4 BooleanKeyword 382 390 800000 sf=1
+N1 VariableStatement 391 430 800000 sf=1 modifiers[391,399,1,80]
+N2 DeclareKeyword 391 399 800000 sf=1
+N2 VariableDeclarationList 399 429 800002 sf=400001 Declarations[405,429,1]
+N3 VariableDeclaration 405 429 800000 sf=400001
+N4 Identifier 405 408 800000 sf=400000 Text="ux"
+N4 UnionType 409 429 800000 sf=1 Types[409,429,2]
+N5 BooleanKeyword 409 417 800000 sf=1
+N5 UndefinedKeyword 419 429 800000 sf=1
+N1 VariableStatement 430 456 800000 sf=1 modifiers[430,438,1,80]
+N2 DeclareKeyword 430 438 800000 sf=1
+N2 VariableDeclarationList 438 455 800002 sf=400001 Declarations[444,455,1]
+N3 VariableDeclaration 444 455 800000 sf=400001
+N4 Identifier 444 446 800000 sf=400000 Text="y"
+N4 BooleanKeyword 447 455 800000 sf=1
+N1 VariableStatement 456 495 800000 sf=1 modifiers[456,464,1,80]
+N2 DeclareKeyword 456 464 800000 sf=1
+N2 VariableDeclarationList 464 494 800002 sf=400001 Declarations[470,494,1]
+N3 VariableDeclaration 470 494 800000 sf=400001
+N4 Identifier 470 473 800000 sf=400000 Text="uy"
+N4 UnionType 474 494 800000 sf=1 Types[474,494,2]
+N5 BooleanKeyword 474 482 800000 sf=1
+N5 UndefinedKeyword 484 494 800000 sf=1
+N1 FunctionDeclaration 495 526 800000 sf=1 modifiers[495,503,1,80] TypeParameters- Parameters[515,515,0]
+N2 DeclareKeyword 495 503 800000 sf=1
+N2 Identifier 512 514 800000 sf=400000 Text="z"
+N2 BooleanKeyword 517 525 800000 sf=1
+N1 VariableStatement 526 573 800000 sf=1 modifiers[526,534,1,80]
+N2 DeclareKeyword 526 534 800000 sf=1
+N2 VariableDeclarationList 534 572 800002 sf=400001 Declarations[540,572,1]
+N3 VariableDeclaration 540 572 800000 sf=400001
+N4 Identifier 540 543 800000 sf=400000 Text="uz"
+N4 UnionType 544 572 800000 sf=1 Types[544,572,2]
+N5 ParenthesizedType 544 560 800000 sf=1
+N6 FunctionType 546 559 800000 sf=1 TypeParameters- Parameters[547,547,0]
+N7 BooleanKeyword 551 559 800000 sf=1
+N5 UndefinedKeyword 562 572 800000 sf=1
+N1 IfStatement 573 616 0 sf=400000
+N2 BinaryExpression 579 589 0 sf=400000 modifiers-
+N3 Identifier 579 580 0 sf=400000 Text="x"
+N3 BarBarToken 580 583 0 sf=0
+N3 Identifier 583 589 0 sf=400000 Text="isFoo"
+N2 Block 590 616 0 sf=0 Statements[592,592,0] MultiLine=1
+N1 IfStatement 616 659 0 sf=400000
+N2 BinaryExpression 622 632 0 sf=400000 modifiers-
+N3 Identifier 622 627 0 sf=400000 Text="isFoo"
+N3 BarBarToken 627 630 0 sf=0
+N3 Identifier 630 632 0 sf=400000 Text="x"
+N2 Block 633 659 0 sf=0 Statements[635,635,0] MultiLine=1
+N1 IfStatement 659 714 0 sf=400000
+N2 BinaryExpression 665 687 0 sf=400000 modifiers-
+N3 BinaryExpression 665 678 0 sf=400000 modifiers-
+N4 BinaryExpression 665 671 0 sf=400000 modifiers-
+N5 Identifier 665 666 0 sf=400000 Text="x"
+N5 BarBarToken 666 669 0 sf=0
+N5 Identifier 669 671 0 sf=400000 Text="y"
+N4 BarBarToken 671 674 0 sf=0
+N4 CallExpression 674 678 0 sf=400000 TypeArguments- Arguments[677,677,0]
+N5 Identifier 674 676 0 sf=400000 Text="z"
+N3 BarBarToken 678 681 0 sf=0
+N3 Identifier 681 687 0 sf=400000 Text="isFoo"
+N2 Block 688 714 0 sf=0 Statements[690,690,0] MultiLine=1
+N1 IfStatement 714 773 0 sf=400000
+N2 BinaryExpression 720 750 0 sf=400000 modifiers-
+N3 BinaryExpression 720 732 0 sf=400000 modifiers-
+N4 BinaryExpression 720 727 0 sf=400000 modifiers-
+N5 Identifier 720 721 0 sf=400000 Text="x"
+N5 BarBarToken 721 724 0 sf=0
+N5 Identifier 724 727 0 sf=400000 Text="uy"
+N4 BarBarToken 727 730 0 sf=0
+N4 Identifier 730 732 0 sf=400000 Text="z"
+N3 BarBarToken 732 735 0 sf=0
+N3 Identifier 735 750 0 sf=400000 Text="isUndefinedFoo"
+N2 Block 751 773 0 sf=0 Statements[753,753,0] MultiLine=1
+N1 IfStatement 773 828 0 sf=400000
+N2 BinaryExpression 779 801 0 sf=400000 modifiers-
+N3 BinaryExpression 779 792 0 sf=400000 modifiers-
+N4 BinaryExpression 779 786 0 sf=400000 modifiers-
+N5 Identifier 779 781 0 sf=400000 Text="ux"
+N5 BarBarToken 781 784 0 sf=0
+N5 Identifier 784 786 0 sf=400000 Text="y"
+N4 BarBarToken 786 789 0 sf=0
+N4 Identifier 789 792 0 sf=400000 Text="uz"
+N3 BarBarToken 792 795 0 sf=0
+N3 Identifier 795 801 0 sf=400000 Text="isFoo"
+N2 Block 802 828 0 sf=0 Statements[804,804,0] MultiLine=1
+N1 IfStatement 828 870 0 sf=400000
+N2 BinaryExpression 834 840 0 sf=400000 modifiers-
+N3 Identifier 834 835 0 sf=400000 Text="x"
+N3 AmpersandAmpersandToken 835 838 0 sf=0
+N3 Identifier 838 840 0 sf=400000 Text="z"
+N2 Block 841 870 0 sf=400000 Statements[843,868,1] MultiLine=1
+N3 ExpressionStatement 843 868 0 sf=400000
+N4 CallExpression 843 867 0 sf=400000 TypeArguments- Arguments[866,866,0]
+N5 Identifier 843 865 0 sf=400000 Text="z"
+N1 EndOfFile 870 870 0 sf=0
+CJS -
+EMI -
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+N 307 0 870 L{isBar:10 isFoo:10 isUndefinedFoo:2 ux:2 uy:2 uz:2 x:2 y:2 z:10} next=263@0
+N 263 0 34 S(isFoo 10 1 263@0) next=263@34
+N 79 16 22 f=#1
+N 263 34 69 S(isBar 10 1 263@34) next=263@495
+N 79 51 57 f=#2
+N 244 69 128 f=#3
+N 261 83 127 S(isUndefinedFoo 2 1 261@83)
+N 79 83 98 f=#3
+N 185 101 114 S(@@type 800 1 - M{@@call:20000}) next=242@140
+N 246 128 166 f=#3
+N 79 134 139 f=#3
+N 242 140 166 next=242@187
+N 246 166 220 f=#4
+N 79 172 177 f=#4
+N 79 180 186 f=#5
+N 242 187 220 next=242@243
+N 246 220 269 f=#6
+N 79 226 231 f=#6
+N 79 234 240 f=#7
+N 242 243 269 next=242@301
+N 246 269 321 f=#8
+N 79 275 289 f=#8
+N 79 292 298 f=#9
+N 242 301 321 next=242@344
+N 246 321 364 f=#10
+N 79 327 332 f=#10
+N 79 335 341 f=#11
+N 242 344 364 next=185@546
+N 244 364 391 f=#12
+N 261 379 390 S(x 2 1 261@379)
+N 79 379 381 f=#12
+N 244 391 430 f=#12
+N 261 405 429 S(ux 2 1 261@405)
+N 79 405 408 f=#12
+N 244 430 456 f=#12
+N 261 444 455 S(y 2 1 261@444)
+N 79 444 446 f=#12
+N 244 456 495 f=#12
+N 261 470 494 S(uy 2 1 261@470)
+N 79 470 473 f=#12
+N 263 495 526 S(z 10 1 263@495) next=185@101
+N 79 512 514 f=#13
+N 244 526 573 f=#12
+N 261 540 572 S(uz 2 1 261@540)
+N 79 540 543 f=#12
+N 185 546 559 S(@@type 800 1 - M{@@call:20000}) next=242@590
+N 246 573 616 f=#12
+N 79 579 580 f=#12
+N 79 583 589 f=#14
+N 242 590 616 next=242@633
+N 246 616 659 f=#15
+N 79 622 627 f=#15
+N 79 630 632 f=#16
+N 242 633 659 next=242@688
+N 246 659 714 f=#17
+N 79 665 666 f=#17
+N 79 669 671 f=#18
+N 79 674 676 f=#19
+N 79 681 687 f=#19
+N 242 688 714 next=242@751
+N 246 714 773 f=#20
+N 79 720 721 f=#20
+N 79 724 727 f=#21
+N 79 730 732 f=#22
+N 79 735 750 f=#23
+N 242 751 773 next=242@802
+N 246 773 828 f=#24
+N 79 779 781 f=#24
+N 79 784 786 f=#25
+N 79 789 792 f=#26
+N 79 795 801 f=#27
+N 242 802 828 next=242@841
+N 246 828 870 f=#28
+N 79 834 835 f=#28
+N 79 838 840 f=#29
+N 245 843 868 f=#30
+N 79 843 865 f=#30
+F #1 2 - - []
+F #2 2 - - []
+F #3 1802 - - []
+F #4 1804 - - [#31,#32]
+F #5 1840 79@172 #4 []
+F #6 1804 - - [#33,#34]
+F #7 1840 79@226 #6 []
+F #8 1804 - - [#35,#7]
+F #9 1840 79@275 #8 []
+F #10 1804 - - [#36,#9]
+F #11 1820 79@327 #10 []
+F #12 1804 - - [#11,#37]
+F #13 2 - - []
+F #14 1840 79@579 #12 []
+F #15 1804 - - [#38,#39]
+F #16 1840 79@622 #15 []
+F #17 1804 - - [#40,#41]
+F #18 1840 79@665 #17 []
+F #19 1840 79@669 #18 []
+F #20 1804 - - [#42,#43]
+F #21 1840 79@720 #20 []
+F #22 1840 79@724 #21 []
+F #23 1840 79@730 #22 []
+F #24 1804 - - [#44,#45]
+F #25 1840 79@779 #24 []
+F #26 1840 79@784 #25 []
+F #27 1840 79@789 #26 []
+F #28 1804 - - [#46,#47]
+F #29 1820 79@834 #28 []
+F #30 1820 79@838 #29 []
+F #31 1820 79@134 #3 []
+F #32 1840 79@134 #3 []
+F #33 804 - - [#48,#49]
+F #34 1840 79@180 #5 []
+F #35 804 - - [#50,#7]
+F #36 804 - - [#51,#9]
+F #37 804 - - [#52,#11]
+F #38 804 - - [#53,#54]
+F #39 1840 79@583 #14 []
+F #40 804 - - [#55,#56]
+F #41 1840 79@630 #16 []
+F #42 804 - - [#57,#58,#19,#59]
+F #43 1840 79@681 #19 []
+F #44 804 - - [#60,#61,#62,#63]
+F #45 1840 79@735 #23 []
+F #46 804 - - [#64,#65,#66,#67]
+F #47 1840 79@795 #27 []
+F #48 820 79@172 #4 []
+F #49 820 79@180 #5 []
+F #50 820 79@226 #6 []
+F #51 820 79@275 #8 []
+F #52 840 79@327 #10 []
+F #53 820 79@579 #12 []
+F #54 820 79@583 #14 []
+F #55 820 79@622 #15 []
+F #56 820 79@630 #16 []
+F #57 820 79@665 #17 []
+F #58 820 79@669 #18 []
+F #59 820 79@681 #19 []
+F #60 820 79@720 #20 []
+F #61 820 79@724 #21 []
+F #62 820 79@730 #22 []
+F #63 820 79@735 #23 []
+F #64 820 79@779 #24 []
+F #65 820 79@784 #25 []
+F #66 820 79@789 #26 []
+F #67 820 79@795 #27 []
+C 13 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+N 307 0 870 L{isBar:10 isFoo:10 isUndefinedFoo:2 ux:2 uy:2 uz:2 x:2 y:2 z:10} next=263@0
+N 263 0 34 S(isFoo 10 1 263@0) next=263@34
+N 79 16 22 f=#1
+N 263 34 69 S(isBar 10 1 263@34) next=263@495
+N 79 51 57 f=#2
+N 244 69 128 f=#3
+N 261 83 127 S(isUndefinedFoo 2 1 261@83)
+N 79 83 98 f=#3
+N 185 101 114 S(@@type 800 1 - M{@@call:20000}) next=242@140
+N 246 128 166 f=#3
+N 79 134 139 f=#3
+N 242 140 166 next=242@187
+N 246 166 220 f=#4
+N 79 172 177 f=#4
+N 79 180 186 f=#5
+N 242 187 220 next=242@243
+N 246 220 269 f=#6
+N 79 226 231 f=#6
+N 79 234 240 f=#7
+N 242 243 269 next=242@301
+N 246 269 321 f=#8
+N 79 275 289 f=#8
+N 79 292 298 f=#9
+N 242 301 321 next=242@344
+N 246 321 364 f=#10
+N 79 327 332 f=#10
+N 79 335 341 f=#11
+N 242 344 364 next=185@546
+N 244 364 391 f=#12
+N 261 379 390 S(x 2 1 261@379)
+N 79 379 381 f=#12
+N 244 391 430 f=#12
+N 261 405 429 S(ux 2 1 261@405)
+N 79 405 408 f=#12
+N 244 430 456 f=#12
+N 261 444 455 S(y 2 1 261@444)
+N 79 444 446 f=#12
+N 244 456 495 f=#12
+N 261 470 494 S(uy 2 1 261@470)
+N 79 470 473 f=#12
+N 263 495 526 S(z 10 1 263@495) next=185@101
+N 79 512 514 f=#13
+N 244 526 573 f=#12
+N 261 540 572 S(uz 2 1 261@540)
+N 79 540 543 f=#12
+N 185 546 559 S(@@type 800 1 - M{@@call:20000}) next=242@590
+N 246 573 616 f=#12
+N 79 579 580 f=#12
+N 79 583 589 f=#14
+N 242 590 616 next=242@633
+N 246 616 659 f=#15
+N 79 622 627 f=#15
+N 79 630 632 f=#16
+N 242 633 659 next=242@688
+N 246 659 714 f=#17
+N 79 665 666 f=#17
+N 79 669 671 f=#18
+N 79 674 676 f=#19
+N 79 681 687 f=#19
+N 242 688 714 next=242@751
+N 246 714 773 f=#20
+N 79 720 721 f=#20
+N 79 724 727 f=#21
+N 79 730 732 f=#22
+N 79 735 750 f=#23
+N 242 751 773 next=242@802
+N 246 773 828 f=#24
+N 79 779 781 f=#24
+N 79 784 786 f=#25
+N 79 789 792 f=#26
+N 79 795 801 f=#27
+N 242 802 828 next=242@841
+N 246 828 870 f=#28
+N 79 834 835 f=#28
+N 79 838 840 f=#29
+N 245 843 868 f=#30
+N 79 843 865 f=#30
+F #1 2 - - []
+F #2 2 - - []
+F #3 1802 - - []
+F #4 1804 - - [#31,#32]
+F #5 1840 79@172 #4 []
+F #6 1804 - - [#33,#34]
+F #7 1840 79@226 #6 []
+F #8 1804 - - [#35,#7]
+F #9 1840 79@275 #8 []
+F #10 1804 - - [#36,#9]
+F #11 1820 79@327 #10 []
+F #12 1804 - - [#11,#37]
+F #13 2 - - []
+F #14 1840 79@579 #12 []
+F #15 1804 - - [#38,#39]
+F #16 1840 79@622 #15 []
+F #17 1804 - - [#40,#41]
+F #18 1840 79@665 #17 []
+F #19 1840 79@669 #18 []
+F #20 1804 - - [#42,#43]
+F #21 1840 79@720 #20 []
+F #22 1840 79@724 #21 []
+F #23 1840 79@730 #22 []
+F #24 1804 - - [#44,#45]
+F #25 1840 79@779 #24 []
+F #26 1840 79@784 #25 []
+F #27 1840 79@789 #26 []
+F #28 1804 - - [#46,#47]
+F #29 1820 79@834 #28 []
+F #30 1820 79@838 #29 []
+F #31 1820 79@134 #3 []
+F #32 1840 79@134 #3 []
+F #33 804 - - [#48,#49]
+F #34 1840 79@180 #5 []
+F #35 804 - - [#50,#7]
+F #36 804 - - [#51,#9]
+F #37 804 - - [#52,#11]
+F #38 804 - - [#53,#54]
+F #39 1840 79@583 #14 []
+F #40 804 - - [#55,#56]
+F #41 1840 79@630 #16 []
+F #42 804 - - [#57,#58,#19,#59]
+F #43 1840 79@681 #19 []
+F #44 804 - - [#60,#61,#62,#63]
+F #45 1840 79@735 #23 []
+F #46 804 - - [#64,#65,#66,#67]
+F #47 1840 79@795 #27 []
+F #48 820 79@172 #4 []
+F #49 820 79@180 #5 []
+F #50 820 79@226 #6 []
+F #51 820 79@275 #8 []
+F #52 840 79@327 #10 []
+F #53 820 79@579 #12 []
+F #54 820 79@583 #14 []
+F #55 820 79@622 #15 []
+F #56 820 79@630 #16 []
+F #57 820 79@665 #17 []
+F #58 820 79@669 #18 []
+F #59 820 79@681 #19 []
+F #60 820 79@720 #20 []
+F #61 820 79@724 #21 []
+F #62 820 79@730 #22 []
+F #63 820 79@735 #23 []
+F #64 820 79@779 #24 []
+F #65 820 79@784 #25 []
+F #66 820 79@789 #26 []
+F #67 820 79@795 #27 []
+C 13 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+N 307 0 870 L{isBar:10 isFoo:10 isUndefinedFoo:2 ux:2 uy:2 uz:2 x:2 y:2 z:10} next=263@0
+N 263 0 34 S(isFoo 10 1 263@0) next=263@34
+N 79 16 22 f=#1
+N 263 34 69 S(isBar 10 1 263@34) next=263@495
+N 79 51 57 f=#2
+N 244 69 128 f=#3
+N 261 83 127 S(isUndefinedFoo 2 1 261@83)
+N 79 83 98 f=#3
+N 185 101 114 S(@@type 800 1 - M{@@call:20000}) next=242@140
+N 246 128 166 f=#3
+N 79 134 139 f=#3
+N 242 140 166 next=242@187
+N 246 166 220 f=#4
+N 79 172 177 f=#4
+N 79 180 186 f=#5
+N 242 187 220 next=242@243
+N 246 220 269 f=#6
+N 79 226 231 f=#6
+N 79 234 240 f=#7
+N 242 243 269 next=242@301
+N 246 269 321 f=#8
+N 79 275 289 f=#8
+N 79 292 298 f=#9
+N 242 301 321 next=242@344
+N 246 321 364 f=#10
+N 79 327 332 f=#10
+N 79 335 341 f=#11
+N 242 344 364 next=185@546
+N 244 364 391 f=#12
+N 261 379 390 S(x 2 1 261@379)
+N 79 379 381 f=#12
+N 244 391 430 f=#12
+N 261 405 429 S(ux 2 1 261@405)
+N 79 405 408 f=#12
+N 244 430 456 f=#12
+N 261 444 455 S(y 2 1 261@444)
+N 79 444 446 f=#12
+N 244 456 495 f=#12
+N 261 470 494 S(uy 2 1 261@470)
+N 79 470 473 f=#12
+N 263 495 526 S(z 10 1 263@495) next=185@101
+N 79 512 514 f=#13
+N 244 526 573 f=#12
+N 261 540 572 S(uz 2 1 261@540)
+N 79 540 543 f=#12
+N 185 546 559 S(@@type 800 1 - M{@@call:20000}) next=242@590
+N 246 573 616 f=#12
+N 79 579 580 f=#12
+N 79 583 589 f=#14
+N 242 590 616 next=242@633
+N 246 616 659 f=#15
+N 79 622 627 f=#15
+N 79 630 632 f=#16
+N 242 633 659 next=242@688
+N 246 659 714 f=#17
+N 79 665 666 f=#17
+N 79 669 671 f=#18
+N 79 674 676 f=#19
+N 79 681 687 f=#19
+N 242 688 714 next=242@751
+N 246 714 773 f=#20
+N 79 720 721 f=#20
+N 79 724 727 f=#21
+N 79 730 732 f=#22
+N 79 735 750 f=#23
+N 242 751 773 next=242@802
+N 246 773 828 f=#24
+N 79 779 781 f=#24
+N 79 784 786 f=#25
+N 79 789 792 f=#26
+N 79 795 801 f=#27
+N 242 802 828 next=242@841
+N 246 828 870 f=#28
+N 79 834 835 f=#28
+N 79 838 840 f=#29
+N 245 843 868 f=#30
+N 79 843 865 f=#30
+F #1 2 - - []
+F #2 2 - - []
+F #3 1802 - - []
+F #4 1804 - - [#31,#32]
+F #5 1840 79@172 #4 []
+F #6 1804 - - [#33,#34]
+F #7 1840 79@226 #6 []
+F #8 1804 - - [#35,#7]
+F #9 1840 79@275 #8 []
+F #10 1804 - - [#36,#9]
+F #11 1820 79@327 #10 []
+F #12 1804 - - [#11,#37]
+F #13 2 - - []
+F #14 1840 79@579 #12 []
+F #15 1804 - - [#38,#39]
+F #16 1840 79@622 #15 []
+F #17 1804 - - [#40,#41]
+F #18 1840 79@665 #17 []
+F #19 1840 79@669 #18 []
+F #20 1804 - - [#42,#43]
+F #21 1840 79@720 #20 []
+F #22 1840 79@724 #21 []
+F #23 1840 79@730 #22 []
+F #24 1804 - - [#44,#45]
+F #25 1840 79@779 #24 []
+F #26 1840 79@784 #25 []
+F #27 1840 79@789 #26 []
+F #28 1804 - - [#46,#47]
+F #29 1820 79@834 #28 []
+F #30 1820 79@838 #29 []
+F #31 1820 79@134 #3 []
+F #32 1840 79@134 #3 []
+F #33 804 - - [#48,#49]
+F #34 1840 79@180 #5 []
+F #35 804 - - [#50,#7]
+F #36 804 - - [#51,#9]
+F #37 804 - - [#52,#11]
+F #38 804 - - [#53,#54]
+F #39 1840 79@583 #14 []
+F #40 804 - - [#55,#56]
+F #41 1840 79@630 #16 []
+F #42 804 - - [#57,#58,#19,#59]
+F #43 1840 79@681 #19 []
+F #44 804 - - [#60,#61,#62,#63]
+F #45 1840 79@735 #23 []
+F #46 804 - - [#64,#65,#66,#67]
+F #47 1840 79@795 #27 []
+F #48 820 79@172 #4 []
+F #49 820 79@180 #5 []
+F #50 820 79@226 #6 []
+F #51 820 79@275 #8 []
+F #52 840 79@327 #10 []
+F #53 820 79@579 #12 []
+F #54 820 79@583 #14 []
+F #55 820 79@622 #15 []
+F #56 820 79@630 #16 []
+F #57 820 79@665 #17 []
+F #58 820 79@669 #18 []
+F #59 820 79@681 #19 []
+F #60 820 79@720 #20 []
+F #61 820 79@724 #21 []
+F #62 820 79@730 #22 []
+F #63 820 79@735 #23 []
+F #64 820 79@779 #24 []
+F #65 820 79@784 #25 []
+F #66 820 79@789 #26 []
+F #67 820 79@795 #27 []
+C 13 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+N 307 0 870 L{isBar:10 isFoo:10 isUndefinedFoo:2 ux:2 uy:2 uz:2 x:2 y:2 z:10} next=263@0
+N 263 0 34 S(isFoo 10 1 263@0) next=263@34
+N 79 16 22 f=#1
+N 263 34 69 S(isBar 10 1 263@34) next=263@495
+N 79 51 57 f=#2
+N 244 69 128 f=#3
+N 261 83 127 S(isUndefinedFoo 2 1 261@83)
+N 79 83 98 f=#3
+N 185 101 114 S(@@type 800 1 - M{@@call:20000}) next=242@140
+N 246 128 166 f=#3
+N 79 134 139 f=#3
+N 242 140 166 next=242@187
+N 246 166 220 f=#4
+N 79 172 177 f=#4
+N 79 180 186 f=#5
+N 242 187 220 next=242@243
+N 246 220 269 f=#6
+N 79 226 231 f=#6
+N 79 234 240 f=#7
+N 242 243 269 next=242@301
+N 246 269 321 f=#8
+N 79 275 289 f=#8
+N 79 292 298 f=#9
+N 242 301 321 next=242@344
+N 246 321 364 f=#10
+N 79 327 332 f=#10
+N 79 335 341 f=#11
+N 242 344 364 next=185@546
+N 244 364 391 f=#12
+N 261 379 390 S(x 2 1 261@379)
+N 79 379 381 f=#12
+N 244 391 430 f=#12
+N 261 405 429 S(ux 2 1 261@405)
+N 79 405 408 f=#12
+N 244 430 456 f=#12
+N 261 444 455 S(y 2 1 261@444)
+N 79 444 446 f=#12
+N 244 456 495 f=#12
+N 261 470 494 S(uy 2 1 261@470)
+N 79 470 473 f=#12
+N 263 495 526 S(z 10 1 263@495) next=185@101
+N 79 512 514 f=#13
+N 244 526 573 f=#12
+N 261 540 572 S(uz 2 1 261@540)
+N 79 540 543 f=#12
+N 185 546 559 S(@@type 800 1 - M{@@call:20000}) next=242@590
+N 246 573 616 f=#12
+N 79 579 580 f=#12
+N 79 583 589 f=#14
+N 242 590 616 next=242@633
+N 246 616 659 f=#15
+N 79 622 627 f=#15
+N 79 630 632 f=#16
+N 242 633 659 next=242@688
+N 246 659 714 f=#17
+N 79 665 666 f=#17
+N 79 669 671 f=#18
+N 79 674 676 f=#19
+N 79 681 687 f=#19
+N 242 688 714 next=242@751
+N 246 714 773 f=#20
+N 79 720 721 f=#20
+N 79 724 727 f=#21
+N 79 730 732 f=#22
+N 79 735 750 f=#23
+N 242 751 773 next=242@802
+N 246 773 828 f=#24
+N 79 779 781 f=#24
+N 79 784 786 f=#25
+N 79 789 792 f=#26
+N 79 795 801 f=#27
+N 242 802 828 next=242@841
+N 246 828 870 f=#28
+N 79 834 835 f=#28
+N 79 838 840 f=#29
+N 245 843 868 f=#30
+N 79 843 865 f=#30
+F #1 2 - - []
+F #2 2 - - []
+F #3 1802 - - []
+F #4 1804 - - [#31,#32]
+F #5 1840 79@172 #4 []
+F #6 1804 - - [#33,#34]
+F #7 1840 79@226 #6 []
+F #8 1804 - - [#35,#7]
+F #9 1840 79@275 #8 []
+F #10 1804 - - [#36,#9]
+F #11 1820 79@327 #10 []
+F #12 1804 - - [#11,#37]
+F #13 2 - - []
+F #14 1840 79@579 #12 []
+F #15 1804 - - [#38,#39]
+F #16 1840 79@622 #15 []
+F #17 1804 - - [#40,#41]
+F #18 1840 79@665 #17 []
+F #19 1840 79@669 #18 []
+F #20 1804 - - [#42,#43]
+F #21 1840 79@720 #20 []
+F #22 1840 79@724 #21 []
+F #23 1840 79@730 #22 []
+F #24 1804 - - [#44,#45]
+F #25 1840 79@779 #24 []
+F #26 1840 79@784 #25 []
+F #27 1840 79@789 #26 []
+F #28 1804 - - [#46,#47]
+F #29 1820 79@834 #28 []
+F #30 1820 79@838 #29 []
+F #31 1820 79@134 #3 []
+F #32 1840 79@134 #3 []
+F #33 804 - - [#48,#49]
+F #34 1840 79@180 #5 []
+F #35 804 - - [#50,#7]
+F #36 804 - - [#51,#9]
+F #37 804 - - [#52,#11]
+F #38 804 - - [#53,#54]
+F #39 1840 79@583 #14 []
+F #40 804 - - [#55,#56]
+F #41 1840 79@630 #16 []
+F #42 804 - - [#57,#58,#19,#59]
+F #43 1840 79@681 #19 []
+F #44 804 - - [#60,#61,#62,#63]
+F #45 1840 79@735 #23 []
+F #46 804 - - [#64,#65,#66,#67]
+F #47 1840 79@795 #27 []
+F #48 820 79@172 #4 []
+F #49 820 79@180 #5 []
+F #50 820 79@226 #6 []
+F #51 820 79@275 #8 []
+F #52 840 79@327 #10 []
+F #53 820 79@579 #12 []
+F #54 820 79@583 #14 []
+F #55 820 79@622 #15 []
+F #56 820 79@630 #16 []
+F #57 820 79@665 #17 []
+F #58 820 79@669 #18 []
+F #59 820 79@681 #19 []
+F #60 820 79@720 #20 []
+F #61 820 79@724 #21 []
+F #62 820 79@730 #22 []
+F #63 820 79@735 #23 []
+F #64 820 79@779 #24 []
+F #65 820 79@784 #25 []
+F #66 820 79@789 #26 []
+F #67 820 79@795 #27 []
+C 13 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+uncalledFunctionChecksInConditional.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/uncalledFunctionChecksInConditional.errors.txt --
+uncalledFunctionChecksInConditional.ts(5,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,14): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(13,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(32,10): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(36,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(40,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(44,16): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(48,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+
+
+==== uncalledFunctionChecksInConditional.ts (9 errors) ====
+    declare function isFoo(): boolean;
+    declare function isBar(): boolean;
+    declare const isUndefinedFoo: (() => boolean) | undefined;
+    
+    if (isFoo) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || isBar) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+                 ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo, isBar
+    }
+    
+    if (isFoo || isFoo()) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isUndefinedFoo || isFoo()) {
+        // no error
+    }
+    
+    if (isFoo && isFoo()) {
+        // no error
+    }
+    
+    declare const x: boolean;
+    declare const ux: boolean | undefined;
+    declare const y: boolean;
+    declare const uy: boolean | undefined;
+    declare function z(): boolean;
+    declare const uz: (() => boolean) | undefined;
+    
+    if (x || isFoo) {
+             ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || x) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || y || z() || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || uy || z || isUndefinedFoo) {
+                   ~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on z
+    }
+    
+    if (ux || y || uz || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x && z) {
+        // no error
+        z();
+    }
+-- out/errors/rust/inputs --
+uncalledFunctionChecksInConditional.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/uncalledFunctionChecksInConditional.errors.txt --
+uncalledFunctionChecksInConditional.ts(5,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,14): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(13,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(32,10): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(36,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(40,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(44,16): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(48,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+
+
+==== uncalledFunctionChecksInConditional.ts (9 errors) ====
+    declare function isFoo(): boolean;
+    declare function isBar(): boolean;
+    declare const isUndefinedFoo: (() => boolean) | undefined;
+    
+    if (isFoo) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || isBar) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+                 ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo, isBar
+    }
+    
+    if (isFoo || isFoo()) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isUndefinedFoo || isFoo()) {
+        // no error
+    }
+    
+    if (isFoo && isFoo()) {
+        // no error
+    }
+    
+    declare const x: boolean;
+    declare const ux: boolean | undefined;
+    declare const y: boolean;
+    declare const uy: boolean | undefined;
+    declare function z(): boolean;
+    declare const uz: (() => boolean) | undefined;
+    
+    if (x || isFoo) {
+             ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || x) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || y || z() || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || uy || z || isUndefinedFoo) {
+                   ~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on z
+    }
+    
+    if (ux || y || uz || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x && z) {
+        // no error
+        z();
+    }
+-- out/js/go/inputs --
+uncalledFunctionChecksInConditional.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/uncalledFunctionChecksInConditional.js --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+//// [uncalledFunctionChecksInConditional.ts]
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+
+//// [uncalledFunctionChecksInConditional.js]
+"use strict";
+if (isFoo) {
+    // error on isFoo
+}
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+if (isFoo && isFoo()) {
+    // no error
+}
+if (x || isFoo) {
+    // error on isFoo
+}
+if (isFoo || x) {
+    // error on isFoo
+}
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+if (x && z) {
+    // no error
+    z();
+}
+
+-- out/js/rust/inputs --
+uncalledFunctionChecksInConditional.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/uncalledFunctionChecksInConditional.js --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+//// [uncalledFunctionChecksInConditional.ts]
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+
+//// [uncalledFunctionChecksInConditional.js]
+"use strict";
+if (isFoo) {
+    // error on isFoo
+}
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+if (isFoo && isFoo()) {
+    // no error
+}
+if (x || isFoo) {
+    // error on isFoo
+}
+if (isFoo || x) {
+    // error on isFoo
+}
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+if (x && z) {
+    // no error
+    z();
+}
+
+-- out/parse/go/ast.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=42 nodes=155 texts=42
+N0 SourceFile 0 870 0 sf=400001 Statements[0,870,20]
+N1 FunctionDeclaration 0 34 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[23,23,0]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 22 800000 sf=400000 Text="isFoo"
+N2 BooleanKeyword 25 33 800000 sf=1
+N1 FunctionDeclaration 34 69 800000 sf=1 modifiers[34,42,1,80] TypeParameters- Parameters[58,58,0]
+N2 DeclareKeyword 34 42 800000 sf=1
+N2 Identifier 51 57 800000 sf=400000 Text="isBar"
+N2 BooleanKeyword 60 68 800000 sf=1
+N1 VariableStatement 69 128 800000 sf=1 modifiers[69,77,1,80]
+N2 DeclareKeyword 69 77 800000 sf=1
+N2 VariableDeclarationList 77 127 800002 sf=400001 Declarations[83,127,1]
+N3 VariableDeclaration 83 127 800000 sf=400001
+N4 Identifier 83 98 800000 sf=400000 Text="isUndefinedFoo"
+N4 UnionType 99 127 800000 sf=1 Types[99,127,2]
+N5 ParenthesizedType 99 115 800000 sf=1
+N6 FunctionType 101 114 800000 sf=1 TypeParameters- Parameters[102,102,0]
+N7 BooleanKeyword 106 114 800000 sf=1
+N5 UndefinedKeyword 117 127 800000 sf=1
+N1 IfStatement 128 166 0 sf=400000
+N2 Identifier 134 139 0 sf=400000 Text="isFoo"
+N2 Block 140 166 0 sf=0 Statements[142,142,0] MultiLine=1
+N1 IfStatement 166 220 0 sf=400000
+N2 BinaryExpression 172 186 0 sf=400000 modifiers-
+N3 Identifier 172 177 0 sf=400000 Text="isFoo"
+N3 BarBarToken 177 180 0 sf=0
+N3 Identifier 180 186 0 sf=400000 Text="isBar"
+N2 Block 187 220 0 sf=0 Statements[189,189,0] MultiLine=1
+N1 IfStatement 220 269 0 sf=400000
+N2 BinaryExpression 226 242 0 sf=400000 modifiers-
+N3 Identifier 226 231 0 sf=400000 Text="isFoo"
+N3 BarBarToken 231 234 0 sf=0
+N3 CallExpression 234 242 0 sf=400000 TypeArguments- Arguments[241,241,0]
+N4 Identifier 234 240 0 sf=400000 Text="isFoo"
+N2 Block 243 269 0 sf=0 Statements[245,245,0] MultiLine=1
+N1 IfStatement 269 321 0 sf=400000
+N2 BinaryExpression 275 300 0 sf=400000 modifiers-
+N3 Identifier 275 289 0 sf=400000 Text="isUndefinedFoo"
+N3 BarBarToken 289 292 0 sf=0
+N3 CallExpression 292 300 0 sf=400000 TypeArguments- Arguments[299,299,0]
+N4 Identifier 292 298 0 sf=400000 Text="isFoo"
+N2 Block 301 321 0 sf=0 Statements[303,303,0] MultiLine=1
+N1 IfStatement 321 364 0 sf=400000
+N2 BinaryExpression 327 343 0 sf=400000 modifiers-
+N3 Identifier 327 332 0 sf=400000 Text="isFoo"
+N3 AmpersandAmpersandToken 332 335 0 sf=0
+N3 CallExpression 335 343 0 sf=400000 TypeArguments- Arguments[342,342,0]
+N4 Identifier 335 341 0 sf=400000 Text="isFoo"
+N2 Block 344 364 0 sf=0 Statements[346,346,0] MultiLine=1
+N1 VariableStatement 364 391 800000 sf=1 modifiers[364,373,1,80]
+N2 DeclareKeyword 364 373 800000 sf=1
+N2 VariableDeclarationList 373 390 800002 sf=400001 Declarations[379,390,1]
+N3 VariableDeclaration 379 390 800000 sf=400001
+N4 Identifier 379 381 800000 sf=400000 Text="x"
+N4 BooleanKeyword 382 390 800000 sf=1
+N1 VariableStatement 391 430 800000 sf=1 modifiers[391,399,1,80]
+N2 DeclareKeyword 391 399 800000 sf=1
+N2 VariableDeclarationList 399 429 800002 sf=400001 Declarations[405,429,1]
+N3 VariableDeclaration 405 429 800000 sf=400001
+N4 Identifier 405 408 800000 sf=400000 Text="ux"
+N4 UnionType 409 429 800000 sf=1 Types[409,429,2]
+N5 BooleanKeyword 409 417 800000 sf=1
+N5 UndefinedKeyword 419 429 800000 sf=1
+N1 VariableStatement 430 456 800000 sf=1 modifiers[430,438,1,80]
+N2 DeclareKeyword 430 438 800000 sf=1
+N2 VariableDeclarationList 438 455 800002 sf=400001 Declarations[444,455,1]
+N3 VariableDeclaration 444 455 800000 sf=400001
+N4 Identifier 444 446 800000 sf=400000 Text="y"
+N4 BooleanKeyword 447 455 800000 sf=1
+N1 VariableStatement 456 495 800000 sf=1 modifiers[456,464,1,80]
+N2 DeclareKeyword 456 464 800000 sf=1
+N2 VariableDeclarationList 464 494 800002 sf=400001 Declarations[470,494,1]
+N3 VariableDeclaration 470 494 800000 sf=400001
+N4 Identifier 470 473 800000 sf=400000 Text="uy"
+N4 UnionType 474 494 800000 sf=1 Types[474,494,2]
+N5 BooleanKeyword 474 482 800000 sf=1
+N5 UndefinedKeyword 484 494 800000 sf=1
+N1 FunctionDeclaration 495 526 800000 sf=1 modifiers[495,503,1,80] TypeParameters- Parameters[515,515,0]
+N2 DeclareKeyword 495 503 800000 sf=1
+N2 Identifier 512 514 800000 sf=400000 Text="z"
+N2 BooleanKeyword 517 525 800000 sf=1
+N1 VariableStatement 526 573 800000 sf=1 modifiers[526,534,1,80]
+N2 DeclareKeyword 526 534 800000 sf=1
+N2 VariableDeclarationList 534 572 800002 sf=400001 Declarations[540,572,1]
+N3 VariableDeclaration 540 572 800000 sf=400001
+N4 Identifier 540 543 800000 sf=400000 Text="uz"
+N4 UnionType 544 572 800000 sf=1 Types[544,572,2]
+N5 ParenthesizedType 544 560 800000 sf=1
+N6 FunctionType 546 559 800000 sf=1 TypeParameters- Parameters[547,547,0]
+N7 BooleanKeyword 551 559 800000 sf=1
+N5 UndefinedKeyword 562 572 800000 sf=1
+N1 IfStatement 573 616 0 sf=400000
+N2 BinaryExpression 579 589 0 sf=400000 modifiers-
+N3 Identifier 579 580 0 sf=400000 Text="x"
+N3 BarBarToken 580 583 0 sf=0
+N3 Identifier 583 589 0 sf=400000 Text="isFoo"
+N2 Block 590 616 0 sf=0 Statements[592,592,0] MultiLine=1
+N1 IfStatement 616 659 0 sf=400000
+N2 BinaryExpression 622 632 0 sf=400000 modifiers-
+N3 Identifier 622 627 0 sf=400000 Text="isFoo"
+N3 BarBarToken 627 630 0 sf=0
+N3 Identifier 630 632 0 sf=400000 Text="x"
+N2 Block 633 659 0 sf=0 Statements[635,635,0] MultiLine=1
+N1 IfStatement 659 714 0 sf=400000
+N2 BinaryExpression 665 687 0 sf=400000 modifiers-
+N3 BinaryExpression 665 678 0 sf=400000 modifiers-
+N4 BinaryExpression 665 671 0 sf=400000 modifiers-
+N5 Identifier 665 666 0 sf=400000 Text="x"
+N5 BarBarToken 666 669 0 sf=0
+N5 Identifier 669 671 0 sf=400000 Text="y"
+N4 BarBarToken 671 674 0 sf=0
+N4 CallExpression 674 678 0 sf=400000 TypeArguments- Arguments[677,677,0]
+N5 Identifier 674 676 0 sf=400000 Text="z"
+N3 BarBarToken 678 681 0 sf=0
+N3 Identifier 681 687 0 sf=400000 Text="isFoo"
+N2 Block 688 714 0 sf=0 Statements[690,690,0] MultiLine=1
+N1 IfStatement 714 773 0 sf=400000
+N2 BinaryExpression 720 750 0 sf=400000 modifiers-
+N3 BinaryExpression 720 732 0 sf=400000 modifiers-
+N4 BinaryExpression 720 727 0 sf=400000 modifiers-
+N5 Identifier 720 721 0 sf=400000 Text="x"
+N5 BarBarToken 721 724 0 sf=0
+N5 Identifier 724 727 0 sf=400000 Text="uy"
+N4 BarBarToken 727 730 0 sf=0
+N4 Identifier 730 732 0 sf=400000 Text="z"
+N3 BarBarToken 732 735 0 sf=0
+N3 Identifier 735 750 0 sf=400000 Text="isUndefinedFoo"
+N2 Block 751 773 0 sf=0 Statements[753,753,0] MultiLine=1
+N1 IfStatement 773 828 0 sf=400000
+N2 BinaryExpression 779 801 0 sf=400000 modifiers-
+N3 BinaryExpression 779 792 0 sf=400000 modifiers-
+N4 BinaryExpression 779 786 0 sf=400000 modifiers-
+N5 Identifier 779 781 0 sf=400000 Text="ux"
+N5 BarBarToken 781 784 0 sf=0
+N5 Identifier 784 786 0 sf=400000 Text="y"
+N4 BarBarToken 786 789 0 sf=0
+N4 Identifier 789 792 0 sf=400000 Text="uz"
+N3 BarBarToken 792 795 0 sf=0
+N3 Identifier 795 801 0 sf=400000 Text="isFoo"
+N2 Block 802 828 0 sf=0 Statements[804,804,0] MultiLine=1
+N1 IfStatement 828 870 0 sf=400000
+N2 BinaryExpression 834 840 0 sf=400000 modifiers-
+N3 Identifier 834 835 0 sf=400000 Text="x"
+N3 AmpersandAmpersandToken 835 838 0 sf=0
+N3 Identifier 838 840 0 sf=400000 Text="z"
+N2 Block 841 870 0 sf=400000 Statements[843,868,1] MultiLine=1
+N3 ExpressionStatement 843 868 0 sf=400000
+N4 CallExpression 843 867 0 sf=400000 TypeArguments- Arguments[866,866,0]
+N5 Identifier 843 865 0 sf=400000 Text="z"
+N1 EndOfFile 870 870 0 sf=0
+CJS -
+EMI -
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/uncalledFunctionChecksInConditional.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=42 nodes=155 texts=42
+N0 SourceFile 0 870 0 sf=400001 Statements[0,870,20]
+N1 FunctionDeclaration 0 34 800000 sf=1 modifiers[0,7,1,80] TypeParameters- Parameters[23,23,0]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 Identifier 16 22 800000 sf=400000 Text="isFoo"
+N2 BooleanKeyword 25 33 800000 sf=1
+N1 FunctionDeclaration 34 69 800000 sf=1 modifiers[34,42,1,80] TypeParameters- Parameters[58,58,0]
+N2 DeclareKeyword 34 42 800000 sf=1
+N2 Identifier 51 57 800000 sf=400000 Text="isBar"
+N2 BooleanKeyword 60 68 800000 sf=1
+N1 VariableStatement 69 128 800000 sf=1 modifiers[69,77,1,80]
+N2 DeclareKeyword 69 77 800000 sf=1
+N2 VariableDeclarationList 77 127 800002 sf=400001 Declarations[83,127,1]
+N3 VariableDeclaration 83 127 800000 sf=400001
+N4 Identifier 83 98 800000 sf=400000 Text="isUndefinedFoo"
+N4 UnionType 99 127 800000 sf=1 Types[99,127,2]
+N5 ParenthesizedType 99 115 800000 sf=1
+N6 FunctionType 101 114 800000 sf=1 TypeParameters- Parameters[102,102,0]
+N7 BooleanKeyword 106 114 800000 sf=1
+N5 UndefinedKeyword 117 127 800000 sf=1
+N1 IfStatement 128 166 0 sf=400000
+N2 Identifier 134 139 0 sf=400000 Text="isFoo"
+N2 Block 140 166 0 sf=0 Statements[142,142,0] MultiLine=1
+N1 IfStatement 166 220 0 sf=400000
+N2 BinaryExpression 172 186 0 sf=400000 modifiers-
+N3 Identifier 172 177 0 sf=400000 Text="isFoo"
+N3 BarBarToken 177 180 0 sf=0
+N3 Identifier 180 186 0 sf=400000 Text="isBar"
+N2 Block 187 220 0 sf=0 Statements[189,189,0] MultiLine=1
+N1 IfStatement 220 269 0 sf=400000
+N2 BinaryExpression 226 242 0 sf=400000 modifiers-
+N3 Identifier 226 231 0 sf=400000 Text="isFoo"
+N3 BarBarToken 231 234 0 sf=0
+N3 CallExpression 234 242 0 sf=400000 TypeArguments- Arguments[241,241,0]
+N4 Identifier 234 240 0 sf=400000 Text="isFoo"
+N2 Block 243 269 0 sf=0 Statements[245,245,0] MultiLine=1
+N1 IfStatement 269 321 0 sf=400000
+N2 BinaryExpression 275 300 0 sf=400000 modifiers-
+N3 Identifier 275 289 0 sf=400000 Text="isUndefinedFoo"
+N3 BarBarToken 289 292 0 sf=0
+N3 CallExpression 292 300 0 sf=400000 TypeArguments- Arguments[299,299,0]
+N4 Identifier 292 298 0 sf=400000 Text="isFoo"
+N2 Block 301 321 0 sf=0 Statements[303,303,0] MultiLine=1
+N1 IfStatement 321 364 0 sf=400000
+N2 BinaryExpression 327 343 0 sf=400000 modifiers-
+N3 Identifier 327 332 0 sf=400000 Text="isFoo"
+N3 AmpersandAmpersandToken 332 335 0 sf=0
+N3 CallExpression 335 343 0 sf=400000 TypeArguments- Arguments[342,342,0]
+N4 Identifier 335 341 0 sf=400000 Text="isFoo"
+N2 Block 344 364 0 sf=0 Statements[346,346,0] MultiLine=1
+N1 VariableStatement 364 391 800000 sf=1 modifiers[364,373,1,80]
+N2 DeclareKeyword 364 373 800000 sf=1
+N2 VariableDeclarationList 373 390 800002 sf=400001 Declarations[379,390,1]
+N3 VariableDeclaration 379 390 800000 sf=400001
+N4 Identifier 379 381 800000 sf=400000 Text="x"
+N4 BooleanKeyword 382 390 800000 sf=1
+N1 VariableStatement 391 430 800000 sf=1 modifiers[391,399,1,80]
+N2 DeclareKeyword 391 399 800000 sf=1
+N2 VariableDeclarationList 399 429 800002 sf=400001 Declarations[405,429,1]
+N3 VariableDeclaration 405 429 800000 sf=400001
+N4 Identifier 405 408 800000 sf=400000 Text="ux"
+N4 UnionType 409 429 800000 sf=1 Types[409,429,2]
+N5 BooleanKeyword 409 417 800000 sf=1
+N5 UndefinedKeyword 419 429 800000 sf=1
+N1 VariableStatement 430 456 800000 sf=1 modifiers[430,438,1,80]
+N2 DeclareKeyword 430 438 800000 sf=1
+N2 VariableDeclarationList 438 455 800002 sf=400001 Declarations[444,455,1]
+N3 VariableDeclaration 444 455 800000 sf=400001
+N4 Identifier 444 446 800000 sf=400000 Text="y"
+N4 BooleanKeyword 447 455 800000 sf=1
+N1 VariableStatement 456 495 800000 sf=1 modifiers[456,464,1,80]
+N2 DeclareKeyword 456 464 800000 sf=1
+N2 VariableDeclarationList 464 494 800002 sf=400001 Declarations[470,494,1]
+N3 VariableDeclaration 470 494 800000 sf=400001
+N4 Identifier 470 473 800000 sf=400000 Text="uy"
+N4 UnionType 474 494 800000 sf=1 Types[474,494,2]
+N5 BooleanKeyword 474 482 800000 sf=1
+N5 UndefinedKeyword 484 494 800000 sf=1
+N1 FunctionDeclaration 495 526 800000 sf=1 modifiers[495,503,1,80] TypeParameters- Parameters[515,515,0]
+N2 DeclareKeyword 495 503 800000 sf=1
+N2 Identifier 512 514 800000 sf=400000 Text="z"
+N2 BooleanKeyword 517 525 800000 sf=1
+N1 VariableStatement 526 573 800000 sf=1 modifiers[526,534,1,80]
+N2 DeclareKeyword 526 534 800000 sf=1
+N2 VariableDeclarationList 534 572 800002 sf=400001 Declarations[540,572,1]
+N3 VariableDeclaration 540 572 800000 sf=400001
+N4 Identifier 540 543 800000 sf=400000 Text="uz"
+N4 UnionType 544 572 800000 sf=1 Types[544,572,2]
+N5 ParenthesizedType 544 560 800000 sf=1
+N6 FunctionType 546 559 800000 sf=1 TypeParameters- Parameters[547,547,0]
+N7 BooleanKeyword 551 559 800000 sf=1
+N5 UndefinedKeyword 562 572 800000 sf=1
+N1 IfStatement 573 616 0 sf=400000
+N2 BinaryExpression 579 589 0 sf=400000 modifiers-
+N3 Identifier 579 580 0 sf=400000 Text="x"
+N3 BarBarToken 580 583 0 sf=0
+N3 Identifier 583 589 0 sf=400000 Text="isFoo"
+N2 Block 590 616 0 sf=0 Statements[592,592,0] MultiLine=1
+N1 IfStatement 616 659 0 sf=400000
+N2 BinaryExpression 622 632 0 sf=400000 modifiers-
+N3 Identifier 622 627 0 sf=400000 Text="isFoo"
+N3 BarBarToken 627 630 0 sf=0
+N3 Identifier 630 632 0 sf=400000 Text="x"
+N2 Block 633 659 0 sf=0 Statements[635,635,0] MultiLine=1
+N1 IfStatement 659 714 0 sf=400000
+N2 BinaryExpression 665 687 0 sf=400000 modifiers-
+N3 BinaryExpression 665 678 0 sf=400000 modifiers-
+N4 BinaryExpression 665 671 0 sf=400000 modifiers-
+N5 Identifier 665 666 0 sf=400000 Text="x"
+N5 BarBarToken 666 669 0 sf=0
+N5 Identifier 669 671 0 sf=400000 Text="y"
+N4 BarBarToken 671 674 0 sf=0
+N4 CallExpression 674 678 0 sf=400000 TypeArguments- Arguments[677,677,0]
+N5 Identifier 674 676 0 sf=400000 Text="z"
+N3 BarBarToken 678 681 0 sf=0
+N3 Identifier 681 687 0 sf=400000 Text="isFoo"
+N2 Block 688 714 0 sf=0 Statements[690,690,0] MultiLine=1
+N1 IfStatement 714 773 0 sf=400000
+N2 BinaryExpression 720 750 0 sf=400000 modifiers-
+N3 BinaryExpression 720 732 0 sf=400000 modifiers-
+N4 BinaryExpression 720 727 0 sf=400000 modifiers-
+N5 Identifier 720 721 0 sf=400000 Text="x"
+N5 BarBarToken 721 724 0 sf=0
+N5 Identifier 724 727 0 sf=400000 Text="uy"
+N4 BarBarToken 727 730 0 sf=0
+N4 Identifier 730 732 0 sf=400000 Text="z"
+N3 BarBarToken 732 735 0 sf=0
+N3 Identifier 735 750 0 sf=400000 Text="isUndefinedFoo"
+N2 Block 751 773 0 sf=0 Statements[753,753,0] MultiLine=1
+N1 IfStatement 773 828 0 sf=400000
+N2 BinaryExpression 779 801 0 sf=400000 modifiers-
+N3 BinaryExpression 779 792 0 sf=400000 modifiers-
+N4 BinaryExpression 779 786 0 sf=400000 modifiers-
+N5 Identifier 779 781 0 sf=400000 Text="ux"
+N5 BarBarToken 781 784 0 sf=0
+N5 Identifier 784 786 0 sf=400000 Text="y"
+N4 BarBarToken 786 789 0 sf=0
+N4 Identifier 789 792 0 sf=400000 Text="uz"
+N3 BarBarToken 792 795 0 sf=0
+N3 Identifier 795 801 0 sf=400000 Text="isFoo"
+N2 Block 802 828 0 sf=0 Statements[804,804,0] MultiLine=1
+N1 IfStatement 828 870 0 sf=400000
+N2 BinaryExpression 834 840 0 sf=400000 modifiers-
+N3 Identifier 834 835 0 sf=400000 Text="x"
+N3 AmpersandAmpersandToken 835 838 0 sf=0
+N3 Identifier 838 840 0 sf=400000 Text="z"
+N2 Block 841 870 0 sf=400000 Statements[843,868,1] MultiLine=1
+N3 ExpressionStatement 843 868 0 sf=400000
+N4 CallExpression 843 867 0 sf=400000 TypeArguments- Arguments[866,866,0]
+N5 Identifier 843 865 0 sf=400000 Text="z"
+N1 EndOfFile 870 870 0 sf=0
+CJS -
+EMI -
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+uncalledFunctionChecksInConditional.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/uncalledFunctionChecksInConditional.symbols --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+declare function isBar(): boolean;
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+if (isFoo) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+declare const x: boolean;
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+declare const ux: boolean | undefined;
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+
+declare const y: boolean;
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+
+declare const uy: boolean | undefined;
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+
+declare function z(): boolean;
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+declare const uz: (() => boolean) | undefined;
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+
+if (x || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+    // no error
+    z();
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+}
+
+-- out/symbols/rust/inputs --
+uncalledFunctionChecksInConditional.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/uncalledFunctionChecksInConditional.symbols --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+declare function isBar(): boolean;
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+if (isFoo) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+declare const x: boolean;
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+declare const ux: boolean | undefined;
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+
+declare const y: boolean;
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+
+declare const uy: boolean | undefined;
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+
+declare function z(): boolean;
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+declare const uz: (() => boolean) | undefined;
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+
+if (x || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+    // no error
+    z();
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+}
+
+-- out/types/go/inputs --
+uncalledFunctionChecksInConditional.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/uncalledFunctionChecksInConditional.types --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : () => boolean
+
+declare function isBar(): boolean;
+>isBar : () => boolean
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : (() => boolean) | undefined
+
+if (isFoo) {
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo || isBar : () => boolean
+>isFoo : () => boolean
+>isBar : () => boolean
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo || isFoo() : () => boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo || isFoo() : boolean | (() => boolean)
+>isUndefinedFoo : (() => boolean) | undefined
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo && isFoo() : boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+declare const x: boolean;
+>x : boolean
+
+declare const ux: boolean | undefined;
+>ux : boolean | undefined
+
+declare const y: boolean;
+>y : boolean
+
+declare const uy: boolean | undefined;
+>uy : boolean | undefined
+
+declare function z(): boolean;
+>z : () => boolean
+
+declare const uz: (() => boolean) | undefined;
+>uz : (() => boolean) | undefined
+
+if (x || isFoo) {
+>x || isFoo : true | (() => boolean)
+>x : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo || x : () => boolean
+>isFoo : () => boolean
+>x : boolean
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x || y || z() || isFoo : true | (() => boolean)
+>x || y || z() : boolean
+>x || y : boolean
+>x : boolean
+>y : boolean
+>z() : boolean
+>z : () => boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x || uy || z || isUndefinedFoo : true | (() => boolean)
+>x || uy || z : true | (() => boolean)
+>x || uy : boolean | undefined
+>x : boolean
+>uy : boolean | undefined
+>z : () => boolean
+>isUndefinedFoo : (() => boolean) | undefined
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux || y || uz || isFoo : true | (() => boolean)
+>ux || y || uz : true | (() => boolean) | undefined
+>ux || y : boolean
+>ux : boolean | undefined
+>y : boolean
+>uz : (() => boolean) | undefined
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x && z : false | (() => boolean)
+>x : boolean
+>z : () => boolean
+
+    // no error
+    z();
+>z() : boolean
+>z : () => boolean
+}
+
+-- out/types/rust/inputs --
+uncalledFunctionChecksInConditional.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/uncalledFunctionChecksInConditional.types --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : () => boolean
+
+declare function isBar(): boolean;
+>isBar : () => boolean
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : (() => boolean) | undefined
+
+if (isFoo) {
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo || isBar : () => boolean
+>isFoo : () => boolean
+>isBar : () => boolean
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo || isFoo() : () => boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo || isFoo() : boolean | (() => boolean)
+>isUndefinedFoo : (() => boolean) | undefined
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo && isFoo() : boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+declare const x: boolean;
+>x : boolean
+
+declare const ux: boolean | undefined;
+>ux : boolean | undefined
+
+declare const y: boolean;
+>y : boolean
+
+declare const uy: boolean | undefined;
+>uy : boolean | undefined
+
+declare function z(): boolean;
+>z : () => boolean
+
+declare const uz: (() => boolean) | undefined;
+>uz : (() => boolean) | undefined
+
+if (x || isFoo) {
+>x || isFoo : true | (() => boolean)
+>x : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo || x : () => boolean
+>isFoo : () => boolean
+>x : boolean
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x || y || z() || isFoo : true | (() => boolean)
+>x || y || z() : boolean
+>x || y : boolean
+>x : boolean
+>y : boolean
+>z() : boolean
+>z : () => boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x || uy || z || isUndefinedFoo : true | (() => boolean)
+>x || uy || z : true | (() => boolean)
+>x || uy : boolean | undefined
+>x : boolean
+>uy : boolean | undefined
+>z : () => boolean
+>isUndefinedFoo : (() => boolean) | undefined
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux || y || uz || isFoo : true | (() => boolean)
+>ux || y || uz : true | (() => boolean) | undefined
+>ux || y : boolean
+>ux : boolean | undefined
+>y : boolean
+>uz : (() => boolean) | undefined
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x && z : false | (() => boolean)
+>x : boolean
+>z : () => boolean
+
+    // no error
+    z();
+>z() : boolean
+>z : () => boolean
+}
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strictnullchecks=true
+option target=es2015
+unit uncalledFunctionChecksInConditional.ts 870
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strictnullchecks=true
+option target=es2015
+unit uncalledFunctionChecksInConditional.ts 870
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}

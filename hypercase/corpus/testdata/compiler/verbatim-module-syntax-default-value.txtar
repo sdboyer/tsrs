@@ -1,0 +1,461 @@
+Upstream's compiler test verbatimModuleSyntaxDefaultValue.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts.
+-- in/test/tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts --
+// @verbatimModuleSyntax: true
+// @module: node16
+// @moduleResolution: node16
+// @target: es2018
+
+// @filename: package.json
+{ "name": "foo", "type": "module" }
+
+// @filename: index.ts
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+-- out/ast/go/ast.txt --
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=22 texts=8
+N0 SourceFile 0 112 0 sf=400801 Statements[0,111,4]
+N1 ClassDeclaration 0 13 0 sf=400000 modifiers- TypeParameters- HeritageClauses- Members[12,12,0]
+N2 Identifier 5 10 0 sf=400000 Text="Task"
+N1 FunctionDeclaration 13 59 0 sf=400801 modifiers- TypeParameters- Parameters[29,29,0]
+N2 Identifier 23 28 0 sf=400000 Text="task"
+N2 TypeReference 31 36 0 sf=1 TypeArguments-
+N3 Identifier 31 36 0 sf=400000 Text="Task"
+N2 Block 36 59 0 sf=400800 Statements[38,57,1] MultiLine=0
+N3 ReturnStatement 38 57 0 sf=400800
+N4 NewExpression 45 56 0 sf=400000 TypeArguments- Arguments[55,55,0]
+N5 Identifier 49 54 0 sf=400000 Text="Task"
+N1 VariableStatement 59 89 0 sf=400001 modifiers[59,67,1,20]
+N2 ExportKeyword 59 67 0 sf=1
+N2 VariableDeclarationList 67 88 2 sf=400000 Declarations[73,88,1]
+N3 VariableDeclaration 73 88 0 sf=400000
+N4 Identifier 73 79 0 sf=400000 Text="build"
+N4 CallExpression 81 88 0 sf=400000 TypeArguments- Arguments[87,87,0]
+N5 Identifier 81 86 0 sf=400000 Text="task"
+N1 ExportAssignment 89 111 0 sf=400000 modifiers- IsExportEquals=0
+N2 Identifier 104 110 2000 sf=400000 Text="build"
+N1 EndOfFile 111 112 0 sf=0
+CJS -
+EMI VariableStatement@59:89
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=22 texts=8
+N0 SourceFile 0 112 0 sf=400801 Statements[0,111,4]
+N1 ClassDeclaration 0 13 0 sf=400000 modifiers- TypeParameters- HeritageClauses- Members[12,12,0]
+N2 Identifier 5 10 0 sf=400000 Text="Task"
+N1 FunctionDeclaration 13 59 0 sf=400801 modifiers- TypeParameters- Parameters[29,29,0]
+N2 Identifier 23 28 0 sf=400000 Text="task"
+N2 TypeReference 31 36 0 sf=1 TypeArguments-
+N3 Identifier 31 36 0 sf=400000 Text="Task"
+N2 Block 36 59 0 sf=400800 Statements[38,57,1] MultiLine=0
+N3 ReturnStatement 38 57 0 sf=400800
+N4 NewExpression 45 56 0 sf=400000 TypeArguments- Arguments[55,55,0]
+N5 Identifier 49 54 0 sf=400000 Text="Task"
+N1 VariableStatement 59 89 0 sf=400001 modifiers[59,67,1,20]
+N2 ExportKeyword 59 67 0 sf=1
+N2 VariableDeclarationList 67 88 2 sf=400000 Declarations[73,88,1]
+N3 VariableDeclaration 73 88 0 sf=400000
+N4 Identifier 73 79 0 sf=400000 Text="build"
+N4 CallExpression 81 88 0 sf=400000 TypeArguments- Arguments[87,87,0]
+N5 Identifier 81 86 0 sf=400000 Text="task"
+N1 ExportAssignment 89 111 0 sf=400000 modifiers- IsExportEquals=0
+N2 Identifier 104 110 2000 sf=400000 Text="build"
+N1 EndOfFile 111 112 0 sf=0
+CJS -
+EMI VariableStatement@59:89
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/index.ts
+N 307 0 112 S("/.src/index" 200 1 307@0 X{build:2 default:200000}) L{Task:20 build:100000 task:10} next=263@13
+N 264 0 13 S(Task 20 1 264@0 X{prototype:400004})
+N 79 5 10 f=#1
+N 263 13 59 S(task 10 1 263@13)
+N 79 23 28 f=#2
+N 79 31 36 f=#2
+N 254 38 57 f=#2
+N 79 49 54 f=#2
+N 244 59 89 f=#1
+N 261 73 88 S(build 2 1 261@73 p="/.src/index") LS(build 100000 1 - x=2)
+N 79 73 79 f=#1
+N 79 81 86 f=#1
+N 278 89 111 S(default 200000 1 - p="/.src/index")
+N 79 104 110 f=#3
+F #1 802 - - []
+F #2 2 - - []
+F #3 10 261@73 #1 []
+C 7 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/index.ts
+N 307 0 112 S("/.src/index" 200 1 307@0 X{build:2 default:200000}) L{Task:20 build:100000 task:10} next=263@13
+N 264 0 13 S(Task 20 1 264@0 X{prototype:400004})
+N 79 5 10 f=#1
+N 263 13 59 S(task 10 1 263@13)
+N 79 23 28 f=#2
+N 79 31 36 f=#2
+N 254 38 57 f=#2
+N 79 49 54 f=#2
+N 244 59 89 f=#1
+N 261 73 88 S(build 2 1 261@73 p="/.src/index") LS(build 100000 1 - x=2)
+N 79 73 79 f=#1
+N 79 81 86 f=#1
+N 278 89 111 S(default 200000 1 - p="/.src/index")
+N 79 104 110 f=#3
+F #1 802 - - []
+F #2 2 - - []
+F #3 10 261@73 #1 []
+C 7 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/index.ts
+N 307 0 112 S("/.src/index" 200 1 307@0 X{build:2 default:200000}) L{Task:20 build:100000 task:10} next=263@13
+N 264 0 13 S(Task 20 1 264@0 X{prototype:400004})
+N 79 5 10 f=#1
+N 263 13 59 S(task 10 1 263@13)
+N 79 23 28 f=#2
+N 79 31 36 f=#2
+N 254 38 57 f=#2
+N 79 49 54 f=#2
+N 244 59 89 f=#1
+N 261 73 88 S(build 2 1 261@73 p="/.src/index") LS(build 100000 1 - x=2)
+N 79 73 79 f=#1
+N 79 81 86 f=#1
+N 278 89 111 S(default 200000 1 - p="/.src/index")
+N 79 104 110 f=#3
+F #1 802 - - []
+F #2 2 - - []
+F #3 10 261@73 #1 []
+C 7 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/index.ts
+N 307 0 112 S("/.src/index" 200 1 307@0 X{build:2 default:200000}) L{Task:20 build:100000 task:10} next=263@13
+N 264 0 13 S(Task 20 1 264@0 X{prototype:400004})
+N 79 5 10 f=#1
+N 263 13 59 S(task 10 1 263@13)
+N 79 23 28 f=#2
+N 79 31 36 f=#2
+N 254 38 57 f=#2
+N 79 49 54 f=#2
+N 244 59 89 f=#1
+N 261 73 88 S(build 2 1 261@73 p="/.src/index") LS(build 100000 1 - x=2)
+N 79 73 79 f=#1
+N 79 81 86 f=#1
+N 278 89 111 S(default 200000 1 - p="/.src/index")
+N 79 104 110 f=#3
+F #1 802 - - []
+F #2 2 - - []
+F #3 10 261@73 #1 []
+C 7 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+verbatimModuleSyntaxDefaultValue.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/verbatimModuleSyntaxDefaultValue.js --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+//// [package.json]
+{ "name": "foo", "type": "module" }
+
+//// [index.ts]
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
+
+//// [index.js]
+class Task {
+}
+function task() { return new Task(); }
+export const build = task();
+export default build;
+
+-- out/js/rust/inputs --
+verbatimModuleSyntaxDefaultValue.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/verbatimModuleSyntaxDefaultValue.js --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+//// [package.json]
+{ "name": "foo", "type": "module" }
+
+//// [index.ts]
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
+
+//// [index.js]
+class Task {
+}
+function task() { return new Task(); }
+export const build = task();
+export default build;
+
+-- out/parse/go/ast.txt --
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=22 texts=8
+N0 SourceFile 0 112 0 sf=400801 Statements[0,111,4]
+N1 ClassDeclaration 0 13 0 sf=400000 modifiers- TypeParameters- HeritageClauses- Members[12,12,0]
+N2 Identifier 5 10 0 sf=400000 Text="Task"
+N1 FunctionDeclaration 13 59 0 sf=400801 modifiers- TypeParameters- Parameters[29,29,0]
+N2 Identifier 23 28 0 sf=400000 Text="task"
+N2 TypeReference 31 36 0 sf=1 TypeArguments-
+N3 Identifier 31 36 0 sf=400000 Text="Task"
+N2 Block 36 59 0 sf=400800 Statements[38,57,1] MultiLine=0
+N3 ReturnStatement 38 57 0 sf=400800
+N4 NewExpression 45 56 0 sf=400000 TypeArguments- Arguments[55,55,0]
+N5 Identifier 49 54 0 sf=400000 Text="Task"
+N1 VariableStatement 59 89 0 sf=400001 modifiers[59,67,1,20]
+N2 ExportKeyword 59 67 0 sf=1
+N2 VariableDeclarationList 67 88 2 sf=400000 Declarations[73,88,1]
+N3 VariableDeclaration 73 88 0 sf=400000
+N4 Identifier 73 79 0 sf=400000 Text="build"
+N4 CallExpression 81 88 0 sf=400000 TypeArguments- Arguments[87,87,0]
+N5 Identifier 81 86 0 sf=400000 Text="task"
+N1 ExportAssignment 89 111 0 sf=400000 modifiers- IsExportEquals=0
+N2 Identifier 104 110 2000 sf=400000 Text="build"
+N1 EndOfFile 111 112 0 sf=0
+CJS -
+EMI VariableStatement@59:89
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/index.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=22 texts=8
+N0 SourceFile 0 112 0 sf=400801 Statements[0,111,4]
+N1 ClassDeclaration 0 13 0 sf=400000 modifiers- TypeParameters- HeritageClauses- Members[12,12,0]
+N2 Identifier 5 10 0 sf=400000 Text="Task"
+N1 FunctionDeclaration 13 59 0 sf=400801 modifiers- TypeParameters- Parameters[29,29,0]
+N2 Identifier 23 28 0 sf=400000 Text="task"
+N2 TypeReference 31 36 0 sf=1 TypeArguments-
+N3 Identifier 31 36 0 sf=400000 Text="Task"
+N2 Block 36 59 0 sf=400800 Statements[38,57,1] MultiLine=0
+N3 ReturnStatement 38 57 0 sf=400800
+N4 NewExpression 45 56 0 sf=400000 TypeArguments- Arguments[55,55,0]
+N5 Identifier 49 54 0 sf=400000 Text="Task"
+N1 VariableStatement 59 89 0 sf=400001 modifiers[59,67,1,20]
+N2 ExportKeyword 59 67 0 sf=1
+N2 VariableDeclarationList 67 88 2 sf=400000 Declarations[73,88,1]
+N3 VariableDeclaration 73 88 0 sf=400000
+N4 Identifier 73 79 0 sf=400000 Text="build"
+N4 CallExpression 81 88 0 sf=400000 TypeArguments- Arguments[87,87,0]
+N5 Identifier 81 86 0 sf=400000 Text="task"
+N1 ExportAssignment 89 111 0 sf=400000 modifiers- IsExportEquals=0
+N2 Identifier 104 110 2000 sf=400000 Text="build"
+N1 EndOfFile 111 112 0 sf=0
+CJS -
+EMI VariableStatement@59:89
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+verbatimModuleSyntaxDefaultValue.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/verbatimModuleSyntaxDefaultValue.symbols --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+function task(): Task { return new Task(); }
+>task : Symbol(task, Decl(index.ts, 0, 13))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+export const build = task();
+>build : Symbol(build, Decl(index.ts, 4, 12))
+>task : Symbol(task, Decl(index.ts, 0, 13))
+
+export default build;
+>build : Symbol(build, Decl(index.ts, 4, 12))
+
+
+-- out/symbols/rust/inputs --
+verbatimModuleSyntaxDefaultValue.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/verbatimModuleSyntaxDefaultValue.symbols --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+function task(): Task { return new Task(); }
+>task : Symbol(task, Decl(index.ts, 0, 13))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+export const build = task();
+>build : Symbol(build, Decl(index.ts, 4, 12))
+>task : Symbol(task, Decl(index.ts, 0, 13))
+
+export default build;
+>build : Symbol(build, Decl(index.ts, 4, 12))
+
+
+-- out/types/go/inputs --
+verbatimModuleSyntaxDefaultValue.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/verbatimModuleSyntaxDefaultValue.types --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Task
+
+function task(): Task { return new Task(); }
+>task : () => Task
+>new Task() : Task
+>Task : typeof Task
+
+export const build = task();
+>build : Task
+>task() : Task
+>task : () => Task
+
+export default build;
+>build : Task
+
+
+-- out/types/rust/inputs --
+verbatimModuleSyntaxDefaultValue.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/verbatimModuleSyntaxDefaultValue.types --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Task
+
+function task(): Task { return new Task(); }
+>task : () => Task
+>new Task() : Task
+>Task : typeof Task
+
+export const build = task();
+>build : Task
+>task() : Task
+>task : () => Task
+
+export default build;
+>build : Task
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option module=node16
+option moduleresolution=node16
+option target=es2018
+option verbatimmodulesyntax=true
+unit package.json 36
+{ "name": "foo", "type": "module" }
+
+unit index.ts 112
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option module=node16
+option moduleresolution=node16
+option target=es2018
+option verbatimmodulesyntax=true
+unit package.json 36
+{ "name": "foo", "type": "module" }
+
+unit index.ts 112
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
