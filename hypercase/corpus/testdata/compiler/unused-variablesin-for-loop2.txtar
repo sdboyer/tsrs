@@ -1,4 +1,4 @@
-Upstream's compiler test unusedVariablesinForLoop2.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/unusedVariablesinForLoop2.ts.
+Upstream's compiler test unusedVariablesinForLoop2.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/unusedVariablesinForLoop2.ts.
 -- in/test/tests/cases/compiler/unusedVariablesinForLoop2.ts --
 // @target: es2015
 //@noUnusedLocals:true

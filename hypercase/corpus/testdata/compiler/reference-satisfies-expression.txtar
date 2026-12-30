@@ -1,4 +1,4 @@
-Upstream's compiler test referenceSatisfiesExpression.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/referenceSatisfiesExpression.ts.
+Upstream's compiler test referenceSatisfiesExpression.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/referenceSatisfiesExpression.ts.
 -- in/test/tests/cases/compiler/referenceSatisfiesExpression.ts --
 // @target: es2015
 let a = 10;

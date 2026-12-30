@@ -1,4 +1,4 @@
-Upstream's compiler test asiAbstract.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/asiAbstract.ts.
+Upstream's compiler test asiAbstract.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/asiAbstract.ts.
 -- in/test/tests/cases/compiler/asiAbstract.ts --
 // @target: es2015
 // @strict: false

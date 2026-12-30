@@ -1,4 +1,4 @@
-Upstream's compiler test sideEffectImports3.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/sideEffectImports3.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+Upstream's compiler test sideEffectImports3.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/sideEffectImports3.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
 -- in/test/tests/cases/compiler/sideEffectImports3.ts --
 // @target: es2015
 // @noUncheckedSideEffectImports: true,false

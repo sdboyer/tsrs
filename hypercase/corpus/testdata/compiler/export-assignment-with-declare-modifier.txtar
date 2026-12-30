@@ -1,4 +1,4 @@
-Upstream's compiler test exportAssignmentWithDeclareModifier.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/exportAssignmentWithDeclareModifier.ts.
+Upstream's compiler test exportAssignmentWithDeclareModifier.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/exportAssignmentWithDeclareModifier.ts.
 -- in/test/tests/cases/compiler/exportAssignmentWithDeclareModifier.ts --
 ﻿// @target: es2015
 // @module: commonjs

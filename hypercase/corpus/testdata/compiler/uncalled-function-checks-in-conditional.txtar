@@ -1,4 +1,4 @@
-Upstream's compiler test uncalledFunctionChecksInConditional.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/uncalledFunctionChecksInConditional.ts.
+Upstream's compiler test uncalledFunctionChecksInConditional.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/uncalledFunctionChecksInConditional.ts.
 -- in/test/tests/cases/compiler/uncalledFunctionChecksInConditional.ts --
 // @target: es2015
 // @strictNullChecks: true

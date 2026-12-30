@@ -1,4 +1,4 @@
-Upstream's compiler test tsconfigSimpleTest.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/tsconfigSimpleTest.ts.
+Upstream's compiler test tsconfigSimpleTest.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/tsconfigSimpleTest.ts.
 -- in/test/tests/cases/compiler/tsconfigSimpleTest.ts --
 // @filename: tsconfig.json
 {

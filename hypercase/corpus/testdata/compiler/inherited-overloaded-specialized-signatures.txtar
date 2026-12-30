@@ -1,4 +1,4 @@
-Upstream's compiler test inheritedOverloadedSpecializedSignatures.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts.
+Upstream's compiler test inheritedOverloadedSpecializedSignatures.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts.
 -- in/test/tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts --
 // @target: es2015
 interface A {

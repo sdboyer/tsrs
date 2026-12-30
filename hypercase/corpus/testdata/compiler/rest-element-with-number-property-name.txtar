@@ -1,4 +1,4 @@
-Upstream's compiler test restElementWithNumberPropertyName.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/restElementWithNumberPropertyName.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+Upstream's compiler test restElementWithNumberPropertyName.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/restElementWithNumberPropertyName.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
 -- in/test/tests/cases/compiler/restElementWithNumberPropertyName.ts --
 // @target: es5, es2015
 const { 0: a, ...b } = [0, 1, 2];
