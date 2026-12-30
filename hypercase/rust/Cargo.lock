@@ -763,6 +763,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "tsrs_contentmappertest"
+version = "0.25.0"
+dependencies = [
+ "rustc-hash",
+ "tsrs_contentmapper",
+ "tsrs_core",
+ "tsrs_diagnostics",
+ "tsrs_ipc",
+ "tsrs_spanmap",
+]
+
+[[package]]
 name = "tsrs_core"
 version = "7.1.0-rc.5"
 dependencies = [
@@ -1019,6 +1031,7 @@ dependencies = [
  "tsrs_checker",
  "tsrs_compiler",
  "tsrs_contentmapper",
+ "tsrs_contentmappertest",
  "tsrs_core",
  "tsrs_diagnostics",
  "tsrs_incremental",
