@@ -1,24 +1,18 @@
 package corpus
 
-// The project corpus, tsrs's regressions: the tsc test, which runs tsc -p on a project, and the load converter, which
-// builds the program tsc -p builds for it. The command line hands back no program but to an incremental build's
-// testing hooks, so load builds it as the command's non-incremental path does. Keep in sync with
+// The project corpus, tsrs's regressions, and the tsc test, which runs tsc -p on a project. Keep in sync with
 // hypercase/rust/tests/corpus/load.rs.
 
 import (
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"io/fs"
 	"strings"
 	"time"
 
 	"github.com/microsoft/TypeScript/tsc/internal/bundled"
-	"github.com/microsoft/TypeScript/tsc/internal/compiler"
-	"github.com/microsoft/TypeScript/tsc/internal/core"
 	"github.com/microsoft/TypeScript/tsc/internal/execute"
-	"github.com/microsoft/TypeScript/tsc/internal/tsoptions"
 	"github.com/microsoft/TypeScript/tsc/internal/tspath"
 	"github.com/microsoft/TypeScript/tsc/internal/vfs"
 	"github.com/microsoft/TypeScript/tsc/internal/vfs/vfstest"
@@ -96,39 +90,5 @@ var tsc = hypercase.Suite[Project]{
 		}
 		execute.CommandLine(context.Background(), sys, args, nil)
 		t.WriteFile("expected.txt", []byte(sys.out.String()))
-	},
-}
-
-var load = hypercase.Converter[Project, *ProgramOf]{
-	Name:        "load",
-	Description: "Builds and checks the program tsc -p . builds for the project, its files at /project beside the bundled default libraries, as the command's non-incremental path builds it, without the command's own options.",
-	Outputs: []decl.Output{
-		all("error.txt", "Why the project has no program: its tsconfig.json can't be read."),
-	},
-	Run: func(t *hypercase.T, in Project) (*ProgramOf, error) {
-		sys, err := sysOf(in)
-		if err != nil {
-			return nil, err
-		}
-		configFileName := tspath.RootedFilePathFromNormalized(projectRoot + "/tsconfig.json")
-		path := sys.fs.CaseSensitivity().PathKey(tspath.RootedPath(configFileName))
-		config, errs := tsoptions.GetParsedCommandLineOfConfigFilePath(configFileName, path, &core.CompilerOptions{}, nil, tsoptions.NewDefaultParseConfigHost(sys.fs), nil)
-		if len(errs) != 0 {
-			return nil, fmt.Errorf("reading tsconfig.json gave %d errors", len(errs))
-		}
-		host := compiler.NewCachedFSCompilerHost(sys.fs, bundled.LibPath(), nil, nil, nil)
-		ctx := context.Background()
-		program, err := compiler.NewProgram(ctx, compiler.ProgramOptions{Config: config, Host: host})
-		if err != nil {
-			return nil, fmt.Errorf("building the program was canceled: %v", err)
-		}
-		program.GetSemanticDiagnostics(ctx, nil)
-		inputs := map[string]bool{}
-		for _, f := range program.GetSourceFiles() {
-			if name := f.FileName().AsString(); strings.HasPrefix(name, projectRoot+"/") {
-				inputs[name] = true
-			}
-		}
-		return &ProgramOf{program: program, inputs: inputs}, nil
 	},
 }

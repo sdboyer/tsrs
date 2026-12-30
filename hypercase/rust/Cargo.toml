@@ -24,15 +24,11 @@ harness = false
 [dev-dependencies]
 hypercase = { git = "https://github.com/sdboyer/hypercase", rev = "9c15db54f8dcdb0bb025bf11dd3c27f41ceff60d" }
 jenny = { git = "https://github.com/sdboyer/hypercase", rev = "9c15db54f8dcdb0bb025bf11dd3c27f41ceff60d" }
-tsrs_ast = { path = "../../crates/tsrs_ast" }
-tsrs_binder = { path = "../../crates/tsrs_binder" }
 tsrs_compiler = { path = "../../crates/tsrs_compiler" }
 tsrs_core = { path = "../../crates/tsrs_core" }
 tsrs_execute = { path = "../../crates/tsrs_execute" }
 tsrs_incremental = { path = "../../crates/tsrs_incremental" }
-tsrs_parser = { path = "../../crates/tsrs_parser" }
 tsrs_testrunner = { path = "../../crates/tsrs_testrunner" }
-tsrs_tsoptions = { path = "../../crates/tsrs_tsoptions" }
 tsrs_vfs = { path = "../../crates/tsrs_vfs" }
 rustc-hash = "2"
 

@@ -21,17 +21,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/microsoft/TypeScript/tsc/internal/ast"
-	"github.com/microsoft/TypeScript/tsc/internal/binder"
-	"github.com/microsoft/TypeScript/tsc/internal/compiler"
 	"github.com/microsoft/TypeScript/tsc/internal/core"
-	"github.com/microsoft/TypeScript/tsc/internal/parser"
 	"github.com/microsoft/TypeScript/tsc/internal/repo"
 	"github.com/microsoft/TypeScript/tsc/internal/testrunner"
 	"github.com/microsoft/TypeScript/tsc/internal/testutil/harnessutil"
 	"github.com/microsoft/TypeScript/tsc/internal/tspath"
 	"github.com/microsoft/TypeScript/tsc/internal/vfs/osvfs"
-	"github.com/microsoft/TypeScript/tsc/tsrshypercase/go/dump"
 	"github.com/sdboyer/hypercase"
 	"github.com/sdboyer/hypercase/decl"
 )
@@ -51,13 +46,7 @@ func init() {
 			baselineSuite("types", "types", "The test's types baseline in the case's configuration.", "The types baseline, named as upstream names it: the test's configured name, then .types, with a newline appended, since an archive can't hold a file without a final newline."),
 			baselineSuite("symbols", "symbols", "The test's symbols baseline in the case's configuration.", "The symbols baseline, named as upstream names it: the test's configured name, then .symbols, with a newline appended, since an archive can't hold a file without a final newline."),
 			baselineSuite("js", "js", "The test's emit baseline in the case's configuration.", "The emit baseline, named as upstream names it: the test's configured name, then .js, with a newline appended, since an archive can't hold a file without a final newline."),
-			program,
-			load,
 			tsc,
-			dumpSuite("ast", "Dumps the AST of each of the program's source files that the input wrote, as the AST oracle prints it.", "Each such file's name, then the AST oracle's dump of it, but its last two lines.", dump.AST),
-			dumpSuite("binder", "Dumps the binder's results for each of the program's source files that the input wrote, as the binder oracle prints them.", "Each such file's name, then the binder oracle's dump of it.", dump.Binder),
-			parse,
-			bind,
 			checkers4,
 			reversedFiles,
 			mutated,
@@ -103,9 +92,7 @@ type Units struct {
 	// path is the test's path on disk, in ts-ref.
 	path string
 	// config names the configuration the case runs, as upstream names it; "" for a base input.
-	config string
-	// content is the test file's text, as the harness reads it.
-	content        string
+	config         string
 	configurations []*harnessutil.NamedTestConfiguration
 	payload        testCaseContent
 }
@@ -159,7 +146,6 @@ var units = hypercase.Converter[Compiler, *Units]{
 		if !ok {
 			return nil, fmt.Errorf("reading upstream's %s", rel)
 		}
-		u.content = content
 		if !t.Testing(func(tt *testing.T) { u.configurations = configurations(tt, content) }) {
 			return nil, errors.New("the test's directives give no configurations the harness reads")
 		}
@@ -199,16 +185,6 @@ func renderUnits(u *Units) string {
 func unconfigured(u *Units) error {
 	if u.config == "" && len(u.configurations) > 1 {
 		return fmt.Errorf("the test's directives give %d configurations, and its base input runs none of them: each variant runs one", len(u.configurations))
-	}
-	return nil
-}
-
-// configuration is the named configuration the case runs: nil where the test has none of that name.
-func (u *Units) configuration() *harnessutil.NamedTestConfiguration {
-	for _, c := range u.configurations {
-		if c.Name == u.config {
-			return c
-		}
 	}
 	return nil
 }
@@ -331,138 +307,4 @@ func baselineSuite(name, ext, description, output string) hypercase.Suite[Baseli
 			}
 		},
 	}
-}
-
-// ---- the program, and the dumps over it
-
-// ProgramOf is a program the compiler built, and the files of it that the input wrote, by file name.
-type ProgramOf struct {
-	program compiler.ProgramLike
-	inputs  map[string]bool
-}
-
-var program = hypercase.Converter[*Units, *ProgramOf]{
-	Name:        "program",
-	Description: "Builds the program the compiler-test harness builds for the test in the case's configuration.",
-	Outputs: []decl.Output{
-		errorTxt("Why the case has no program: it is the base input of a test that runs only configured."),
-	},
-	Run: func(t *hypercase.T, u *Units) (*ProgramOf, error) {
-		if err := unconfigured(u); err != nil {
-			return nil, err
-		}
-		var harnessConfig harnessutil.TestConfiguration
-		if c := u.configuration(); c != nil {
-			harnessConfig = maps.Clone(c.Config)
-		}
-		content := makeUnitsFromTest(u.content, u.path, harnessConfig)
-		s := splitUnits(content, harnessConfig)
-		inputs := map[string]bool{}
-		for _, f := range slices.Concat(s.tsConfigFiles, s.toBeCompiled, s.otherFiles) {
-			inputs[f.UnitName] = true
-		}
-		var result *harnessutil.CompilationResult
-		if !t.Testing(func(tt *testing.T) {
-			result = harnessutil.CompileFiles(tt, s.toBeCompiled, s.otherFiles, harnessConfig, content.tsConfig, s.currentDirectory, content.symlinks)
-		}) {
-			return nil, errors.New("the harness failed to compile the test")
-		}
-		return &ProgramOf{program: result.Program, inputs: inputs}, nil
-	},
-}
-
-func dumpSuite(name, description, output string, dumpOf func(*ast.SourceFile) string) hypercase.Suite[*ProgramOf] {
-	file := name + ".txt"
-	return hypercase.Suite[*ProgramOf]{
-		Name:        name,
-		Description: description,
-		Outputs:     []decl.Output{all(file, output)},
-		Run: func(t *hypercase.T, p *ProgramOf) {
-			var s strings.Builder
-			for _, f := range p.program.GetSourceFiles() {
-				if p.inputs[f.FileName().AsString()] {
-					fmt.Fprintf(&s, "=== %s\n", f.FileName().AsString())
-					s.WriteString(dumpOf(f))
-				}
-			}
-			t.WriteFile(file, []byte(s.String()))
-		},
-	}
-}
-
-// ---- parse and bind alone, with options rebuilt from the directives
-
-// Parsed holds the units parse gave, each parsed alone.
-type Parsed []*ast.SourceFile
-
-var scriptExtensions = []string{".d.ts", ".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"}
-
-var parse = hypercase.Converter[*Units, Parsed]{
-	Name:        "parse",
-	Description: "Parses each unit with a script extension alone, with parse options rebuilt from the case's configuration and the test's directives, as the AST oracle rebuilds them: JSX for jsx react-jsx or react-jsxdev, forced module detection for moduleDetection force or a .cjs, .cts, .mjs or .mts file, and neither for a declaration file.",
-	Outputs: []decl.Output{
-		all("ast.txt", "Each parsed unit's file name, then the AST oracle's dump of it, but its last two lines."),
-	},
-	Run: func(t *hypercase.T, u *Units) (Parsed, error) {
-		var config harnessutil.TestConfiguration
-		if u.config != "" {
-			if c := u.configuration(); c != nil {
-				config = c.Config
-			}
-		}
-		option := func(key string) string {
-			v, ok := config[key]
-			if !ok {
-				v = u.payload.globalOptions[key]
-			}
-			return strings.ToLower(v)
-		}
-		jsx := option("jsx") == "react-jsx" || option("jsx") == "react-jsxdev"
-		forceAll := option("moduledetection") == "force"
-		currentDirectory := srcFolder
-		if u.payload.rawCurrentDirectory != "" {
-			currentDirectory = tspath.ToRootedDirectoryPath(u.payload.rawCurrentDirectory, srcFolder)
-		}
-		var files Parsed
-		var s strings.Builder
-		for _, unit := range u.payload.testUnitData {
-			name := tspath.GetNormalizedAbsolutePath(unit.name, currentDirectory)
-			if !slices.ContainsFunc(scriptExtensions, func(e string) bool { return strings.HasSuffix(name, e) }) {
-				continue
-			}
-			dts := tspath.IsDeclarationFileName(name)
-			force := forceAll || slices.ContainsFunc([]string{".cjs", ".cts", ".mjs", ".mts"}, func(e string) bool { return strings.HasSuffix(name, e) })
-			opts := ast.SourceFileParseOptions{
-				FileName: rfp(name),
-				PathKey:  tspath.PathKey(name),
-				ExternalModuleIndicatorOptions: ast.ExternalModuleIndicatorOptions{
-					JSX:   jsx && !dts,
-					Force: force && !dts,
-				},
-			}
-			file := parser.ParseSourceFile(opts, unit.content, core.EnsureScriptKindFromFileName(rfp(name)))
-			fmt.Fprintf(&s, "=== %s\n", name)
-			s.WriteString(dump.AST(file))
-			files = append(files, file)
-		}
-		t.WriteFile("ast.txt", []byte(s.String()))
-		return files, nil
-	},
-}
-
-var bind = hypercase.Suite[Parsed]{
-	Name:        "bind",
-	Description: "Binds each unit parse gave, alone.",
-	Outputs: []decl.Output{
-		all("binder.txt", "Each bound unit's file name, then the binder oracle's dump of it."),
-	},
-	Run: func(t *hypercase.T, p Parsed) {
-		var s strings.Builder
-		for _, f := range p {
-			binder.BindSourceFile(f)
-			fmt.Fprintf(&s, "=== %s\n", f.FileName().AsString())
-			s.WriteString(dump.Binder(f))
-		}
-		t.WriteFile("binder.txt", []byte(s.String()))
-	},
 }

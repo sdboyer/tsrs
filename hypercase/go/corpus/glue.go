@@ -1,8 +1,8 @@
 package corpus
 
 // Copies of the unexported glue in upstream's compiler-test runner (tsc/internal/testrunner at the pin) that the
-// harness needs outside a run of the runner itself: reading a test's directives and configurations, splitting it into
-// units, and choosing the files the compiler is given. Keep each in sync with the function it names.
+// harness needs outside a run of the runner itself: reading a test's directives and configurations, and splitting it
+// into units. Keep each in sync with the function it names.
 
 import (
 	"regexp"
@@ -131,63 +131,5 @@ func makeUnitsFromTest(code string, fileName string, configuration harnessutil.T
 		symlinks:             symlinks,
 		rawCurrentDirectory:  rawCurrentDirectory,
 		globalOptions:        globalOptions,
-	}
-}
-
-var (
-	requireStr      = "require("
-	referencesRegex = regexp.MustCompile(`reference\spath`)
-)
-
-// split is the part of compiler_runner.go's newCompilerTest that chooses the compiler's files: those it is given,
-// those on its file system only, and the tsconfig unit's. It sets harnessConfig's baseurl, as newCompilerTest does.
-type split struct {
-	currentDirectory tspath.RootedDirectoryPath
-	tsConfigFiles    []*harnessutil.TestFile
-	toBeCompiled     []*harnessutil.TestFile
-	otherFiles       []*harnessutil.TestFile
-}
-
-func splitUnits(content testCaseContent, harnessConfig harnessutil.TestConfiguration) split {
-	currentDirectory := srcFolder
-	if rawCurrentDirectory := harnessConfig["currentdirectory"]; rawCurrentDirectory != "" {
-		currentDirectory = tspath.ToRootedDirectoryPath(rawCurrentDirectory, srcFolder)
-	}
-	s := split{currentDirectory: currentDirectory}
-	units := content.testUnitData
-	if content.tsConfig != nil {
-		s.tsConfigFiles = []*harnessutil.TestFile{createHarnessTestFile(content.tsConfigFileUnitData, currentDirectory)}
-		for _, unit := range units {
-			if slices.Contains(content.tsConfig.ParsedConfig.FileNames, tspath.ToRootedFilePath(unit.name, currentDirectory)) {
-				s.toBeCompiled = append(s.toBeCompiled, createHarnessTestFile(unit, currentDirectory))
-			} else {
-				s.otherFiles = append(s.otherFiles, createHarnessTestFile(unit, currentDirectory))
-			}
-		}
-		return s
-	}
-	baseUrl, ok := harnessConfig["baseurl"]
-	if ok && !tspath.IsRootedDiskPath(baseUrl) {
-		harnessConfig["baseurl"] = tspath.ToRootedDirectoryPath(baseUrl, currentDirectory).AsString()
-	}
-	lastUnit := units[len(units)-1]
-	if harnessConfig["noimplicitreferences"] != "" ||
-		strings.Contains(lastUnit.content, requireStr) ||
-		referencesRegex.MatchString(lastUnit.content) {
-		s.toBeCompiled = append(s.toBeCompiled, createHarnessTestFile(lastUnit, currentDirectory))
-		for _, unit := range units[:len(units)-1] {
-			s.otherFiles = append(s.otherFiles, createHarnessTestFile(unit, currentDirectory))
-		}
-	} else {
-		s.toBeCompiled = core.Map(units, func(unit *testUnit) *harnessutil.TestFile { return createHarnessTestFile(unit, currentDirectory) })
-	}
-	return s
-}
-
-// createHarnessTestFile is compiler_runner.go's createHarnessTestFile.
-func createHarnessTestFile(unit *testUnit, currentDirectory tspath.RootedDirectoryPath) *harnessutil.TestFile {
-	return &harnessutil.TestFile{
-		UnitName: tspath.ToRootedFilePath(unit.name, currentDirectory).AsString(),
-		Content:  unit.content,
 	}
 }

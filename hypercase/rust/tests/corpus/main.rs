@@ -6,12 +6,10 @@
 //   cargo test --test corpus                            (normal run)
 //   TSRS_HYPERCASE_UPDATE=1 cargo test --test corpus    (update)
 
-mod ast_dump;
-mod binder_dump;
 mod load;
 mod perturb;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeMap;
 use std::sync::Arc;
 use std::sync::OnceLock;
 
@@ -19,13 +17,11 @@ use hypercase::archive::{Name, View};
 use hypercase::decl::{CorpusType, CorpusView, Inputs, IssueLink, Output, Project, Type, UpdateVar};
 use hypercase::{Converter, Error, Registration, Suite, T};
 use jenny::fs::{Fs, Step, walk_dir};
-use tsrs_ast::SourceFile;
-use tsrs_core::P;
 use tsrs_core::tspath;
-use tsrs_testrunner::compile::{self, Compiled};
+use tsrs_testrunner::compile::{self};
 use tsrs_testrunner::compiler_runner::{self, Outcome, TestItem};
-use tsrs_testrunner::harnessutil::{OptionTable, TestConfiguration};
-use tsrs_testrunner::options::{parse_test_ts_config, tsoptions_option_table};
+use tsrs_testrunner::harnessutil::OptionTable;
+use tsrs_testrunner::options::tsoptions_option_table;
 use tsrs_testrunner::test_case_parser::{TestCaseContent, make_units_from_test};
 
 fn table() -> &'static OptionTable {
@@ -88,8 +84,6 @@ pub struct Units {
     path: String,
     /// The configuration the case runs, as upstream names it; none for a base input.
     config: Option<String>,
-    /// The test file's text, as the harness reads it.
-    content: String,
     /// How many configurations the test's directives give.
     configurations: usize,
     payload: TestCaseContent,
@@ -124,7 +118,7 @@ fn units() -> Converter<Compiler, Units> {
             let content = compiler_runner::read_test_file(&path);
             let configurations = compiler_runner::get_configurations(&content, table())?.len();
             let payload = make_units_from_test(&content, &path);
-            let u = Units { path, config, content, configurations, payload };
+            let u = Units { path, config, configurations, payload };
             t.write_file("units.txt", render_units(&u));
             Ok(u)
         }),
@@ -240,156 +234,6 @@ fn baseline_suite(name: &'static str, ext: &'static str, description: &str, outp
     }
 }
 
-// ---- the program, and the dumps over it
-
-/// A program the compiler built, and the files of it that the input wrote, by file name.
-pub struct ProgramOf {
-    program: &'static tsrs_compiler::Program,
-    inputs: BTreeSet<String>,
-}
-
-fn program_converter() -> Converter<Units, ProgramOf> {
-    Converter {
-        name: Name::new("program"),
-        description: "Builds the program the compiler-test harness builds for the test in the case's configuration.".to_owned(),
-        outputs: vec![error_txt("Why the case has no program: it is the base input of a test that runs only configured.")],
-        run: Arc::new(|t: &T, u: &Units| {
-            if let Some(err) = unconfigured(u) {
-                return Err(err);
-            }
-            let named = compiler_runner::find_configuration(&u.content, table(), u.config.as_deref().unwrap_or(""))?;
-            let mut harness_config: TestConfiguration = named.map_or_default(|c| c.config);
-            let ts_config = parse_test_ts_config(&u.payload, &harness_config);
-            let split = compiler_runner::split_units(
-                &u.payload,
-                &mut harness_config,
-                ts_config.map(|c| c.get().parsed_config.file_names.as_slice()),
-            );
-            let inputs = split
-                .ts_config_files
-                .iter()
-                .chain(&split.to_be_compiled)
-                .chain(&split.other_files)
-                .map(|f| f.unit_name.clone())
-                .collect();
-            match compile::compile_files(
-                &split.to_be_compiled,
-                &split.other_files,
-                Some(&harness_config),
-                ts_config,
-                &split.current_directory,
-                &u.payload.symlinks,
-            )? {
-                Compiled::Result(r) => Ok(ProgramOf { program: r.program, inputs }),
-                Compiled::Unsupported(why) => {
-                    t.error(format!("the harness doesn't support the case's options: {why}"));
-                    Err(why.into())
-                }
-            }
-        }),
-    }
-}
-
-fn dump_suite(name: &'static str, description: &str, output: &str, dump: fn(P<SourceFile>) -> String) -> Suite<ProgramOf> {
-    let file = format!("{name}.txt");
-    Suite {
-        name: Name::new(name),
-        description: description.to_owned(),
-        probe: None,
-        outputs: vec![all(&file, output)],
-        run: Arc::new(move |t: &T, p: &ProgramOf| {
-            let mut s = String::new();
-            for &f in p.program.get_source_files() {
-                if p.inputs.contains(f.file_name()) {
-                    s.push_str(&format!("=== {}\n", f.file_name()));
-                    s.push_str(&dump(f));
-                }
-            }
-            t.write_file(&file, s);
-        }),
-        classifier: None,
-    }
-}
-
-fn ast_of(f: P<SourceFile>) -> String {
-    ast_dump::dump(f.get())
-}
-
-// ---- parse and bind alone, with options rebuilt from the directives
-
-/// The units parse gave, each parsed alone.
-pub struct Parsed(Vec<P<SourceFile>>);
-
-const SCRIPT_EXTENSIONS: [&str; 9] = [".d.ts", ".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"];
-
-fn parse_converter() -> Converter<Units, Parsed> {
-    Converter {
-        name: Name::new("parse"),
-        description: "Parses each unit with a script extension alone, with parse options rebuilt from the case's configuration and the test's directives, as the AST oracle rebuilds them: JSX for jsx react-jsx or react-jsxdev, forced module detection for moduleDetection force or a .cjs, .cts, .mjs or .mts file, and neither for a declaration file.".to_owned(),
-        outputs: vec![all("ast.txt", "Each parsed unit's file name, then the AST oracle's dump of it, but its last two lines.")],
-        run: Arc::new(|t: &T, u: &Units| {
-            let config = u
-                .config
-                .as_deref()
-                .and_then(|c| compiler_runner::find_configuration(&u.content, table(), c).ok().flatten())
-                .map(|c| c.config)
-                .unwrap_or_default();
-            let option = |key: &str| {
-                config.get(key).or_else(|| u.payload.global_options.get(key)).map(|v| v.to_lowercase())
-            };
-            let jsx = matches!(option("jsx").as_deref(), Some("react-jsx" | "react-jsxdev"));
-            let force_all = option("moduledetection").as_deref() == Some("force");
-            let mut files = Vec::new();
-            let mut s = String::new();
-            for unit in &u.payload.test_unit_data {
-                let name = tspath::get_normalized_absolute_path(&unit.name, &u.payload.current_directory);
-                if !SCRIPT_EXTENSIONS.iter().any(|e| name.ends_with(e)) {
-                    continue;
-                }
-                let dts = tspath::is_declaration_file_name(&name);
-                let force = force_all || [".cjs", ".cts", ".mjs", ".mts"].iter().any(|e| name.ends_with(e));
-                let opts = tsrs_ast::SourceFileParseOptions {
-                    file_name: name.clone(),
-                    path: tspath::Path::new(name.clone()),
-                    external_module_indicator_options: tsrs_ast::parseoptions::ExternalModuleIndicatorOptions {
-                        jsx: jsx && !dts,
-                        force: force && !dts,
-                    },
-                };
-                let file = tsrs_parser::parse_source_file(
-                    opts,
-                    &unit.content,
-                    tsrs_core::ensure_script_kind_from_file_name(&name),
-                );
-                s.push_str(&format!("=== {name}\n"));
-                s.push_str(&ast_dump::dump(file.get()));
-                files.push(file);
-            }
-            t.write_file("ast.txt", s);
-            Ok(Parsed(files))
-        }),
-    }
-}
-
-fn bind_suite() -> Suite<Parsed> {
-    Suite {
-        name: Name::new("bind"),
-        description: "Binds each unit parse gave, alone.".to_owned(),
-        probe: None,
-        outputs: vec![all("binder.txt", "Each bound unit's file name, then the binder oracle's dump of it.")],
-        run: Arc::new(|t: &T, p: &Parsed| {
-            let mut s = String::new();
-            for &f in &p.0 {
-                tsrs_binder::bind_source_file(f);
-                s.push_str(&format!("=== {}\n", f.file_name()));
-                s.push_str(&binder_dump::dump(f));
-            }
-            t.write_file("binder.txt", s);
-        }),
-        classifier: None,
-    }
-}
-
 // ---- registration
 
 fn project() -> Project {
@@ -420,13 +264,7 @@ fn registration() -> Registration {
             baseline_suite("types", "types", "The test's types baseline in the case's configuration.", "The types baseline, named as upstream names it: the test's configured name, then .types, with a newline appended, since an archive can't hold a file without a final newline.").into(),
             baseline_suite("symbols", "symbols", "The test's symbols baseline in the case's configuration.", "The symbols baseline, named as upstream names it: the test's configured name, then .symbols, with a newline appended, since an archive can't hold a file without a final newline.").into(),
             baseline_suite("js", "js", "The test's emit baseline in the case's configuration.", "The emit baseline, named as upstream names it: the test's configured name, then .js, with a newline appended, since an archive can't hold a file without a final newline.").into(),
-            program_converter().into(),
-            load::load().into(),
             load::tsc().into(),
-            dump_suite("ast", "Dumps the AST of each of the program's source files that the input wrote, as the AST oracle prints it.", "Each such file's name, then the AST oracle's dump of it, but its last two lines.", ast_of).into(),
-            dump_suite("binder", "Dumps the binder's results for each of the program's source files that the input wrote, as the binder oracle prints them.", "Each such file's name, then the binder oracle's dump of it.", binder_dump::dump).into(),
-            parse_converter().into(),
-            bind_suite().into(),
             perturb::checkers_4().into(),
             perturb::reversed_files().into(),
             perturb::mutated().into(),

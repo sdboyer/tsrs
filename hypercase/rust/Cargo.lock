@@ -852,15 +852,11 @@ dependencies = [
  "hypercase",
  "jenny",
  "rustc-hash",
- "tsrs_ast",
- "tsrs_binder",
  "tsrs_compiler",
  "tsrs_core",
  "tsrs_execute",
  "tsrs_incremental",
- "tsrs_parser",
  "tsrs_testrunner",
- "tsrs_tsoptions",
  "tsrs_vfs",
 ]
 

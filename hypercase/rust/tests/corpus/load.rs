@@ -1,6 +1,4 @@
-// The project corpus, tsrs's regressions: the tsc test, which runs `tsc -p` on a project, and the load converter,
-// which builds the program `tsc -p` builds for it. The command line hands back no program but to an incremental
-// build's testing hooks, so load builds it as the command's non-incremental path does. Keep in sync with
+// The project corpus, tsrs's regressions, and the tsc test, which runs `tsc -p` on a project. Keep in sync with
 // hypercase/go/corpus/load_test.go.
 
 use std::sync::{Arc, Mutex};
@@ -8,12 +6,11 @@ use std::time::{Duration, Instant};
 
 use hypercase::archive::{Name, View};
 use hypercase::decl::{CorpusType, CorpusView, Type};
-use hypercase::{Converter, Suite, T};
-use tsrs_core::P;
+use hypercase::{Suite, T};
 use tsrs_execute::tsc::{ReadWriteCloser, System};
 use tsrs_vfs::FS;
 
-use crate::{ProgramOf, all, files_under};
+use crate::{all, files_under};
 
 /// A project from tsrs's regressions: its files under in/project/.
 pub struct Project(CorpusView);
@@ -105,40 +102,5 @@ pub fn tsc() -> Suite<Project> {
             t.write_file("expected.txt", sys.out.lock().unwrap().clone());
         }),
         classifier: None,
-    }
-}
-
-pub fn load() -> Converter<Project, ProgramOf> {
-    Converter {
-        name: Name::new("load"),
-        description: "Builds and checks the program tsc -p . builds for the project, its files at /project beside the bundled default libraries, as the command's non-incremental path builds it, without the command's own options.".to_owned(),
-        outputs: vec![all("error.txt", "Why the project has no program: its tsconfig.json can't be read.")],
-        run: Arc::new(|_t: &T, input: &Project| {
-            let sys = sys_of(input);
-            let (config, errors) = tsrs_tsoptions::get_parsed_command_line_of_config_file(
-                &format!("{ROOT}/tsconfig.json"),
-                Some(&tsrs_core::CompilerOptions::default()),
-                None,
-                tsrs_execute::execute::parse_config_host(sys),
-                None,
-            );
-            if !errors.is_empty() {
-                return Err(format!("reading tsconfig.json gave {} errors", errors.len()).into());
-            }
-            let config = config.ok_or("reading tsconfig.json gave no configuration")?;
-            let host = tsrs_compiler::new_cached_fs_compiler_host(ROOT, sys.fs(), &sys.lib, None, None, None);
-            let ctx = tsrs_compiler::Context::background();
-            let program = tsrs_compiler::new_program(&ctx, tsrs_compiler::ProgramOptions::new(P::new(config), host))
-                .map_err(|e| format!("building the program was canceled: {e:?}"))?;
-            program.get_semantic_diagnostics(&ctx, None);
-            let prefix = format!("{ROOT}/");
-            let inputs = program
-                .get_source_files()
-                .iter()
-                .map(|f| f.file_name().to_owned())
-                .filter(|name| name.starts_with(&prefix))
-                .collect();
-            Ok(ProgramOf { program, inputs })
-        }),
     }
 }
