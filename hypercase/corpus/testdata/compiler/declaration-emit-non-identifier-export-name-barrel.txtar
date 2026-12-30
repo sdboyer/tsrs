@@ -1,0 +1,805 @@
+Upstream's compiler test declarationEmitNonIdentifierExportNameBarrel.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts.
+-- in/test/tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts --
+// @declaration: true
+// @module: esnext
+// @target: esnext
+
+// @filename: node_modules/dep/src/internal/a.d.ts
+interface A { x: number }
+export { A as Ok };
+
+// @filename: node_modules/dep/index.d.ts
+export { Ok as "a b" } from "./src/internal/a";
+
+// @filename: node_modules/mid/index.d.ts
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+// @filename: main.ts
+import { f } from "mid";
+export const v = f();
+-- out/ast/go/ast.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=12 texts=4
+N0 SourceFile 0 46 800000 sf=400001 Statements[0,45,2]
+N1 InterfaceDeclaration 0 25 800000 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 800000 sf=400000 Text="A"
+N2 PropertySignature 13 23 800000 sf=1 modifiers-
+N3 Identifier 13 15 800000 sf=400000 Text="x"
+N3 NumberKeyword 16 23 800000 sf=1
+N1 ExportDeclaration 25 45 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 32 44 802000 sf=400000 Elements[34,42,1]
+N3 ExportSpecifier 34 42 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 34 36 802000 sf=400000 Text="A"
+N4 Identifier 39 42 802000 sf=400000 Text="Ok"
+N1 EndOfFile 45 46 800000 sf=0
+CJS -
+EMI ExportDeclaration@25:45
+=== /.src/node_modules/dep/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=1 nodes=8 texts=3
+N0 SourceFile 0 48 800000 sf=400000 Statements[0,47,1]
+N1 ExportDeclaration 0 47 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 6 22 802000 sf=400000 Elements[8,20,1]
+N3 ExportSpecifier 8 20 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 8 11 802000 sf=400000 Text="Ok"
+N4 StringLiteral 14 20 802000 sf=0 Text="a b" TokenFlags=0
+N2 StringLiteral 27 46 802000 sf=0 Text="./src/internal/a" TokenFlags=0
+N1 EndOfFile 47 48 800000 sf=0
+IMP StringLiteral@27:46 "./src/internal/a"
+CJS -
+EMI ExportDeclaration@0:47
+=== /.src/node_modules/mid/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=15 texts=5
+N0 SourceFile 0 74 800040 sf=400001 Statements[0,73,2]
+N1 ImportDeclaration 0 40 800000 sf=400000 modifiers-
+N2 ImportClause 6 13 800000 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 13 800000 sf=400000 Elements[8,11,1]
+N4 ImportSpecifier 8 11 800000 sf=400000 IsTypeOnly=0
+N5 Identifier 8 11 800000 sf=400000 Text="Ok"
+N2 StringLiteral 18 39 800000 sf=0 Text="dep/src/internal/a" TokenFlags=0
+N1 FunctionDeclaration 40 73 800000 sf=1 modifiers[40,55,2,a0] TypeParameters- Parameters[67,67,0]
+N2 ExportKeyword 40 47 800000 sf=1
+N2 DeclareKeyword 47 55 800000 sf=1
+N2 Identifier 64 66 800000 sf=400000 Text="f"
+N2 TypeReference 69 72 800000 sf=1 TypeArguments-
+N3 Identifier 69 72 800000 sf=400000 Text="Ok"
+N1 EndOfFile 73 74 800000 sf=0
+IMP StringLiteral@18:39 "dep/src/internal/a"
+CJS -
+EMI ImportDeclaration@0:40
+=== /.src/main.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=15 texts=4
+N0 SourceFile 0 47 0 sf=400001 Statements[0,46,2]
+N1 ImportDeclaration 0 24 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 12 0 sf=400000 Elements[8,10,1]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="f"
+N2 StringLiteral 17 23 0 sf=0 Text="mid" TokenFlags=0
+N1 VariableStatement 24 46 0 sf=400001 modifiers[24,31,1,20]
+N2 ExportKeyword 24 31 0 sf=1
+N2 VariableDeclarationList 31 45 2 sf=400000 Declarations[37,45,1]
+N3 VariableDeclaration 37 45 0 sf=400000
+N4 Identifier 37 39 0 sf=400000 Text="v"
+N4 CallExpression 41 45 0 sf=400000 TypeArguments- Arguments[44,44,0]
+N5 Identifier 41 43 0 sf=400000 Text="f"
+N1 EndOfFile 46 47 0 sf=0
+IMP StringLiteral@17:23 "mid"
+CJS -
+EMI ImportDeclaration@0:24
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=12 texts=4
+N0 SourceFile 0 46 800000 sf=400001 Statements[0,45,2]
+N1 InterfaceDeclaration 0 25 800000 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 800000 sf=400000 Text="A"
+N2 PropertySignature 13 23 800000 sf=1 modifiers-
+N3 Identifier 13 15 800000 sf=400000 Text="x"
+N3 NumberKeyword 16 23 800000 sf=1
+N1 ExportDeclaration 25 45 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 32 44 802000 sf=400000 Elements[34,42,1]
+N3 ExportSpecifier 34 42 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 34 36 802000 sf=400000 Text="A"
+N4 Identifier 39 42 802000 sf=400000 Text="Ok"
+N1 EndOfFile 45 46 800000 sf=0
+CJS -
+EMI ExportDeclaration@25:45
+=== /.src/node_modules/dep/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=1 nodes=8 texts=3
+N0 SourceFile 0 48 800000 sf=400000 Statements[0,47,1]
+N1 ExportDeclaration 0 47 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 6 22 802000 sf=400000 Elements[8,20,1]
+N3 ExportSpecifier 8 20 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 8 11 802000 sf=400000 Text="Ok"
+N4 StringLiteral 14 20 802000 sf=0 Text="a b" TokenFlags=0
+N2 StringLiteral 27 46 802000 sf=0 Text="./src/internal/a" TokenFlags=0
+N1 EndOfFile 47 48 800000 sf=0
+IMP StringLiteral@27:46 "./src/internal/a"
+CJS -
+EMI ExportDeclaration@0:47
+=== /.src/node_modules/mid/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=15 texts=5
+N0 SourceFile 0 74 800040 sf=400001 Statements[0,73,2]
+N1 ImportDeclaration 0 40 800000 sf=400000 modifiers-
+N2 ImportClause 6 13 800000 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 13 800000 sf=400000 Elements[8,11,1]
+N4 ImportSpecifier 8 11 800000 sf=400000 IsTypeOnly=0
+N5 Identifier 8 11 800000 sf=400000 Text="Ok"
+N2 StringLiteral 18 39 800000 sf=0 Text="dep/src/internal/a" TokenFlags=0
+N1 FunctionDeclaration 40 73 800000 sf=1 modifiers[40,55,2,a0] TypeParameters- Parameters[67,67,0]
+N2 ExportKeyword 40 47 800000 sf=1
+N2 DeclareKeyword 47 55 800000 sf=1
+N2 Identifier 64 66 800000 sf=400000 Text="f"
+N2 TypeReference 69 72 800000 sf=1 TypeArguments-
+N3 Identifier 69 72 800000 sf=400000 Text="Ok"
+N1 EndOfFile 73 74 800000 sf=0
+IMP StringLiteral@18:39 "dep/src/internal/a"
+CJS -
+EMI ImportDeclaration@0:40
+=== /.src/main.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=15 texts=4
+N0 SourceFile 0 47 0 sf=400001 Statements[0,46,2]
+N1 ImportDeclaration 0 24 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 12 0 sf=400000 Elements[8,10,1]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="f"
+N2 StringLiteral 17 23 0 sf=0 Text="mid" TokenFlags=0
+N1 VariableStatement 24 46 0 sf=400001 modifiers[24,31,1,20]
+N2 ExportKeyword 24 31 0 sf=1
+N2 VariableDeclarationList 31 45 2 sf=400000 Declarations[37,45,1]
+N3 VariableDeclaration 37 45 0 sf=400000
+N4 Identifier 37 39 0 sf=400000 Text="v"
+N4 CallExpression 41 45 0 sf=400000 TypeArguments- Arguments[44,44,0]
+N5 Identifier 41 43 0 sf=400000 Text="f"
+N1 EndOfFile 46 47 0 sf=0
+IMP StringLiteral@17:23 "mid"
+CJS -
+EMI ImportDeclaration@0:24
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+N 307 0 46 S("/.src/node_modules/dep/src/internal/a" 200 1 307@0 X{Ok:200000}) L{A:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 282 34 42 S(Ok 200000 1 - p="/.src/node_modules/dep/src/internal/a")
+N 79 34 36 f=#1
+N 79 39 42 f=#1
+F #1 2 - - []
+C 4 0
+=== /.src/node_modules/dep/index.d.ts
+N 307 0 48 S("/.src/node_modules/dep/index" 200 1 307@0 X{a\x20b:200000})
+N 282 8 20 S(a\x20b 200000 1 - p="/.src/node_modules/dep/index")
+N 79 8 11 f=#1
+F #1 2 - - []
+C 2 0
+=== /.src/node_modules/mid/index.d.ts
+N 307 0 74 F40 S("/.src/node_modules/mid/index" 200 1 307@0 X{f:10}) L{Ok:200000 f:100000} next=263@40
+N 277 8 11 S(Ok 200000 1 -)
+N 79 8 11 f=#1
+N 263 40 73 S(f 10 1 263@40 p="/.src/node_modules/mid/index") LS(f 100000 1 - x=10)
+N 79 64 66 f=#2
+N 79 69 72 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 4 0
+=== /.src/main.ts
+N 307 0 47 S("/.src/main" 200 1 307@0 X{v:2}) L{f:200000 v:100000}
+N 277 8 10 S(f 200000 1 -)
+N 79 8 10 f=#1
+N 244 24 46 f=#1
+N 261 37 45 S(v 2 1 261@37 p="/.src/main") LS(v 100000 1 - x=2)
+N 79 37 39 f=#1
+N 79 41 43 f=#1
+F #1 802 - - []
+C 4 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+N 307 0 46 S("/.src/node_modules/dep/src/internal/a" 200 1 307@0 X{Ok:200000}) L{A:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 282 34 42 S(Ok 200000 1 - p="/.src/node_modules/dep/src/internal/a")
+N 79 34 36 f=#1
+N 79 39 42 f=#1
+F #1 2 - - []
+C 4 0
+=== /.src/node_modules/dep/index.d.ts
+N 307 0 48 S("/.src/node_modules/dep/index" 200 1 307@0 X{a\x20b:200000})
+N 282 8 20 S(a\x20b 200000 1 - p="/.src/node_modules/dep/index")
+N 79 8 11 f=#1
+F #1 2 - - []
+C 2 0
+=== /.src/node_modules/mid/index.d.ts
+N 307 0 74 F40 S("/.src/node_modules/mid/index" 200 1 307@0 X{f:10}) L{Ok:200000 f:100000} next=263@40
+N 277 8 11 S(Ok 200000 1 -)
+N 79 8 11 f=#1
+N 263 40 73 S(f 10 1 263@40 p="/.src/node_modules/mid/index") LS(f 100000 1 - x=10)
+N 79 64 66 f=#2
+N 79 69 72 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 4 0
+=== /.src/main.ts
+N 307 0 47 S("/.src/main" 200 1 307@0 X{v:2}) L{f:200000 v:100000}
+N 277 8 10 S(f 200000 1 -)
+N 79 8 10 f=#1
+N 244 24 46 f=#1
+N 261 37 45 S(v 2 1 261@37 p="/.src/main") LS(v 100000 1 - x=2)
+N 79 37 39 f=#1
+N 79 41 43 f=#1
+F #1 802 - - []
+C 4 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+N 307 0 46 S("/.src/node_modules/dep/src/internal/a" 200 1 307@0 X{Ok:200000}) L{A:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 282 34 42 S(Ok 200000 1 - p="/.src/node_modules/dep/src/internal/a")
+N 79 34 36 f=#1
+N 79 39 42 f=#1
+F #1 2 - - []
+C 4 0
+=== /.src/node_modules/dep/index.d.ts
+N 307 0 48 S("/.src/node_modules/dep/index" 200 1 307@0 X{a\x20b:200000})
+N 282 8 20 S(a\x20b 200000 1 - p="/.src/node_modules/dep/index")
+N 79 8 11 f=#1
+F #1 2 - - []
+C 2 0
+=== /.src/node_modules/mid/index.d.ts
+N 307 0 74 F40 S("/.src/node_modules/mid/index" 200 1 307@0 X{f:10}) L{Ok:200000 f:100000} next=263@40
+N 277 8 11 S(Ok 200000 1 -)
+N 79 8 11 f=#1
+N 263 40 73 S(f 10 1 263@40 p="/.src/node_modules/mid/index") LS(f 100000 1 - x=10)
+N 79 64 66 f=#2
+N 79 69 72 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 4 0
+=== /.src/main.ts
+N 307 0 47 S("/.src/main" 200 1 307@0 X{v:2}) L{f:200000 v:100000}
+N 277 8 10 S(f 200000 1 -)
+N 79 8 10 f=#1
+N 244 24 46 f=#1
+N 261 37 45 S(v 2 1 261@37 p="/.src/main") LS(v 100000 1 - x=2)
+N 79 37 39 f=#1
+N 79 41 43 f=#1
+F #1 802 - - []
+C 4 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+N 307 0 46 S("/.src/node_modules/dep/src/internal/a" 200 1 307@0 X{Ok:200000}) L{A:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 282 34 42 S(Ok 200000 1 - p="/.src/node_modules/dep/src/internal/a")
+N 79 34 36 f=#1
+N 79 39 42 f=#1
+F #1 2 - - []
+C 4 0
+=== /.src/node_modules/dep/index.d.ts
+N 307 0 48 S("/.src/node_modules/dep/index" 200 1 307@0 X{a\x20b:200000})
+N 282 8 20 S(a\x20b 200000 1 - p="/.src/node_modules/dep/index")
+N 79 8 11 f=#1
+F #1 2 - - []
+C 2 0
+=== /.src/node_modules/mid/index.d.ts
+N 307 0 74 F40 S("/.src/node_modules/mid/index" 200 1 307@0 X{f:10}) L{Ok:200000 f:100000} next=263@40
+N 277 8 11 S(Ok 200000 1 -)
+N 79 8 11 f=#1
+N 263 40 73 S(f 10 1 263@40 p="/.src/node_modules/mid/index") LS(f 100000 1 - x=10)
+N 79 64 66 f=#2
+N 79 69 72 f=#2
+F #1 2 - - []
+F #2 2 - - []
+C 4 0
+=== /.src/main.ts
+N 307 0 47 S("/.src/main" 200 1 307@0 X{v:2}) L{f:200000 v:100000}
+N 277 8 10 S(f 200000 1 -)
+N 79 8 10 f=#1
+N 244 24 46 f=#1
+N 261 37 45 S(v 2 1 261@37 p="/.src/main") LS(v 100000 1 - x=2)
+N 79 37 39 f=#1
+N 79 41 43 f=#1
+F #1 802 - - []
+C 4 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/declarationEmitNonIdentifierExportNameBarrel.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+//// [a.d.ts]
+interface A { x: number }
+export { A as Ok };
+
+//// [index.d.ts]
+export { Ok as "a b" } from "./src/internal/a";
+
+//// [index.d.ts]
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+//// [main.ts]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.js]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.d.ts]
+export declare const v: import("dep/src/internal/a").Ok;
+
+-- out/js/go/inputs --
+declarationEmitNonIdentifierExportNameBarrel.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/declarationEmitNonIdentifierExportNameBarrel.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+//// [a.d.ts]
+interface A { x: number }
+export { A as Ok };
+
+//// [index.d.ts]
+export { Ok as "a b" } from "./src/internal/a";
+
+//// [index.d.ts]
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+//// [main.ts]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.js]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.d.ts]
+export declare const v: import("dep").a b;
+
+
+//// [DtsFileErrors]
+
+
+main.d.ts(1,39): error TS2694: Namespace '"node_modules/dep/index"' has no exported member 'a'.
+main.d.ts(1,41): error TS1005: ',' expected.
+main.d.ts(1,41): error TS7005: Variable 'b' implicitly has an 'any' type.
+
+
+==== node_modules/dep/src/internal/a.d.ts (0 errors) ====
+    interface A { x: number }
+    export { A as Ok };
+    
+==== node_modules/dep/index.d.ts (0 errors) ====
+    export { Ok as "a b" } from "./src/internal/a";
+    
+==== node_modules/mid/index.d.ts (0 errors) ====
+    import { Ok } from "dep/src/internal/a";
+    export declare function f(): Ok;
+    
+==== main.d.ts (3 errors) ====
+    export declare const v: import("dep").a b;
+                                          ~
+!!! error TS2694: Namespace '"node_modules/dep/index"' has no exported member 'a'.
+                                            ~
+!!! error TS1005: ',' expected.
+                                            ~
+!!! error TS7005: Variable 'b' implicitly has an 'any' type.
+    
+-- out/js/rust/inputs --
+declarationEmitNonIdentifierExportNameBarrel.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=12 texts=4
+N0 SourceFile 0 46 800000 sf=400001 Statements[0,45,2]
+N1 InterfaceDeclaration 0 25 800000 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 800000 sf=400000 Text="A"
+N2 PropertySignature 13 23 800000 sf=1 modifiers-
+N3 Identifier 13 15 800000 sf=400000 Text="x"
+N3 NumberKeyword 16 23 800000 sf=1
+N1 ExportDeclaration 25 45 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 32 44 802000 sf=400000 Elements[34,42,1]
+N3 ExportSpecifier 34 42 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 34 36 802000 sf=400000 Text="A"
+N4 Identifier 39 42 802000 sf=400000 Text="Ok"
+N1 EndOfFile 45 46 800000 sf=0
+CJS -
+EMI ExportDeclaration@25:45
+=== /.src/node_modules/dep/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=1 nodes=8 texts=3
+N0 SourceFile 0 48 800000 sf=400000 Statements[0,47,1]
+N1 ExportDeclaration 0 47 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 6 22 802000 sf=400000 Elements[8,20,1]
+N3 ExportSpecifier 8 20 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 8 11 802000 sf=400000 Text="Ok"
+N4 StringLiteral 14 20 802000 sf=0 Text="a b" TokenFlags=0
+N2 StringLiteral 27 46 802000 sf=0 Text="./src/internal/a" TokenFlags=0
+N1 EndOfFile 47 48 800000 sf=0
+IMP StringLiteral@27:46 "./src/internal/a"
+CJS -
+EMI ExportDeclaration@0:47
+=== /.src/node_modules/mid/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=15 texts=5
+N0 SourceFile 0 74 800000 sf=400001 Statements[0,73,2]
+N1 ImportDeclaration 0 40 800000 sf=400000 modifiers-
+N2 ImportClause 6 13 800000 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 13 800000 sf=400000 Elements[8,11,1]
+N4 ImportSpecifier 8 11 800000 sf=400000 IsTypeOnly=0
+N5 Identifier 8 11 800000 sf=400000 Text="Ok"
+N2 StringLiteral 18 39 800000 sf=0 Text="dep/src/internal/a" TokenFlags=0
+N1 FunctionDeclaration 40 73 800000 sf=1 modifiers[40,55,2,a0] TypeParameters- Parameters[67,67,0]
+N2 ExportKeyword 40 47 800000 sf=1
+N2 DeclareKeyword 47 55 800000 sf=1
+N2 Identifier 64 66 800000 sf=400000 Text="f"
+N2 TypeReference 69 72 800000 sf=1 TypeArguments-
+N3 Identifier 69 72 800000 sf=400000 Text="Ok"
+N1 EndOfFile 73 74 800000 sf=0
+IMP StringLiteral@18:39 "dep/src/internal/a"
+CJS -
+EMI ImportDeclaration@0:40
+=== /.src/main.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=15 texts=4
+N0 SourceFile 0 47 0 sf=400001 Statements[0,46,2]
+N1 ImportDeclaration 0 24 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 12 0 sf=400000 Elements[8,10,1]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="f"
+N2 StringLiteral 17 23 0 sf=0 Text="mid" TokenFlags=0
+N1 VariableStatement 24 46 0 sf=400001 modifiers[24,31,1,20]
+N2 ExportKeyword 24 31 0 sf=1
+N2 VariableDeclarationList 31 45 2 sf=400000 Declarations[37,45,1]
+N3 VariableDeclaration 37 45 0 sf=400000
+N4 Identifier 37 39 0 sf=400000 Text="v"
+N4 CallExpression 41 45 0 sf=400000 TypeArguments- Arguments[44,44,0]
+N5 Identifier 41 43 0 sf=400000 Text="f"
+N1 EndOfFile 46 47 0 sf=0
+IMP StringLiteral@17:23 "mid"
+CJS -
+EMI ImportDeclaration@0:24
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /.src/node_modules/dep/src/internal/a.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=12 texts=4
+N0 SourceFile 0 46 800000 sf=400001 Statements[0,45,2]
+N1 InterfaceDeclaration 0 25 800000 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 800000 sf=400000 Text="A"
+N2 PropertySignature 13 23 800000 sf=1 modifiers-
+N3 Identifier 13 15 800000 sf=400000 Text="x"
+N3 NumberKeyword 16 23 800000 sf=1
+N1 ExportDeclaration 25 45 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 32 44 802000 sf=400000 Elements[34,42,1]
+N3 ExportSpecifier 34 42 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 34 36 802000 sf=400000 Text="A"
+N4 Identifier 39 42 802000 sf=400000 Text="Ok"
+N1 EndOfFile 45 46 800000 sf=0
+CJS -
+EMI ExportDeclaration@25:45
+=== /.src/node_modules/dep/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=1 nodes=8 texts=3
+N0 SourceFile 0 48 800000 sf=400000 Statements[0,47,1]
+N1 ExportDeclaration 0 47 800000 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 6 22 802000 sf=400000 Elements[8,20,1]
+N3 ExportSpecifier 8 20 802000 sf=400000 IsTypeOnly=0
+N4 Identifier 8 11 802000 sf=400000 Text="Ok"
+N4 StringLiteral 14 20 802000 sf=0 Text="a b" TokenFlags=0
+N2 StringLiteral 27 46 802000 sf=0 Text="./src/internal/a" TokenFlags=0
+N1 EndOfFile 47 48 800000 sf=0
+IMP StringLiteral@27:46 "./src/internal/a"
+CJS -
+EMI ExportDeclaration@0:47
+=== /.src/node_modules/mid/index.d.ts
+FILE sk=3 lv=0 decl=true uri=0 ids=4 nodes=15 texts=5
+N0 SourceFile 0 74 800000 sf=400001 Statements[0,73,2]
+N1 ImportDeclaration 0 40 800000 sf=400000 modifiers-
+N2 ImportClause 6 13 800000 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 13 800000 sf=400000 Elements[8,11,1]
+N4 ImportSpecifier 8 11 800000 sf=400000 IsTypeOnly=0
+N5 Identifier 8 11 800000 sf=400000 Text="Ok"
+N2 StringLiteral 18 39 800000 sf=0 Text="dep/src/internal/a" TokenFlags=0
+N1 FunctionDeclaration 40 73 800000 sf=1 modifiers[40,55,2,a0] TypeParameters- Parameters[67,67,0]
+N2 ExportKeyword 40 47 800000 sf=1
+N2 DeclareKeyword 47 55 800000 sf=1
+N2 Identifier 64 66 800000 sf=400000 Text="f"
+N2 TypeReference 69 72 800000 sf=1 TypeArguments-
+N3 Identifier 69 72 800000 sf=400000 Text="Ok"
+N1 EndOfFile 73 74 800000 sf=0
+IMP StringLiteral@18:39 "dep/src/internal/a"
+CJS -
+EMI ImportDeclaration@0:40
+=== /.src/main.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=15 texts=4
+N0 SourceFile 0 47 0 sf=400001 Statements[0,46,2]
+N1 ImportDeclaration 0 24 0 sf=400000 modifiers-
+N2 ImportClause 6 12 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 12 0 sf=400000 Elements[8,10,1]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="f"
+N2 StringLiteral 17 23 0 sf=0 Text="mid" TokenFlags=0
+N1 VariableStatement 24 46 0 sf=400001 modifiers[24,31,1,20]
+N2 ExportKeyword 24 31 0 sf=1
+N2 VariableDeclarationList 31 45 2 sf=400000 Declarations[37,45,1]
+N3 VariableDeclaration 37 45 0 sf=400000
+N4 Identifier 37 39 0 sf=400000 Text="v"
+N4 CallExpression 41 45 0 sf=400000 TypeArguments- Arguments[44,44,0]
+N5 Identifier 41 43 0 sf=400000 Text="f"
+N1 EndOfFile 46 47 0 sf=0
+IMP StringLiteral@17:23 "mid"
+CJS -
+EMI ImportDeclaration@0:24
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/declarationEmitNonIdentifierExportNameBarrel.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>x : Symbol(A.x, Decl(a.d.ts, 0, 13))
+
+export { A as Ok };
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+>"a b" : Symbol("a b", Decl(index.d.ts, 0, 8))
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+export declare function f(): Ok;
+>f : Symbol(f, Decl(index.d.ts, 0, 40))
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+=== main.ts ===
+import { f } from "mid";
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+export const v = f();
+>v : Symbol(v, Decl(main.ts, 1, 12))
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+
+-- out/symbols/go/inputs --
+declarationEmitNonIdentifierExportNameBarrel.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/declarationEmitNonIdentifierExportNameBarrel.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>x : Symbol(A.x, Decl(a.d.ts, 0, 13))
+
+export { A as Ok };
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+>"a b" : Symbol("a b", Decl(index.d.ts, 0, 8))
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+export declare function f(): Ok;
+>f : Symbol(f, Decl(index.d.ts, 0, 40))
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+=== main.ts ===
+import { f } from "mid";
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+export const v = f();
+>v : Symbol(v, Decl(main.ts, 1, 12))
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+
+-- out/symbols/rust/inputs --
+declarationEmitNonIdentifierExportNameBarrel.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/declarationEmitNonIdentifierExportNameBarrel.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>x : number
+
+export { A as Ok };
+>A : any
+>Ok : any
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : any
+>"a b" : any
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : any
+
+export declare function f(): Ok;
+>f : () => Ok
+
+=== main.ts ===
+import { f } from "mid";
+>f : () => import("dep/src/internal/a.js").Ok
+
+export const v = f();
+>v : import("dep/src/internal/a").Ok
+>f() : import("dep/src/internal/a").Ok
+>f : () => import("dep/src/internal/a").Ok
+
+
+-- out/types/go/inputs --
+declarationEmitNonIdentifierExportNameBarrel.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/declarationEmitNonIdentifierExportNameBarrel.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>x : number
+
+export { A as Ok };
+>A : any
+>Ok : any
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : any
+>"a b" : any
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : any
+
+export declare function f(): Ok;
+>f : () => Ok
+
+=== main.ts ===
+import { f } from "mid";
+>f : () => import("dep").a b
+
+export const v = f();
+>v : import("dep").a b
+>f() : import("dep").a b
+>f : () => import("dep").a b
+
+
+-- out/types/rust/inputs --
+declarationEmitNonIdentifierExportNameBarrel.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=esnext
+option target=esnext
+unit node_modules/dep/src/internal/a.d.ts 46
+interface A { x: number }
+export { A as Ok };
+
+unit node_modules/dep/index.d.ts 48
+export { Ok as "a b" } from "./src/internal/a";
+
+unit node_modules/mid/index.d.ts 74
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+unit main.ts 47
+import { f } from "mid";
+export const v = f();
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=esnext
+option target=esnext
+unit node_modules/dep/src/internal/a.d.ts 46
+interface A { x: number }
+export { A as Ok };
+
+unit node_modules/dep/index.d.ts 48
+export { Ok as "a b" } from "./src/internal/a";
+
+unit node_modules/mid/index.d.ts 74
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+unit main.ts 47
+import { f } from "mid";
+export const v = f();
+

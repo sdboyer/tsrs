@@ -1,4 +1,4 @@
-Upstream's compiler test verbatimModuleSyntaxDefaultValue.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts.
+Upstream's compiler test verbatimModuleSyntaxDefaultValue.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts.
 -- in/test/tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts --
 // @verbatimModuleSyntax: true
 // @module: node16

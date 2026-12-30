@@ -1,0 +1,4333 @@
+Upstream's compiler test declarationEmitNonIdentifierExportNameNamespaceImport.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts.
+-- in/test/tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts --
+// @declaration: true
+// @Filename: /dep.ts
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+// @Filename: /mid.ts
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+// @Filename: /main1.ts
+import * as dep from "./dep";
+import { f } from "./mid";
+export const v = f();
+
+// @Filename: /main2.ts
+import * as dep from "./dep";
+import { g } from "./mid";
+export const w = g();
+
+// @Filename: /inner.ts
+export declare function foo(): void;
+
+// @Filename: /values.ts
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E { A }
+declare namespace N { const z: number; }
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+
+// @Filename: /valuesMid.ts
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+
+// @Filename: /main3.ts
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+
+// @Filename: /main4.ts
+import * as values from "./values";
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+
+// @Filename: /main5.ts
+import * as values from "./values";
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+
+// @Filename: /statics.ts
+export declare class S { static readonly "a b": unique symbol; }
+export declare namespace M {
+    class D { static readonly "c d": unique symbol; }
+}
+
+// @Filename: /staticsMid.ts
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+
+// @Filename: /main6.ts
+import { obj } from "./staticsMid";
+export const o = obj;
+-- out/ast/go/ast.txt --
+=== /dep.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=23 texts=10
+N0 SourceFile 0 96 0 sf=400001 Statements[0,95,3]
+N1 InterfaceDeclaration 0 25 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 PropertySignature 13 23 0 sf=1 modifiers-
+N3 Identifier 13 15 0 sf=400000 Text="x"
+N3 NumberKeyword 16 23 0 sf=1
+N1 InterfaceDeclaration 25 51 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[39,49,1]
+N2 Identifier 35 37 0 sf=400000 Text="C"
+N2 PropertySignature 39 49 0 sf=1 modifiers-
+N3 Identifier 39 41 0 sf=400000 Text="y"
+N3 NumberKeyword 42 49 0 sf=1
+N1 ExportDeclaration 51 95 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 58 94 2000 sf=400000 Elements[60,92,3]
+N3 ExportSpecifier 60 71 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 60 62 2000 sf=400000 Text="A"
+N4 StringLiteral 65 71 2000 sf=0 Text="a b" TokenFlags=0
+N3 ExportSpecifier 72 83 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 72 74 2000 sf=400000 Text="C"
+N4 StringLiteral 77 83 2000 sf=0 Text="a c" TokenFlags=0
+N3 ExportSpecifier 84 92 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 84 86 2000 sf=400000 Text="C"
+N4 Identifier 89 92 2000 sf=400000 Text="Ok"
+N1 EndOfFile 95 96 0 sf=0
+CJS -
+EMI ExportDeclaration@51:95
+=== /mid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=26 texts=11
+N0 SourceFile 0 112 0 sf=400001 Statements[0,111,3]
+N1 ImportDeclaration 0 47 0 sf=400000 modifiers-
+N2 ImportClause 6 33 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 33 0 sf=400000 Elements[8,31,2]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="a b" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="B"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="a c" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="C"
+N2 StringLiteral 38 46 0 sf=0 Text="./dep" TokenFlags=0
+N1 FunctionDeclaration 47 79 800000 sf=1 modifiers[47,62,2,a0] TypeParameters- Parameters[74,74,0]
+N2 ExportKeyword 47 54 800000 sf=1
+N2 DeclareKeyword 54 62 800000 sf=1
+N2 Identifier 71 73 800000 sf=400000 Text="f"
+N2 TypeReference 76 78 800000 sf=1 TypeArguments-
+N3 Identifier 76 78 800000 sf=400000 Text="B"
+N1 FunctionDeclaration 79 111 800000 sf=1 modifiers[79,94,2,a0] TypeParameters- Parameters[106,106,0]
+N2 ExportKeyword 79 86 800000 sf=1
+N2 DeclareKeyword 86 94 800000 sf=1
+N2 Identifier 103 105 800000 sf=400000 Text="g"
+N2 TypeReference 108 110 800000 sf=1 TypeArguments-
+N3 Identifier 108 110 800000 sf=400000 Text="C"
+N1 EndOfFile 111 112 0 sf=0
+IMP StringLiteral@38:46 "./dep"
+CJS -
+EMI ImportDeclaration@0:47
+=== /main1.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="f"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="v"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="f"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /main2.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="g"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="w"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="g"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /inner.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=1 nodes=7 texts=1
+N0 SourceFile 0 37 0 sf=1 Statements[0,36,1]
+N1 FunctionDeclaration 0 36 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- Parameters[28,28,0]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 23 27 800000 sf=400000 Text="foo"
+N2 VoidKeyword 30 35 800000 sf=1
+N1 EndOfFile 36 37 0 sf=0
+CJS -
+EMI FunctionDeclaration@0:36
+=== /values.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=45 texts=16
+N0 SourceFile 0 221 0 sf=400001 Statements[0,220,6]
+N1 VariableStatement 0 33 800000 sf=1 modifiers[0,7,1,80]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 VariableDeclarationList 7 32 800002 sf=400001 Declarations[13,32,1]
+N3 VariableDeclaration 13 32 800000 sf=400001
+N4 Identifier 13 17 800000 sf=400000 Text="sym"
+N4 TypeOperator 18 32 800000 sf=1 Operator=UniqueKeyword
+N5 SymbolKeyword 25 32 800000 sf=1
+N1 FunctionDeclaration 33 62 800000 sf=1 modifiers[33,41,1,80] TypeParameters- Parameters[54,54,0]
+N2 DeclareKeyword 33 41 800000 sf=1
+N2 Identifier 50 53 800000 sf=400000 Text="fn"
+N2 VoidKeyword 56 61 800000 sf=1
+N1 EnumDeclaration 62 83 800000 sf=1 modifiers[62,70,1,80] Members[79,81,1]
+N2 DeclareKeyword 62 70 800000 sf=1
+N2 Identifier 75 77 800000 sf=400000 Text="E"
+N2 EnumMember 79 81 800000 sf=400001
+N3 Identifier 79 81 800000 sf=400000 Text="A"
+N1 ModuleDeclaration 83 124 800040 sf=1 modifiers[83,91,1,80] Keyword=NamespaceKeyword
+N2 DeclareKeyword 83 91 800000 sf=1
+N2 Identifier 101 103 800000 sf=400000 Text="N"
+N2 ModuleBlock 103 124 800000 sf=400001 Statements[105,122,1]
+N3 VariableStatement 105 122 800000 sf=400001 modifiers-
+N4 VariableDeclarationList 105 121 800002 sf=400001 Declarations[111,121,1]
+N5 VariableDeclaration 111 121 800000 sf=400001
+N6 Identifier 111 113 800000 sf=400000 Text="z"
+N6 NumberKeyword 114 121 800000 sf=1
+N1 ExportDeclaration 124 186 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 131 185 2000 sf=400000 Elements[133,183,4]
+N3 ExportSpecifier 133 146 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 133 137 2000 sf=400000 Text="sym"
+N4 StringLiteral 140 146 2000 sf=0 Text="s t" TokenFlags=0
+N3 ExportSpecifier 147 159 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 147 150 2000 sf=400000 Text="fn"
+N4 StringLiteral 153 159 2000 sf=0 Text="f g" TokenFlags=0
+N3 ExportSpecifier 160 171 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 160 162 2000 sf=400000 Text="E"
+N4 StringLiteral 165 171 2000 sf=0 Text="c d" TokenFlags=0
+N3 ExportSpecifier 172 183 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 172 174 2000 sf=400000 Text="N"
+N4 StringLiteral 177 183 2000 sf=0 Text="n m" TokenFlags=0
+N1 ExportDeclaration 186 220 0 sf=0 modifiers- IsTypeOnly=0
+N2 NamespaceExport 193 204 2000 sf=0
+N3 StringLiteral 198 204 2000 sf=0 Text="x y" TokenFlags=0
+N2 StringLiteral 209 219 2000 sf=0 Text="./inner" TokenFlags=0
+N1 EndOfFile 220 221 0 sf=0
+IMP StringLiteral@209:219 "./inner"
+CJS -
+EMI ExportDeclaration@124:186
+=== /valuesMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=15 nodes=56 texts=20
+N0 SourceFile 0 241 0 sf=400001 Statements[0,240,5]
+N1 ImportDeclaration 0 74 0 sf=400000 modifiers-
+N2 ImportClause 6 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 57 0 sf=400000 Elements[8,55,4]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="f g" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="F"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="E"
+N4 ImportSpecifier 32 43 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 32 38 0 sf=0 Text="n m" TokenFlags=0
+N5 Identifier 41 43 0 sf=400000 Text="N"
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 44 50 0 sf=0 Text="x y" TokenFlags=0
+N5 Identifier 53 55 0 sf=400000 Text="X"
+N2 StringLiteral 62 73 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 74 112 800000 sf=1 modifiers[74,89,2,a0]
+N2 ExportKeyword 74 81 800000 sf=1
+N2 DeclareKeyword 81 89 800000 sf=1
+N2 VariableDeclarationList 89 111 800002 sf=400001 Declarations[95,111,1]
+N3 VariableDeclaration 95 111 800000 sf=400001
+N4 Identifier 95 101 800000 sf=400000 Text="fnRef"
+N4 TypeQuery 102 111 800000 sf=1 TypeArguments-
+N5 Identifier 109 111 800000 sf=400000 Text="F"
+N1 VariableStatement 112 150 800000 sf=1 modifiers[112,127,2,a0]
+N2 ExportKeyword 112 119 800000 sf=1
+N2 DeclareKeyword 119 127 800000 sf=1
+N2 VariableDeclarationList 127 149 800002 sf=400001 Declarations[133,149,1]
+N3 VariableDeclaration 133 149 800000 sf=400001
+N4 Identifier 133 144 800000 sf=400000 Text="enumMember"
+N4 TypeReference 145 149 800000 sf=1 TypeArguments-
+N5 QualifiedName 145 149 800000 sf=400000
+N6 Identifier 145 147 800000 sf=400000 Text="E"
+N6 Identifier 148 149 800000 sf=400000 Text="A"
+N1 VariableStatement 150 191 800000 sf=1 modifiers[150,165,2,a0]
+N2 ExportKeyword 150 157 800000 sf=1
+N2 DeclareKeyword 157 165 800000 sf=1
+N2 VariableDeclarationList 165 190 800002 sf=400001 Declarations[171,190,1]
+N3 VariableDeclaration 171 190 800000 sf=400001
+N4 Identifier 171 178 800000 sf=400000 Text="nested"
+N4 TypeQuery 179 190 800000 sf=1 TypeArguments-
+N5 QualifiedName 186 190 800000 sf=400000
+N6 Identifier 186 188 800000 sf=400000 Text="N"
+N6 Identifier 189 190 800000 sf=400000 Text="z"
+N1 VariableStatement 191 240 800000 sf=1 modifiers[191,206,2,a0]
+N2 ExportKeyword 191 198 800000 sf=1
+N2 DeclareKeyword 198 206 800000 sf=1
+N2 VariableDeclarationList 206 239 800002 sf=400001 Declarations[212,239,1]
+N3 VariableDeclaration 212 239 800000 sf=400001
+N4 Identifier 212 225 800000 sf=400000 Text="viaNamespace"
+N4 TypeQuery 226 239 800000 sf=1 TypeArguments-
+N5 QualifiedName 233 239 800000 sf=400000
+N6 Identifier 233 235 800000 sf=400000 Text="X"
+N6 Identifier 236 239 800000 sf=400000 Text="foo"
+N1 EndOfFile 240 241 0 sf=0
+IMP StringLiteral@62:73 "./values"
+CJS -
+EMI ImportDeclaration@0:74
+=== /main3.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=31 texts=12
+N0 SourceFile 0 111 0 sf=400001 Statements[0,110,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 35 76 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 75 2 sf=400000 Declarations[48,75,1]
+N3 VariableDeclaration 48 75 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="k"
+N4 ObjectLiteralExpression 52 75 0 sf=400000 Properties[54,73,1] MultiLine=0
+N5 PropertyAssignment 54 73 0 sf=400000 modifiers-
+N6 ComputedPropertyName 54 70 0 sf=400000
+N7 ElementAccessExpression 56 69 0 sf=400000
+N8 Identifier 56 62 0 sf=400000 Text="values"
+N8 StringLiteral 63 68 0 sf=0 Text="s t" TokenFlags=0
+N6 NumericLiteral 71 73 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 76 110 0 sf=400001 modifiers[76,83,1,20]
+N2 ExportKeyword 76 83 0 sf=1
+N2 VariableDeclarationList 83 109 2 sf=400000 Declarations[89,109,1]
+N3 VariableDeclaration 89 109 0 sf=400000
+N4 Identifier 89 91 0 sf=400000 Text="a"
+N4 PropertyAccessExpression 93 109 0 sf=400000
+N5 ElementAccessExpression 93 107 0 sf=400000
+N6 Identifier 93 100 0 sf=400000 Text="values"
+N6 StringLiteral 101 106 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 108 109 0 sf=400000 Text="A"
+N1 EndOfFile 110 111 0 sf=0
+IMP StringLiteral@23:34 "./values"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main4.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=35 texts=12
+N0 SourceFile 0 175 0 sf=400001 Statements[0,174,5]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 94 0 sf=400000 modifiers-
+N2 ImportClause 42 74 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 74 0 sf=400000 Elements[44,72,3]
+N4 ImportSpecifier 44 50 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 50 0 sf=400000 Text="fnRef"
+N4 ImportSpecifier 51 58 0 sf=400000 IsTypeOnly=0
+N5 Identifier 51 58 0 sf=400000 Text="nested"
+N4 ImportSpecifier 59 72 0 sf=400000 IsTypeOnly=0
+N5 Identifier 59 72 0 sf=400000 Text="viaNamespace"
+N2 StringLiteral 79 93 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 94 118 0 sf=400001 modifiers[94,101,1,20]
+N2 ExportKeyword 94 101 0 sf=1
+N2 VariableDeclarationList 101 117 2 sf=400000 Declarations[107,117,1]
+N3 VariableDeclaration 107 117 0 sf=400000
+N4 Identifier 107 109 0 sf=400000 Text="f"
+N4 Identifier 111 117 0 sf=400000 Text="fnRef"
+N1 VariableStatement 118 143 0 sf=400001 modifiers[118,125,1,20]
+N2 ExportKeyword 118 125 0 sf=1
+N2 VariableDeclarationList 125 142 2 sf=400000 Declarations[131,142,1]
+N3 VariableDeclaration 131 142 0 sf=400000
+N4 Identifier 131 133 0 sf=400000 Text="n"
+N4 Identifier 135 142 0 sf=400000 Text="nested"
+N1 VariableStatement 143 174 0 sf=400001 modifiers[143,150,1,20]
+N2 ExportKeyword 143 150 0 sf=1
+N2 VariableDeclarationList 150 173 2 sf=400000 Declarations[156,173,1]
+N3 VariableDeclaration 156 173 0 sf=400000
+N4 Identifier 156 158 0 sf=400000 Text="x"
+N4 Identifier 160 173 0 sf=400000 Text="viaNamespace"
+N1 EndOfFile 174 175 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@79:93 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main5.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=19 texts=6
+N0 SourceFile 0 107 0 sf=400001 Statements[0,106,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 77 0 sf=400000 modifiers-
+N2 ImportClause 42 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 57 0 sf=400000 Elements[44,55,1]
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 55 0 sf=400000 Text="enumMember"
+N2 StringLiteral 62 76 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 77 106 0 sf=400001 modifiers[77,84,1,20]
+N2 ExportKeyword 77 84 0 sf=1
+N2 VariableDeclarationList 84 105 2 sf=400000 Declarations[90,105,1]
+N3 VariableDeclaration 90 105 0 sf=400000
+N4 Identifier 90 92 0 sf=400000 Text="e"
+N4 Identifier 94 105 0 sf=400000 Text="enumMember"
+N1 EndOfFile 106 107 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@62:76 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /statics.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=25 texts=5
+N0 SourceFile 0 150 0 sf=1 Statements[0,149,2]
+N1 ClassDeclaration 0 64 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- HeritageClauses- Members[24,62,1]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 20 22 800000 sf=400000 Text="S"
+N2 PropertyDeclaration 24 62 802000 sf=100001 modifiers[24,40,2,108]
+N3 StaticKeyword 24 31 802000 sf=0
+N3 ReadonlyKeyword 31 40 802000 sf=1
+N3 StringLiteral 40 46 802000 sf=0 Text="a b" TokenFlags=0
+N3 TypeOperator 47 61 800000 sf=1 Operator=UniqueKeyword
+N4 SymbolKeyword 54 61 800000 sf=1
+N1 ModuleDeclaration 64 149 800040 sf=1 modifiers[64,79,2,a0] Keyword=NamespaceKeyword
+N2 ExportKeyword 64 71 800000 sf=1
+N2 DeclareKeyword 71 79 800000 sf=1
+N2 Identifier 89 91 800000 sf=400000 Text="M"
+N2 ModuleBlock 91 149 800000 sf=500001 Statements[93,147,1]
+N3 ClassDeclaration 93 147 800000 sf=500001 modifiers- TypeParameters- HeritageClauses- Members[107,145,1]
+N4 Identifier 103 105 800000 sf=400000 Text="D"
+N4 PropertyDeclaration 107 145 800000 sf=100001 modifiers[107,123,2,108]
+N5 StaticKeyword 107 114 800000 sf=0
+N5 ReadonlyKeyword 114 123 800000 sf=1
+N5 StringLiteral 123 129 800000 sf=0 Text="c d" TokenFlags=0
+N5 TypeOperator 130 144 800000 sf=1 Operator=UniqueKeyword
+N6 SymbolKeyword 137 144 800000 sf=1
+N1 EndOfFile 149 150 0 sf=0
+CJS -
+EMI ClassDeclaration@0:64
+=== /staticsMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=33 texts=14
+N0 SourceFile 0 94 0 sf=400001 Statements[0,93,2]
+N1 ImportDeclaration 0 33 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 15 0 sf=400000 Elements[8,13,2]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="S"
+N4 ImportSpecifier 11 13 0 sf=400000 IsTypeOnly=0
+N5 Identifier 11 13 0 sf=400000 Text="M"
+N2 StringLiteral 20 32 0 sf=0 Text="./statics" TokenFlags=0
+N1 VariableStatement 33 93 0 sf=400001 modifiers[33,40,1,20]
+N2 ExportKeyword 33 40 0 sf=1
+N2 VariableDeclarationList 40 92 2 sf=400001 Declarations[46,92,1]
+N3 VariableDeclaration 46 92 0 sf=400001
+N4 Identifier 46 50 0 sf=400000 Text="obj"
+N4 AsExpression 52 92 0 sf=400001
+N5 ObjectLiteralExpression 52 83 0 sf=400000 Properties[54,81,2] MultiLine=0
+N6 PropertyAssignment 54 66 0 sf=400000 modifiers-
+N7 Identifier 54 56 0 sf=400000 Text="s"
+N7 ElementAccessExpression 57 66 0 sf=400000
+N8 Identifier 57 59 0 sf=400000 Text="S"
+N8 StringLiteral 60 65 0 sf=0 Text="a b" TokenFlags=0
+N6 PropertyAssignment 67 81 0 sf=400000 modifiers-
+N7 Identifier 67 69 0 sf=400000 Text="d"
+N7 ElementAccessExpression 70 81 0 sf=400000
+N8 PropertyAccessExpression 70 74 0 sf=400000
+N9 Identifier 70 72 0 sf=400000 Text="M"
+N9 Identifier 73 74 0 sf=400000 Text="D"
+N8 StringLiteral 75 80 0 sf=0 Text="c d" TokenFlags=0
+N5 TypeReference 86 92 0 sf=1 TypeArguments-
+N6 Identifier 86 92 0 sf=400000 Text="const"
+N1 EndOfFile 93 94 0 sf=0
+IMP StringLiteral@20:32 "./statics"
+CJS -
+EMI ImportDeclaration@0:33
+=== /main6.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=14 texts=4
+N0 SourceFile 0 58 0 sf=400001 Statements[0,57,2]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 14 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 14 0 sf=400000 Elements[8,12,1]
+N4 ImportSpecifier 8 12 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 12 0 sf=400000 Text="obj"
+N2 StringLiteral 19 34 0 sf=0 Text="./staticsMid" TokenFlags=0
+N1 VariableStatement 35 57 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 56 2 sf=400000 Declarations[48,56,1]
+N3 VariableDeclaration 48 56 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="o"
+N4 Identifier 52 56 0 sf=400000 Text="obj"
+N1 EndOfFile 57 58 0 sf=0
+IMP StringLiteral@19:34 "./staticsMid"
+CJS -
+EMI ImportDeclaration@0:35
+-- out/ast/go/inputs --
+ast.txt
+  all inputs
+-- out/ast/go/outcome --
+passed
+-- out/ast/rust/ast.txt --
+=== /dep.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=23 texts=10
+N0 SourceFile 0 96 0 sf=400001 Statements[0,95,3]
+N1 InterfaceDeclaration 0 25 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 PropertySignature 13 23 0 sf=1 modifiers-
+N3 Identifier 13 15 0 sf=400000 Text="x"
+N3 NumberKeyword 16 23 0 sf=1
+N1 InterfaceDeclaration 25 51 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[39,49,1]
+N2 Identifier 35 37 0 sf=400000 Text="C"
+N2 PropertySignature 39 49 0 sf=1 modifiers-
+N3 Identifier 39 41 0 sf=400000 Text="y"
+N3 NumberKeyword 42 49 0 sf=1
+N1 ExportDeclaration 51 95 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 58 94 2000 sf=400000 Elements[60,92,3]
+N3 ExportSpecifier 60 71 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 60 62 2000 sf=400000 Text="A"
+N4 StringLiteral 65 71 2000 sf=0 Text="a b" TokenFlags=0
+N3 ExportSpecifier 72 83 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 72 74 2000 sf=400000 Text="C"
+N4 StringLiteral 77 83 2000 sf=0 Text="a c" TokenFlags=0
+N3 ExportSpecifier 84 92 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 84 86 2000 sf=400000 Text="C"
+N4 Identifier 89 92 2000 sf=400000 Text="Ok"
+N1 EndOfFile 95 96 0 sf=0
+CJS -
+EMI ExportDeclaration@51:95
+=== /mid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=26 texts=11
+N0 SourceFile 0 112 0 sf=400001 Statements[0,111,3]
+N1 ImportDeclaration 0 47 0 sf=400000 modifiers-
+N2 ImportClause 6 33 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 33 0 sf=400000 Elements[8,31,2]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="a b" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="B"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="a c" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="C"
+N2 StringLiteral 38 46 0 sf=0 Text="./dep" TokenFlags=0
+N1 FunctionDeclaration 47 79 800000 sf=1 modifiers[47,62,2,a0] TypeParameters- Parameters[74,74,0]
+N2 ExportKeyword 47 54 800000 sf=1
+N2 DeclareKeyword 54 62 800000 sf=1
+N2 Identifier 71 73 800000 sf=400000 Text="f"
+N2 TypeReference 76 78 800000 sf=1 TypeArguments-
+N3 Identifier 76 78 800000 sf=400000 Text="B"
+N1 FunctionDeclaration 79 111 800000 sf=1 modifiers[79,94,2,a0] TypeParameters- Parameters[106,106,0]
+N2 ExportKeyword 79 86 800000 sf=1
+N2 DeclareKeyword 86 94 800000 sf=1
+N2 Identifier 103 105 800000 sf=400000 Text="g"
+N2 TypeReference 108 110 800000 sf=1 TypeArguments-
+N3 Identifier 108 110 800000 sf=400000 Text="C"
+N1 EndOfFile 111 112 0 sf=0
+IMP StringLiteral@38:46 "./dep"
+CJS -
+EMI ImportDeclaration@0:47
+=== /main1.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="f"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="v"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="f"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /main2.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="g"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="w"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="g"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /inner.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=1 nodes=7 texts=1
+N0 SourceFile 0 37 0 sf=1 Statements[0,36,1]
+N1 FunctionDeclaration 0 36 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- Parameters[28,28,0]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 23 27 800000 sf=400000 Text="foo"
+N2 VoidKeyword 30 35 800000 sf=1
+N1 EndOfFile 36 37 0 sf=0
+CJS -
+EMI FunctionDeclaration@0:36
+=== /values.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=45 texts=16
+N0 SourceFile 0 221 0 sf=400001 Statements[0,220,6]
+N1 VariableStatement 0 33 800000 sf=1 modifiers[0,7,1,80]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 VariableDeclarationList 7 32 800002 sf=400001 Declarations[13,32,1]
+N3 VariableDeclaration 13 32 800000 sf=400001
+N4 Identifier 13 17 800000 sf=400000 Text="sym"
+N4 TypeOperator 18 32 800000 sf=1 Operator=UniqueKeyword
+N5 SymbolKeyword 25 32 800000 sf=1
+N1 FunctionDeclaration 33 62 800000 sf=1 modifiers[33,41,1,80] TypeParameters- Parameters[54,54,0]
+N2 DeclareKeyword 33 41 800000 sf=1
+N2 Identifier 50 53 800000 sf=400000 Text="fn"
+N2 VoidKeyword 56 61 800000 sf=1
+N1 EnumDeclaration 62 83 800000 sf=1 modifiers[62,70,1,80] Members[79,81,1]
+N2 DeclareKeyword 62 70 800000 sf=1
+N2 Identifier 75 77 800000 sf=400000 Text="E"
+N2 EnumMember 79 81 800000 sf=400001
+N3 Identifier 79 81 800000 sf=400000 Text="A"
+N1 ModuleDeclaration 83 124 800040 sf=1 modifiers[83,91,1,80] Keyword=NamespaceKeyword
+N2 DeclareKeyword 83 91 800000 sf=1
+N2 Identifier 101 103 800000 sf=400000 Text="N"
+N2 ModuleBlock 103 124 800000 sf=400001 Statements[105,122,1]
+N3 VariableStatement 105 122 800000 sf=400001 modifiers-
+N4 VariableDeclarationList 105 121 800002 sf=400001 Declarations[111,121,1]
+N5 VariableDeclaration 111 121 800000 sf=400001
+N6 Identifier 111 113 800000 sf=400000 Text="z"
+N6 NumberKeyword 114 121 800000 sf=1
+N1 ExportDeclaration 124 186 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 131 185 2000 sf=400000 Elements[133,183,4]
+N3 ExportSpecifier 133 146 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 133 137 2000 sf=400000 Text="sym"
+N4 StringLiteral 140 146 2000 sf=0 Text="s t" TokenFlags=0
+N3 ExportSpecifier 147 159 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 147 150 2000 sf=400000 Text="fn"
+N4 StringLiteral 153 159 2000 sf=0 Text="f g" TokenFlags=0
+N3 ExportSpecifier 160 171 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 160 162 2000 sf=400000 Text="E"
+N4 StringLiteral 165 171 2000 sf=0 Text="c d" TokenFlags=0
+N3 ExportSpecifier 172 183 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 172 174 2000 sf=400000 Text="N"
+N4 StringLiteral 177 183 2000 sf=0 Text="n m" TokenFlags=0
+N1 ExportDeclaration 186 220 0 sf=0 modifiers- IsTypeOnly=0
+N2 NamespaceExport 193 204 2000 sf=0
+N3 StringLiteral 198 204 2000 sf=0 Text="x y" TokenFlags=0
+N2 StringLiteral 209 219 2000 sf=0 Text="./inner" TokenFlags=0
+N1 EndOfFile 220 221 0 sf=0
+IMP StringLiteral@209:219 "./inner"
+CJS -
+EMI ExportDeclaration@124:186
+=== /valuesMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=15 nodes=56 texts=20
+N0 SourceFile 0 241 0 sf=400001 Statements[0,240,5]
+N1 ImportDeclaration 0 74 0 sf=400000 modifiers-
+N2 ImportClause 6 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 57 0 sf=400000 Elements[8,55,4]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="f g" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="F"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="E"
+N4 ImportSpecifier 32 43 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 32 38 0 sf=0 Text="n m" TokenFlags=0
+N5 Identifier 41 43 0 sf=400000 Text="N"
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 44 50 0 sf=0 Text="x y" TokenFlags=0
+N5 Identifier 53 55 0 sf=400000 Text="X"
+N2 StringLiteral 62 73 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 74 112 800000 sf=1 modifiers[74,89,2,a0]
+N2 ExportKeyword 74 81 800000 sf=1
+N2 DeclareKeyword 81 89 800000 sf=1
+N2 VariableDeclarationList 89 111 800002 sf=400001 Declarations[95,111,1]
+N3 VariableDeclaration 95 111 800000 sf=400001
+N4 Identifier 95 101 800000 sf=400000 Text="fnRef"
+N4 TypeQuery 102 111 800000 sf=1 TypeArguments-
+N5 Identifier 109 111 800000 sf=400000 Text="F"
+N1 VariableStatement 112 150 800000 sf=1 modifiers[112,127,2,a0]
+N2 ExportKeyword 112 119 800000 sf=1
+N2 DeclareKeyword 119 127 800000 sf=1
+N2 VariableDeclarationList 127 149 800002 sf=400001 Declarations[133,149,1]
+N3 VariableDeclaration 133 149 800000 sf=400001
+N4 Identifier 133 144 800000 sf=400000 Text="enumMember"
+N4 TypeReference 145 149 800000 sf=1 TypeArguments-
+N5 QualifiedName 145 149 800000 sf=400000
+N6 Identifier 145 147 800000 sf=400000 Text="E"
+N6 Identifier 148 149 800000 sf=400000 Text="A"
+N1 VariableStatement 150 191 800000 sf=1 modifiers[150,165,2,a0]
+N2 ExportKeyword 150 157 800000 sf=1
+N2 DeclareKeyword 157 165 800000 sf=1
+N2 VariableDeclarationList 165 190 800002 sf=400001 Declarations[171,190,1]
+N3 VariableDeclaration 171 190 800000 sf=400001
+N4 Identifier 171 178 800000 sf=400000 Text="nested"
+N4 TypeQuery 179 190 800000 sf=1 TypeArguments-
+N5 QualifiedName 186 190 800000 sf=400000
+N6 Identifier 186 188 800000 sf=400000 Text="N"
+N6 Identifier 189 190 800000 sf=400000 Text="z"
+N1 VariableStatement 191 240 800000 sf=1 modifiers[191,206,2,a0]
+N2 ExportKeyword 191 198 800000 sf=1
+N2 DeclareKeyword 198 206 800000 sf=1
+N2 VariableDeclarationList 206 239 800002 sf=400001 Declarations[212,239,1]
+N3 VariableDeclaration 212 239 800000 sf=400001
+N4 Identifier 212 225 800000 sf=400000 Text="viaNamespace"
+N4 TypeQuery 226 239 800000 sf=1 TypeArguments-
+N5 QualifiedName 233 239 800000 sf=400000
+N6 Identifier 233 235 800000 sf=400000 Text="X"
+N6 Identifier 236 239 800000 sf=400000 Text="foo"
+N1 EndOfFile 240 241 0 sf=0
+IMP StringLiteral@62:73 "./values"
+CJS -
+EMI ImportDeclaration@0:74
+=== /main3.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=31 texts=12
+N0 SourceFile 0 111 0 sf=400001 Statements[0,110,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 35 76 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 75 2 sf=400000 Declarations[48,75,1]
+N3 VariableDeclaration 48 75 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="k"
+N4 ObjectLiteralExpression 52 75 0 sf=400000 Properties[54,73,1] MultiLine=0
+N5 PropertyAssignment 54 73 0 sf=400000 modifiers-
+N6 ComputedPropertyName 54 70 0 sf=400000
+N7 ElementAccessExpression 56 69 0 sf=400000
+N8 Identifier 56 62 0 sf=400000 Text="values"
+N8 StringLiteral 63 68 0 sf=0 Text="s t" TokenFlags=0
+N6 NumericLiteral 71 73 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 76 110 0 sf=400001 modifiers[76,83,1,20]
+N2 ExportKeyword 76 83 0 sf=1
+N2 VariableDeclarationList 83 109 2 sf=400000 Declarations[89,109,1]
+N3 VariableDeclaration 89 109 0 sf=400000
+N4 Identifier 89 91 0 sf=400000 Text="a"
+N4 PropertyAccessExpression 93 109 0 sf=400000
+N5 ElementAccessExpression 93 107 0 sf=400000
+N6 Identifier 93 100 0 sf=400000 Text="values"
+N6 StringLiteral 101 106 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 108 109 0 sf=400000 Text="A"
+N1 EndOfFile 110 111 0 sf=0
+IMP StringLiteral@23:34 "./values"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main4.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=35 texts=12
+N0 SourceFile 0 175 0 sf=400001 Statements[0,174,5]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 94 0 sf=400000 modifiers-
+N2 ImportClause 42 74 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 74 0 sf=400000 Elements[44,72,3]
+N4 ImportSpecifier 44 50 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 50 0 sf=400000 Text="fnRef"
+N4 ImportSpecifier 51 58 0 sf=400000 IsTypeOnly=0
+N5 Identifier 51 58 0 sf=400000 Text="nested"
+N4 ImportSpecifier 59 72 0 sf=400000 IsTypeOnly=0
+N5 Identifier 59 72 0 sf=400000 Text="viaNamespace"
+N2 StringLiteral 79 93 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 94 118 0 sf=400001 modifiers[94,101,1,20]
+N2 ExportKeyword 94 101 0 sf=1
+N2 VariableDeclarationList 101 117 2 sf=400000 Declarations[107,117,1]
+N3 VariableDeclaration 107 117 0 sf=400000
+N4 Identifier 107 109 0 sf=400000 Text="f"
+N4 Identifier 111 117 0 sf=400000 Text="fnRef"
+N1 VariableStatement 118 143 0 sf=400001 modifiers[118,125,1,20]
+N2 ExportKeyword 118 125 0 sf=1
+N2 VariableDeclarationList 125 142 2 sf=400000 Declarations[131,142,1]
+N3 VariableDeclaration 131 142 0 sf=400000
+N4 Identifier 131 133 0 sf=400000 Text="n"
+N4 Identifier 135 142 0 sf=400000 Text="nested"
+N1 VariableStatement 143 174 0 sf=400001 modifiers[143,150,1,20]
+N2 ExportKeyword 143 150 0 sf=1
+N2 VariableDeclarationList 150 173 2 sf=400000 Declarations[156,173,1]
+N3 VariableDeclaration 156 173 0 sf=400000
+N4 Identifier 156 158 0 sf=400000 Text="x"
+N4 Identifier 160 173 0 sf=400000 Text="viaNamespace"
+N1 EndOfFile 174 175 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@79:93 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main5.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=19 texts=6
+N0 SourceFile 0 107 0 sf=400001 Statements[0,106,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 77 0 sf=400000 modifiers-
+N2 ImportClause 42 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 57 0 sf=400000 Elements[44,55,1]
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 55 0 sf=400000 Text="enumMember"
+N2 StringLiteral 62 76 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 77 106 0 sf=400001 modifiers[77,84,1,20]
+N2 ExportKeyword 77 84 0 sf=1
+N2 VariableDeclarationList 84 105 2 sf=400000 Declarations[90,105,1]
+N3 VariableDeclaration 90 105 0 sf=400000
+N4 Identifier 90 92 0 sf=400000 Text="e"
+N4 Identifier 94 105 0 sf=400000 Text="enumMember"
+N1 EndOfFile 106 107 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@62:76 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /statics.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=25 texts=5
+N0 SourceFile 0 150 0 sf=1 Statements[0,149,2]
+N1 ClassDeclaration 0 64 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- HeritageClauses- Members[24,62,1]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 20 22 800000 sf=400000 Text="S"
+N2 PropertyDeclaration 24 62 802000 sf=100001 modifiers[24,40,2,108]
+N3 StaticKeyword 24 31 802000 sf=0
+N3 ReadonlyKeyword 31 40 802000 sf=1
+N3 StringLiteral 40 46 802000 sf=0 Text="a b" TokenFlags=0
+N3 TypeOperator 47 61 800000 sf=1 Operator=UniqueKeyword
+N4 SymbolKeyword 54 61 800000 sf=1
+N1 ModuleDeclaration 64 149 800040 sf=1 modifiers[64,79,2,a0] Keyword=NamespaceKeyword
+N2 ExportKeyword 64 71 800000 sf=1
+N2 DeclareKeyword 71 79 800000 sf=1
+N2 Identifier 89 91 800000 sf=400000 Text="M"
+N2 ModuleBlock 91 149 800000 sf=500001 Statements[93,147,1]
+N3 ClassDeclaration 93 147 800000 sf=500001 modifiers- TypeParameters- HeritageClauses- Members[107,145,1]
+N4 Identifier 103 105 800000 sf=400000 Text="D"
+N4 PropertyDeclaration 107 145 800000 sf=100001 modifiers[107,123,2,108]
+N5 StaticKeyword 107 114 800000 sf=0
+N5 ReadonlyKeyword 114 123 800000 sf=1
+N5 StringLiteral 123 129 800000 sf=0 Text="c d" TokenFlags=0
+N5 TypeOperator 130 144 800000 sf=1 Operator=UniqueKeyword
+N6 SymbolKeyword 137 144 800000 sf=1
+N1 EndOfFile 149 150 0 sf=0
+CJS -
+EMI ClassDeclaration@0:64
+=== /staticsMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=33 texts=14
+N0 SourceFile 0 94 0 sf=400001 Statements[0,93,2]
+N1 ImportDeclaration 0 33 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 15 0 sf=400000 Elements[8,13,2]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="S"
+N4 ImportSpecifier 11 13 0 sf=400000 IsTypeOnly=0
+N5 Identifier 11 13 0 sf=400000 Text="M"
+N2 StringLiteral 20 32 0 sf=0 Text="./statics" TokenFlags=0
+N1 VariableStatement 33 93 0 sf=400001 modifiers[33,40,1,20]
+N2 ExportKeyword 33 40 0 sf=1
+N2 VariableDeclarationList 40 92 2 sf=400001 Declarations[46,92,1]
+N3 VariableDeclaration 46 92 0 sf=400001
+N4 Identifier 46 50 0 sf=400000 Text="obj"
+N4 AsExpression 52 92 0 sf=400001
+N5 ObjectLiteralExpression 52 83 0 sf=400000 Properties[54,81,2] MultiLine=0
+N6 PropertyAssignment 54 66 0 sf=400000 modifiers-
+N7 Identifier 54 56 0 sf=400000 Text="s"
+N7 ElementAccessExpression 57 66 0 sf=400000
+N8 Identifier 57 59 0 sf=400000 Text="S"
+N8 StringLiteral 60 65 0 sf=0 Text="a b" TokenFlags=0
+N6 PropertyAssignment 67 81 0 sf=400000 modifiers-
+N7 Identifier 67 69 0 sf=400000 Text="d"
+N7 ElementAccessExpression 70 81 0 sf=400000
+N8 PropertyAccessExpression 70 74 0 sf=400000
+N9 Identifier 70 72 0 sf=400000 Text="M"
+N9 Identifier 73 74 0 sf=400000 Text="D"
+N8 StringLiteral 75 80 0 sf=0 Text="c d" TokenFlags=0
+N5 TypeReference 86 92 0 sf=1 TypeArguments-
+N6 Identifier 86 92 0 sf=400000 Text="const"
+N1 EndOfFile 93 94 0 sf=0
+IMP StringLiteral@20:32 "./statics"
+CJS -
+EMI ImportDeclaration@0:33
+=== /main6.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=14 texts=4
+N0 SourceFile 0 58 0 sf=400001 Statements[0,57,2]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 14 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 14 0 sf=400000 Elements[8,12,1]
+N4 ImportSpecifier 8 12 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 12 0 sf=400000 Text="obj"
+N2 StringLiteral 19 34 0 sf=0 Text="./staticsMid" TokenFlags=0
+N1 VariableStatement 35 57 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 56 2 sf=400000 Declarations[48,56,1]
+N3 VariableDeclaration 48 56 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="o"
+N4 Identifier 52 56 0 sf=400000 Text="obj"
+N1 EndOfFile 57 58 0 sf=0
+IMP StringLiteral@19:34 "./staticsMid"
+CJS -
+EMI ImportDeclaration@0:35
+-- out/ast/rust/inputs --
+ast.txt
+  all inputs
+-- out/ast/rust/outcome --
+passed
+-- out/bind/go/binder.txt --
+=== /dep.ts
+N 307 0 96 S("/dep" 200 1 307@0 X{Ok:200000 a\x20b:200000 a\x20c:200000}) L{A:40 C:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 265 25 51 S(C 40 1 - M{y:4})
+N 79 35 37 f=#1
+N 172 39 49 S(y 4 1 172@39 p=C)
+N 79 39 41 f=#1
+N 282 60 71 S(a\x20b 200000 1 - p="/dep")
+N 79 60 62 f=#1
+N 282 72 83 S(a\x20c 200000 1 - p="/dep")
+N 79 72 74 f=#1
+N 282 84 92 S(Ok 200000 1 - p="/dep")
+N 79 84 86 f=#1
+N 79 89 92 f=#1
+F #1 2 - - []
+C 8 0
+=== /mid.ts
+N 307 0 112 S("/mid" 200 1 307@0 X{f:10 g:10}) L{B:200000 C:200000 f:100000 g:100000} next=263@47
+N 277 8 19 S(B 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(C 200000 1 -)
+N 79 29 31 f=#1
+N 263 47 79 S(f 10 1 263@47 p="/mid") LS(f 100000 1 - x=10) next=263@79
+N 79 71 73 f=#2
+N 79 76 78 f=#2
+N 263 79 111 S(g 10 1 263@79 p="/mid") LS(g 100000 1 - x=10)
+N 79 103 105 f=#3
+N 79 108 110 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 7 0
+=== /main1.ts
+N 307 0 79 S("/main1" 200 1 307@0 X{v:2}) L{dep:200000 f:200000 v:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(f 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(v 2 1 261@69 p="/main1") LS(v 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /main2.ts
+N 307 0 79 S("/main2" 200 1 307@0 X{w:2}) L{dep:200000 g:200000 w:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(g 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(w 2 1 261@69 p="/main2") LS(w 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /inner.ts
+N 307 0 37 S("/inner" 200 1 307@0 X{foo:10}) L{foo:100000} next=263@0
+N 263 0 36 S(foo 10 1 263@0 p="/inner") LS(foo 100000 1 - x=10)
+N 79 23 27 f=#1
+F #1 2 - - []
+C 3 0
+=== /values.ts
+N 307 0 221 S("/values" 200 1 307@0 X{c\x20d:200000 f\x20g:200000 n\x20m:200000 s\x20t:200000 x\x20y:200000}) L{E:100 N:200 fn:10 sym:2} next=263@33
+N 244 0 33 f=#1
+N 261 13 32 S(sym 2 1 261@13)
+N 79 13 17 f=#1
+N 263 33 62 S(fn 10 1 263@33) next=268@83
+N 79 50 53 f=#2
+N 267 62 83 S(E 100 1 267@62 X{A:8})
+N 79 75 77 f=#1
+N 306 79 81 S(A 8 1 306@79 p=E)
+N 79 79 81 f=#1
+N 268 83 124 F40 S(N 200 1 268@83 X{z:2}) L{z:100000}
+N 79 101 103 f=#1
+N 244 105 122 f=#3
+N 261 111 121 S(z 2 1 261@111 p=N) LS(z 100000 1 - x=2)
+N 79 111 113 f=#3
+N 282 133 146 S(s\x20t 200000 1 - p="/values")
+N 79 133 137 f=#1
+N 282 147 159 S(f\x20g 200000 1 - p="/values")
+N 79 147 150 f=#1
+N 282 160 171 S(c\x20d 200000 1 - p="/values")
+N 79 160 162 f=#1
+N 282 172 183 S(n\x20m 200000 1 - p="/values")
+N 79 172 174 f=#1
+N 281 193 204 S(x\x20y 200000 1 - p="/values")
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 13 0
+=== /valuesMid.ts
+N 307 0 241 S("/valuesMid" 200 1 307@0 X{enumMember:2 fnRef:2 nested:2 viaNamespace:2}) L{E:200000 F:200000 N:200000 X:200000 enumMember:100000 fnRef:100000 nested:100000 viaNamespace:100000}
+N 277 8 19 S(F 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(E 200000 1 -)
+N 79 29 31 f=#1
+N 277 32 43 S(N 200000 1 -)
+N 79 41 43 f=#1
+N 277 44 55 S(X 200000 1 -)
+N 79 53 55 f=#1
+N 244 74 112 f=#1
+N 261 95 111 S(fnRef 2 1 261@95 p="/valuesMid") LS(fnRef 100000 1 - x=2)
+N 79 95 101 f=#1
+N 79 109 111 f=#1
+N 244 112 150 f=#1
+N 261 133 149 S(enumMember 2 1 261@133 p="/valuesMid") LS(enumMember 100000 1 - x=2)
+N 79 133 144 f=#1
+N 79 145 147 f=#1
+N 79 148 149 f=#1
+N 244 150 191 f=#1
+N 261 171 190 S(nested 2 1 261@171 p="/valuesMid") LS(nested 100000 1 - x=2)
+N 79 171 178 f=#1
+N 167 186 190 f=#1
+N 79 186 188 f=#1
+N 79 189 190 f=#1
+N 244 191 240 f=#1
+N 261 212 239 S(viaNamespace 2 1 261@212 p="/valuesMid") LS(viaNamespace 100000 1 - x=2)
+N 79 212 225 f=#1
+N 167 233 239 f=#1
+N 79 233 235 f=#1
+N 79 236 239 f=#1
+F #1 2 - - []
+C 13 0
+=== /main3.ts
+N 307 0 111 S("/main3" 200 1 307@0 X{a:2 k:2}) L{a:100000 k:100000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 244 35 76 f=#1
+N 261 48 75 S(k 2 1 261@48 p="/main3") LS(k 100000 1 - x=2)
+N 79 48 50 f=#1
+N 211 52 75 S(@@object 1000 1 211@52)
+N 303 54 73 S(@@computed 4 1 303@54 p=@@object)
+N 213 56 69 f=#1
+N 79 56 62 f=#1
+N 244 76 110 f=#2
+N 261 89 109 S(a 2 1 261@89 p="/main3") LS(a 100000 1 - x=2)
+N 79 89 91 f=#2
+N 212 93 109 f=#2
+N 213 93 107 f=#2
+N 79 93 100 f=#2
+N 79 108 109 f=#2
+F #1 802 - - []
+F #2 810 261@48 #1 []
+C 8 0
+=== /main4.ts
+N 307 0 175 S("/main4" 200 1 307@0 X{f:2 n:2 x:2}) L{f:100000 fnRef:200000 n:100000 nested:200000 values:200000 viaNamespace:200000 x:100000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 50 S(fnRef 200000 1 -)
+N 79 44 50 f=#1
+N 277 51 58 S(nested 200000 1 -)
+N 79 51 58 f=#1
+N 277 59 72 S(viaNamespace 200000 1 -)
+N 79 59 72 f=#1
+N 244 94 118 f=#1
+N 261 107 117 S(f 2 1 261@107 p="/main4") LS(f 100000 1 - x=2)
+N 79 107 109 f=#1
+N 79 111 117 f=#1
+N 244 118 143 f=#2
+N 261 131 142 S(n 2 1 261@131 p="/main4") LS(n 100000 1 - x=2)
+N 79 131 133 f=#2
+N 79 135 142 f=#2
+N 244 143 174 f=#3
+N 261 156 173 S(x 2 1 261@156 p="/main4") LS(x 100000 1 - x=2)
+N 79 156 158 f=#3
+N 79 160 173 f=#3
+F #1 802 - - []
+F #2 810 261@107 #1 []
+F #3 810 261@131 #2 []
+C 11 0
+=== /main5.ts
+N 307 0 107 S("/main5" 200 1 307@0 X{e:2}) L{e:100000 enumMember:200000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 55 S(enumMember 200000 1 -)
+N 79 44 55 f=#1
+N 244 77 106 f=#1
+N 261 90 105 S(e 2 1 261@90 p="/main5") LS(e 100000 1 - x=2)
+N 79 90 92 f=#1
+N 79 94 105 f=#1
+F #1 802 - - []
+C 5 0
+=== /statics.ts
+N 307 0 150 S("/statics" 200 1 307@0 X{M:200 S:20}) L{M:100000 S:100000} next=268@64
+N 264 0 64 S(S 20 1 264@0 p="/statics" X{a\x20b:4 prototype:400004}) LS(S 100000 1 - x=20)
+N 79 20 22 f=#1
+N 173 24 62 S(a\x20b 4 1 173@24 p=S)
+N 268 64 149 F40 S(M 200 1 268@64 p="/statics" X{D:20}) LS(M 100000 1 - x=200) L{D:100000}
+N 79 89 91 f=#1
+N 264 93 147 S(D 20 1 264@93 p=M X{c\x20d:4 prototype:400004}) LS(D 100000 1 - x=20)
+N 79 103 105 f=#2
+N 173 107 145 S(c\x20d 4 1 173@107 p=D)
+F #1 2 - - []
+F #2 2 - - []
+C 11 0
+=== /staticsMid.ts
+N 307 0 94 S("/staticsMid" 200 1 307@0 X{obj:2}) L{M:200000 S:200000 obj:100000}
+N 277 8 10 S(S 200000 1 -)
+N 79 8 10 f=#1
+N 277 11 13 S(M 200000 1 -)
+N 79 11 13 f=#1
+N 244 33 93 f=#1
+N 261 46 92 S(obj 2 1 261@46 p="/staticsMid") LS(obj 100000 1 - x=2)
+N 79 46 50 f=#1
+N 211 52 83 S(@@object 1000 1 211@52 M{d:4 s:4})
+N 303 54 66 S(s 4 1 303@54 p=@@object)
+N 79 54 56 f=#1
+N 213 57 66 f=#1
+N 79 57 59 f=#1
+N 303 67 81 S(d 4 1 303@67 p=@@object)
+N 79 67 69 f=#1
+N 213 70 81 f=#1
+N 212 70 74 f=#1
+N 79 70 72 f=#1
+N 79 73 74 f=#1
+N 79 86 92 f=#1
+F #1 802 - - []
+C 8 0
+=== /main6.ts
+N 307 0 58 S("/main6" 200 1 307@0 X{o:2}) L{o:100000 obj:200000}
+N 277 8 12 S(obj 200000 1 -)
+N 79 8 12 f=#1
+N 244 35 57 f=#1
+N 261 48 56 S(o 2 1 261@48 p="/main6") LS(o 100000 1 - x=2)
+N 79 48 50 f=#1
+N 79 52 56 f=#1
+F #1 802 - - []
+C 4 0
+-- out/bind/go/inputs --
+binder.txt
+  all inputs
+-- out/bind/go/outcome --
+passed
+-- out/bind/rust/binder.txt --
+=== /dep.ts
+N 307 0 96 S("/dep" 200 1 307@0 X{Ok:200000 a\x20b:200000 a\x20c:200000}) L{A:40 C:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 265 25 51 S(C 40 1 - M{y:4})
+N 79 35 37 f=#1
+N 172 39 49 S(y 4 1 172@39 p=C)
+N 79 39 41 f=#1
+N 282 60 71 S(a\x20b 200000 1 - p="/dep")
+N 79 60 62 f=#1
+N 282 72 83 S(a\x20c 200000 1 - p="/dep")
+N 79 72 74 f=#1
+N 282 84 92 S(Ok 200000 1 - p="/dep")
+N 79 84 86 f=#1
+N 79 89 92 f=#1
+F #1 2 - - []
+C 8 0
+=== /mid.ts
+N 307 0 112 S("/mid" 200 1 307@0 X{f:10 g:10}) L{B:200000 C:200000 f:100000 g:100000} next=263@47
+N 277 8 19 S(B 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(C 200000 1 -)
+N 79 29 31 f=#1
+N 263 47 79 S(f 10 1 263@47 p="/mid") LS(f 100000 1 - x=10) next=263@79
+N 79 71 73 f=#2
+N 79 76 78 f=#2
+N 263 79 111 S(g 10 1 263@79 p="/mid") LS(g 100000 1 - x=10)
+N 79 103 105 f=#3
+N 79 108 110 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 7 0
+=== /main1.ts
+N 307 0 79 S("/main1" 200 1 307@0 X{v:2}) L{dep:200000 f:200000 v:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(f 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(v 2 1 261@69 p="/main1") LS(v 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /main2.ts
+N 307 0 79 S("/main2" 200 1 307@0 X{w:2}) L{dep:200000 g:200000 w:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(g 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(w 2 1 261@69 p="/main2") LS(w 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /inner.ts
+N 307 0 37 S("/inner" 200 1 307@0 X{foo:10}) L{foo:100000} next=263@0
+N 263 0 36 S(foo 10 1 263@0 p="/inner") LS(foo 100000 1 - x=10)
+N 79 23 27 f=#1
+F #1 2 - - []
+C 3 0
+=== /values.ts
+N 307 0 221 S("/values" 200 1 307@0 X{c\x20d:200000 f\x20g:200000 n\x20m:200000 s\x20t:200000 x\x20y:200000}) L{E:100 N:200 fn:10 sym:2} next=263@33
+N 244 0 33 f=#1
+N 261 13 32 S(sym 2 1 261@13)
+N 79 13 17 f=#1
+N 263 33 62 S(fn 10 1 263@33) next=268@83
+N 79 50 53 f=#2
+N 267 62 83 S(E 100 1 267@62 X{A:8})
+N 79 75 77 f=#1
+N 306 79 81 S(A 8 1 306@79 p=E)
+N 79 79 81 f=#1
+N 268 83 124 F40 S(N 200 1 268@83 X{z:2}) L{z:100000}
+N 79 101 103 f=#1
+N 244 105 122 f=#3
+N 261 111 121 S(z 2 1 261@111 p=N) LS(z 100000 1 - x=2)
+N 79 111 113 f=#3
+N 282 133 146 S(s\x20t 200000 1 - p="/values")
+N 79 133 137 f=#1
+N 282 147 159 S(f\x20g 200000 1 - p="/values")
+N 79 147 150 f=#1
+N 282 160 171 S(c\x20d 200000 1 - p="/values")
+N 79 160 162 f=#1
+N 282 172 183 S(n\x20m 200000 1 - p="/values")
+N 79 172 174 f=#1
+N 281 193 204 S(x\x20y 200000 1 - p="/values")
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 13 0
+=== /valuesMid.ts
+N 307 0 241 S("/valuesMid" 200 1 307@0 X{enumMember:2 fnRef:2 nested:2 viaNamespace:2}) L{E:200000 F:200000 N:200000 X:200000 enumMember:100000 fnRef:100000 nested:100000 viaNamespace:100000}
+N 277 8 19 S(F 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(E 200000 1 -)
+N 79 29 31 f=#1
+N 277 32 43 S(N 200000 1 -)
+N 79 41 43 f=#1
+N 277 44 55 S(X 200000 1 -)
+N 79 53 55 f=#1
+N 244 74 112 f=#1
+N 261 95 111 S(fnRef 2 1 261@95 p="/valuesMid") LS(fnRef 100000 1 - x=2)
+N 79 95 101 f=#1
+N 79 109 111 f=#1
+N 244 112 150 f=#1
+N 261 133 149 S(enumMember 2 1 261@133 p="/valuesMid") LS(enumMember 100000 1 - x=2)
+N 79 133 144 f=#1
+N 79 145 147 f=#1
+N 79 148 149 f=#1
+N 244 150 191 f=#1
+N 261 171 190 S(nested 2 1 261@171 p="/valuesMid") LS(nested 100000 1 - x=2)
+N 79 171 178 f=#1
+N 167 186 190 f=#1
+N 79 186 188 f=#1
+N 79 189 190 f=#1
+N 244 191 240 f=#1
+N 261 212 239 S(viaNamespace 2 1 261@212 p="/valuesMid") LS(viaNamespace 100000 1 - x=2)
+N 79 212 225 f=#1
+N 167 233 239 f=#1
+N 79 233 235 f=#1
+N 79 236 239 f=#1
+F #1 2 - - []
+C 13 0
+=== /main3.ts
+N 307 0 111 S("/main3" 200 1 307@0 X{a:2 k:2}) L{a:100000 k:100000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 244 35 76 f=#1
+N 261 48 75 S(k 2 1 261@48 p="/main3") LS(k 100000 1 - x=2)
+N 79 48 50 f=#1
+N 211 52 75 S(@@object 1000 1 211@52)
+N 303 54 73 S(@@computed 4 1 303@54 p=@@object)
+N 213 56 69 f=#1
+N 79 56 62 f=#1
+N 244 76 110 f=#2
+N 261 89 109 S(a 2 1 261@89 p="/main3") LS(a 100000 1 - x=2)
+N 79 89 91 f=#2
+N 212 93 109 f=#2
+N 213 93 107 f=#2
+N 79 93 100 f=#2
+N 79 108 109 f=#2
+F #1 802 - - []
+F #2 810 261@48 #1 []
+C 8 0
+=== /main4.ts
+N 307 0 175 S("/main4" 200 1 307@0 X{f:2 n:2 x:2}) L{f:100000 fnRef:200000 n:100000 nested:200000 values:200000 viaNamespace:200000 x:100000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 50 S(fnRef 200000 1 -)
+N 79 44 50 f=#1
+N 277 51 58 S(nested 200000 1 -)
+N 79 51 58 f=#1
+N 277 59 72 S(viaNamespace 200000 1 -)
+N 79 59 72 f=#1
+N 244 94 118 f=#1
+N 261 107 117 S(f 2 1 261@107 p="/main4") LS(f 100000 1 - x=2)
+N 79 107 109 f=#1
+N 79 111 117 f=#1
+N 244 118 143 f=#2
+N 261 131 142 S(n 2 1 261@131 p="/main4") LS(n 100000 1 - x=2)
+N 79 131 133 f=#2
+N 79 135 142 f=#2
+N 244 143 174 f=#3
+N 261 156 173 S(x 2 1 261@156 p="/main4") LS(x 100000 1 - x=2)
+N 79 156 158 f=#3
+N 79 160 173 f=#3
+F #1 802 - - []
+F #2 810 261@107 #1 []
+F #3 810 261@131 #2 []
+C 11 0
+=== /main5.ts
+N 307 0 107 S("/main5" 200 1 307@0 X{e:2}) L{e:100000 enumMember:200000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 55 S(enumMember 200000 1 -)
+N 79 44 55 f=#1
+N 244 77 106 f=#1
+N 261 90 105 S(e 2 1 261@90 p="/main5") LS(e 100000 1 - x=2)
+N 79 90 92 f=#1
+N 79 94 105 f=#1
+F #1 802 - - []
+C 5 0
+=== /statics.ts
+N 307 0 150 S("/statics" 200 1 307@0 X{M:200 S:20}) L{M:100000 S:100000} next=268@64
+N 264 0 64 S(S 20 1 264@0 p="/statics" X{a\x20b:4 prototype:400004}) LS(S 100000 1 - x=20)
+N 79 20 22 f=#1
+N 173 24 62 S(a\x20b 4 1 173@24 p=S)
+N 268 64 149 F40 S(M 200 1 268@64 p="/statics" X{D:20}) LS(M 100000 1 - x=200) L{D:100000}
+N 79 89 91 f=#1
+N 264 93 147 S(D 20 1 264@93 p=M X{c\x20d:4 prototype:400004}) LS(D 100000 1 - x=20)
+N 79 103 105 f=#2
+N 173 107 145 S(c\x20d 4 1 173@107 p=D)
+F #1 2 - - []
+F #2 2 - - []
+C 11 0
+=== /staticsMid.ts
+N 307 0 94 S("/staticsMid" 200 1 307@0 X{obj:2}) L{M:200000 S:200000 obj:100000}
+N 277 8 10 S(S 200000 1 -)
+N 79 8 10 f=#1
+N 277 11 13 S(M 200000 1 -)
+N 79 11 13 f=#1
+N 244 33 93 f=#1
+N 261 46 92 S(obj 2 1 261@46 p="/staticsMid") LS(obj 100000 1 - x=2)
+N 79 46 50 f=#1
+N 211 52 83 S(@@object 1000 1 211@52 M{d:4 s:4})
+N 303 54 66 S(s 4 1 303@54 p=@@object)
+N 79 54 56 f=#1
+N 213 57 66 f=#1
+N 79 57 59 f=#1
+N 303 67 81 S(d 4 1 303@67 p=@@object)
+N 79 67 69 f=#1
+N 213 70 81 f=#1
+N 212 70 74 f=#1
+N 79 70 72 f=#1
+N 79 73 74 f=#1
+N 79 86 92 f=#1
+F #1 802 - - []
+C 8 0
+=== /main6.ts
+N 307 0 58 S("/main6" 200 1 307@0 X{o:2}) L{o:100000 obj:200000}
+N 277 8 12 S(obj 200000 1 -)
+N 79 8 12 f=#1
+N 244 35 57 f=#1
+N 261 48 56 S(o 2 1 261@48 p="/main6") LS(o 100000 1 - x=2)
+N 79 48 50 f=#1
+N 79 52 56 f=#1
+F #1 802 - - []
+C 4 0
+-- out/bind/rust/inputs --
+binder.txt
+  all inputs
+-- out/bind/rust/outcome --
+passed
+-- out/binder/go/binder.txt --
+=== /dep.ts
+N 307 0 96 S("/dep" 200 1 307@0 X{Ok:200000 a\x20b:200000 a\x20c:200000}) L{A:40 C:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 265 25 51 S(C 40 1 - M{y:4})
+N 79 35 37 f=#1
+N 172 39 49 S(y 4 1 172@39 p=C)
+N 79 39 41 f=#1
+N 282 60 71 S(a\x20b 200000 1 - p="/dep")
+N 79 60 62 f=#1
+N 282 72 83 S(a\x20c 200000 1 - p="/dep")
+N 79 72 74 f=#1
+N 282 84 92 S(Ok 200000 1 - p="/dep")
+N 79 84 86 f=#1
+N 79 89 92 f=#1
+F #1 2 - - []
+C 8 0
+=== /mid.ts
+N 307 0 112 S("/mid" 200 1 307@0 X{f:10 g:10}) L{B:200000 C:200000 f:100000 g:100000} next=263@47
+N 277 8 19 S(B 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(C 200000 1 -)
+N 79 29 31 f=#1
+N 263 47 79 S(f 10 1 263@47 p="/mid") LS(f 100000 1 - x=10) next=263@79
+N 79 71 73 f=#2
+N 79 76 78 f=#2
+N 263 79 111 S(g 10 1 263@79 p="/mid") LS(g 100000 1 - x=10)
+N 79 103 105 f=#3
+N 79 108 110 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 7 0
+=== /main1.ts
+N 307 0 79 S("/main1" 200 1 307@0 X{v:2}) L{dep:200000 f:200000 v:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(f 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(v 2 1 261@69 p="/main1") LS(v 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /main2.ts
+N 307 0 79 S("/main2" 200 1 307@0 X{w:2}) L{dep:200000 g:200000 w:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(g 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(w 2 1 261@69 p="/main2") LS(w 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /inner.ts
+N 307 0 37 S("/inner" 200 1 307@0 X{foo:10}) L{foo:100000} next=263@0
+N 263 0 36 S(foo 10 1 263@0 p="/inner") LS(foo 100000 1 - x=10)
+N 79 23 27 f=#1
+F #1 2 - - []
+C 3 0
+=== /values.ts
+N 307 0 221 S("/values" 200 1 307@0 X{c\x20d:200000 f\x20g:200000 n\x20m:200000 s\x20t:200000 x\x20y:200000}) L{E:100 N:200 fn:10 sym:2} next=263@33
+N 244 0 33 f=#1
+N 261 13 32 S(sym 2 1 261@13)
+N 79 13 17 f=#1
+N 263 33 62 S(fn 10 1 263@33) next=268@83
+N 79 50 53 f=#2
+N 267 62 83 S(E 100 1 267@62 X{A:8})
+N 79 75 77 f=#1
+N 306 79 81 S(A 8 1 306@79 p=E)
+N 79 79 81 f=#1
+N 268 83 124 F40 S(N 200 1 268@83 X{z:2}) L{z:100000}
+N 79 101 103 f=#1
+N 244 105 122 f=#3
+N 261 111 121 S(z 2 1 261@111 p=N) LS(z 100000 1 - x=2)
+N 79 111 113 f=#3
+N 282 133 146 S(s\x20t 200000 1 - p="/values")
+N 79 133 137 f=#1
+N 282 147 159 S(f\x20g 200000 1 - p="/values")
+N 79 147 150 f=#1
+N 282 160 171 S(c\x20d 200000 1 - p="/values")
+N 79 160 162 f=#1
+N 282 172 183 S(n\x20m 200000 1 - p="/values")
+N 79 172 174 f=#1
+N 281 193 204 S(x\x20y 200000 1 - p="/values")
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 13 0
+=== /valuesMid.ts
+N 307 0 241 S("/valuesMid" 200 1 307@0 X{enumMember:2 fnRef:2 nested:2 viaNamespace:2}) L{E:200000 F:200000 N:200000 X:200000 enumMember:100000 fnRef:100000 nested:100000 viaNamespace:100000}
+N 277 8 19 S(F 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(E 200000 1 -)
+N 79 29 31 f=#1
+N 277 32 43 S(N 200000 1 -)
+N 79 41 43 f=#1
+N 277 44 55 S(X 200000 1 -)
+N 79 53 55 f=#1
+N 244 74 112 f=#1
+N 261 95 111 S(fnRef 2 1 261@95 p="/valuesMid") LS(fnRef 100000 1 - x=2)
+N 79 95 101 f=#1
+N 79 109 111 f=#1
+N 244 112 150 f=#1
+N 261 133 149 S(enumMember 2 1 261@133 p="/valuesMid") LS(enumMember 100000 1 - x=2)
+N 79 133 144 f=#1
+N 79 145 147 f=#1
+N 79 148 149 f=#1
+N 244 150 191 f=#1
+N 261 171 190 S(nested 2 1 261@171 p="/valuesMid") LS(nested 100000 1 - x=2)
+N 79 171 178 f=#1
+N 167 186 190 f=#1
+N 79 186 188 f=#1
+N 79 189 190 f=#1
+N 244 191 240 f=#1
+N 261 212 239 S(viaNamespace 2 1 261@212 p="/valuesMid") LS(viaNamespace 100000 1 - x=2)
+N 79 212 225 f=#1
+N 167 233 239 f=#1
+N 79 233 235 f=#1
+N 79 236 239 f=#1
+F #1 2 - - []
+C 13 0
+=== /main3.ts
+N 307 0 111 S("/main3" 200 1 307@0 X{a:2 k:2}) L{a:100000 k:100000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 244 35 76 f=#1
+N 261 48 75 S(k 2 1 261@48 p="/main3") LS(k 100000 1 - x=2)
+N 79 48 50 f=#1
+N 211 52 75 S(@@object 1000 1 211@52)
+N 303 54 73 S(@@computed 4 1 303@54 p=@@object)
+N 213 56 69 f=#1
+N 79 56 62 f=#1
+N 244 76 110 f=#2
+N 261 89 109 S(a 2 1 261@89 p="/main3") LS(a 100000 1 - x=2)
+N 79 89 91 f=#2
+N 212 93 109 f=#2
+N 213 93 107 f=#2
+N 79 93 100 f=#2
+N 79 108 109 f=#2
+F #1 802 - - []
+F #2 810 261@48 #1 []
+C 8 0
+=== /main4.ts
+N 307 0 175 S("/main4" 200 1 307@0 X{f:2 n:2 x:2}) L{f:100000 fnRef:200000 n:100000 nested:200000 values:200000 viaNamespace:200000 x:100000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 50 S(fnRef 200000 1 -)
+N 79 44 50 f=#1
+N 277 51 58 S(nested 200000 1 -)
+N 79 51 58 f=#1
+N 277 59 72 S(viaNamespace 200000 1 -)
+N 79 59 72 f=#1
+N 244 94 118 f=#1
+N 261 107 117 S(f 2 1 261@107 p="/main4") LS(f 100000 1 - x=2)
+N 79 107 109 f=#1
+N 79 111 117 f=#1
+N 244 118 143 f=#2
+N 261 131 142 S(n 2 1 261@131 p="/main4") LS(n 100000 1 - x=2)
+N 79 131 133 f=#2
+N 79 135 142 f=#2
+N 244 143 174 f=#3
+N 261 156 173 S(x 2 1 261@156 p="/main4") LS(x 100000 1 - x=2)
+N 79 156 158 f=#3
+N 79 160 173 f=#3
+F #1 802 - - []
+F #2 810 261@107 #1 []
+F #3 810 261@131 #2 []
+C 11 0
+=== /main5.ts
+N 307 0 107 S("/main5" 200 1 307@0 X{e:2}) L{e:100000 enumMember:200000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 55 S(enumMember 200000 1 -)
+N 79 44 55 f=#1
+N 244 77 106 f=#1
+N 261 90 105 S(e 2 1 261@90 p="/main5") LS(e 100000 1 - x=2)
+N 79 90 92 f=#1
+N 79 94 105 f=#1
+F #1 802 - - []
+C 5 0
+=== /statics.ts
+N 307 0 150 S("/statics" 200 1 307@0 X{M:200 S:20}) L{M:100000 S:100000} next=268@64
+N 264 0 64 S(S 20 1 264@0 p="/statics" X{a\x20b:4 prototype:400004}) LS(S 100000 1 - x=20)
+N 79 20 22 f=#1
+N 173 24 62 S(a\x20b 4 1 173@24 p=S)
+N 268 64 149 F40 S(M 200 1 268@64 p="/statics" X{D:20}) LS(M 100000 1 - x=200) L{D:100000}
+N 79 89 91 f=#1
+N 264 93 147 S(D 20 1 264@93 p=M X{c\x20d:4 prototype:400004}) LS(D 100000 1 - x=20)
+N 79 103 105 f=#2
+N 173 107 145 S(c\x20d 4 1 173@107 p=D)
+F #1 2 - - []
+F #2 2 - - []
+C 11 0
+=== /staticsMid.ts
+N 307 0 94 S("/staticsMid" 200 1 307@0 X{obj:2}) L{M:200000 S:200000 obj:100000}
+N 277 8 10 S(S 200000 1 -)
+N 79 8 10 f=#1
+N 277 11 13 S(M 200000 1 -)
+N 79 11 13 f=#1
+N 244 33 93 f=#1
+N 261 46 92 S(obj 2 1 261@46 p="/staticsMid") LS(obj 100000 1 - x=2)
+N 79 46 50 f=#1
+N 211 52 83 S(@@object 1000 1 211@52 M{d:4 s:4})
+N 303 54 66 S(s 4 1 303@54 p=@@object)
+N 79 54 56 f=#1
+N 213 57 66 f=#1
+N 79 57 59 f=#1
+N 303 67 81 S(d 4 1 303@67 p=@@object)
+N 79 67 69 f=#1
+N 213 70 81 f=#1
+N 212 70 74 f=#1
+N 79 70 72 f=#1
+N 79 73 74 f=#1
+N 79 86 92 f=#1
+F #1 802 - - []
+C 8 0
+=== /main6.ts
+N 307 0 58 S("/main6" 200 1 307@0 X{o:2}) L{o:100000 obj:200000}
+N 277 8 12 S(obj 200000 1 -)
+N 79 8 12 f=#1
+N 244 35 57 f=#1
+N 261 48 56 S(o 2 1 261@48 p="/main6") LS(o 100000 1 - x=2)
+N 79 48 50 f=#1
+N 79 52 56 f=#1
+F #1 802 - - []
+C 4 0
+-- out/binder/go/inputs --
+binder.txt
+  all inputs
+-- out/binder/go/outcome --
+passed
+-- out/binder/rust/binder.txt --
+=== /dep.ts
+N 307 0 96 S("/dep" 200 1 307@0 X{Ok:200000 a\x20b:200000 a\x20c:200000}) L{A:40 C:40}
+N 265 0 25 S(A 40 1 - M{x:4})
+N 79 9 11 f=#1
+N 172 13 23 S(x 4 1 172@13 p=A)
+N 79 13 15 f=#1
+N 265 25 51 S(C 40 1 - M{y:4})
+N 79 35 37 f=#1
+N 172 39 49 S(y 4 1 172@39 p=C)
+N 79 39 41 f=#1
+N 282 60 71 S(a\x20b 200000 1 - p="/dep")
+N 79 60 62 f=#1
+N 282 72 83 S(a\x20c 200000 1 - p="/dep")
+N 79 72 74 f=#1
+N 282 84 92 S(Ok 200000 1 - p="/dep")
+N 79 84 86 f=#1
+N 79 89 92 f=#1
+F #1 2 - - []
+C 8 0
+=== /mid.ts
+N 307 0 112 S("/mid" 200 1 307@0 X{f:10 g:10}) L{B:200000 C:200000 f:100000 g:100000} next=263@47
+N 277 8 19 S(B 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(C 200000 1 -)
+N 79 29 31 f=#1
+N 263 47 79 S(f 10 1 263@47 p="/mid") LS(f 100000 1 - x=10) next=263@79
+N 79 71 73 f=#2
+N 79 76 78 f=#2
+N 263 79 111 S(g 10 1 263@79 p="/mid") LS(g 100000 1 - x=10)
+N 79 103 105 f=#3
+N 79 108 110 f=#3
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 7 0
+=== /main1.ts
+N 307 0 79 S("/main1" 200 1 307@0 X{v:2}) L{dep:200000 f:200000 v:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(f 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(v 2 1 261@69 p="/main1") LS(v 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /main2.ts
+N 307 0 79 S("/main2" 200 1 307@0 X{w:2}) L{dep:200000 g:200000 w:100000}
+N 275 6 15 S(dep 200000 1 -)
+N 79 11 15 f=#1
+N 277 38 40 S(g 200000 1 -)
+N 79 38 40 f=#1
+N 244 56 78 f=#1
+N 261 69 77 S(w 2 1 261@69 p="/main2") LS(w 100000 1 - x=2)
+N 79 69 71 f=#1
+N 79 73 75 f=#1
+F #1 802 - - []
+C 5 0
+=== /inner.ts
+N 307 0 37 S("/inner" 200 1 307@0 X{foo:10}) L{foo:100000} next=263@0
+N 263 0 36 S(foo 10 1 263@0 p="/inner") LS(foo 100000 1 - x=10)
+N 79 23 27 f=#1
+F #1 2 - - []
+C 3 0
+=== /values.ts
+N 307 0 221 S("/values" 200 1 307@0 X{c\x20d:200000 f\x20g:200000 n\x20m:200000 s\x20t:200000 x\x20y:200000}) L{E:100 N:200 fn:10 sym:2} next=263@33
+N 244 0 33 f=#1
+N 261 13 32 S(sym 2 1 261@13)
+N 79 13 17 f=#1
+N 263 33 62 S(fn 10 1 263@33) next=268@83
+N 79 50 53 f=#2
+N 267 62 83 S(E 100 1 267@62 X{A:8})
+N 79 75 77 f=#1
+N 306 79 81 S(A 8 1 306@79 p=E)
+N 79 79 81 f=#1
+N 268 83 124 F40 S(N 200 1 268@83 X{z:2}) L{z:100000}
+N 79 101 103 f=#1
+N 244 105 122 f=#3
+N 261 111 121 S(z 2 1 261@111 p=N) LS(z 100000 1 - x=2)
+N 79 111 113 f=#3
+N 282 133 146 S(s\x20t 200000 1 - p="/values")
+N 79 133 137 f=#1
+N 282 147 159 S(f\x20g 200000 1 - p="/values")
+N 79 147 150 f=#1
+N 282 160 171 S(c\x20d 200000 1 - p="/values")
+N 79 160 162 f=#1
+N 282 172 183 S(n\x20m 200000 1 - p="/values")
+N 79 172 174 f=#1
+N 281 193 204 S(x\x20y 200000 1 - p="/values")
+F #1 2 - - []
+F #2 2 - - []
+F #3 2 - - []
+C 13 0
+=== /valuesMid.ts
+N 307 0 241 S("/valuesMid" 200 1 307@0 X{enumMember:2 fnRef:2 nested:2 viaNamespace:2}) L{E:200000 F:200000 N:200000 X:200000 enumMember:100000 fnRef:100000 nested:100000 viaNamespace:100000}
+N 277 8 19 S(F 200000 1 -)
+N 79 17 19 f=#1
+N 277 20 31 S(E 200000 1 -)
+N 79 29 31 f=#1
+N 277 32 43 S(N 200000 1 -)
+N 79 41 43 f=#1
+N 277 44 55 S(X 200000 1 -)
+N 79 53 55 f=#1
+N 244 74 112 f=#1
+N 261 95 111 S(fnRef 2 1 261@95 p="/valuesMid") LS(fnRef 100000 1 - x=2)
+N 79 95 101 f=#1
+N 79 109 111 f=#1
+N 244 112 150 f=#1
+N 261 133 149 S(enumMember 2 1 261@133 p="/valuesMid") LS(enumMember 100000 1 - x=2)
+N 79 133 144 f=#1
+N 79 145 147 f=#1
+N 79 148 149 f=#1
+N 244 150 191 f=#1
+N 261 171 190 S(nested 2 1 261@171 p="/valuesMid") LS(nested 100000 1 - x=2)
+N 79 171 178 f=#1
+N 167 186 190 f=#1
+N 79 186 188 f=#1
+N 79 189 190 f=#1
+N 244 191 240 f=#1
+N 261 212 239 S(viaNamespace 2 1 261@212 p="/valuesMid") LS(viaNamespace 100000 1 - x=2)
+N 79 212 225 f=#1
+N 167 233 239 f=#1
+N 79 233 235 f=#1
+N 79 236 239 f=#1
+F #1 2 - - []
+C 13 0
+=== /main3.ts
+N 307 0 111 S("/main3" 200 1 307@0 X{a:2 k:2}) L{a:100000 k:100000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 244 35 76 f=#1
+N 261 48 75 S(k 2 1 261@48 p="/main3") LS(k 100000 1 - x=2)
+N 79 48 50 f=#1
+N 211 52 75 S(@@object 1000 1 211@52)
+N 303 54 73 S(@@computed 4 1 303@54 p=@@object)
+N 213 56 69 f=#1
+N 79 56 62 f=#1
+N 244 76 110 f=#2
+N 261 89 109 S(a 2 1 261@89 p="/main3") LS(a 100000 1 - x=2)
+N 79 89 91 f=#2
+N 212 93 109 f=#2
+N 213 93 107 f=#2
+N 79 93 100 f=#2
+N 79 108 109 f=#2
+F #1 802 - - []
+F #2 810 261@48 #1 []
+C 8 0
+=== /main4.ts
+N 307 0 175 S("/main4" 200 1 307@0 X{f:2 n:2 x:2}) L{f:100000 fnRef:200000 n:100000 nested:200000 values:200000 viaNamespace:200000 x:100000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 50 S(fnRef 200000 1 -)
+N 79 44 50 f=#1
+N 277 51 58 S(nested 200000 1 -)
+N 79 51 58 f=#1
+N 277 59 72 S(viaNamespace 200000 1 -)
+N 79 59 72 f=#1
+N 244 94 118 f=#1
+N 261 107 117 S(f 2 1 261@107 p="/main4") LS(f 100000 1 - x=2)
+N 79 107 109 f=#1
+N 79 111 117 f=#1
+N 244 118 143 f=#2
+N 261 131 142 S(n 2 1 261@131 p="/main4") LS(n 100000 1 - x=2)
+N 79 131 133 f=#2
+N 79 135 142 f=#2
+N 244 143 174 f=#3
+N 261 156 173 S(x 2 1 261@156 p="/main4") LS(x 100000 1 - x=2)
+N 79 156 158 f=#3
+N 79 160 173 f=#3
+F #1 802 - - []
+F #2 810 261@107 #1 []
+F #3 810 261@131 #2 []
+C 11 0
+=== /main5.ts
+N 307 0 107 S("/main5" 200 1 307@0 X{e:2}) L{e:100000 enumMember:200000 values:200000}
+N 275 6 18 S(values 200000 1 -)
+N 79 11 18 f=#1
+N 277 44 55 S(enumMember 200000 1 -)
+N 79 44 55 f=#1
+N 244 77 106 f=#1
+N 261 90 105 S(e 2 1 261@90 p="/main5") LS(e 100000 1 - x=2)
+N 79 90 92 f=#1
+N 79 94 105 f=#1
+F #1 802 - - []
+C 5 0
+=== /statics.ts
+N 307 0 150 S("/statics" 200 1 307@0 X{M:200 S:20}) L{M:100000 S:100000} next=268@64
+N 264 0 64 S(S 20 1 264@0 p="/statics" X{a\x20b:4 prototype:400004}) LS(S 100000 1 - x=20)
+N 79 20 22 f=#1
+N 173 24 62 S(a\x20b 4 1 173@24 p=S)
+N 268 64 149 F40 S(M 200 1 268@64 p="/statics" X{D:20}) LS(M 100000 1 - x=200) L{D:100000}
+N 79 89 91 f=#1
+N 264 93 147 S(D 20 1 264@93 p=M X{c\x20d:4 prototype:400004}) LS(D 100000 1 - x=20)
+N 79 103 105 f=#2
+N 173 107 145 S(c\x20d 4 1 173@107 p=D)
+F #1 2 - - []
+F #2 2 - - []
+C 11 0
+=== /staticsMid.ts
+N 307 0 94 S("/staticsMid" 200 1 307@0 X{obj:2}) L{M:200000 S:200000 obj:100000}
+N 277 8 10 S(S 200000 1 -)
+N 79 8 10 f=#1
+N 277 11 13 S(M 200000 1 -)
+N 79 11 13 f=#1
+N 244 33 93 f=#1
+N 261 46 92 S(obj 2 1 261@46 p="/staticsMid") LS(obj 100000 1 - x=2)
+N 79 46 50 f=#1
+N 211 52 83 S(@@object 1000 1 211@52 M{d:4 s:4})
+N 303 54 66 S(s 4 1 303@54 p=@@object)
+N 79 54 56 f=#1
+N 213 57 66 f=#1
+N 79 57 59 f=#1
+N 303 67 81 S(d 4 1 303@67 p=@@object)
+N 79 67 69 f=#1
+N 213 70 81 f=#1
+N 212 70 74 f=#1
+N 79 70 72 f=#1
+N 79 73 74 f=#1
+N 79 86 92 f=#1
+F #1 802 - - []
+C 8 0
+=== /main6.ts
+N 307 0 58 S("/main6" 200 1 307@0 X{o:2}) L{o:100000 obj:200000}
+N 277 8 12 S(obj 200000 1 -)
+N 79 8 12 f=#1
+N 244 35 57 f=#1
+N 261 48 56 S(o 2 1 261@48 p="/main6") LS(o 100000 1 - x=2)
+N 79 48 50 f=#1
+N 79 52 56 f=#1
+F #1 802 - - []
+C 4 0
+-- out/binder/rust/inputs --
+binder.txt
+  all inputs
+-- out/binder/rust/outcome --
+passed
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/declarationEmitNonIdentifierExportNameNamespaceImport.errors.txt --
+/main1.ts(3,14): error TS4023: Exported variable 'v' has or is using name 'A' from external module "/dep" but cannot be named.
+/main5.ts(3,14): error TS4023: Exported variable 'e' has or is using name 'E' from external module "/values" but cannot be named.
+
+
+==== /dep.ts (0 errors) ====
+    interface A { x: number }
+    interface C { y: number }
+    export { A as "a b", C as "a c", C as Ok };
+    
+==== /mid.ts (0 errors) ====
+    import { "a b" as B, "a c" as C } from "./dep";
+    export declare function f(): B;
+    export declare function g(): C;
+    
+==== /main1.ts (1 errors) ====
+    import * as dep from "./dep";
+    import { f } from "./mid";
+    export const v = f();
+                 ~
+!!! error TS4023: Exported variable 'v' has or is using name 'A' from external module "/dep" but cannot be named.
+    
+==== /main2.ts (0 errors) ====
+    import * as dep from "./dep";
+    import { g } from "./mid";
+    export const w = g();
+    
+==== /inner.ts (0 errors) ====
+    export declare function foo(): void;
+    
+==== /values.ts (0 errors) ====
+    declare const sym: unique symbol;
+    declare function fn(): void;
+    declare enum E { A }
+    declare namespace N { const z: number; }
+    export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+    export * as "x y" from "./inner";
+    
+==== /valuesMid.ts (0 errors) ====
+    import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+    export declare const fnRef: typeof F;
+    export declare const enumMember: E.A;
+    export declare const nested: typeof N.z;
+    export declare const viaNamespace: typeof X.foo;
+    
+==== /main3.ts (0 errors) ====
+    import * as values from "./values";
+    export const k = { [values["s t"]]: 1 };
+    export const a = values["c d"].A;
+    
+==== /main4.ts (0 errors) ====
+    import * as values from "./values";
+    import { fnRef, nested, viaNamespace } from "./valuesMid";
+    export const f = fnRef;
+    export const n = nested;
+    export const x = viaNamespace;
+    
+==== /main5.ts (1 errors) ====
+    import * as values from "./values";
+    import { enumMember } from "./valuesMid";
+    export const e = enumMember;
+                 ~
+!!! error TS4023: Exported variable 'e' has or is using name 'E' from external module "/values" but cannot be named.
+    
+==== /statics.ts (0 errors) ====
+    export declare class S { static readonly "a b": unique symbol; }
+    export declare namespace M {
+        class D { static readonly "c d": unique symbol; }
+    }
+    
+==== /staticsMid.ts (0 errors) ====
+    import { S, M } from "./statics";
+    export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+    
+==== /main6.ts (0 errors) ====
+    import { obj } from "./staticsMid";
+    export const o = obj;
+    
+-- out/errors/go/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/declarationEmitNonIdentifierExportNameNamespaceImport.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts] ////
+
+//// [dep.ts]
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+//// [mid.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+//// [main1.ts]
+import * as dep from "./dep";
+import { f } from "./mid";
+export const v = f();
+
+//// [main2.ts]
+import * as dep from "./dep";
+import { g } from "./mid";
+export const w = g();
+
+//// [inner.ts]
+export declare function foo(): void;
+
+//// [values.ts]
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E { A }
+declare namespace N { const z: number; }
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+
+//// [valuesMid.ts]
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+
+//// [main3.ts]
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+
+//// [main4.ts]
+import * as values from "./values";
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+
+//// [main5.ts]
+import * as values from "./values";
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+
+//// [statics.ts]
+export declare class S { static readonly "a b": unique symbol; }
+export declare namespace M {
+    class D { static readonly "c d": unique symbol; }
+}
+
+//// [staticsMid.ts]
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+
+//// [main6.ts]
+import { obj } from "./staticsMid";
+export const o = obj;
+
+
+//// [dep.js]
+export {};
+//// [mid.js]
+export {};
+//// [main1.js]
+import { f } from "./mid";
+export const v = f();
+//// [main2.js]
+import { g } from "./mid";
+export const w = g();
+//// [inner.js]
+export {};
+//// [values.js]
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+import * as _a from "./inner";
+export { _a as "x y" };
+//// [valuesMid.js]
+export {};
+//// [main3.js]
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+//// [main4.js]
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+//// [main5.js]
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+//// [statics.js]
+export {};
+//// [staticsMid.js]
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] };
+//// [main6.js]
+import { obj } from "./staticsMid";
+export const o = obj;
+
+
+//// [dep.d.ts]
+interface A {
+    x: number;
+}
+interface C {
+    y: number;
+}
+export { A as "a b", C as "a c", C as Ok };
+//// [mid.d.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+//// [main2.d.ts]
+import * as dep from "./dep";
+export declare const w: dep.Ok;
+//// [inner.d.ts]
+export declare function foo(): void;
+//// [values.d.ts]
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E {
+    A
+}
+declare namespace N {
+    const z: number;
+}
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+//// [valuesMid.d.ts]
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+//// [main3.d.ts]
+import * as values from "./values";
+export declare const k: {
+    [values["s t"]]: number;
+};
+export declare const a = values["c d"].A;
+//// [main4.d.ts]
+import * as values from "./values";
+export declare const f: (typeof values)["f g"];
+export declare const n: number;
+export declare const x: (typeof values)["x y"]["foo"];
+//// [statics.d.ts]
+export declare class S {
+    static readonly "a b": unique symbol;
+}
+export declare namespace M {
+    class D {
+        static readonly "c d": unique symbol;
+    }
+}
+//// [staticsMid.d.ts]
+import { S, M } from "./statics";
+export declare const obj: {
+    readonly s: (typeof S)["a b"];
+    readonly d: (typeof M.D)["c d"];
+};
+//// [main6.d.ts]
+export declare const o: {
+    readonly s: typeof import("./statics").S["a b"];
+    readonly d: typeof import("./statics").M.D["c d"];
+};
+
+-- out/js/go/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/declarationEmitNonIdentifierExportNameNamespaceImport.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts] ////
+
+//// [dep.ts]
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+//// [mid.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+//// [main1.ts]
+import * as dep from "./dep";
+import { f } from "./mid";
+export const v = f();
+
+//// [main2.ts]
+import * as dep from "./dep";
+import { g } from "./mid";
+export const w = g();
+
+//// [inner.ts]
+export declare function foo(): void;
+
+//// [values.ts]
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E { A }
+declare namespace N { const z: number; }
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+
+//// [valuesMid.ts]
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+
+//// [main3.ts]
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+
+//// [main4.ts]
+import * as values from "./values";
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+
+//// [main5.ts]
+import * as values from "./values";
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+
+//// [statics.ts]
+export declare class S { static readonly "a b": unique symbol; }
+export declare namespace M {
+    class D { static readonly "c d": unique symbol; }
+}
+
+//// [staticsMid.ts]
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+
+//// [main6.ts]
+import { obj } from "./staticsMid";
+export const o = obj;
+
+
+//// [dep.js]
+export {};
+//// [mid.js]
+export {};
+//// [main1.js]
+import { f } from "./mid";
+export const v = f();
+//// [main2.js]
+import { g } from "./mid";
+export const w = g();
+//// [inner.js]
+export {};
+//// [values.js]
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+import * as _a from "./inner";
+export { _a as "x y" };
+//// [valuesMid.js]
+export {};
+//// [main3.js]
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+//// [main4.js]
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+//// [main5.js]
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+//// [statics.js]
+export {};
+//// [staticsMid.js]
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] };
+//// [main6.js]
+import { obj } from "./staticsMid";
+export const o = obj;
+
+
+//// [dep.d.ts]
+interface A {
+    x: number;
+}
+interface C {
+    y: number;
+}
+export { A as "a b", C as "a c", C as Ok };
+//// [mid.d.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+//// [main1.d.ts]
+import * as dep from "./dep";
+export declare const v: dep."a b";
+//// [main2.d.ts]
+import * as dep from "./dep";
+export declare const w: dep."a c";
+//// [inner.d.ts]
+export declare function foo(): void;
+//// [values.d.ts]
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E {
+    A
+}
+declare namespace N {
+    const z: number;
+}
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+//// [valuesMid.d.ts]
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+//// [main3.d.ts]
+import * as values from "./values";
+export declare const k: {
+    [values["s t"]]: number;
+};
+export declare const a = values["c d"].A;
+//// [main4.d.ts]
+import * as values from "./values";
+export declare const f: typeof values."f g";
+export declare const n: number;
+export declare const x: typeof values."x y".foo;
+//// [main5.d.ts]
+import * as values from "./values";
+export declare const e: values."c d";
+//// [statics.d.ts]
+export declare class S {
+    static readonly "a b": unique symbol;
+}
+export declare namespace M {
+    class D {
+        static readonly "c d": unique symbol;
+    }
+}
+//// [staticsMid.d.ts]
+import { S, M } from "./statics";
+export declare const obj: {
+    readonly s: typeof S."a b";
+    readonly d: typeof M.D.c d;
+};
+//// [main6.d.ts]
+export declare const o: {
+    readonly s: typeof import("./statics").S.a b;
+    readonly d: typeof import("./statics").M.D.c d;
+};
+
+
+//// [DtsFileErrors]
+
+
+/main1.d.ts(2,29): error TS1003: Identifier expected.
+/main2.d.ts(2,29): error TS1003: Identifier expected.
+/main3.d.ts(3,5): error TS1170: A computed property name in a type literal must refer to an expression whose type is a literal type or a 'unique symbol' type.
+/main4.d.ts(2,39): error TS1003: Identifier expected.
+/main4.d.ts(4,39): error TS1003: Identifier expected.
+/main4.d.ts(4,45): error TS2339: Property 'foo' does not exist on type '"x y"'.
+/main5.d.ts(2,32): error TS1003: Identifier expected.
+/main6.d.ts(2,46): error TS2694: Namespace '"/statics".S' has no exported member 'a'.
+/main6.d.ts(2,48): error TS1005: ';' expected.
+/main6.d.ts(2,48): error TS7008: Member 'b' implicitly has an 'any' type.
+/main6.d.ts(3,14): error TS2300: Duplicate identifier 'd'.
+/main6.d.ts(3,14): error TS2687: All declarations of 'd' must have identical modifiers.
+/main6.d.ts(3,48): error TS2694: Namespace '"/statics".M.D' has no exported member 'c'.
+/main6.d.ts(3,50): error TS1005: ';' expected.
+/main6.d.ts(3,50): error TS2300: Duplicate identifier 'd'.
+/main6.d.ts(3,50): error TS2687: All declarations of 'd' must have identical modifiers.
+/staticsMid.d.ts(3,26): error TS1003: Identifier expected.
+/staticsMid.d.ts(3,26): error TS7008: Member '"a b"' implicitly has an 'any' type.
+/staticsMid.d.ts(4,14): error TS2300: Duplicate identifier 'd'.
+/staticsMid.d.ts(4,14): error TS2687: All declarations of 'd' must have identical modifiers.
+/staticsMid.d.ts(4,28): error TS2339: Property 'c' does not exist on type 'typeof D'.
+/staticsMid.d.ts(4,30): error TS1005: ';' expected.
+/staticsMid.d.ts(4,30): error TS2300: Duplicate identifier 'd'.
+/staticsMid.d.ts(4,30): error TS2687: All declarations of 'd' must have identical modifiers.
+
+
+==== /dep.d.ts (0 errors) ====
+    interface A {
+        x: number;
+    }
+    interface C {
+        y: number;
+    }
+    export { A as "a b", C as "a c", C as Ok };
+    
+==== /mid.d.ts (0 errors) ====
+    import { "a b" as B, "a c" as C } from "./dep";
+    export declare function f(): B;
+    export declare function g(): C;
+    
+==== /main1.d.ts (1 errors) ====
+    import * as dep from "./dep";
+    export declare const v: dep."a b";
+                                ~~~~~
+!!! error TS1003: Identifier expected.
+    
+==== /main2.d.ts (1 errors) ====
+    import * as dep from "./dep";
+    export declare const w: dep."a c";
+                                ~~~~~
+!!! error TS1003: Identifier expected.
+    
+==== /inner.d.ts (0 errors) ====
+    export declare function foo(): void;
+    
+==== /values.d.ts (0 errors) ====
+    declare const sym: unique symbol;
+    declare function fn(): void;
+    declare enum E {
+        A
+    }
+    declare namespace N {
+        const z: number;
+    }
+    export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+    export * as "x y" from "./inner";
+    
+==== /valuesMid.d.ts (0 errors) ====
+    import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+    export declare const fnRef: typeof F;
+    export declare const enumMember: E.A;
+    export declare const nested: typeof N.z;
+    export declare const viaNamespace: typeof X.foo;
+    
+==== /main3.d.ts (1 errors) ====
+    import * as values from "./values";
+    export declare const k: {
+        [values["s t"]]: number;
+        ~~~~~~~~~~~~~~~
+!!! error TS1170: A computed property name in a type literal must refer to an expression whose type is a literal type or a 'unique symbol' type.
+    };
+    export declare const a = values["c d"].A;
+    
+==== /main4.d.ts (3 errors) ====
+    import * as values from "./values";
+    export declare const f: typeof values."f g";
+                                          ~~~~~
+!!! error TS1003: Identifier expected.
+    export declare const n: number;
+    export declare const x: typeof values."x y".foo;
+                                          ~~~~~
+!!! error TS1003: Identifier expected.
+                                                ~~~
+!!! error TS2339: Property 'foo' does not exist on type '"x y"'.
+    
+==== /main5.d.ts (1 errors) ====
+    import * as values from "./values";
+    export declare const e: values."c d";
+                                   ~~~~~
+!!! error TS1003: Identifier expected.
+    
+==== /statics.d.ts (0 errors) ====
+    export declare class S {
+        static readonly "a b": unique symbol;
+    }
+    export declare namespace M {
+        class D {
+            static readonly "c d": unique symbol;
+        }
+    }
+    
+==== /staticsMid.d.ts (8 errors) ====
+    import { S, M } from "./statics";
+    export declare const obj: {
+        readonly s: typeof S."a b";
+                             ~~~~~
+!!! error TS1003: Identifier expected.
+                             ~~~~~
+!!! error TS7008: Member '"a b"' implicitly has an 'any' type.
+        readonly d: typeof M.D.c d;
+                 ~
+!!! error TS2300: Duplicate identifier 'd'.
+                 ~
+!!! error TS2687: All declarations of 'd' must have identical modifiers.
+                               ~
+!!! error TS2339: Property 'c' does not exist on type 'typeof D'.
+                                 ~
+!!! error TS1005: ';' expected.
+                                 ~
+!!! error TS2300: Duplicate identifier 'd'.
+                                 ~
+!!! error TS2687: All declarations of 'd' must have identical modifiers.
+    };
+    
+==== /main6.d.ts (9 errors) ====
+    export declare const o: {
+        readonly s: typeof import("./statics").S.a b;
+                                                 ~
+!!! error TS2694: Namespace '"/statics".S' has no exported member 'a'.
+                                                   ~
+!!! error TS1005: ';' expected.
+                                                   ~
+!!! error TS7008: Member 'b' implicitly has an 'any' type.
+        readonly d: typeof import("./statics").M.D.c d;
+                 ~
+!!! error TS2300: Duplicate identifier 'd'.
+                 ~
+!!! error TS2687: All declarations of 'd' must have identical modifiers.
+                                                   ~
+!!! error TS2694: Namespace '"/statics".M.D' has no exported member 'c'.
+                                                     ~
+!!! error TS1005: ';' expected.
+                                                     ~
+!!! error TS2300: Duplicate identifier 'd'.
+                                                     ~
+!!! error TS2687: All declarations of 'd' must have identical modifiers.
+    };
+    
+-- out/js/rust/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/parse/go/ast.txt --
+=== /dep.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=23 texts=10
+N0 SourceFile 0 96 0 sf=400001 Statements[0,95,3]
+N1 InterfaceDeclaration 0 25 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 PropertySignature 13 23 0 sf=1 modifiers-
+N3 Identifier 13 15 0 sf=400000 Text="x"
+N3 NumberKeyword 16 23 0 sf=1
+N1 InterfaceDeclaration 25 51 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[39,49,1]
+N2 Identifier 35 37 0 sf=400000 Text="C"
+N2 PropertySignature 39 49 0 sf=1 modifiers-
+N3 Identifier 39 41 0 sf=400000 Text="y"
+N3 NumberKeyword 42 49 0 sf=1
+N1 ExportDeclaration 51 95 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 58 94 2000 sf=400000 Elements[60,92,3]
+N3 ExportSpecifier 60 71 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 60 62 2000 sf=400000 Text="A"
+N4 StringLiteral 65 71 2000 sf=0 Text="a b" TokenFlags=0
+N3 ExportSpecifier 72 83 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 72 74 2000 sf=400000 Text="C"
+N4 StringLiteral 77 83 2000 sf=0 Text="a c" TokenFlags=0
+N3 ExportSpecifier 84 92 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 84 86 2000 sf=400000 Text="C"
+N4 Identifier 89 92 2000 sf=400000 Text="Ok"
+N1 EndOfFile 95 96 0 sf=0
+CJS -
+EMI ExportDeclaration@51:95
+=== /mid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=26 texts=11
+N0 SourceFile 0 112 0 sf=400001 Statements[0,111,3]
+N1 ImportDeclaration 0 47 0 sf=400000 modifiers-
+N2 ImportClause 6 33 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 33 0 sf=400000 Elements[8,31,2]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="a b" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="B"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="a c" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="C"
+N2 StringLiteral 38 46 0 sf=0 Text="./dep" TokenFlags=0
+N1 FunctionDeclaration 47 79 800000 sf=1 modifiers[47,62,2,a0] TypeParameters- Parameters[74,74,0]
+N2 ExportKeyword 47 54 800000 sf=1
+N2 DeclareKeyword 54 62 800000 sf=1
+N2 Identifier 71 73 800000 sf=400000 Text="f"
+N2 TypeReference 76 78 800000 sf=1 TypeArguments-
+N3 Identifier 76 78 800000 sf=400000 Text="B"
+N1 FunctionDeclaration 79 111 800000 sf=1 modifiers[79,94,2,a0] TypeParameters- Parameters[106,106,0]
+N2 ExportKeyword 79 86 800000 sf=1
+N2 DeclareKeyword 86 94 800000 sf=1
+N2 Identifier 103 105 800000 sf=400000 Text="g"
+N2 TypeReference 108 110 800000 sf=1 TypeArguments-
+N3 Identifier 108 110 800000 sf=400000 Text="C"
+N1 EndOfFile 111 112 0 sf=0
+IMP StringLiteral@38:46 "./dep"
+CJS -
+EMI ImportDeclaration@0:47
+=== /main1.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="f"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="v"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="f"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /main2.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="g"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="w"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="g"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /inner.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=1 nodes=7 texts=1
+N0 SourceFile 0 37 0 sf=1 Statements[0,36,1]
+N1 FunctionDeclaration 0 36 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- Parameters[28,28,0]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 23 27 800000 sf=400000 Text="foo"
+N2 VoidKeyword 30 35 800000 sf=1
+N1 EndOfFile 36 37 0 sf=0
+CJS -
+EMI FunctionDeclaration@0:36
+=== /values.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=45 texts=16
+N0 SourceFile 0 221 0 sf=400001 Statements[0,220,6]
+N1 VariableStatement 0 33 800000 sf=1 modifiers[0,7,1,80]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 VariableDeclarationList 7 32 800002 sf=400001 Declarations[13,32,1]
+N3 VariableDeclaration 13 32 800000 sf=400001
+N4 Identifier 13 17 800000 sf=400000 Text="sym"
+N4 TypeOperator 18 32 800000 sf=1 Operator=UniqueKeyword
+N5 SymbolKeyword 25 32 800000 sf=1
+N1 FunctionDeclaration 33 62 800000 sf=1 modifiers[33,41,1,80] TypeParameters- Parameters[54,54,0]
+N2 DeclareKeyword 33 41 800000 sf=1
+N2 Identifier 50 53 800000 sf=400000 Text="fn"
+N2 VoidKeyword 56 61 800000 sf=1
+N1 EnumDeclaration 62 83 800000 sf=1 modifiers[62,70,1,80] Members[79,81,1]
+N2 DeclareKeyword 62 70 800000 sf=1
+N2 Identifier 75 77 800000 sf=400000 Text="E"
+N2 EnumMember 79 81 800000 sf=400001
+N3 Identifier 79 81 800000 sf=400000 Text="A"
+N1 ModuleDeclaration 83 124 800000 sf=1 modifiers[83,91,1,80] Keyword=NamespaceKeyword
+N2 DeclareKeyword 83 91 800000 sf=1
+N2 Identifier 101 103 800000 sf=400000 Text="N"
+N2 ModuleBlock 103 124 800000 sf=400001 Statements[105,122,1]
+N3 VariableStatement 105 122 800000 sf=400001 modifiers-
+N4 VariableDeclarationList 105 121 800002 sf=400001 Declarations[111,121,1]
+N5 VariableDeclaration 111 121 800000 sf=400001
+N6 Identifier 111 113 800000 sf=400000 Text="z"
+N6 NumberKeyword 114 121 800000 sf=1
+N1 ExportDeclaration 124 186 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 131 185 2000 sf=400000 Elements[133,183,4]
+N3 ExportSpecifier 133 146 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 133 137 2000 sf=400000 Text="sym"
+N4 StringLiteral 140 146 2000 sf=0 Text="s t" TokenFlags=0
+N3 ExportSpecifier 147 159 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 147 150 2000 sf=400000 Text="fn"
+N4 StringLiteral 153 159 2000 sf=0 Text="f g" TokenFlags=0
+N3 ExportSpecifier 160 171 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 160 162 2000 sf=400000 Text="E"
+N4 StringLiteral 165 171 2000 sf=0 Text="c d" TokenFlags=0
+N3 ExportSpecifier 172 183 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 172 174 2000 sf=400000 Text="N"
+N4 StringLiteral 177 183 2000 sf=0 Text="n m" TokenFlags=0
+N1 ExportDeclaration 186 220 0 sf=0 modifiers- IsTypeOnly=0
+N2 NamespaceExport 193 204 2000 sf=0
+N3 StringLiteral 198 204 2000 sf=0 Text="x y" TokenFlags=0
+N2 StringLiteral 209 219 2000 sf=0 Text="./inner" TokenFlags=0
+N1 EndOfFile 220 221 0 sf=0
+IMP StringLiteral@209:219 "./inner"
+CJS -
+EMI ExportDeclaration@124:186
+=== /valuesMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=15 nodes=56 texts=20
+N0 SourceFile 0 241 0 sf=400001 Statements[0,240,5]
+N1 ImportDeclaration 0 74 0 sf=400000 modifiers-
+N2 ImportClause 6 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 57 0 sf=400000 Elements[8,55,4]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="f g" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="F"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="E"
+N4 ImportSpecifier 32 43 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 32 38 0 sf=0 Text="n m" TokenFlags=0
+N5 Identifier 41 43 0 sf=400000 Text="N"
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 44 50 0 sf=0 Text="x y" TokenFlags=0
+N5 Identifier 53 55 0 sf=400000 Text="X"
+N2 StringLiteral 62 73 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 74 112 800000 sf=1 modifiers[74,89,2,a0]
+N2 ExportKeyword 74 81 800000 sf=1
+N2 DeclareKeyword 81 89 800000 sf=1
+N2 VariableDeclarationList 89 111 800002 sf=400001 Declarations[95,111,1]
+N3 VariableDeclaration 95 111 800000 sf=400001
+N4 Identifier 95 101 800000 sf=400000 Text="fnRef"
+N4 TypeQuery 102 111 800000 sf=1 TypeArguments-
+N5 Identifier 109 111 800000 sf=400000 Text="F"
+N1 VariableStatement 112 150 800000 sf=1 modifiers[112,127,2,a0]
+N2 ExportKeyword 112 119 800000 sf=1
+N2 DeclareKeyword 119 127 800000 sf=1
+N2 VariableDeclarationList 127 149 800002 sf=400001 Declarations[133,149,1]
+N3 VariableDeclaration 133 149 800000 sf=400001
+N4 Identifier 133 144 800000 sf=400000 Text="enumMember"
+N4 TypeReference 145 149 800000 sf=1 TypeArguments-
+N5 QualifiedName 145 149 800000 sf=400000
+N6 Identifier 145 147 800000 sf=400000 Text="E"
+N6 Identifier 148 149 800000 sf=400000 Text="A"
+N1 VariableStatement 150 191 800000 sf=1 modifiers[150,165,2,a0]
+N2 ExportKeyword 150 157 800000 sf=1
+N2 DeclareKeyword 157 165 800000 sf=1
+N2 VariableDeclarationList 165 190 800002 sf=400001 Declarations[171,190,1]
+N3 VariableDeclaration 171 190 800000 sf=400001
+N4 Identifier 171 178 800000 sf=400000 Text="nested"
+N4 TypeQuery 179 190 800000 sf=1 TypeArguments-
+N5 QualifiedName 186 190 800000 sf=400000
+N6 Identifier 186 188 800000 sf=400000 Text="N"
+N6 Identifier 189 190 800000 sf=400000 Text="z"
+N1 VariableStatement 191 240 800000 sf=1 modifiers[191,206,2,a0]
+N2 ExportKeyword 191 198 800000 sf=1
+N2 DeclareKeyword 198 206 800000 sf=1
+N2 VariableDeclarationList 206 239 800002 sf=400001 Declarations[212,239,1]
+N3 VariableDeclaration 212 239 800000 sf=400001
+N4 Identifier 212 225 800000 sf=400000 Text="viaNamespace"
+N4 TypeQuery 226 239 800000 sf=1 TypeArguments-
+N5 QualifiedName 233 239 800000 sf=400000
+N6 Identifier 233 235 800000 sf=400000 Text="X"
+N6 Identifier 236 239 800000 sf=400000 Text="foo"
+N1 EndOfFile 240 241 0 sf=0
+IMP StringLiteral@62:73 "./values"
+CJS -
+EMI ImportDeclaration@0:74
+=== /main3.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=31 texts=12
+N0 SourceFile 0 111 0 sf=400001 Statements[0,110,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 35 76 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 75 2 sf=400000 Declarations[48,75,1]
+N3 VariableDeclaration 48 75 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="k"
+N4 ObjectLiteralExpression 52 75 0 sf=400000 Properties[54,73,1] MultiLine=0
+N5 PropertyAssignment 54 73 0 sf=400000 modifiers-
+N6 ComputedPropertyName 54 70 0 sf=400000
+N7 ElementAccessExpression 56 69 0 sf=400000
+N8 Identifier 56 62 0 sf=400000 Text="values"
+N8 StringLiteral 63 68 0 sf=0 Text="s t" TokenFlags=0
+N6 NumericLiteral 71 73 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 76 110 0 sf=400001 modifiers[76,83,1,20]
+N2 ExportKeyword 76 83 0 sf=1
+N2 VariableDeclarationList 83 109 2 sf=400000 Declarations[89,109,1]
+N3 VariableDeclaration 89 109 0 sf=400000
+N4 Identifier 89 91 0 sf=400000 Text="a"
+N4 PropertyAccessExpression 93 109 0 sf=400000
+N5 ElementAccessExpression 93 107 0 sf=400000
+N6 Identifier 93 100 0 sf=400000 Text="values"
+N6 StringLiteral 101 106 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 108 109 0 sf=400000 Text="A"
+N1 EndOfFile 110 111 0 sf=0
+IMP StringLiteral@23:34 "./values"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main4.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=35 texts=12
+N0 SourceFile 0 175 0 sf=400001 Statements[0,174,5]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 94 0 sf=400000 modifiers-
+N2 ImportClause 42 74 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 74 0 sf=400000 Elements[44,72,3]
+N4 ImportSpecifier 44 50 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 50 0 sf=400000 Text="fnRef"
+N4 ImportSpecifier 51 58 0 sf=400000 IsTypeOnly=0
+N5 Identifier 51 58 0 sf=400000 Text="nested"
+N4 ImportSpecifier 59 72 0 sf=400000 IsTypeOnly=0
+N5 Identifier 59 72 0 sf=400000 Text="viaNamespace"
+N2 StringLiteral 79 93 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 94 118 0 sf=400001 modifiers[94,101,1,20]
+N2 ExportKeyword 94 101 0 sf=1
+N2 VariableDeclarationList 101 117 2 sf=400000 Declarations[107,117,1]
+N3 VariableDeclaration 107 117 0 sf=400000
+N4 Identifier 107 109 0 sf=400000 Text="f"
+N4 Identifier 111 117 0 sf=400000 Text="fnRef"
+N1 VariableStatement 118 143 0 sf=400001 modifiers[118,125,1,20]
+N2 ExportKeyword 118 125 0 sf=1
+N2 VariableDeclarationList 125 142 2 sf=400000 Declarations[131,142,1]
+N3 VariableDeclaration 131 142 0 sf=400000
+N4 Identifier 131 133 0 sf=400000 Text="n"
+N4 Identifier 135 142 0 sf=400000 Text="nested"
+N1 VariableStatement 143 174 0 sf=400001 modifiers[143,150,1,20]
+N2 ExportKeyword 143 150 0 sf=1
+N2 VariableDeclarationList 150 173 2 sf=400000 Declarations[156,173,1]
+N3 VariableDeclaration 156 173 0 sf=400000
+N4 Identifier 156 158 0 sf=400000 Text="x"
+N4 Identifier 160 173 0 sf=400000 Text="viaNamespace"
+N1 EndOfFile 174 175 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@79:93 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main5.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=19 texts=6
+N0 SourceFile 0 107 0 sf=400001 Statements[0,106,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 77 0 sf=400000 modifiers-
+N2 ImportClause 42 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 57 0 sf=400000 Elements[44,55,1]
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 55 0 sf=400000 Text="enumMember"
+N2 StringLiteral 62 76 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 77 106 0 sf=400001 modifiers[77,84,1,20]
+N2 ExportKeyword 77 84 0 sf=1
+N2 VariableDeclarationList 84 105 2 sf=400000 Declarations[90,105,1]
+N3 VariableDeclaration 90 105 0 sf=400000
+N4 Identifier 90 92 0 sf=400000 Text="e"
+N4 Identifier 94 105 0 sf=400000 Text="enumMember"
+N1 EndOfFile 106 107 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@62:76 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /statics.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=25 texts=5
+N0 SourceFile 0 150 0 sf=1 Statements[0,149,2]
+N1 ClassDeclaration 0 64 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- HeritageClauses- Members[24,62,1]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 20 22 800000 sf=400000 Text="S"
+N2 PropertyDeclaration 24 62 802000 sf=100001 modifiers[24,40,2,108]
+N3 StaticKeyword 24 31 802000 sf=0
+N3 ReadonlyKeyword 31 40 802000 sf=1
+N3 StringLiteral 40 46 802000 sf=0 Text="a b" TokenFlags=0
+N3 TypeOperator 47 61 800000 sf=1 Operator=UniqueKeyword
+N4 SymbolKeyword 54 61 800000 sf=1
+N1 ModuleDeclaration 64 149 800000 sf=1 modifiers[64,79,2,a0] Keyword=NamespaceKeyword
+N2 ExportKeyword 64 71 800000 sf=1
+N2 DeclareKeyword 71 79 800000 sf=1
+N2 Identifier 89 91 800000 sf=400000 Text="M"
+N2 ModuleBlock 91 149 800000 sf=500001 Statements[93,147,1]
+N3 ClassDeclaration 93 147 800000 sf=500001 modifiers- TypeParameters- HeritageClauses- Members[107,145,1]
+N4 Identifier 103 105 800000 sf=400000 Text="D"
+N4 PropertyDeclaration 107 145 800000 sf=100001 modifiers[107,123,2,108]
+N5 StaticKeyword 107 114 800000 sf=0
+N5 ReadonlyKeyword 114 123 800000 sf=1
+N5 StringLiteral 123 129 800000 sf=0 Text="c d" TokenFlags=0
+N5 TypeOperator 130 144 800000 sf=1 Operator=UniqueKeyword
+N6 SymbolKeyword 137 144 800000 sf=1
+N1 EndOfFile 149 150 0 sf=0
+CJS -
+EMI ClassDeclaration@0:64
+=== /staticsMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=33 texts=14
+N0 SourceFile 0 94 0 sf=400001 Statements[0,93,2]
+N1 ImportDeclaration 0 33 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 15 0 sf=400000 Elements[8,13,2]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="S"
+N4 ImportSpecifier 11 13 0 sf=400000 IsTypeOnly=0
+N5 Identifier 11 13 0 sf=400000 Text="M"
+N2 StringLiteral 20 32 0 sf=0 Text="./statics" TokenFlags=0
+N1 VariableStatement 33 93 0 sf=400001 modifiers[33,40,1,20]
+N2 ExportKeyword 33 40 0 sf=1
+N2 VariableDeclarationList 40 92 2 sf=400001 Declarations[46,92,1]
+N3 VariableDeclaration 46 92 0 sf=400001
+N4 Identifier 46 50 0 sf=400000 Text="obj"
+N4 AsExpression 52 92 0 sf=400001
+N5 ObjectLiteralExpression 52 83 0 sf=400000 Properties[54,81,2] MultiLine=0
+N6 PropertyAssignment 54 66 0 sf=400000 modifiers-
+N7 Identifier 54 56 0 sf=400000 Text="s"
+N7 ElementAccessExpression 57 66 0 sf=400000
+N8 Identifier 57 59 0 sf=400000 Text="S"
+N8 StringLiteral 60 65 0 sf=0 Text="a b" TokenFlags=0
+N6 PropertyAssignment 67 81 0 sf=400000 modifiers-
+N7 Identifier 67 69 0 sf=400000 Text="d"
+N7 ElementAccessExpression 70 81 0 sf=400000
+N8 PropertyAccessExpression 70 74 0 sf=400000
+N9 Identifier 70 72 0 sf=400000 Text="M"
+N9 Identifier 73 74 0 sf=400000 Text="D"
+N8 StringLiteral 75 80 0 sf=0 Text="c d" TokenFlags=0
+N5 TypeReference 86 92 0 sf=1 TypeArguments-
+N6 Identifier 86 92 0 sf=400000 Text="const"
+N1 EndOfFile 93 94 0 sf=0
+IMP StringLiteral@20:32 "./statics"
+CJS -
+EMI ImportDeclaration@0:33
+=== /main6.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=14 texts=4
+N0 SourceFile 0 58 0 sf=400001 Statements[0,57,2]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 14 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 14 0 sf=400000 Elements[8,12,1]
+N4 ImportSpecifier 8 12 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 12 0 sf=400000 Text="obj"
+N2 StringLiteral 19 34 0 sf=0 Text="./staticsMid" TokenFlags=0
+N1 VariableStatement 35 57 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 56 2 sf=400000 Declarations[48,56,1]
+N3 VariableDeclaration 48 56 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="o"
+N4 Identifier 52 56 0 sf=400000 Text="obj"
+N1 EndOfFile 57 58 0 sf=0
+IMP StringLiteral@19:34 "./staticsMid"
+CJS -
+EMI ImportDeclaration@0:35
+-- out/parse/go/inputs --
+ast.txt
+  all inputs
+-- out/parse/go/outcome --
+passed
+-- out/parse/rust/ast.txt --
+=== /dep.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=23 texts=10
+N0 SourceFile 0 96 0 sf=400001 Statements[0,95,3]
+N1 InterfaceDeclaration 0 25 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[13,23,1]
+N2 Identifier 9 11 0 sf=400000 Text="A"
+N2 PropertySignature 13 23 0 sf=1 modifiers-
+N3 Identifier 13 15 0 sf=400000 Text="x"
+N3 NumberKeyword 16 23 0 sf=1
+N1 InterfaceDeclaration 25 51 0 sf=1 modifiers- TypeParameters- HeritageClauses- Members[39,49,1]
+N2 Identifier 35 37 0 sf=400000 Text="C"
+N2 PropertySignature 39 49 0 sf=1 modifiers-
+N3 Identifier 39 41 0 sf=400000 Text="y"
+N3 NumberKeyword 42 49 0 sf=1
+N1 ExportDeclaration 51 95 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 58 94 2000 sf=400000 Elements[60,92,3]
+N3 ExportSpecifier 60 71 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 60 62 2000 sf=400000 Text="A"
+N4 StringLiteral 65 71 2000 sf=0 Text="a b" TokenFlags=0
+N3 ExportSpecifier 72 83 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 72 74 2000 sf=400000 Text="C"
+N4 StringLiteral 77 83 2000 sf=0 Text="a c" TokenFlags=0
+N3 ExportSpecifier 84 92 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 84 86 2000 sf=400000 Text="C"
+N4 Identifier 89 92 2000 sf=400000 Text="Ok"
+N1 EndOfFile 95 96 0 sf=0
+CJS -
+EMI ExportDeclaration@51:95
+=== /mid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=26 texts=11
+N0 SourceFile 0 112 0 sf=400001 Statements[0,111,3]
+N1 ImportDeclaration 0 47 0 sf=400000 modifiers-
+N2 ImportClause 6 33 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 33 0 sf=400000 Elements[8,31,2]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="a b" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="B"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="a c" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="C"
+N2 StringLiteral 38 46 0 sf=0 Text="./dep" TokenFlags=0
+N1 FunctionDeclaration 47 79 800000 sf=1 modifiers[47,62,2,a0] TypeParameters- Parameters[74,74,0]
+N2 ExportKeyword 47 54 800000 sf=1
+N2 DeclareKeyword 54 62 800000 sf=1
+N2 Identifier 71 73 800000 sf=400000 Text="f"
+N2 TypeReference 76 78 800000 sf=1 TypeArguments-
+N3 Identifier 76 78 800000 sf=400000 Text="B"
+N1 FunctionDeclaration 79 111 800000 sf=1 modifiers[79,94,2,a0] TypeParameters- Parameters[106,106,0]
+N2 ExportKeyword 79 86 800000 sf=1
+N2 DeclareKeyword 86 94 800000 sf=1
+N2 Identifier 103 105 800000 sf=400000 Text="g"
+N2 TypeReference 108 110 800000 sf=1 TypeArguments-
+N3 Identifier 108 110 800000 sf=400000 Text="C"
+N1 EndOfFile 111 112 0 sf=0
+IMP StringLiteral@38:46 "./dep"
+CJS -
+EMI ImportDeclaration@0:47
+=== /main1.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="f"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="v"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="f"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /main2.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=20 texts=6
+N0 SourceFile 0 79 0 sf=400001 Statements[0,78,3]
+N1 ImportDeclaration 0 29 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 15 0 sf=400000
+N4 Identifier 11 15 0 sf=400000 Text="dep"
+N2 StringLiteral 20 28 0 sf=0 Text="./dep" TokenFlags=0
+N1 ImportDeclaration 29 56 0 sf=400000 modifiers-
+N2 ImportClause 36 42 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 36 42 0 sf=400000 Elements[38,40,1]
+N4 ImportSpecifier 38 40 0 sf=400000 IsTypeOnly=0
+N5 Identifier 38 40 0 sf=400000 Text="g"
+N2 StringLiteral 47 55 0 sf=0 Text="./mid" TokenFlags=0
+N1 VariableStatement 56 78 0 sf=400001 modifiers[56,63,1,20]
+N2 ExportKeyword 56 63 0 sf=1
+N2 VariableDeclarationList 63 77 2 sf=400000 Declarations[69,77,1]
+N3 VariableDeclaration 69 77 0 sf=400000
+N4 Identifier 69 71 0 sf=400000 Text="w"
+N4 CallExpression 73 77 0 sf=400000 TypeArguments- Arguments[76,76,0]
+N5 Identifier 73 75 0 sf=400000 Text="g"
+N1 EndOfFile 78 79 0 sf=0
+IMP StringLiteral@20:28 "./dep"
+IMP StringLiteral@47:55 "./mid"
+CJS -
+EMI ImportDeclaration@0:29
+=== /inner.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=1 nodes=7 texts=1
+N0 SourceFile 0 37 0 sf=1 Statements[0,36,1]
+N1 FunctionDeclaration 0 36 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- Parameters[28,28,0]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 23 27 800000 sf=400000 Text="foo"
+N2 VoidKeyword 30 35 800000 sf=1
+N1 EndOfFile 36 37 0 sf=0
+CJS -
+EMI FunctionDeclaration@0:36
+=== /values.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=45 texts=16
+N0 SourceFile 0 221 0 sf=400001 Statements[0,220,6]
+N1 VariableStatement 0 33 800000 sf=1 modifiers[0,7,1,80]
+N2 DeclareKeyword 0 7 800000 sf=1
+N2 VariableDeclarationList 7 32 800002 sf=400001 Declarations[13,32,1]
+N3 VariableDeclaration 13 32 800000 sf=400001
+N4 Identifier 13 17 800000 sf=400000 Text="sym"
+N4 TypeOperator 18 32 800000 sf=1 Operator=UniqueKeyword
+N5 SymbolKeyword 25 32 800000 sf=1
+N1 FunctionDeclaration 33 62 800000 sf=1 modifiers[33,41,1,80] TypeParameters- Parameters[54,54,0]
+N2 DeclareKeyword 33 41 800000 sf=1
+N2 Identifier 50 53 800000 sf=400000 Text="fn"
+N2 VoidKeyword 56 61 800000 sf=1
+N1 EnumDeclaration 62 83 800000 sf=1 modifiers[62,70,1,80] Members[79,81,1]
+N2 DeclareKeyword 62 70 800000 sf=1
+N2 Identifier 75 77 800000 sf=400000 Text="E"
+N2 EnumMember 79 81 800000 sf=400001
+N3 Identifier 79 81 800000 sf=400000 Text="A"
+N1 ModuleDeclaration 83 124 800000 sf=1 modifiers[83,91,1,80] Keyword=NamespaceKeyword
+N2 DeclareKeyword 83 91 800000 sf=1
+N2 Identifier 101 103 800000 sf=400000 Text="N"
+N2 ModuleBlock 103 124 800000 sf=400001 Statements[105,122,1]
+N3 VariableStatement 105 122 800000 sf=400001 modifiers-
+N4 VariableDeclarationList 105 121 800002 sf=400001 Declarations[111,121,1]
+N5 VariableDeclaration 111 121 800000 sf=400001
+N6 Identifier 111 113 800000 sf=400000 Text="z"
+N6 NumberKeyword 114 121 800000 sf=1
+N1 ExportDeclaration 124 186 0 sf=400000 modifiers- IsTypeOnly=0
+N2 NamedExports 131 185 2000 sf=400000 Elements[133,183,4]
+N3 ExportSpecifier 133 146 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 133 137 2000 sf=400000 Text="sym"
+N4 StringLiteral 140 146 2000 sf=0 Text="s t" TokenFlags=0
+N3 ExportSpecifier 147 159 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 147 150 2000 sf=400000 Text="fn"
+N4 StringLiteral 153 159 2000 sf=0 Text="f g" TokenFlags=0
+N3 ExportSpecifier 160 171 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 160 162 2000 sf=400000 Text="E"
+N4 StringLiteral 165 171 2000 sf=0 Text="c d" TokenFlags=0
+N3 ExportSpecifier 172 183 2000 sf=400000 IsTypeOnly=0
+N4 Identifier 172 174 2000 sf=400000 Text="N"
+N4 StringLiteral 177 183 2000 sf=0 Text="n m" TokenFlags=0
+N1 ExportDeclaration 186 220 0 sf=0 modifiers- IsTypeOnly=0
+N2 NamespaceExport 193 204 2000 sf=0
+N3 StringLiteral 198 204 2000 sf=0 Text="x y" TokenFlags=0
+N2 StringLiteral 209 219 2000 sf=0 Text="./inner" TokenFlags=0
+N1 EndOfFile 220 221 0 sf=0
+IMP StringLiteral@209:219 "./inner"
+CJS -
+EMI ExportDeclaration@124:186
+=== /valuesMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=15 nodes=56 texts=20
+N0 SourceFile 0 241 0 sf=400001 Statements[0,240,5]
+N1 ImportDeclaration 0 74 0 sf=400000 modifiers-
+N2 ImportClause 6 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 57 0 sf=400000 Elements[8,55,4]
+N4 ImportSpecifier 8 19 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 8 14 0 sf=0 Text="f g" TokenFlags=0
+N5 Identifier 17 19 0 sf=400000 Text="F"
+N4 ImportSpecifier 20 31 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 20 26 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 29 31 0 sf=400000 Text="E"
+N4 ImportSpecifier 32 43 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 32 38 0 sf=0 Text="n m" TokenFlags=0
+N5 Identifier 41 43 0 sf=400000 Text="N"
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 StringLiteral 44 50 0 sf=0 Text="x y" TokenFlags=0
+N5 Identifier 53 55 0 sf=400000 Text="X"
+N2 StringLiteral 62 73 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 74 112 800000 sf=1 modifiers[74,89,2,a0]
+N2 ExportKeyword 74 81 800000 sf=1
+N2 DeclareKeyword 81 89 800000 sf=1
+N2 VariableDeclarationList 89 111 800002 sf=400001 Declarations[95,111,1]
+N3 VariableDeclaration 95 111 800000 sf=400001
+N4 Identifier 95 101 800000 sf=400000 Text="fnRef"
+N4 TypeQuery 102 111 800000 sf=1 TypeArguments-
+N5 Identifier 109 111 800000 sf=400000 Text="F"
+N1 VariableStatement 112 150 800000 sf=1 modifiers[112,127,2,a0]
+N2 ExportKeyword 112 119 800000 sf=1
+N2 DeclareKeyword 119 127 800000 sf=1
+N2 VariableDeclarationList 127 149 800002 sf=400001 Declarations[133,149,1]
+N3 VariableDeclaration 133 149 800000 sf=400001
+N4 Identifier 133 144 800000 sf=400000 Text="enumMember"
+N4 TypeReference 145 149 800000 sf=1 TypeArguments-
+N5 QualifiedName 145 149 800000 sf=400000
+N6 Identifier 145 147 800000 sf=400000 Text="E"
+N6 Identifier 148 149 800000 sf=400000 Text="A"
+N1 VariableStatement 150 191 800000 sf=1 modifiers[150,165,2,a0]
+N2 ExportKeyword 150 157 800000 sf=1
+N2 DeclareKeyword 157 165 800000 sf=1
+N2 VariableDeclarationList 165 190 800002 sf=400001 Declarations[171,190,1]
+N3 VariableDeclaration 171 190 800000 sf=400001
+N4 Identifier 171 178 800000 sf=400000 Text="nested"
+N4 TypeQuery 179 190 800000 sf=1 TypeArguments-
+N5 QualifiedName 186 190 800000 sf=400000
+N6 Identifier 186 188 800000 sf=400000 Text="N"
+N6 Identifier 189 190 800000 sf=400000 Text="z"
+N1 VariableStatement 191 240 800000 sf=1 modifiers[191,206,2,a0]
+N2 ExportKeyword 191 198 800000 sf=1
+N2 DeclareKeyword 198 206 800000 sf=1
+N2 VariableDeclarationList 206 239 800002 sf=400001 Declarations[212,239,1]
+N3 VariableDeclaration 212 239 800000 sf=400001
+N4 Identifier 212 225 800000 sf=400000 Text="viaNamespace"
+N4 TypeQuery 226 239 800000 sf=1 TypeArguments-
+N5 QualifiedName 233 239 800000 sf=400000
+N6 Identifier 233 235 800000 sf=400000 Text="X"
+N6 Identifier 236 239 800000 sf=400000 Text="foo"
+N1 EndOfFile 240 241 0 sf=0
+IMP StringLiteral@62:73 "./values"
+CJS -
+EMI ImportDeclaration@0:74
+=== /main3.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=8 nodes=31 texts=12
+N0 SourceFile 0 111 0 sf=400001 Statements[0,110,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 VariableStatement 35 76 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 75 2 sf=400000 Declarations[48,75,1]
+N3 VariableDeclaration 48 75 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="k"
+N4 ObjectLiteralExpression 52 75 0 sf=400000 Properties[54,73,1] MultiLine=0
+N5 PropertyAssignment 54 73 0 sf=400000 modifiers-
+N6 ComputedPropertyName 54 70 0 sf=400000
+N7 ElementAccessExpression 56 69 0 sf=400000
+N8 Identifier 56 62 0 sf=400000 Text="values"
+N8 StringLiteral 63 68 0 sf=0 Text="s t" TokenFlags=0
+N6 NumericLiteral 71 73 0 sf=0 Text="1" TokenFlags=0
+N1 VariableStatement 76 110 0 sf=400001 modifiers[76,83,1,20]
+N2 ExportKeyword 76 83 0 sf=1
+N2 VariableDeclarationList 83 109 2 sf=400000 Declarations[89,109,1]
+N3 VariableDeclaration 89 109 0 sf=400000
+N4 Identifier 89 91 0 sf=400000 Text="a"
+N4 PropertyAccessExpression 93 109 0 sf=400000
+N5 ElementAccessExpression 93 107 0 sf=400000
+N6 Identifier 93 100 0 sf=400000 Text="values"
+N6 StringLiteral 101 106 0 sf=0 Text="c d" TokenFlags=0
+N5 Identifier 108 109 0 sf=400000 Text="A"
+N1 EndOfFile 110 111 0 sf=0
+IMP StringLiteral@23:34 "./values"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main4.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=10 nodes=35 texts=12
+N0 SourceFile 0 175 0 sf=400001 Statements[0,174,5]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 94 0 sf=400000 modifiers-
+N2 ImportClause 42 74 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 74 0 sf=400000 Elements[44,72,3]
+N4 ImportSpecifier 44 50 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 50 0 sf=400000 Text="fnRef"
+N4 ImportSpecifier 51 58 0 sf=400000 IsTypeOnly=0
+N5 Identifier 51 58 0 sf=400000 Text="nested"
+N4 ImportSpecifier 59 72 0 sf=400000 IsTypeOnly=0
+N5 Identifier 59 72 0 sf=400000 Text="viaNamespace"
+N2 StringLiteral 79 93 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 94 118 0 sf=400001 modifiers[94,101,1,20]
+N2 ExportKeyword 94 101 0 sf=1
+N2 VariableDeclarationList 101 117 2 sf=400000 Declarations[107,117,1]
+N3 VariableDeclaration 107 117 0 sf=400000
+N4 Identifier 107 109 0 sf=400000 Text="f"
+N4 Identifier 111 117 0 sf=400000 Text="fnRef"
+N1 VariableStatement 118 143 0 sf=400001 modifiers[118,125,1,20]
+N2 ExportKeyword 118 125 0 sf=1
+N2 VariableDeclarationList 125 142 2 sf=400000 Declarations[131,142,1]
+N3 VariableDeclaration 131 142 0 sf=400000
+N4 Identifier 131 133 0 sf=400000 Text="n"
+N4 Identifier 135 142 0 sf=400000 Text="nested"
+N1 VariableStatement 143 174 0 sf=400001 modifiers[143,150,1,20]
+N2 ExportKeyword 143 150 0 sf=1
+N2 VariableDeclarationList 150 173 2 sf=400000 Declarations[156,173,1]
+N3 VariableDeclaration 156 173 0 sf=400000
+N4 Identifier 156 158 0 sf=400000 Text="x"
+N4 Identifier 160 173 0 sf=400000 Text="viaNamespace"
+N1 EndOfFile 174 175 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@79:93 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /main5.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=4 nodes=19 texts=6
+N0 SourceFile 0 107 0 sf=400001 Statements[0,106,3]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 18 0 sf=400000 PhaseModifier=Unknown
+N3 NamespaceImport 6 18 0 sf=400000
+N4 Identifier 11 18 0 sf=400000 Text="values"
+N2 StringLiteral 23 34 0 sf=0 Text="./values" TokenFlags=0
+N1 ImportDeclaration 35 77 0 sf=400000 modifiers-
+N2 ImportClause 42 57 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 42 57 0 sf=400000 Elements[44,55,1]
+N4 ImportSpecifier 44 55 0 sf=400000 IsTypeOnly=0
+N5 Identifier 44 55 0 sf=400000 Text="enumMember"
+N2 StringLiteral 62 76 0 sf=0 Text="./valuesMid" TokenFlags=0
+N1 VariableStatement 77 106 0 sf=400001 modifiers[77,84,1,20]
+N2 ExportKeyword 77 84 0 sf=1
+N2 VariableDeclarationList 84 105 2 sf=400000 Declarations[90,105,1]
+N3 VariableDeclaration 90 105 0 sf=400000
+N4 Identifier 90 92 0 sf=400000 Text="e"
+N4 Identifier 94 105 0 sf=400000 Text="enumMember"
+N1 EndOfFile 106 107 0 sf=0
+IMP StringLiteral@23:34 "./values"
+IMP StringLiteral@62:76 "./valuesMid"
+CJS -
+EMI ImportDeclaration@0:35
+=== /statics.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=25 texts=5
+N0 SourceFile 0 150 0 sf=1 Statements[0,149,2]
+N1 ClassDeclaration 0 64 800000 sf=1 modifiers[0,14,2,a0] TypeParameters- HeritageClauses- Members[24,62,1]
+N2 ExportKeyword 0 6 800000 sf=1
+N2 DeclareKeyword 6 14 800000 sf=1
+N2 Identifier 20 22 800000 sf=400000 Text="S"
+N2 PropertyDeclaration 24 62 802000 sf=100001 modifiers[24,40,2,108]
+N3 StaticKeyword 24 31 802000 sf=0
+N3 ReadonlyKeyword 31 40 802000 sf=1
+N3 StringLiteral 40 46 802000 sf=0 Text="a b" TokenFlags=0
+N3 TypeOperator 47 61 800000 sf=1 Operator=UniqueKeyword
+N4 SymbolKeyword 54 61 800000 sf=1
+N1 ModuleDeclaration 64 149 800000 sf=1 modifiers[64,79,2,a0] Keyword=NamespaceKeyword
+N2 ExportKeyword 64 71 800000 sf=1
+N2 DeclareKeyword 71 79 800000 sf=1
+N2 Identifier 89 91 800000 sf=400000 Text="M"
+N2 ModuleBlock 91 149 800000 sf=500001 Statements[93,147,1]
+N3 ClassDeclaration 93 147 800000 sf=500001 modifiers- TypeParameters- HeritageClauses- Members[107,145,1]
+N4 Identifier 103 105 800000 sf=400000 Text="D"
+N4 PropertyDeclaration 107 145 800000 sf=100001 modifiers[107,123,2,108]
+N5 StaticKeyword 107 114 800000 sf=0
+N5 ReadonlyKeyword 114 123 800000 sf=1
+N5 StringLiteral 123 129 800000 sf=0 Text="c d" TokenFlags=0
+N5 TypeOperator 130 144 800000 sf=1 Operator=UniqueKeyword
+N6 SymbolKeyword 137 144 800000 sf=1
+N1 EndOfFile 149 150 0 sf=0
+CJS -
+EMI ClassDeclaration@0:64
+=== /staticsMid.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=11 nodes=33 texts=14
+N0 SourceFile 0 94 0 sf=400001 Statements[0,93,2]
+N1 ImportDeclaration 0 33 0 sf=400000 modifiers-
+N2 ImportClause 6 15 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 15 0 sf=400000 Elements[8,13,2]
+N4 ImportSpecifier 8 10 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 10 0 sf=400000 Text="S"
+N4 ImportSpecifier 11 13 0 sf=400000 IsTypeOnly=0
+N5 Identifier 11 13 0 sf=400000 Text="M"
+N2 StringLiteral 20 32 0 sf=0 Text="./statics" TokenFlags=0
+N1 VariableStatement 33 93 0 sf=400001 modifiers[33,40,1,20]
+N2 ExportKeyword 33 40 0 sf=1
+N2 VariableDeclarationList 40 92 2 sf=400001 Declarations[46,92,1]
+N3 VariableDeclaration 46 92 0 sf=400001
+N4 Identifier 46 50 0 sf=400000 Text="obj"
+N4 AsExpression 52 92 0 sf=400001
+N5 ObjectLiteralExpression 52 83 0 sf=400000 Properties[54,81,2] MultiLine=0
+N6 PropertyAssignment 54 66 0 sf=400000 modifiers-
+N7 Identifier 54 56 0 sf=400000 Text="s"
+N7 ElementAccessExpression 57 66 0 sf=400000
+N8 Identifier 57 59 0 sf=400000 Text="S"
+N8 StringLiteral 60 65 0 sf=0 Text="a b" TokenFlags=0
+N6 PropertyAssignment 67 81 0 sf=400000 modifiers-
+N7 Identifier 67 69 0 sf=400000 Text="d"
+N7 ElementAccessExpression 70 81 0 sf=400000
+N8 PropertyAccessExpression 70 74 0 sf=400000
+N9 Identifier 70 72 0 sf=400000 Text="M"
+N9 Identifier 73 74 0 sf=400000 Text="D"
+N8 StringLiteral 75 80 0 sf=0 Text="c d" TokenFlags=0
+N5 TypeReference 86 92 0 sf=1 TypeArguments-
+N6 Identifier 86 92 0 sf=400000 Text="const"
+N1 EndOfFile 93 94 0 sf=0
+IMP StringLiteral@20:32 "./statics"
+CJS -
+EMI ImportDeclaration@0:33
+=== /main6.ts
+FILE sk=3 lv=0 decl=false uri=0 ids=3 nodes=14 texts=4
+N0 SourceFile 0 58 0 sf=400001 Statements[0,57,2]
+N1 ImportDeclaration 0 35 0 sf=400000 modifiers-
+N2 ImportClause 6 14 0 sf=400000 PhaseModifier=Unknown
+N3 NamedImports 6 14 0 sf=400000 Elements[8,12,1]
+N4 ImportSpecifier 8 12 0 sf=400000 IsTypeOnly=0
+N5 Identifier 8 12 0 sf=400000 Text="obj"
+N2 StringLiteral 19 34 0 sf=0 Text="./staticsMid" TokenFlags=0
+N1 VariableStatement 35 57 0 sf=400001 modifiers[35,42,1,20]
+N2 ExportKeyword 35 42 0 sf=1
+N2 VariableDeclarationList 42 56 2 sf=400000 Declarations[48,56,1]
+N3 VariableDeclaration 48 56 0 sf=400000
+N4 Identifier 48 50 0 sf=400000 Text="o"
+N4 Identifier 52 56 0 sf=400000 Text="obj"
+N1 EndOfFile 57 58 0 sf=0
+IMP StringLiteral@19:34 "./staticsMid"
+CJS -
+EMI ImportDeclaration@0:35
+-- out/parse/rust/inputs --
+ast.txt
+  all inputs
+-- out/parse/rust/outcome --
+passed
+-- out/program/go/inputs --
+-- out/program/go/outcome --
+passed
+-- out/program/rust/inputs --
+-- out/program/rust/outcome --
+passed
+-- out/symbols/go/declarationEmitNonIdentifierExportNameNamespaceImport.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts] ////
+
+=== /dep.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>x : Symbol(A.x, Decl(dep.ts, 0, 13))
+
+interface C { y: number }
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>y : Symbol(C.y, Decl(dep.ts, 1, 13))
+
+export { A as "a b", C as "a c", C as Ok };
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>"a b" : Symbol("a b", Decl(dep.ts, 2, 8))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>"a c" : Symbol("a c", Decl(dep.ts, 2, 20))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>Ok : Symbol(Ok, Decl(dep.ts, 2, 32))
+
+=== /mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+export declare function f(): B;
+>f : Symbol(f, Decl(mid.ts, 0, 47))
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+
+export declare function g(): C;
+>g : Symbol(g, Decl(mid.ts, 1, 31))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+=== /main1.ts ===
+import * as dep from "./dep";
+>dep : Symbol(dep, Decl(main1.ts, 0, 6))
+
+import { f } from "./mid";
+>f : Symbol(f, Decl(main1.ts, 1, 8))
+
+export const v = f();
+>v : Symbol(v, Decl(main1.ts, 2, 12))
+>f : Symbol(f, Decl(main1.ts, 1, 8))
+
+=== /main2.ts ===
+import * as dep from "./dep";
+>dep : Symbol(dep, Decl(main2.ts, 0, 6))
+
+import { g } from "./mid";
+>g : Symbol(g, Decl(main2.ts, 1, 8))
+
+export const w = g();
+>w : Symbol(w, Decl(main2.ts, 2, 12))
+>g : Symbol(g, Decl(main2.ts, 1, 8))
+
+=== /inner.ts ===
+export declare function foo(): void;
+>foo : Symbol(foo, Decl(inner.ts, 0, 0))
+
+=== /values.ts ===
+declare const sym: unique symbol;
+>sym : Symbol(sym, Decl(values.ts, 0, 13))
+
+declare function fn(): void;
+>fn : Symbol(fn, Decl(values.ts, 0, 33))
+
+declare enum E { A }
+>E : Symbol(E, Decl(values.ts, 1, 28))
+>A : Symbol(E.A, Decl(values.ts, 2, 16))
+
+declare namespace N { const z: number; }
+>N : Symbol(N, Decl(values.ts, 2, 20))
+>z : Symbol(z, Decl(values.ts, 3, 27))
+
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+>sym : Symbol(sym, Decl(values.ts, 0, 13))
+>"s t" : Symbol("s t", Decl(values.ts, 4, 8))
+>fn : Symbol(fn, Decl(values.ts, 0, 33))
+>"f g" : Symbol("f g", Decl(values.ts, 4, 22))
+>E : Symbol(E, Decl(values.ts, 1, 28))
+>"c d" : Symbol("c d", Decl(values.ts, 4, 35))
+>N : Symbol(N, Decl(values.ts, 2, 20))
+>"n m" : Symbol("n m", Decl(values.ts, 4, 47))
+
+export * as "x y" from "./inner";
+>"x y" : Symbol("x y", Decl(values.ts, 5, 6))
+
+=== /valuesMid.ts ===
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+>F : Symbol(F, Decl(valuesMid.ts, 0, 8))
+>E : Symbol(E, Decl(valuesMid.ts, 0, 20))
+>N : Symbol(N, Decl(valuesMid.ts, 0, 32))
+>X : Symbol(X, Decl(valuesMid.ts, 0, 44))
+
+export declare const fnRef: typeof F;
+>fnRef : Symbol(fnRef, Decl(valuesMid.ts, 1, 20))
+>F : Symbol(F, Decl(valuesMid.ts, 0, 8))
+
+export declare const enumMember: E.A;
+>enumMember : Symbol(enumMember, Decl(valuesMid.ts, 2, 20))
+>E : Symbol(E, Decl(valuesMid.ts, 0, 20))
+>A : Symbol(E.A, Decl(values.ts, 2, 16))
+
+export declare const nested: typeof N.z;
+>nested : Symbol(nested, Decl(valuesMid.ts, 3, 20))
+>N.z : Symbol(N.z, Decl(values.ts, 3, 27))
+>N : Symbol(N, Decl(valuesMid.ts, 0, 32))
+>z : Symbol(N.z, Decl(values.ts, 3, 27))
+
+export declare const viaNamespace: typeof X.foo;
+>viaNamespace : Symbol(viaNamespace, Decl(valuesMid.ts, 4, 20))
+>X.foo : Symbol(X.foo, Decl(inner.ts, 0, 0))
+>X : Symbol(X, Decl(valuesMid.ts, 0, 44))
+>foo : Symbol(X.foo, Decl(inner.ts, 0, 0))
+
+=== /main3.ts ===
+import * as values from "./values";
+>values : Symbol(values, Decl(main3.ts, 0, 6))
+
+export const k = { [values["s t"]]: 1 };
+>k : Symbol(k, Decl(main3.ts, 1, 12))
+>[values["s t"]] : Symbol([values["s t"]], Decl(main3.ts, 1, 18))
+>values : Symbol(values, Decl(main3.ts, 0, 6))
+>"s t" : Symbol(values["s t"], Decl(values.ts, 4, 8))
+
+export const a = values["c d"].A;
+>a : Symbol(a, Decl(main3.ts, 2, 12))
+>values["c d"].A : Symbol(E.A, Decl(values.ts, 2, 16))
+>values : Symbol(values, Decl(main3.ts, 0, 6))
+>"c d" : Symbol(values["c d"], Decl(values.ts, 4, 35))
+>A : Symbol(E.A, Decl(values.ts, 2, 16))
+
+=== /main4.ts ===
+import * as values from "./values";
+>values : Symbol(values, Decl(main4.ts, 0, 6))
+
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+>fnRef : Symbol(fnRef, Decl(main4.ts, 1, 8))
+>nested : Symbol(nested, Decl(main4.ts, 1, 15))
+>viaNamespace : Symbol(viaNamespace, Decl(main4.ts, 1, 23))
+
+export const f = fnRef;
+>f : Symbol(f, Decl(main4.ts, 2, 12))
+>fnRef : Symbol(fnRef, Decl(main4.ts, 1, 8))
+
+export const n = nested;
+>n : Symbol(n, Decl(main4.ts, 3, 12))
+>nested : Symbol(nested, Decl(main4.ts, 1, 15))
+
+export const x = viaNamespace;
+>x : Symbol(x, Decl(main4.ts, 4, 12))
+>viaNamespace : Symbol(viaNamespace, Decl(main4.ts, 1, 23))
+
+=== /main5.ts ===
+import * as values from "./values";
+>values : Symbol(values, Decl(main5.ts, 0, 6))
+
+import { enumMember } from "./valuesMid";
+>enumMember : Symbol(enumMember, Decl(main5.ts, 1, 8))
+
+export const e = enumMember;
+>e : Symbol(e, Decl(main5.ts, 2, 12))
+>enumMember : Symbol(enumMember, Decl(main5.ts, 1, 8))
+
+=== /statics.ts ===
+export declare class S { static readonly "a b": unique symbol; }
+>S : Symbol(S, Decl(statics.ts, 0, 0))
+>"a b" : Symbol(S["a b"], Decl(statics.ts, 0, 24))
+
+export declare namespace M {
+>M : Symbol(M, Decl(statics.ts, 0, 64))
+
+    class D { static readonly "c d": unique symbol; }
+>D : Symbol(D, Decl(statics.ts, 1, 28))
+>"c d" : Symbol(D["c d"], Decl(statics.ts, 2, 13))
+}
+
+=== /staticsMid.ts ===
+import { S, M } from "./statics";
+>S : Symbol(S, Decl(staticsMid.ts, 0, 8))
+>M : Symbol(M, Decl(staticsMid.ts, 0, 11))
+
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+>obj : Symbol(obj, Decl(staticsMid.ts, 1, 12))
+>s : Symbol(s, Decl(staticsMid.ts, 1, 20))
+>S : Symbol(S, Decl(staticsMid.ts, 0, 8))
+>"a b" : Symbol(S["a b"], Decl(statics.ts, 0, 24))
+>d : Symbol(d, Decl(staticsMid.ts, 1, 33))
+>M.D : Symbol(M.D, Decl(statics.ts, 1, 28))
+>M : Symbol(M, Decl(staticsMid.ts, 0, 11))
+>D : Symbol(M.D, Decl(statics.ts, 1, 28))
+>"c d" : Symbol(M.D["c d"], Decl(statics.ts, 2, 13))
+>const : Symbol(const)
+
+=== /main6.ts ===
+import { obj } from "./staticsMid";
+>obj : Symbol(obj, Decl(main6.ts, 0, 8))
+
+export const o = obj;
+>o : Symbol(o, Decl(main6.ts, 1, 12))
+>obj : Symbol(obj, Decl(main6.ts, 0, 8))
+
+
+-- out/symbols/go/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/declarationEmitNonIdentifierExportNameNamespaceImport.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts] ////
+
+=== /dep.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>x : Symbol(A.x, Decl(dep.ts, 0, 13))
+
+interface C { y: number }
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>y : Symbol(C.y, Decl(dep.ts, 1, 13))
+
+export { A as "a b", C as "a c", C as Ok };
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>"a b" : Symbol("a b", Decl(dep.ts, 2, 8))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>"a c" : Symbol("a c", Decl(dep.ts, 2, 20))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>Ok : Symbol(Ok, Decl(dep.ts, 2, 32))
+
+=== /mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+export declare function f(): B;
+>f : Symbol(f, Decl(mid.ts, 0, 47))
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+
+export declare function g(): C;
+>g : Symbol(g, Decl(mid.ts, 1, 31))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+=== /main1.ts ===
+import * as dep from "./dep";
+>dep : Symbol(dep, Decl(main1.ts, 0, 6))
+
+import { f } from "./mid";
+>f : Symbol(f, Decl(main1.ts, 1, 8))
+
+export const v = f();
+>v : Symbol(v, Decl(main1.ts, 2, 12))
+>f : Symbol(f, Decl(main1.ts, 1, 8))
+
+=== /main2.ts ===
+import * as dep from "./dep";
+>dep : Symbol(dep, Decl(main2.ts, 0, 6))
+
+import { g } from "./mid";
+>g : Symbol(g, Decl(main2.ts, 1, 8))
+
+export const w = g();
+>w : Symbol(w, Decl(main2.ts, 2, 12))
+>g : Symbol(g, Decl(main2.ts, 1, 8))
+
+=== /inner.ts ===
+export declare function foo(): void;
+>foo : Symbol(foo, Decl(inner.ts, 0, 0))
+
+=== /values.ts ===
+declare const sym: unique symbol;
+>sym : Symbol(sym, Decl(values.ts, 0, 13))
+
+declare function fn(): void;
+>fn : Symbol(fn, Decl(values.ts, 0, 33))
+
+declare enum E { A }
+>E : Symbol(E, Decl(values.ts, 1, 28))
+>A : Symbol(E.A, Decl(values.ts, 2, 16))
+
+declare namespace N { const z: number; }
+>N : Symbol(N, Decl(values.ts, 2, 20))
+>z : Symbol(z, Decl(values.ts, 3, 27))
+
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+>sym : Symbol(sym, Decl(values.ts, 0, 13))
+>"s t" : Symbol("s t", Decl(values.ts, 4, 8))
+>fn : Symbol(fn, Decl(values.ts, 0, 33))
+>"f g" : Symbol("f g", Decl(values.ts, 4, 22))
+>E : Symbol(E, Decl(values.ts, 1, 28))
+>"c d" : Symbol("c d", Decl(values.ts, 4, 35))
+>N : Symbol(N, Decl(values.ts, 2, 20))
+>"n m" : Symbol("n m", Decl(values.ts, 4, 47))
+
+export * as "x y" from "./inner";
+>"x y" : Symbol("x y", Decl(values.ts, 5, 6))
+
+=== /valuesMid.ts ===
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+>F : Symbol(F, Decl(valuesMid.ts, 0, 8))
+>E : Symbol(E, Decl(valuesMid.ts, 0, 20))
+>N : Symbol(N, Decl(valuesMid.ts, 0, 32))
+>X : Symbol(X, Decl(valuesMid.ts, 0, 44))
+
+export declare const fnRef: typeof F;
+>fnRef : Symbol(fnRef, Decl(valuesMid.ts, 1, 20))
+>F : Symbol(F, Decl(valuesMid.ts, 0, 8))
+
+export declare const enumMember: E.A;
+>enumMember : Symbol(enumMember, Decl(valuesMid.ts, 2, 20))
+>E : Symbol(E, Decl(valuesMid.ts, 0, 20))
+>A : Symbol(E.A, Decl(values.ts, 2, 16))
+
+export declare const nested: typeof N.z;
+>nested : Symbol(nested, Decl(valuesMid.ts, 3, 20))
+>N.z : Symbol(N.z, Decl(values.ts, 3, 27))
+>N : Symbol(N, Decl(valuesMid.ts, 0, 32))
+>z : Symbol(N.z, Decl(values.ts, 3, 27))
+
+export declare const viaNamespace: typeof X.foo;
+>viaNamespace : Symbol(viaNamespace, Decl(valuesMid.ts, 4, 20))
+>X.foo : Symbol(X.foo, Decl(inner.ts, 0, 0))
+>X : Symbol(X, Decl(valuesMid.ts, 0, 44))
+>foo : Symbol(X.foo, Decl(inner.ts, 0, 0))
+
+=== /main3.ts ===
+import * as values from "./values";
+>values : Symbol(values, Decl(main3.ts, 0, 6))
+
+export const k = { [values["s t"]]: 1 };
+>k : Symbol(k, Decl(main3.ts, 1, 12))
+>[values["s t"]] : Symbol([values["s t"]], Decl(main3.ts, 1, 18))
+>values : Symbol(values, Decl(main3.ts, 0, 6))
+>"s t" : Symbol(values["s t"], Decl(values.ts, 4, 8))
+
+export const a = values["c d"].A;
+>a : Symbol(a, Decl(main3.ts, 2, 12))
+>values["c d"].A : Symbol(values["c d"].A, Decl(values.ts, 2, 16))
+>values : Symbol(values, Decl(main3.ts, 0, 6))
+>"c d" : Symbol(values["c d"], Decl(values.ts, 4, 35))
+>A : Symbol(values["c d"].A, Decl(values.ts, 2, 16))
+
+=== /main4.ts ===
+import * as values from "./values";
+>values : Symbol(values, Decl(main4.ts, 0, 6))
+
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+>fnRef : Symbol(fnRef, Decl(main4.ts, 1, 8))
+>nested : Symbol(nested, Decl(main4.ts, 1, 15))
+>viaNamespace : Symbol(viaNamespace, Decl(main4.ts, 1, 23))
+
+export const f = fnRef;
+>f : Symbol(f, Decl(main4.ts, 2, 12))
+>fnRef : Symbol(fnRef, Decl(main4.ts, 1, 8))
+
+export const n = nested;
+>n : Symbol(n, Decl(main4.ts, 3, 12))
+>nested : Symbol(nested, Decl(main4.ts, 1, 15))
+
+export const x = viaNamespace;
+>x : Symbol(x, Decl(main4.ts, 4, 12))
+>viaNamespace : Symbol(viaNamespace, Decl(main4.ts, 1, 23))
+
+=== /main5.ts ===
+import * as values from "./values";
+>values : Symbol(values, Decl(main5.ts, 0, 6))
+
+import { enumMember } from "./valuesMid";
+>enumMember : Symbol(enumMember, Decl(main5.ts, 1, 8))
+
+export const e = enumMember;
+>e : Symbol(e, Decl(main5.ts, 2, 12))
+>enumMember : Symbol(enumMember, Decl(main5.ts, 1, 8))
+
+=== /statics.ts ===
+export declare class S { static readonly "a b": unique symbol; }
+>S : Symbol(S, Decl(statics.ts, 0, 0))
+>"a b" : Symbol(S["a b"], Decl(statics.ts, 0, 24))
+
+export declare namespace M {
+>M : Symbol(M, Decl(statics.ts, 0, 64))
+
+    class D { static readonly "c d": unique symbol; }
+>D : Symbol(D, Decl(statics.ts, 1, 28))
+>"c d" : Symbol(D["c d"], Decl(statics.ts, 2, 13))
+}
+
+=== /staticsMid.ts ===
+import { S, M } from "./statics";
+>S : Symbol(S, Decl(staticsMid.ts, 0, 8))
+>M : Symbol(M, Decl(staticsMid.ts, 0, 11))
+
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+>obj : Symbol(obj, Decl(staticsMid.ts, 1, 12))
+>s : Symbol(s, Decl(staticsMid.ts, 1, 20))
+>S : Symbol(S, Decl(staticsMid.ts, 0, 8))
+>"a b" : Symbol(S["a b"], Decl(statics.ts, 0, 24))
+>d : Symbol(d, Decl(staticsMid.ts, 1, 33))
+>M.D : Symbol(M.D, Decl(statics.ts, 1, 28))
+>M : Symbol(M, Decl(staticsMid.ts, 0, 11))
+>D : Symbol(M.D, Decl(statics.ts, 1, 28))
+>"c d" : Symbol(M.D["c d"], Decl(statics.ts, 2, 13))
+>const : Symbol(const)
+
+=== /main6.ts ===
+import { obj } from "./staticsMid";
+>obj : Symbol(obj, Decl(main6.ts, 0, 8))
+
+export const o = obj;
+>o : Symbol(o, Decl(main6.ts, 1, 12))
+>obj : Symbol(obj, Decl(main6.ts, 0, 8))
+
+
+-- out/symbols/rust/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/declarationEmitNonIdentifierExportNameNamespaceImport.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts] ////
+
+=== /dep.ts ===
+interface A { x: number }
+>x : number
+
+interface C { y: number }
+>y : number
+
+export { A as "a b", C as "a c", C as Ok };
+>A : any
+>"a b" : any
+>C : any
+>"a c" : any
+>C : any
+>Ok : any
+
+=== /mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : any
+>C : any
+
+export declare function f(): B;
+>f : () => B
+
+export declare function g(): C;
+>g : () => C
+
+=== /main1.ts ===
+import * as dep from "./dep";
+>dep : typeof dep
+
+import { f } from "./mid";
+>f : () => A
+
+export const v = f();
+>v : A
+>f() : A
+>f : () => A
+
+=== /main2.ts ===
+import * as dep from "./dep";
+>dep : typeof dep
+
+import { g } from "./mid";
+>g : () => dep.Ok
+
+export const w = g();
+>w : dep.Ok
+>g() : dep.Ok
+>g : () => dep.Ok
+
+=== /inner.ts ===
+export declare function foo(): void;
+>foo : () => void
+
+=== /values.ts ===
+declare const sym: unique symbol;
+>sym : unique symbol
+
+declare function fn(): void;
+>fn : () => void
+
+declare enum E { A }
+>E : E
+>A : E.A
+
+declare namespace N { const z: number; }
+>N : typeof N
+>z : number
+
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+>sym : unique symbol
+>"s t" : unique symbol
+>fn : () => void
+>"f g" : () => void
+>E : typeof E
+>"c d" : typeof E
+>N : typeof N
+>"n m" : typeof N
+
+export * as "x y" from "./inner";
+>"x y" : typeof import("./inner")
+
+=== /valuesMid.ts ===
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+>F : () => void
+>E : typeof E
+>N : typeof N
+>X : typeof X
+
+export declare const fnRef: typeof F;
+>fnRef : () => void
+>F : () => void
+
+export declare const enumMember: E.A;
+>enumMember : E
+>E : any
+
+export declare const nested: typeof N.z;
+>nested : number
+>N.z : number
+>N : typeof N
+>z : number
+
+export declare const viaNamespace: typeof X.foo;
+>viaNamespace : () => void
+>X.foo : () => void
+>X : typeof X
+>foo : () => void
+
+=== /main3.ts ===
+import * as values from "./values";
+>values : typeof values
+
+export const k = { [values["s t"]]: 1 };
+>k : { [values["s t"]]: number; }
+>{ [values["s t"]]: 1 } : { [values["s t"]]: number; }
+>[values["s t"]] : number
+>values["s t"] : unique symbol
+>values : typeof values
+>"s t" : "s t"
+>1 : 1
+
+export const a = values["c d"].A;
+>a : E.A
+>values["c d"].A : E
+>values["c d"] : (typeof values)["c d"]
+>values : typeof values
+>"c d" : "c d"
+>A : E
+
+=== /main4.ts ===
+import * as values from "./values";
+>values : typeof values
+
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+>fnRef : () => void
+>nested : number
+>viaNamespace : () => void
+
+export const f = fnRef;
+>f : () => void
+>fnRef : () => void
+
+export const n = nested;
+>n : number
+>nested : number
+
+export const x = viaNamespace;
+>x : () => void
+>viaNamespace : () => void
+
+=== /main5.ts ===
+import * as values from "./values";
+>values : typeof values
+
+import { enumMember } from "./valuesMid";
+>enumMember : E
+
+export const e = enumMember;
+>e : E
+>enumMember : E
+
+=== /statics.ts ===
+export declare class S { static readonly "a b": unique symbol; }
+>S : S
+>"a b" : unique symbol
+
+export declare namespace M {
+>M : typeof M
+
+    class D { static readonly "c d": unique symbol; }
+>D : D
+>"c d" : unique symbol
+}
+
+=== /staticsMid.ts ===
+import { S, M } from "./statics";
+>S : typeof S
+>M : typeof M
+
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+>obj : { readonly s: unique symbol; readonly d: unique symbol; }
+>{ s: S["a b"], d: M.D["c d"] } as const : { readonly s: unique symbol; readonly d: unique symbol; }
+>{ s: S["a b"], d: M.D["c d"] } : { readonly s: unique symbol; readonly d: unique symbol; }
+>s : unique symbol
+>S["a b"] : unique symbol
+>S : typeof S
+>"a b" : "a b"
+>d : unique symbol
+>M.D["c d"] : unique symbol
+>M.D : typeof M.D
+>M : typeof M
+>D : typeof M.D
+>"c d" : "c d"
+
+=== /main6.ts ===
+import { obj } from "./staticsMid";
+>obj : { readonly s: unique symbol; readonly d: unique symbol; }
+
+export const o = obj;
+>o : { readonly s: unique symbol; readonly d: unique symbol; }
+>obj : { readonly s: unique symbol; readonly d: unique symbol; }
+
+
+-- out/types/go/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/declarationEmitNonIdentifierExportNameNamespaceImport.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameNamespaceImport.ts] ////
+
+=== /dep.ts ===
+interface A { x: number }
+>x : number
+
+interface C { y: number }
+>y : number
+
+export { A as "a b", C as "a c", C as Ok };
+>A : any
+>"a b" : any
+>C : any
+>"a c" : any
+>C : any
+>Ok : any
+
+=== /mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : any
+>C : any
+
+export declare function f(): B;
+>f : () => B
+
+export declare function g(): C;
+>g : () => C
+
+=== /main1.ts ===
+import * as dep from "./dep";
+>dep : typeof dep
+
+import { f } from "./mid";
+>f : () => dep."a b"
+
+export const v = f();
+>v : dep."a b"
+>f() : dep."a b"
+>f : () => dep."a b"
+
+=== /main2.ts ===
+import * as dep from "./dep";
+>dep : typeof dep
+
+import { g } from "./mid";
+>g : () => dep."a c"
+
+export const w = g();
+>w : dep."a c"
+>g() : dep."a c"
+>g : () => dep."a c"
+
+=== /inner.ts ===
+export declare function foo(): void;
+>foo : () => void
+
+=== /values.ts ===
+declare const sym: unique symbol;
+>sym : unique symbol
+
+declare function fn(): void;
+>fn : () => void
+
+declare enum E { A }
+>E : E
+>A : E.A
+
+declare namespace N { const z: number; }
+>N : typeof N
+>z : number
+
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+>sym : unique symbol
+>"s t" : unique symbol
+>fn : () => void
+>"f g" : () => void
+>E : typeof E
+>"c d" : typeof E
+>N : typeof N
+>"n m" : typeof N
+
+export * as "x y" from "./inner";
+>"x y" : typeof import("./inner")
+
+=== /valuesMid.ts ===
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+>F : () => void
+>E : typeof E
+>N : typeof N
+>X : typeof X
+
+export declare const fnRef: typeof F;
+>fnRef : () => void
+>F : () => void
+
+export declare const enumMember: E.A;
+>enumMember : E
+>E : any
+
+export declare const nested: typeof N.z;
+>nested : number
+>N.z : number
+>N : typeof N
+>z : number
+
+export declare const viaNamespace: typeof X.foo;
+>viaNamespace : () => void
+>X.foo : () => void
+>X : typeof X
+>foo : () => void
+
+=== /main3.ts ===
+import * as values from "./values";
+>values : typeof values
+
+export const k = { [values["s t"]]: 1 };
+>k : { [values["s t"]]: number; }
+>{ [values["s t"]]: 1 } : { [values["s t"]]: number; }
+>[values["s t"]] : number
+>values["s t"] : unique symbol
+>values : typeof values
+>"s t" : "s t"
+>1 : 1
+
+export const a = values["c d"].A;
+>a : values."c d".A
+>values["c d"].A : values."c d"
+>values["c d"] : typeof values."c d"
+>values : typeof values
+>"c d" : "c d"
+>A : values."c d"
+
+=== /main4.ts ===
+import * as values from "./values";
+>values : typeof values
+
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+>fnRef : () => void
+>nested : number
+>viaNamespace : () => void
+
+export const f = fnRef;
+>f : () => void
+>fnRef : () => void
+
+export const n = nested;
+>n : number
+>nested : number
+
+export const x = viaNamespace;
+>x : () => void
+>viaNamespace : () => void
+
+=== /main5.ts ===
+import * as values from "./values";
+>values : typeof values
+
+import { enumMember } from "./valuesMid";
+>enumMember : values."c d"
+
+export const e = enumMember;
+>e : values."c d"
+>enumMember : values."c d"
+
+=== /statics.ts ===
+export declare class S { static readonly "a b": unique symbol; }
+>S : S
+>"a b" : unique symbol
+
+export declare namespace M {
+>M : typeof M
+
+    class D { static readonly "c d": unique symbol; }
+>D : D
+>"c d" : unique symbol
+}
+
+=== /staticsMid.ts ===
+import { S, M } from "./statics";
+>S : typeof S
+>M : typeof M
+
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+>obj : { readonly s: unique symbol; readonly d: unique symbol; }
+>{ s: S["a b"], d: M.D["c d"] } as const : { readonly s: unique symbol; readonly d: unique symbol; }
+>{ s: S["a b"], d: M.D["c d"] } : { readonly s: unique symbol; readonly d: unique symbol; }
+>s : unique symbol
+>S["a b"] : unique symbol
+>S : typeof S
+>"a b" : "a b"
+>d : unique symbol
+>M.D["c d"] : unique symbol
+>M.D : typeof M.D
+>M : typeof M
+>D : typeof M.D
+>"c d" : "c d"
+
+=== /main6.ts ===
+import { obj } from "./staticsMid";
+>obj : { readonly s: unique symbol; readonly d: unique symbol; }
+
+export const o = obj;
+>o : { readonly s: unique symbol; readonly d: unique symbol; }
+>obj : { readonly s: unique symbol; readonly d: unique symbol; }
+
+
+-- out/types/rust/inputs --
+declarationEmitNonIdentifierExportNameNamespaceImport.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+unit /dep.ts 96
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+unit /mid.ts 112
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+unit /main1.ts 79
+import * as dep from "./dep";
+import { f } from "./mid";
+export const v = f();
+
+unit /main2.ts 79
+import * as dep from "./dep";
+import { g } from "./mid";
+export const w = g();
+
+unit /inner.ts 37
+export declare function foo(): void;
+
+unit /values.ts 221
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E { A }
+declare namespace N { const z: number; }
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+
+unit /valuesMid.ts 241
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+
+unit /main3.ts 111
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+
+unit /main4.ts 175
+import * as values from "./values";
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+
+unit /main5.ts 107
+import * as values from "./values";
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+
+unit /statics.ts 150
+export declare class S { static readonly "a b": unique symbol; }
+export declare namespace M {
+    class D { static readonly "c d": unique symbol; }
+}
+
+unit /staticsMid.ts 94
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+
+unit /main6.ts 58
+import { obj } from "./staticsMid";
+export const o = obj;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+unit /dep.ts 96
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+unit /mid.ts 112
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+unit /main1.ts 79
+import * as dep from "./dep";
+import { f } from "./mid";
+export const v = f();
+
+unit /main2.ts 79
+import * as dep from "./dep";
+import { g } from "./mid";
+export const w = g();
+
+unit /inner.ts 37
+export declare function foo(): void;
+
+unit /values.ts 221
+declare const sym: unique symbol;
+declare function fn(): void;
+declare enum E { A }
+declare namespace N { const z: number; }
+export { sym as "s t", fn as "f g", E as "c d", N as "n m" };
+export * as "x y" from "./inner";
+
+unit /valuesMid.ts 241
+import { "f g" as F, "c d" as E, "n m" as N, "x y" as X } from "./values";
+export declare const fnRef: typeof F;
+export declare const enumMember: E.A;
+export declare const nested: typeof N.z;
+export declare const viaNamespace: typeof X.foo;
+
+unit /main3.ts 111
+import * as values from "./values";
+export const k = { [values["s t"]]: 1 };
+export const a = values["c d"].A;
+
+unit /main4.ts 175
+import * as values from "./values";
+import { fnRef, nested, viaNamespace } from "./valuesMid";
+export const f = fnRef;
+export const n = nested;
+export const x = viaNamespace;
+
+unit /main5.ts 107
+import * as values from "./values";
+import { enumMember } from "./valuesMid";
+export const e = enumMember;
+
+unit /statics.ts 150
+export declare class S { static readonly "a b": unique symbol; }
+export declare namespace M {
+    class D { static readonly "c d": unique symbol; }
+}
+
+unit /staticsMid.ts 94
+import { S, M } from "./statics";
+export const obj = { s: S["a b"], d: M.D["c d"] } as const;
+
+unit /main6.ts 58
+import { obj } from "./staticsMid";
+export const o = obj;
+

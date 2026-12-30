@@ -1,4 +1,4 @@
-Upstream's compiler test isolatedModulesExportImportUninstantiatedNamespace.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts.
+Upstream's compiler test isolatedModulesExportImportUninstantiatedNamespace.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts.
 -- in/test/tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts --
 // @target: es2015
 // @module: esnext
