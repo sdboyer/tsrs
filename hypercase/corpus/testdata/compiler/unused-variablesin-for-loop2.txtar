@@ -1,0 +1,209 @@
+Upstream's compiler test unusedVariablesinForLoop2.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/unusedVariablesinForLoop2.ts.
+-- in/test/tests/cases/compiler/unusedVariablesinForLoop2.ts --
+// @target: es2015
+//@noUnusedLocals:true
+//@noUnusedParameters:true
+
+function f1 () {
+    for (const elem in ["a", "b", "c"]) {
+
+    }
+}
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+unusedVariablesinForLoop2.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/unusedVariablesinForLoop2.errors.txt --
+unusedVariablesinForLoop2.ts(2,16): error TS6133: 'elem' is declared but its value is never read.
+
+
+==== unusedVariablesinForLoop2.ts (1 errors) ====
+    function f1 () {
+        for (const elem in ["a", "b", "c"]) {
+                   ~~~~
+!!! error TS6133: 'elem' is declared but its value is never read.
+    
+        }
+    }
+-- out/errors/rust/inputs --
+unusedVariablesinForLoop2.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/unusedVariablesinForLoop2.errors.txt --
+unusedVariablesinForLoop2.ts(2,16): error TS6133: 'elem' is declared but its value is never read.
+
+
+==== unusedVariablesinForLoop2.ts (1 errors) ====
+    function f1 () {
+        for (const elem in ["a", "b", "c"]) {
+                   ~~~~
+!!! error TS6133: 'elem' is declared but its value is never read.
+    
+        }
+    }
+-- out/js/go/inputs --
+unusedVariablesinForLoop2.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/unusedVariablesinForLoop2.js --
+//// [tests/cases/compiler/unusedVariablesinForLoop2.ts] ////
+
+//// [unusedVariablesinForLoop2.ts]
+function f1 () {
+    for (const elem in ["a", "b", "c"]) {
+
+    }
+}
+
+//// [unusedVariablesinForLoop2.js]
+"use strict";
+function f1() {
+    for (const elem in ["a", "b", "c"]) {
+    }
+}
+
+-- out/js/rust/inputs --
+unusedVariablesinForLoop2.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/unusedVariablesinForLoop2.js --
+//// [tests/cases/compiler/unusedVariablesinForLoop2.ts] ////
+
+//// [unusedVariablesinForLoop2.ts]
+function f1 () {
+    for (const elem in ["a", "b", "c"]) {
+
+    }
+}
+
+//// [unusedVariablesinForLoop2.js]
+"use strict";
+function f1() {
+    for (const elem in ["a", "b", "c"]) {
+    }
+}
+
+-- out/symbols/go/inputs --
+unusedVariablesinForLoop2.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/unusedVariablesinForLoop2.symbols --
+//// [tests/cases/compiler/unusedVariablesinForLoop2.ts] ////
+
+=== unusedVariablesinForLoop2.ts ===
+function f1 () {
+>f1 : Symbol(f1, Decl(unusedVariablesinForLoop2.ts, 0, 0))
+
+    for (const elem in ["a", "b", "c"]) {
+>elem : Symbol(elem, Decl(unusedVariablesinForLoop2.ts, 1, 14))
+
+    }
+}
+
+-- out/symbols/rust/inputs --
+unusedVariablesinForLoop2.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/unusedVariablesinForLoop2.symbols --
+//// [tests/cases/compiler/unusedVariablesinForLoop2.ts] ////
+
+=== unusedVariablesinForLoop2.ts ===
+function f1 () {
+>f1 : Symbol(f1, Decl(unusedVariablesinForLoop2.ts, 0, 0))
+
+    for (const elem in ["a", "b", "c"]) {
+>elem : Symbol(elem, Decl(unusedVariablesinForLoop2.ts, 1, 14))
+
+    }
+}
+
+-- out/types/go/inputs --
+unusedVariablesinForLoop2.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/unusedVariablesinForLoop2.types --
+//// [tests/cases/compiler/unusedVariablesinForLoop2.ts] ////
+
+=== unusedVariablesinForLoop2.ts ===
+function f1 () {
+>f1 : () => void
+
+    for (const elem in ["a", "b", "c"]) {
+>elem : string
+>["a", "b", "c"] : string[]
+>"a" : "a"
+>"b" : "b"
+>"c" : "c"
+
+    }
+}
+
+-- out/types/rust/inputs --
+unusedVariablesinForLoop2.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/unusedVariablesinForLoop2.types --
+//// [tests/cases/compiler/unusedVariablesinForLoop2.ts] ////
+
+=== unusedVariablesinForLoop2.ts ===
+function f1 () {
+>f1 : () => void
+
+    for (const elem in ["a", "b", "c"]) {
+>elem : string
+>["a", "b", "c"] : string[]
+>"a" : "a"
+>"b" : "b"
+>"c" : "c"
+
+    }
+}
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option nounusedlocals=true
+option nounusedparameters=true
+option target=es2015
+unit unusedVariablesinForLoop2.ts 67
+function f1 () {
+    for (const elem in ["a", "b", "c"]) {
+
+    }
+}
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option nounusedlocals=true
+option nounusedparameters=true
+option target=es2015
+unit unusedVariablesinForLoop2.ts 67
+function f1 () {
+    for (const elem in ["a", "b", "c"]) {
+
+    }
+}

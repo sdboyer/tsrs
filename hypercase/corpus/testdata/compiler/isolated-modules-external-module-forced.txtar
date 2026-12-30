@@ -1,0 +1,128 @@
+Upstream's compiler test isolatedModulesExternalModuleForced.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/isolatedModulesExternalModuleForced.ts.
+-- in/test/tests/cases/compiler/isolatedModulesExternalModuleForced.ts --
+// @isolatedModules: true
+// @target: es6
+// @moduleDetection: force
+
+// @filename: file1.ts
+var x;
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+isolatedModulesExternalModuleForced.js
+  all inputs
+-- out/js/go/isolatedModulesExternalModuleForced.js --
+//// [tests/cases/compiler/isolatedModulesExternalModuleForced.ts] ////
+
+//// [file1.ts]
+var x;
+
+//// [file1.js]
+var x;
+export {};
+
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inputs --
+isolatedModulesExternalModuleForced.js
+  all inputs
+-- out/js/rust/isolatedModulesExternalModuleForced.js --
+//// [tests/cases/compiler/isolatedModulesExternalModuleForced.ts] ////
+
+//// [file1.ts]
+var x;
+
+//// [file1.js]
+var x;
+export {};
+
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+isolatedModulesExternalModuleForced.symbols
+  all inputs
+-- out/symbols/go/isolatedModulesExternalModuleForced.symbols --
+//// [tests/cases/compiler/isolatedModulesExternalModuleForced.ts] ////
+
+=== file1.ts ===
+var x;
+>x : Symbol(x, Decl(file1.ts, 0, 3))
+
+
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inputs --
+isolatedModulesExternalModuleForced.symbols
+  all inputs
+-- out/symbols/rust/isolatedModulesExternalModuleForced.symbols --
+//// [tests/cases/compiler/isolatedModulesExternalModuleForced.ts] ////
+
+=== file1.ts ===
+var x;
+>x : Symbol(x, Decl(file1.ts, 0, 3))
+
+
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inputs --
+isolatedModulesExternalModuleForced.types
+  all inputs
+-- out/types/go/isolatedModulesExternalModuleForced.types --
+//// [tests/cases/compiler/isolatedModulesExternalModuleForced.ts] ////
+
+=== file1.ts ===
+var x;
+>x : any
+
+
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inputs --
+isolatedModulesExternalModuleForced.types
+  all inputs
+-- out/types/rust/isolatedModulesExternalModuleForced.types --
+//// [tests/cases/compiler/isolatedModulesExternalModuleForced.ts] ////
+
+=== file1.ts ===
+var x;
+>x : any
+
+
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option isolatedmodules=true
+option moduledetection=force
+option target=es6
+unit file1.ts 6
+var x;
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option isolatedmodules=true
+option moduledetection=force
+option target=es6
+unit file1.ts 6
+var x;

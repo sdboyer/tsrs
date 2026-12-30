@@ -1,0 +1,124 @@
+tsrs's regression shared-results-diagnostics: `f`'s inferred return type reports TS2705 in lib.ts (no `Promise` in `--lib es5`). A `--fast` checker that computed it while checking publisher.ts must not share it: the checker that owns lib.ts would import it while checking consumer.ts, cache the type of `xs = [f()]`, and then check lib.ts from that cache without ever reporting TS2705 (crates/tsrs_checker/src/sharedresults.rs). Each seed's `random` assignment puts publisher.ts first on one checker and consumer.ts before lib.ts on the other, behind lib.es5.d.ts; `warm()` takes the one-time global TS2468 first, so that computing `f` in publisher.ts reports only TS2705.
+-- in/project/consumer.ts --
+import { xs } from "./lib";
+
+xs;
+-- in/project/lib.ts --
+export async function f() {}
+export const xs = [f()];
+-- in/project/publisher.ts --
+import { f } from "./lib";
+
+async function warm() {}
+warm();
+f();
+-- in/project/tsconfig.json --
+{"compilerOptions":{"target":"es2017","lib":["es5"],"strict":true,"noEmit":true,"types":[]},"files":["lib.ts","publisher.ts","consumer.ts"]}
+-- out/tsc/go/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "target":"es2017","lib":["es5"],"strict":true,"noEmit":true,"types":[]},"files":["lib.ts","publisher.ts","consumer.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "target":"es2017","lib":["es5"],"strict":true,"noEmit":true,"types":[]},"files":["lib.ts","publisher.ts","consumer.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/consumer.ts --
+import { xs } from "./lib";
+
+xs2;
+-- perturbation/mutated/go/in/project/lib.ts --
+export function f() {}
+export const xs = [f()];
+-- perturbation/mutated/go/in/project/publisher.ts --
+import { f } from "./lib";
+
+async function warm() {}
+warm();
+fx();
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+consumer.ts(3,1): error TS2304: Cannot find name 'xs2'.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(5,1): error TS2304: Cannot find name 'fx'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/consumer.ts --
+import { xs } from "./lib";
+
+xs2;
+-- perturbation/mutated/rust/in/project/lib.ts --
+export function f() {}
+export const xs = [f()];
+-- perturbation/mutated/rust/in/project/publisher.ts --
+import { f } from "./lib";
+
+async function warm() {}
+warm();
+fx();
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+consumer.ts(3,1): error TS2304: Cannot find name 'xs2'.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(5,1): error TS2304: Cannot find name 'fx'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/in/project/tsconfig.json --
+{"compilerOptions":{"target":"es2017","lib":["es5"],"strict":true,"noEmit":true,"types":[]},"files":["consumer.ts", "publisher.ts", "lib.ts"]}
+-- perturbation/reversed-files/go/out/tsc/go/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- perturbation/reversed-files/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/go/out/tsc/go/outcome --
+passed
+-- perturbation/reversed-files/rust/in/project/tsconfig.json --
+{"compilerOptions":{"target":"es2017","lib":["es5"],"strict":true,"noEmit":true,"types":[]},"files":["consumer.ts", "publisher.ts", "lib.ts"]}
+-- perturbation/reversed-files/rust/out/tsc/rust/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- perturbation/reversed-files/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/tsc/rust/outcome --
+passed

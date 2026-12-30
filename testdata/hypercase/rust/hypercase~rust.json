@@ -1,0 +1,289 @@
+{
+  "format": 22,
+  "corpusRoot": "hypercase/corpus",
+  "testFiles": [
+    "tests/[^.]*.rs",
+    "tests/[^.]*/main.rs",
+    "tests/corpus/main.rs"
+  ],
+  "update": {
+    "dir": "hypercase/rust",
+    "command": "TSRS_HYPERCASE_UPDATE=1 cargo test --workspace"
+  },
+  "rootPackage": true,
+  "codes": false,
+  "positions": false,
+  "issueLinks": [
+    {
+      "pattern": "hypercase#(\\d+)",
+      "url": "https://github.com/sdboyer/hypercase/issues/$1"
+    },
+    {
+      "pattern": "tsrs#(\\d+)",
+      "url": "https://github.com/oxc-project/tsrs/issues/$1"
+    }
+  ],
+  "flaws": [],
+  "properties": [],
+  "types": [
+    {
+      "dir": "compiler",
+      "description": "An upstream compiler test: its harness-format file under in/test/, at its path in microsoft/TypeScript's tsc/testdata, and, in a variant, in/configuration/name, the one configuration of the test's directives the variant runs, as upstream's harness names it.",
+      "type": {
+        "spelling": "corpus::Compiler",
+        "path": "corpus::Compiler"
+      },
+      "perturbations": []
+    },
+    {
+      "dir": "project",
+      "description": "A project from tsrs's regressions: its files under in/project/, its tsconfig.json among them, as tsc -p reads them.",
+      "type": {
+        "spelling": "load::Project",
+        "path": "corpus::load::Project"
+      },
+      "perturbations": [
+        {
+          "name": "checkers-4",
+          "description": "The project's tsconfig.json with \"checkers\": 4 first in its compilerOptions, so tsc checks the project on four checkers, its default count, where the base runs one.",
+          "gives": [],
+          "keeps": [],
+          "probe": true,
+          "owned": true
+        },
+        {
+          "name": "mutated",
+          "description": "One edit from tsrs's tools/mutate in each .ts source file that isn't a declaration file, picked by a fixed seed and the file's path as a tools/mutate batch picks its first attempt at the file, and not checked for syntax.",
+          "gives": [],
+          "keeps": [],
+          "probe": true,
+          "owned": true
+        },
+        {
+          "name": "reversed-files",
+          "description": "The project's tsconfig.json with its files list in reverse order, so the program takes its root files, and checks them, in the opposite order.",
+          "gives": [],
+          "keeps": [],
+          "probe": true,
+          "owned": true
+        }
+      ]
+    }
+  ],
+  "converters": [
+    {
+      "name": "compile",
+      "description": "Runs the compiler-test harness on the test in the case's configuration, and keeps the baselines it makes: upstream's harness itself in Go, tsrs's port of it in Rust.",
+      "input": {
+        "spelling": "corpus::Units",
+        "path": "corpus::Units"
+      },
+      "product": {
+        "spelling": "corpus::Baselines",
+        "path": "corpus::Baselines"
+      },
+      "owned": true,
+      "file": false,
+      "corpora": [
+        "compiler"
+      ],
+      "paths": [
+        {
+          "corpus": "compiler",
+          "converters": [
+            "units"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "pattern": "error.txt",
+          "description": "Why the case has no baselines: it is the base input of a test that runs only configured.",
+          "inputs": "all"
+        }
+      ],
+      "productFiles": []
+    },
+    {
+      "name": "units",
+      "description": "Splits the test file, read from upstream's checkout at the pin, into its units, as upstream's harness does, after checking that the archive holds the same file.",
+      "input": {
+        "spelling": "corpus::Compiler",
+        "path": "corpus::Compiler"
+      },
+      "product": {
+        "spelling": "corpus::Units",
+        "path": "corpus::Units"
+      },
+      "owned": true,
+      "file": false,
+      "corpora": [
+        "compiler"
+      ],
+      "paths": [
+        {
+          "corpus": "compiler",
+          "converters": []
+        }
+      ],
+      "outputs": [
+        {
+          "pattern": "error.txt",
+          "description": "Why the test can't be split: its file can't be read, or its directives give no configurations the harness reads.",
+          "inputs": "all"
+        },
+        {
+          "pattern": "units.txt",
+          "description": "The case's configuration, the test's current directory, symlinks and file-wide options, then each unit's name, length and text, in order.",
+          "inputs": "all"
+        }
+      ],
+      "productFiles": []
+    }
+  ],
+  "suites": [
+    {
+      "name": "errors",
+      "description": "The test's error baseline in the case's configuration.",
+      "consumes": {
+        "spelling": "corpus::Baselines",
+        "path": "corpus::Baselines"
+      },
+      "corpora": [
+        "compiler"
+      ],
+      "paths": [
+        {
+          "corpus": "compiler",
+          "converters": [
+            "compile",
+            "units"
+          ]
+        }
+      ],
+      "probe": false,
+      "outputs": [
+        {
+          "pattern": "*.errors.txt",
+          "description": "The error baseline, named as upstream names it: the test's configured name, then .errors.txt, with a newline appended, since an archive can't hold a file without a final newline.",
+          "inputs": "all"
+        }
+      ],
+      "classifier": null
+    },
+    {
+      "name": "js",
+      "description": "The test's emit baseline in the case's configuration.",
+      "consumes": {
+        "spelling": "corpus::Baselines",
+        "path": "corpus::Baselines"
+      },
+      "corpora": [
+        "compiler"
+      ],
+      "paths": [
+        {
+          "corpus": "compiler",
+          "converters": [
+            "compile",
+            "units"
+          ]
+        }
+      ],
+      "probe": false,
+      "outputs": [
+        {
+          "pattern": "*.js",
+          "description": "The emit baseline, named as upstream names it: the test's configured name, then .js, with a newline appended, since an archive can't hold a file without a final newline.",
+          "inputs": "all"
+        }
+      ],
+      "classifier": null
+    },
+    {
+      "name": "symbols",
+      "description": "The test's symbols baseline in the case's configuration.",
+      "consumes": {
+        "spelling": "corpus::Baselines",
+        "path": "corpus::Baselines"
+      },
+      "corpora": [
+        "compiler"
+      ],
+      "paths": [
+        {
+          "corpus": "compiler",
+          "converters": [
+            "compile",
+            "units"
+          ]
+        }
+      ],
+      "probe": false,
+      "outputs": [
+        {
+          "pattern": "*.symbols",
+          "description": "The symbols baseline, named as upstream names it: the test's configured name, then .symbols, with a newline appended, since an archive can't hold a file without a final newline.",
+          "inputs": "all"
+        }
+      ],
+      "classifier": null
+    },
+    {
+      "name": "tsc",
+      "description": "Runs tsc -p . --pretty false on the project, with --singleThreaded unless its tsconfig.json sets checkers, its files at /project beside the bundled default libraries.",
+      "consumes": {
+        "spelling": "load::Project",
+        "path": "corpus::load::Project"
+      },
+      "corpora": [
+        "project"
+      ],
+      "paths": [
+        {
+          "corpus": "project",
+          "converters": []
+        }
+      ],
+      "probe": false,
+      "outputs": [
+        {
+          "pattern": "expected.txt",
+          "description": "What the command wrote, as a regression's expected.txt holds it.",
+          "inputs": "all"
+        }
+      ],
+      "classifier": null
+    },
+    {
+      "name": "types",
+      "description": "The test's types baseline in the case's configuration.",
+      "consumes": {
+        "spelling": "corpus::Baselines",
+        "path": "corpus::Baselines"
+      },
+      "corpora": [
+        "compiler"
+      ],
+      "paths": [
+        {
+          "corpus": "compiler",
+          "converters": [
+            "compile",
+            "units"
+          ]
+        }
+      ],
+      "probe": false,
+      "outputs": [
+        {
+          "pattern": "*.types",
+          "description": "The types baseline, named as upstream names it: the test's configured name, then .types, with a newline appended, since an archive can't hold a file without a final newline.",
+          "inputs": "all"
+        }
+      ],
+      "classifier": null
+    }
+  ],
+  "checks": []
+}

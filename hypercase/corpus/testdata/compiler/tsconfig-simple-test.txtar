@@ -1,0 +1,174 @@
+Upstream's compiler test tsconfigSimpleTest.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/tsconfigSimpleTest.ts.
+-- in/test/tests/cases/compiler/tsconfigSimpleTest.ts --
+// @filename: tsconfig.json
+{
+    "compilerOptions": {
+        "target": "es2020",
+        "strictNullChecks": true
+    }
+}
+// @filename: foo.ts
+export {};
+const x: string = undefined;
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+tsconfigSimpleTest.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/tsconfigSimpleTest.errors.txt --
+foo.ts(2,7): error TS2322: Type 'undefined' is not assignable to type 'string'.
+
+
+==== tsconfig.json (0 errors) ====
+    {
+        "compilerOptions": {
+            "target": "es2020",
+            "strictNullChecks": true
+        }
+    }
+==== foo.ts (1 errors) ====
+    export {};
+    const x: string = undefined;
+          ~
+!!! error TS2322: Type 'undefined' is not assignable to type 'string'.
+-- out/errors/rust/inputs --
+tsconfigSimpleTest.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/tsconfigSimpleTest.errors.txt --
+foo.ts(2,7): error TS2322: Type 'undefined' is not assignable to type 'string'.
+
+
+==== tsconfig.json (0 errors) ====
+    {
+        "compilerOptions": {
+            "target": "es2020",
+            "strictNullChecks": true
+        }
+    }
+==== foo.ts (1 errors) ====
+    export {};
+    const x: string = undefined;
+          ~
+!!! error TS2322: Type 'undefined' is not assignable to type 'string'.
+-- out/js/go/inputs --
+tsconfigSimpleTest.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/tsconfigSimpleTest.js --
+//// [tests/cases/compiler/tsconfigSimpleTest.ts] ////
+
+//// [foo.ts]
+export {};
+const x: string = undefined;
+
+//// [foo.js]
+const x = undefined;
+export {};
+
+-- out/js/rust/inputs --
+tsconfigSimpleTest.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/tsconfigSimpleTest.js --
+//// [tests/cases/compiler/tsconfigSimpleTest.ts] ////
+
+//// [foo.ts]
+export {};
+const x: string = undefined;
+
+//// [foo.js]
+const x = undefined;
+export {};
+
+-- out/symbols/go/inputs --
+tsconfigSimpleTest.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/tsconfigSimpleTest.symbols --
+//// [tests/cases/compiler/tsconfigSimpleTest.ts] ////
+
+=== foo.ts ===
+export {};
+const x: string = undefined;
+>x : Symbol(x, Decl(foo.ts, 1, 5))
+>undefined : Symbol(undefined)
+
+
+-- out/symbols/rust/inputs --
+tsconfigSimpleTest.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/tsconfigSimpleTest.symbols --
+//// [tests/cases/compiler/tsconfigSimpleTest.ts] ////
+
+=== foo.ts ===
+export {};
+const x: string = undefined;
+>x : Symbol(x, Decl(foo.ts, 1, 5))
+>undefined : Symbol(undefined)
+
+
+-- out/types/go/inputs --
+tsconfigSimpleTest.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/tsconfigSimpleTest.types --
+//// [tests/cases/compiler/tsconfigSimpleTest.ts] ////
+
+=== foo.ts ===
+export {};
+const x: string = undefined;
+>x : string
+>undefined : undefined
+
+
+-- out/types/rust/inputs --
+tsconfigSimpleTest.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/tsconfigSimpleTest.types --
+//// [tests/cases/compiler/tsconfigSimpleTest.ts] ////
+
+=== foo.ts ===
+export {};
+const x: string = undefined;
+>x : string
+>undefined : undefined
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+unit foo.ts 39
+export {};
+const x: string = undefined;
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+unit foo.ts 39
+export {};
+const x: string = undefined;

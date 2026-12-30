@@ -1,0 +1,148 @@
+Upstream's compiler test jsxAttributeValueBinaryExpression.tsx, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx.
+-- in/test/tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx --
+// @jsx: preserve
+// @noTypesAndSymbols: true
+
+<X a=<b/><c/> />
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+jsxAttributeValueBinaryExpression.errors.txt
+  all inputs
+-- out/errors/go/jsxAttributeValueBinaryExpression.errors.txt --
+jsxAttributeValueBinaryExpression.tsx(1,1): error TS2657: JSX expressions must have one parent element.
+jsxAttributeValueBinaryExpression.tsx(1,2): error TS2304: Cannot find name 'X'.
+jsxAttributeValueBinaryExpression.tsx(1,6): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS1003: Identifier expected.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,16): error TS1109: Expression expected.
+jsxAttributeValueBinaryExpression.tsx(1,17): error TS1109: Expression expected.
+
+
+==== jsxAttributeValueBinaryExpression.tsx (7 errors) ====
+    <X a=<b/><c/> />
+    ~~~~~~~~~~~~~
+!!! error TS2657: JSX expressions must have one parent element.
+     ~
+!!! error TS2304: Cannot find name 'X'.
+         ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+             ~
+!!! error TS1003: Identifier expected.
+             ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+                   ~
+!!! error TS1109: Expression expected.
+                    
+!!! error TS1109: Expression expected.
+    
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+jsxAttributeValueBinaryExpression.errors.txt
+  all inputs
+-- out/errors/rust/jsxAttributeValueBinaryExpression.errors.txt --
+jsxAttributeValueBinaryExpression.tsx(1,1): error TS2657: JSX expressions must have one parent element.
+jsxAttributeValueBinaryExpression.tsx(1,2): error TS2304: Cannot find name 'X'.
+jsxAttributeValueBinaryExpression.tsx(1,6): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS1003: Identifier expected.
+jsxAttributeValueBinaryExpression.tsx(1,10): error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+jsxAttributeValueBinaryExpression.tsx(1,16): error TS1109: Expression expected.
+jsxAttributeValueBinaryExpression.tsx(1,17): error TS1109: Expression expected.
+
+
+==== jsxAttributeValueBinaryExpression.tsx (7 errors) ====
+    <X a=<b/><c/> />
+    ~~~~~~~~~~~~~
+!!! error TS2657: JSX expressions must have one parent element.
+     ~
+!!! error TS2304: Cannot find name 'X'.
+         ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+             ~
+!!! error TS1003: Identifier expected.
+             ~~~~
+!!! error TS7026: JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.
+                   ~
+!!! error TS1109: Expression expected.
+                    
+!!! error TS1109: Expression expected.
+    
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+jsxAttributeValueBinaryExpression.js
+  all inputs
+-- out/js/go/jsxAttributeValueBinaryExpression.js --
+//// [tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx] ////
+
+//// [jsxAttributeValueBinaryExpression.tsx]
+<X a=<b/><c/> />
+
+
+//// [jsxAttributeValueBinaryExpression.jsx]
+"use strict";
+(<X a=<b />/>, <c />) /  >
+;
+
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inputs --
+jsxAttributeValueBinaryExpression.js
+  all inputs
+-- out/js/rust/jsxAttributeValueBinaryExpression.js --
+//// [tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx] ////
+
+//// [jsxAttributeValueBinaryExpression.tsx]
+<X a=<b/><c/> />
+
+
+//// [jsxAttributeValueBinaryExpression.jsx]
+"use strict";
+(<X a=<b />/>, <c />) /  >
+;
+
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inputs --
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inputs --
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inputs --
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option jsx=preserve
+option notypesandsymbols=true
+unit jsxAttributeValueBinaryExpression.tsx 17
+<X a=<b/><c/> />
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option jsx=preserve
+option notypesandsymbols=true
+unit jsxAttributeValueBinaryExpression.tsx 17
+<X a=<b/><c/> />
+

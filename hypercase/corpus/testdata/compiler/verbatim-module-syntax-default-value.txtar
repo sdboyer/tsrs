@@ -1,0 +1,231 @@
+Upstream's compiler test verbatimModuleSyntaxDefaultValue.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts.
+-- in/test/tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts --
+// @verbatimModuleSyntax: true
+// @module: node16
+// @moduleResolution: node16
+// @target: es2018
+
+// @filename: package.json
+{ "name": "foo", "type": "module" }
+
+// @filename: index.ts
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+verbatimModuleSyntaxDefaultValue.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/verbatimModuleSyntaxDefaultValue.js --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+//// [package.json]
+{ "name": "foo", "type": "module" }
+
+//// [index.ts]
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
+
+//// [index.js]
+class Task {
+}
+function task() { return new Task(); }
+export const build = task();
+export default build;
+
+-- out/js/rust/inputs --
+verbatimModuleSyntaxDefaultValue.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/verbatimModuleSyntaxDefaultValue.js --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+//// [package.json]
+{ "name": "foo", "type": "module" }
+
+//// [index.ts]
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
+
+//// [index.js]
+class Task {
+}
+function task() { return new Task(); }
+export const build = task();
+export default build;
+
+-- out/symbols/go/inputs --
+verbatimModuleSyntaxDefaultValue.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/verbatimModuleSyntaxDefaultValue.symbols --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+function task(): Task { return new Task(); }
+>task : Symbol(task, Decl(index.ts, 0, 13))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+export const build = task();
+>build : Symbol(build, Decl(index.ts, 4, 12))
+>task : Symbol(task, Decl(index.ts, 0, 13))
+
+export default build;
+>build : Symbol(build, Decl(index.ts, 4, 12))
+
+
+-- out/symbols/rust/inputs --
+verbatimModuleSyntaxDefaultValue.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/verbatimModuleSyntaxDefaultValue.symbols --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+function task(): Task { return new Task(); }
+>task : Symbol(task, Decl(index.ts, 0, 13))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+>Task : Symbol(Task, Decl(index.ts, 0, 0))
+
+export const build = task();
+>build : Symbol(build, Decl(index.ts, 4, 12))
+>task : Symbol(task, Decl(index.ts, 0, 13))
+
+export default build;
+>build : Symbol(build, Decl(index.ts, 4, 12))
+
+
+-- out/types/go/inputs --
+verbatimModuleSyntaxDefaultValue.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/verbatimModuleSyntaxDefaultValue.types --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Task
+
+function task(): Task { return new Task(); }
+>task : () => Task
+>new Task() : Task
+>Task : typeof Task
+
+export const build = task();
+>build : Task
+>task() : Task
+>task : () => Task
+
+export default build;
+>build : Task
+
+
+-- out/types/rust/inputs --
+verbatimModuleSyntaxDefaultValue.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/verbatimModuleSyntaxDefaultValue.types --
+//// [tests/cases/compiler/verbatimModuleSyntaxDefaultValue.ts] ////
+
+=== index.ts ===
+class Task {}
+>Task : Task
+
+function task(): Task { return new Task(); }
+>task : () => Task
+>new Task() : Task
+>Task : typeof Task
+
+export const build = task();
+>build : Task
+>task() : Task
+>task : () => Task
+
+export default build;
+>build : Task
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option module=node16
+option moduleresolution=node16
+option target=es2018
+option verbatimmodulesyntax=true
+unit package.json 36
+{ "name": "foo", "type": "module" }
+
+unit index.ts 112
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option module=node16
+option moduleresolution=node16
+option target=es2018
+option verbatimmodulesyntax=true
+unit package.json 36
+{ "name": "foo", "type": "module" }
+
+unit index.ts 112
+class Task {}
+
+function task(): Task { return new Task(); }
+
+export const build = task();
+export default build;
+

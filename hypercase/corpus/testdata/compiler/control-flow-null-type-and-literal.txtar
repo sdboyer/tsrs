@@ -1,0 +1,680 @@
+Upstream's compiler test controlFlowNullTypeAndLiteral.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/controlFlowNullTypeAndLiteral.ts.
+-- in/test/tests/cases/compiler/controlFlowNullTypeAndLiteral.ts --
+// @target: es2015
+// @strict: true
+
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/controlFlowNullTypeAndLiteral.errors.txt --
+controlFlowNullTypeAndLiteral.ts(15,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(17,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(21,15): error TS2322: Type 'null' is not assignable to type 'string'.
+
+
+==== controlFlowNullTypeAndLiteral.ts (3 errors) ====
+    // Repros from #23771
+    
+    const myNull: null = null;
+    const objWithValMaybeNull: { val: number | null } = { val: 1 };
+    const addOne = function (num: number) {
+        return num + 1;
+    }
+    
+    if (objWithValMaybeNull.val !== null)
+        addOne(objWithValMaybeNull.val);
+    if (objWithValMaybeNull.val !== myNull)
+        addOne(objWithValMaybeNull.val);
+    
+    if (objWithValMaybeNull.val === null)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    if (objWithValMaybeNull.val === myNull)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    
+    function f(x: number | null) {
+        if(x === myNull) {
+            const s: string = x;  // Error
+                  ~
+!!! error TS2322: Type 'null' is not assignable to type 'string'.
+        }
+    }
+    
+-- out/errors/go/inputs --
+controlFlowNullTypeAndLiteral.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/controlFlowNullTypeAndLiteral.errors.txt --
+controlFlowNullTypeAndLiteral.ts(15,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(17,12): error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+controlFlowNullTypeAndLiteral.ts(21,15): error TS2322: Type 'null' is not assignable to type 'string'.
+
+
+==== controlFlowNullTypeAndLiteral.ts (3 errors) ====
+    // Repros from #23771
+    
+    const myNull: null = null;
+    const objWithValMaybeNull: { val: number | null } = { val: 1 };
+    const addOne = function (num: number) {
+        return num + 1;
+    }
+    
+    if (objWithValMaybeNull.val !== null)
+        addOne(objWithValMaybeNull.val);
+    if (objWithValMaybeNull.val !== myNull)
+        addOne(objWithValMaybeNull.val);
+    
+    if (objWithValMaybeNull.val === null)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    if (objWithValMaybeNull.val === myNull)
+        addOne(objWithValMaybeNull.val);    // Error
+               ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2345: Argument of type 'null' is not assignable to parameter of type 'number'.
+    
+    function f(x: number | null) {
+        if(x === myNull) {
+            const s: string = x;  // Error
+                  ~
+!!! error TS2322: Type 'null' is not assignable to type 'string'.
+        }
+    }
+    
+-- out/errors/rust/inputs --
+controlFlowNullTypeAndLiteral.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/controlFlowNullTypeAndLiteral.js --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+//// [controlFlowNullTypeAndLiteral.ts]
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+
+
+//// [controlFlowNullTypeAndLiteral.js]
+"use strict";
+// Repros from #23771
+const myNull = null;
+const objWithValMaybeNull = { val: 1 };
+const addOne = function (num) {
+    return num + 1;
+};
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val); // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val); // Error
+function f(x) {
+    if (x === myNull) {
+        const s = x; // Error
+    }
+}
+
+-- out/js/go/inputs --
+controlFlowNullTypeAndLiteral.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/controlFlowNullTypeAndLiteral.js --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+//// [controlFlowNullTypeAndLiteral.ts]
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+
+
+//// [controlFlowNullTypeAndLiteral.js]
+"use strict";
+// Repros from #23771
+const myNull = null;
+const objWithValMaybeNull = { val: 1 };
+const addOne = function (num) {
+    return num + 1;
+};
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val); // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val); // Error
+function f(x) {
+    if (x === myNull) {
+        const s = x; // Error
+    }
+}
+
+-- out/js/rust/inputs --
+controlFlowNullTypeAndLiteral.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/controlFlowNullTypeAndLiteral.symbols --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 53))
+
+const addOne = function (num: number) {
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+
+    return num + 1;
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+function f(x: number | null) {
+>f : Symbol(f, Decl(controlFlowNullTypeAndLiteral.ts, 16, 36))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+
+    if(x === myNull) {
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+        const s: string = x;  // Error
+>s : Symbol(s, Decl(controlFlowNullTypeAndLiteral.ts, 20, 13))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+    }
+}
+
+
+-- out/symbols/go/inputs --
+controlFlowNullTypeAndLiteral.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/controlFlowNullTypeAndLiteral.symbols --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 53))
+
+const addOne = function (num: number) {
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+
+    return num + 1;
+>num : Symbol(num, Decl(controlFlowNullTypeAndLiteral.ts, 4, 25))
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne : Symbol(addOne, Decl(controlFlowNullTypeAndLiteral.ts, 4, 5))
+>objWithValMaybeNull.val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+>objWithValMaybeNull : Symbol(objWithValMaybeNull, Decl(controlFlowNullTypeAndLiteral.ts, 3, 5))
+>val : Symbol(val, Decl(controlFlowNullTypeAndLiteral.ts, 3, 28))
+
+function f(x: number | null) {
+>f : Symbol(f, Decl(controlFlowNullTypeAndLiteral.ts, 16, 36))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+
+    if(x === myNull) {
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+>myNull : Symbol(myNull, Decl(controlFlowNullTypeAndLiteral.ts, 2, 5))
+
+        const s: string = x;  // Error
+>s : Symbol(s, Decl(controlFlowNullTypeAndLiteral.ts, 20, 13))
+>x : Symbol(x, Decl(controlFlowNullTypeAndLiteral.ts, 18, 11))
+    }
+}
+
+
+-- out/symbols/rust/inputs --
+controlFlowNullTypeAndLiteral.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/controlFlowNullTypeAndLiteral.types --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : null
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>{ val: 1 } : { val: number; }
+>val : number
+>1 : 1
+
+const addOne = function (num: number) {
+>addOne : (num: number) => number
+>function (num: number) {    return num + 1;} : (num: number) => number
+>num : number
+
+    return num + 1;
+>num + 1 : number
+>num : number
+>1 : 1
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val !== null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val !== myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val === null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val === myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+function f(x: number | null) {
+>f : (x: number | null) => void
+>x : number | null
+
+    if(x === myNull) {
+>x === myNull : boolean
+>x : number | null
+>myNull : null
+
+        const s: string = x;  // Error
+>s : string
+>x : null
+    }
+}
+
+
+-- out/types/go/inputs --
+controlFlowNullTypeAndLiteral.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/controlFlowNullTypeAndLiteral.types --
+//// [tests/cases/compiler/controlFlowNullTypeAndLiteral.ts] ////
+
+=== controlFlowNullTypeAndLiteral.ts ===
+// Repros from #23771
+
+const myNull: null = null;
+>myNull : null
+
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>{ val: 1 } : { val: number; }
+>val : number
+>1 : 1
+
+const addOne = function (num: number) {
+>addOne : (num: number) => number
+>function (num: number) {    return num + 1;} : (num: number) => number
+>num : number
+
+    return num + 1;
+>num + 1 : number
+>num : number
+>1 : 1
+}
+
+if (objWithValMaybeNull.val !== null)
+>objWithValMaybeNull.val !== null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val !== myNull)
+>objWithValMaybeNull.val !== myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : number
+>objWithValMaybeNull : { val: number | null; }
+>val : number
+
+if (objWithValMaybeNull.val === null)
+>objWithValMaybeNull.val === null : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+if (objWithValMaybeNull.val === myNull)
+>objWithValMaybeNull.val === myNull : boolean
+>objWithValMaybeNull.val : number | null
+>objWithValMaybeNull : { val: number | null; }
+>val : number | null
+>myNull : null
+
+    addOne(objWithValMaybeNull.val);    // Error
+>addOne(objWithValMaybeNull.val) : number
+>addOne : (num: number) => number
+>objWithValMaybeNull.val : null
+>objWithValMaybeNull : { val: number | null; }
+>val : null
+
+function f(x: number | null) {
+>f : (x: number | null) => void
+>x : number | null
+
+    if(x === myNull) {
+>x === myNull : boolean
+>x : number | null
+>myNull : null
+
+        const s: string = x;  // Error
+>s : string
+>x : null
+    }
+}
+
+
+-- out/types/rust/inputs --
+controlFlowNullTypeAndLiteral.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strict=true
+option target=es2015
+unit controlFlowNullTypeAndLiteral.ts 608
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strict=true
+option target=es2015
+unit controlFlowNullTypeAndLiteral.ts 608
+// Repros from #23771
+
+const myNull: null = null;
+const objWithValMaybeNull: { val: number | null } = { val: 1 };
+const addOne = function (num: number) {
+    return num + 1;
+}
+
+if (objWithValMaybeNull.val !== null)
+    addOne(objWithValMaybeNull.val);
+if (objWithValMaybeNull.val !== myNull)
+    addOne(objWithValMaybeNull.val);
+
+if (objWithValMaybeNull.val === null)
+    addOne(objWithValMaybeNull.val);    // Error
+if (objWithValMaybeNull.val === myNull)
+    addOne(objWithValMaybeNull.val);    // Error
+
+function f(x: number | null) {
+    if(x === myNull) {
+        const s: string = x;  // Error
+    }
+}
+

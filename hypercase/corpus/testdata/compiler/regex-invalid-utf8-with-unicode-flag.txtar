@@ -1,0 +1,129 @@
+Upstream's compiler test regexInvalidUtf8WithUnicodeFlag.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts.
+-- in/test/tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts --
+// @target: esnext
+/€/u
+-- differences --
+units/go units/rust docs/DEFAULTS.md#command-line tsrs reads the source's invalid UTF-8 byte 0x80 as U+FFFD, three bytes where tsgo keeps the one byte, so the source text and the offsets after it differ.
+js/go js/rust docs/DEFAULTS.md#command-line tsrs reads the source's invalid UTF-8 byte 0x80 as U+FFFD, three bytes where tsgo keeps the one byte, so the source text and the offsets after it differ.
+types/go types/rust docs/DEFAULTS.md#command-line tsrs reads the source's invalid UTF-8 byte 0x80 as U+FFFD, three bytes where tsgo keeps the one byte, so the source text and the offsets after it differ.
+symbols/go symbols/rust docs/DEFAULTS.md#command-line tsrs reads the source's invalid UTF-8 byte 0x80 as U+FFFD, three bytes where tsgo keeps the one byte, so the source text and the offsets after it differ.
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+regexInvalidUtf8WithUnicodeFlag.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/regexInvalidUtf8WithUnicodeFlag.js --
+//// [tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts] ////
+
+//// [regexInvalidUtf8WithUnicodeFlag.ts]
+/€/u
+
+
+//// [regexInvalidUtf8WithUnicodeFlag.js]
+"use strict";
+/€/u;
+
+-- out/js/rust/inputs --
+regexInvalidUtf8WithUnicodeFlag.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/regexInvalidUtf8WithUnicodeFlag.js --
+//// [tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts] ////
+
+//// [regexInvalidUtf8WithUnicodeFlag.ts]
+/ï¿½/u
+
+
+//// [regexInvalidUtf8WithUnicodeFlag.js]
+"use strict";
+/ï¿½/u;
+
+-- out/symbols/go/inputs --
+regexInvalidUtf8WithUnicodeFlag.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/regexInvalidUtf8WithUnicodeFlag.symbols --
+//// [tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts] ////
+
+=== regexInvalidUtf8WithUnicodeFlag.ts ===
+
+/€/u
+
+
+-- out/symbols/rust/inputs --
+regexInvalidUtf8WithUnicodeFlag.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/regexInvalidUtf8WithUnicodeFlag.symbols --
+//// [tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts] ////
+
+=== regexInvalidUtf8WithUnicodeFlag.ts ===
+
+/ï¿½/u
+
+
+-- out/types/go/inputs --
+regexInvalidUtf8WithUnicodeFlag.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/regexInvalidUtf8WithUnicodeFlag.types --
+//// [tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts] ////
+
+=== regexInvalidUtf8WithUnicodeFlag.ts ===
+/€/u
+>/€/u : RegExp
+
+
+-- out/types/rust/inputs --
+regexInvalidUtf8WithUnicodeFlag.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/regexInvalidUtf8WithUnicodeFlag.types --
+//// [tests/cases/compiler/regexInvalidUtf8WithUnicodeFlag.ts] ////
+
+=== regexInvalidUtf8WithUnicodeFlag.ts ===
+/ï¿½/u
+>/ï¿½/u : RegExp
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=esnext
+unit regexInvalidUtf8WithUnicodeFlag.ts 5
+/€/u
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=esnext
+unit regexInvalidUtf8WithUnicodeFlag.ts 7
+/ï¿½/u
+

@@ -1,0 +1,437 @@
+Upstream's compiler test overloadConsecutiveness.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/overloadConsecutiveness.ts.
+-- in/test/tests/cases/compiler/overloadConsecutiveness.ts --
+// @target: es2015
+// @strict: false
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+overloadConsecutiveness.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/overloadConsecutiveness.errors.txt --
+overloadConsecutiveness.ts(3,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(3,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(3,25): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(5,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(5,17): error TS1128: Declaration or statement expected.
+overloadConsecutiveness.ts(5,28): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(8,8): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(10,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(10,9): error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+overloadConsecutiveness.ts(10,11): error TS2391: Function implementation is missing or not immediately following the declaration.
+
+
+==== overloadConsecutiveness.ts (16 errors) ====
+    // Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+    
+    function f1(), function f1();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+                            ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    function f2(), function f2() {}
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+    function f3() {}, function f3();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                    ~
+!!! error TS1128: Declaration or statement expected.
+                               ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    
+    class C {
+    	m1(), m1();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	      ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	m2(), m2() {}
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	m3() {}, m3();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	       ~
+!!! error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+    	         ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    }
+    
+-- out/errors/rust/inputs --
+overloadConsecutiveness.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/overloadConsecutiveness.errors.txt --
+overloadConsecutiveness.ts(3,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(3,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(3,25): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(4,14): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(5,10): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(5,17): error TS1128: Declaration or statement expected.
+overloadConsecutiveness.ts(5,28): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(8,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(8,8): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(9,6): error TS1144: '{' or ';' expected.
+overloadConsecutiveness.ts(10,2): error TS2391: Function implementation is missing or not immediately following the declaration.
+overloadConsecutiveness.ts(10,9): error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+overloadConsecutiveness.ts(10,11): error TS2391: Function implementation is missing or not immediately following the declaration.
+
+
+==== overloadConsecutiveness.ts (16 errors) ====
+    // Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+    
+    function f1(), function f1();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+                            ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    function f2(), function f2() {}
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                 ~
+!!! error TS1144: '{' or ';' expected.
+    function f3() {}, function f3();
+             ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+                    ~
+!!! error TS1128: Declaration or statement expected.
+                               ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    
+    class C {
+    	m1(), m1();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	      ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	m2(), m2() {}
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	    ~
+!!! error TS1144: '{' or ';' expected.
+    	m3() {}, m3();
+    	~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    	       ~
+!!! error TS1068: Unexpected token. A constructor, method, accessor, or property was expected.
+    	         ~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    }
+    
+-- out/js/go/inputs --
+overloadConsecutiveness.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/overloadConsecutiveness.js --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+//// [overloadConsecutiveness.ts]
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+
+
+//// [overloadConsecutiveness.js]
+"use strict";
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+function f1() { }
+function f2() { }
+function f2() { }
+function f3() { }
+class C {
+    m1() { }
+    m2() { }
+    m2() { }
+    m3() { }
+}
+
+-- out/js/rust/inputs --
+overloadConsecutiveness.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/overloadConsecutiveness.js --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+//// [overloadConsecutiveness.ts]
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+
+
+//// [overloadConsecutiveness.js]
+"use strict";
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+function f1() { }
+function f2() { }
+function f2() { }
+function f3() { }
+class C {
+    m1() { }
+    m2() { }
+    m2() { }
+    m3() { }
+}
+
+-- out/symbols/go/inputs --
+overloadConsecutiveness.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/overloadConsecutiveness.symbols --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+
+function f2(), function f2() {}
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+
+function f3() {}, function f3();
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+
+class C {
+>C : Symbol(C, Decl(overloadConsecutiveness.ts, 4, 32))
+
+	m1(), m1();
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+
+	m2(), m2() {}
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+
+	m3() {}, m3();
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+}
+
+
+-- out/symbols/rust/inputs --
+overloadConsecutiveness.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/overloadConsecutiveness.symbols --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+>f1 : Symbol(f1, Decl(overloadConsecutiveness.ts, 0, 0), Decl(overloadConsecutiveness.ts, 2, 14))
+
+function f2(), function f2() {}
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+>f2 : Symbol(f2, Decl(overloadConsecutiveness.ts, 2, 29), Decl(overloadConsecutiveness.ts, 3, 14))
+
+function f3() {}, function f3();
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+>f3 : Symbol(f3, Decl(overloadConsecutiveness.ts, 3, 31), Decl(overloadConsecutiveness.ts, 4, 17))
+
+class C {
+>C : Symbol(C, Decl(overloadConsecutiveness.ts, 4, 32))
+
+	m1(), m1();
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+>m1 : Symbol(C.m1, Decl(overloadConsecutiveness.ts, 6, 9), Decl(overloadConsecutiveness.ts, 7, 6))
+
+	m2(), m2() {}
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+>m2 : Symbol(C.m2, Decl(overloadConsecutiveness.ts, 7, 12), Decl(overloadConsecutiveness.ts, 8, 6))
+
+	m3() {}, m3();
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+>m3 : Symbol(C.m3, Decl(overloadConsecutiveness.ts, 8, 14), Decl(overloadConsecutiveness.ts, 9, 9))
+}
+
+
+-- out/types/go/inputs --
+overloadConsecutiveness.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/overloadConsecutiveness.types --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : { (): any; (): any; }
+>f1 : { (): any; (): any; }
+
+function f2(), function f2() {}
+>f2 : { (): any; (): void; }
+>f2 : { (): any; (): void; }
+
+function f3() {}, function f3();
+>f3 : { (): void; (): any; }
+>f3 : { (): void; (): any; }
+
+class C {
+>C : C
+
+	m1(), m1();
+>m1 : { (): any; (): any; }
+>m1 : { (): any; (): any; }
+
+	m2(), m2() {}
+>m2 : { (): any; (): void; }
+>m2 : { (): any; (): void; }
+
+	m3() {}, m3();
+>m3 : { (): void; (): any; }
+>m3 : { (): void; (): any; }
+}
+
+
+-- out/types/rust/inputs --
+overloadConsecutiveness.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/overloadConsecutiveness.types --
+//// [tests/cases/compiler/overloadConsecutiveness.ts] ////
+
+=== overloadConsecutiveness.ts ===
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+>f1 : { (): any; (): any; }
+>f1 : { (): any; (): any; }
+
+function f2(), function f2() {}
+>f2 : { (): any; (): void; }
+>f2 : { (): any; (): void; }
+
+function f3() {}, function f3();
+>f3 : { (): void; (): any; }
+>f3 : { (): void; (): any; }
+
+class C {
+>C : C
+
+	m1(), m1();
+>m1 : { (): any; (): any; }
+>m1 : { (): any; (): any; }
+
+	m2(), m2() {}
+>m2 : { (): any; (): void; }
+>m2 : { (): any; (): void; }
+
+	m3() {}, m3();
+>m3 : { (): void; (): any; }
+>m3 : { (): void; (): any; }
+}
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit overloadConsecutiveness.ts 301
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit overloadConsecutiveness.ts 301
+// Making sure compiler won't break with declarations that are consecutive in the AST but not consecutive in the source. Syntax errors intentional.
+
+function f1(), function f1();
+function f2(), function f2() {}
+function f3() {}, function f3();
+
+class C {
+	m1(), m1();
+	m2(), m2() {}
+	m3() {}, m3();
+}
+

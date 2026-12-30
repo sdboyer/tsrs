@@ -1,0 +1,1106 @@
+Upstream's compiler test uncalledFunctionChecksInConditional.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/uncalledFunctionChecksInConditional.ts.
+-- in/test/tests/cases/compiler/uncalledFunctionChecksInConditional.ts --
+// @target: es2015
+// @strictNullChecks: true
+
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+uncalledFunctionChecksInConditional.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/uncalledFunctionChecksInConditional.errors.txt --
+uncalledFunctionChecksInConditional.ts(5,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,14): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(13,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(32,10): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(36,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(40,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(44,16): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(48,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+
+
+==== uncalledFunctionChecksInConditional.ts (9 errors) ====
+    declare function isFoo(): boolean;
+    declare function isBar(): boolean;
+    declare const isUndefinedFoo: (() => boolean) | undefined;
+    
+    if (isFoo) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || isBar) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+                 ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo, isBar
+    }
+    
+    if (isFoo || isFoo()) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isUndefinedFoo || isFoo()) {
+        // no error
+    }
+    
+    if (isFoo && isFoo()) {
+        // no error
+    }
+    
+    declare const x: boolean;
+    declare const ux: boolean | undefined;
+    declare const y: boolean;
+    declare const uy: boolean | undefined;
+    declare function z(): boolean;
+    declare const uz: (() => boolean) | undefined;
+    
+    if (x || isFoo) {
+             ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || x) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || y || z() || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || uy || z || isUndefinedFoo) {
+                   ~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on z
+    }
+    
+    if (ux || y || uz || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x && z) {
+        // no error
+        z();
+    }
+-- out/errors/rust/inputs --
+uncalledFunctionChecksInConditional.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/uncalledFunctionChecksInConditional.errors.txt --
+uncalledFunctionChecksInConditional.ts(5,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(9,14): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(13,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(32,10): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(36,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(40,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(44,16): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+uncalledFunctionChecksInConditional.ts(48,22): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+
+
+==== uncalledFunctionChecksInConditional.ts (9 errors) ====
+    declare function isFoo(): boolean;
+    declare function isBar(): boolean;
+    declare const isUndefinedFoo: (() => boolean) | undefined;
+    
+    if (isFoo) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || isBar) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+                 ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo, isBar
+    }
+    
+    if (isFoo || isFoo()) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isUndefinedFoo || isFoo()) {
+        // no error
+    }
+    
+    if (isFoo && isFoo()) {
+        // no error
+    }
+    
+    declare const x: boolean;
+    declare const ux: boolean | undefined;
+    declare const y: boolean;
+    declare const uy: boolean | undefined;
+    declare function z(): boolean;
+    declare const uz: (() => boolean) | undefined;
+    
+    if (x || isFoo) {
+             ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (isFoo || x) {
+        ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || y || z() || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x || uy || z || isUndefinedFoo) {
+                   ~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on z
+    }
+    
+    if (ux || y || uz || isFoo) {
+                         ~~~~~
+!!! error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+        // error on isFoo
+    }
+    
+    if (x && z) {
+        // no error
+        z();
+    }
+-- out/js/go/inputs --
+uncalledFunctionChecksInConditional.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/uncalledFunctionChecksInConditional.js --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+//// [uncalledFunctionChecksInConditional.ts]
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+
+//// [uncalledFunctionChecksInConditional.js]
+"use strict";
+if (isFoo) {
+    // error on isFoo
+}
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+if (isFoo && isFoo()) {
+    // no error
+}
+if (x || isFoo) {
+    // error on isFoo
+}
+if (isFoo || x) {
+    // error on isFoo
+}
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+if (x && z) {
+    // no error
+    z();
+}
+
+-- out/js/rust/inputs --
+uncalledFunctionChecksInConditional.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/uncalledFunctionChecksInConditional.js --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+//// [uncalledFunctionChecksInConditional.ts]
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+
+//// [uncalledFunctionChecksInConditional.js]
+"use strict";
+if (isFoo) {
+    // error on isFoo
+}
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+if (isFoo && isFoo()) {
+    // no error
+}
+if (x || isFoo) {
+    // error on isFoo
+}
+if (isFoo || x) {
+    // error on isFoo
+}
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+if (x && z) {
+    // no error
+    z();
+}
+
+-- out/symbols/go/inputs --
+uncalledFunctionChecksInConditional.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/uncalledFunctionChecksInConditional.symbols --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+declare function isBar(): boolean;
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+if (isFoo) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+declare const x: boolean;
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+declare const ux: boolean | undefined;
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+
+declare const y: boolean;
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+
+declare const uy: boolean | undefined;
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+
+declare function z(): boolean;
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+declare const uz: (() => boolean) | undefined;
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+
+if (x || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+    // no error
+    z();
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+}
+
+-- out/symbols/rust/inputs --
+uncalledFunctionChecksInConditional.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/uncalledFunctionChecksInConditional.symbols --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+declare function isBar(): boolean;
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+if (isFoo) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isBar : Symbol(isBar, Decl(uncalledFunctionChecksInConditional.ts, 0, 34))
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // no error
+}
+
+declare const x: boolean;
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+declare const ux: boolean | undefined;
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+
+declare const y: boolean;
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+
+declare const uy: boolean | undefined;
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+
+declare function z(): boolean;
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+declare const uz: (() => boolean) | undefined;
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+
+if (x || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>uy : Symbol(uy, Decl(uncalledFunctionChecksInConditional.ts, 27, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+>isUndefinedFoo : Symbol(isUndefinedFoo, Decl(uncalledFunctionChecksInConditional.ts, 2, 13))
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux : Symbol(ux, Decl(uncalledFunctionChecksInConditional.ts, 25, 13))
+>y : Symbol(y, Decl(uncalledFunctionChecksInConditional.ts, 26, 13))
+>uz : Symbol(uz, Decl(uncalledFunctionChecksInConditional.ts, 29, 13))
+>isFoo : Symbol(isFoo, Decl(uncalledFunctionChecksInConditional.ts, 0, 0))
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x : Symbol(x, Decl(uncalledFunctionChecksInConditional.ts, 24, 13))
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+
+    // no error
+    z();
+>z : Symbol(z, Decl(uncalledFunctionChecksInConditional.ts, 27, 38))
+}
+
+-- out/types/go/inputs --
+uncalledFunctionChecksInConditional.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/uncalledFunctionChecksInConditional.types --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : () => boolean
+
+declare function isBar(): boolean;
+>isBar : () => boolean
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : (() => boolean) | undefined
+
+if (isFoo) {
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo || isBar : () => boolean
+>isFoo : () => boolean
+>isBar : () => boolean
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo || isFoo() : () => boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo || isFoo() : boolean | (() => boolean)
+>isUndefinedFoo : (() => boolean) | undefined
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo && isFoo() : boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+declare const x: boolean;
+>x : boolean
+
+declare const ux: boolean | undefined;
+>ux : boolean | undefined
+
+declare const y: boolean;
+>y : boolean
+
+declare const uy: boolean | undefined;
+>uy : boolean | undefined
+
+declare function z(): boolean;
+>z : () => boolean
+
+declare const uz: (() => boolean) | undefined;
+>uz : (() => boolean) | undefined
+
+if (x || isFoo) {
+>x || isFoo : true | (() => boolean)
+>x : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo || x : () => boolean
+>isFoo : () => boolean
+>x : boolean
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x || y || z() || isFoo : true | (() => boolean)
+>x || y || z() : boolean
+>x || y : boolean
+>x : boolean
+>y : boolean
+>z() : boolean
+>z : () => boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x || uy || z || isUndefinedFoo : true | (() => boolean)
+>x || uy || z : true | (() => boolean)
+>x || uy : boolean | undefined
+>x : boolean
+>uy : boolean | undefined
+>z : () => boolean
+>isUndefinedFoo : (() => boolean) | undefined
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux || y || uz || isFoo : true | (() => boolean)
+>ux || y || uz : true | (() => boolean) | undefined
+>ux || y : boolean
+>ux : boolean | undefined
+>y : boolean
+>uz : (() => boolean) | undefined
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x && z : false | (() => boolean)
+>x : boolean
+>z : () => boolean
+
+    // no error
+    z();
+>z() : boolean
+>z : () => boolean
+}
+
+-- out/types/rust/inputs --
+uncalledFunctionChecksInConditional.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/uncalledFunctionChecksInConditional.types --
+//// [tests/cases/compiler/uncalledFunctionChecksInConditional.ts] ////
+
+=== uncalledFunctionChecksInConditional.ts ===
+declare function isFoo(): boolean;
+>isFoo : () => boolean
+
+declare function isBar(): boolean;
+>isBar : () => boolean
+
+declare const isUndefinedFoo: (() => boolean) | undefined;
+>isUndefinedFoo : (() => boolean) | undefined
+
+if (isFoo) {
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+>isFoo || isBar : () => boolean
+>isFoo : () => boolean
+>isBar : () => boolean
+
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+>isFoo || isFoo() : () => boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+>isUndefinedFoo || isFoo() : boolean | (() => boolean)
+>isUndefinedFoo : (() => boolean) | undefined
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+if (isFoo && isFoo()) {
+>isFoo && isFoo() : boolean
+>isFoo : () => boolean
+>isFoo() : boolean
+>isFoo : () => boolean
+
+    // no error
+}
+
+declare const x: boolean;
+>x : boolean
+
+declare const ux: boolean | undefined;
+>ux : boolean | undefined
+
+declare const y: boolean;
+>y : boolean
+
+declare const uy: boolean | undefined;
+>uy : boolean | undefined
+
+declare function z(): boolean;
+>z : () => boolean
+
+declare const uz: (() => boolean) | undefined;
+>uz : (() => boolean) | undefined
+
+if (x || isFoo) {
+>x || isFoo : true | (() => boolean)
+>x : boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (isFoo || x) {
+>isFoo || x : () => boolean
+>isFoo : () => boolean
+>x : boolean
+
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+>x || y || z() || isFoo : true | (() => boolean)
+>x || y || z() : boolean
+>x || y : boolean
+>x : boolean
+>y : boolean
+>z() : boolean
+>z : () => boolean
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+>x || uy || z || isUndefinedFoo : true | (() => boolean)
+>x || uy || z : true | (() => boolean)
+>x || uy : boolean | undefined
+>x : boolean
+>uy : boolean | undefined
+>z : () => boolean
+>isUndefinedFoo : (() => boolean) | undefined
+
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+>ux || y || uz || isFoo : true | (() => boolean)
+>ux || y || uz : true | (() => boolean) | undefined
+>ux || y : boolean
+>ux : boolean | undefined
+>y : boolean
+>uz : (() => boolean) | undefined
+>isFoo : () => boolean
+
+    // error on isFoo
+}
+
+if (x && z) {
+>x && z : false | (() => boolean)
+>x : boolean
+>z : () => boolean
+
+    // no error
+    z();
+>z() : boolean
+>z : () => boolean
+}
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strictnullchecks=true
+option target=es2015
+unit uncalledFunctionChecksInConditional.ts 870
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strictnullchecks=true
+option target=es2015
+unit uncalledFunctionChecksInConditional.ts 870
+declare function isFoo(): boolean;
+declare function isBar(): boolean;
+declare const isUndefinedFoo: (() => boolean) | undefined;
+
+if (isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || isBar) {
+    // error on isFoo, isBar
+}
+
+if (isFoo || isFoo()) {
+    // error on isFoo
+}
+
+if (isUndefinedFoo || isFoo()) {
+    // no error
+}
+
+if (isFoo && isFoo()) {
+    // no error
+}
+
+declare const x: boolean;
+declare const ux: boolean | undefined;
+declare const y: boolean;
+declare const uy: boolean | undefined;
+declare function z(): boolean;
+declare const uz: (() => boolean) | undefined;
+
+if (x || isFoo) {
+    // error on isFoo
+}
+
+if (isFoo || x) {
+    // error on isFoo
+}
+
+if (x || y || z() || isFoo) {
+    // error on isFoo
+}
+
+if (x || uy || z || isUndefinedFoo) {
+    // error on z
+}
+
+if (ux || y || uz || isFoo) {
+    // error on isFoo
+}
+
+if (x && z) {
+    // no error
+    z();
+}

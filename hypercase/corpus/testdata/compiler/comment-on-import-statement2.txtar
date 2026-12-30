@@ -1,0 +1,157 @@
+Upstream's compiler test commentOnImportStatement2.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/commentOnImportStatement2.ts.
+-- in/test/tests/cases/compiler/commentOnImportStatement2.ts --
+// @target: es2015
+// @module: commonjs
+// @removeComments: false
+/* not copyright */
+import foo = require('./foo');
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/commentOnImportStatement2.errors.txt --
+commentOnImportStatement2.ts(2,22): error TS2307: Cannot find module './foo' or its corresponding type declarations.
+
+
+==== commentOnImportStatement2.ts (1 errors) ====
+    /* not copyright */
+    import foo = require('./foo');
+                         ~~~~~~~
+!!! error TS2307: Cannot find module './foo' or its corresponding type declarations.
+-- out/errors/go/inputs --
+commentOnImportStatement2.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/commentOnImportStatement2.errors.txt --
+commentOnImportStatement2.ts(2,22): error TS2307: Cannot find module './foo' or its corresponding type declarations.
+
+
+==== commentOnImportStatement2.ts (1 errors) ====
+    /* not copyright */
+    import foo = require('./foo');
+                         ~~~~~~~
+!!! error TS2307: Cannot find module './foo' or its corresponding type declarations.
+-- out/errors/rust/inputs --
+commentOnImportStatement2.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/commentOnImportStatement2.js --
+//// [tests/cases/compiler/commentOnImportStatement2.ts] ////
+
+//// [commentOnImportStatement2.ts]
+/* not copyright */
+import foo = require('./foo');
+
+//// [commentOnImportStatement2.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+-- out/js/go/inputs --
+commentOnImportStatement2.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/commentOnImportStatement2.js --
+//// [tests/cases/compiler/commentOnImportStatement2.ts] ////
+
+//// [commentOnImportStatement2.ts]
+/* not copyright */
+import foo = require('./foo');
+
+//// [commentOnImportStatement2.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+
+-- out/js/rust/inputs --
+commentOnImportStatement2.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/commentOnImportStatement2.symbols --
+//// [tests/cases/compiler/commentOnImportStatement2.ts] ////
+
+=== commentOnImportStatement2.ts ===
+/* not copyright */
+import foo = require('./foo');
+>foo : Symbol(foo, Decl(commentOnImportStatement2.ts, 0, 0))
+
+
+-- out/symbols/go/inputs --
+commentOnImportStatement2.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/commentOnImportStatement2.symbols --
+//// [tests/cases/compiler/commentOnImportStatement2.ts] ////
+
+=== commentOnImportStatement2.ts ===
+/* not copyright */
+import foo = require('./foo');
+>foo : Symbol(foo, Decl(commentOnImportStatement2.ts, 0, 0))
+
+
+-- out/symbols/rust/inputs --
+commentOnImportStatement2.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/commentOnImportStatement2.types --
+//// [tests/cases/compiler/commentOnImportStatement2.ts] ////
+
+=== commentOnImportStatement2.ts ===
+/* not copyright */
+import foo = require('./foo');
+>foo : any
+
+
+-- out/types/go/inputs --
+commentOnImportStatement2.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/commentOnImportStatement2.types --
+//// [tests/cases/compiler/commentOnImportStatement2.ts] ////
+
+=== commentOnImportStatement2.ts ===
+/* not copyright */
+import foo = require('./foo');
+>foo : any
+
+
+-- out/types/rust/inputs --
+commentOnImportStatement2.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option module=commonjs
+option removecomments=false
+option target=es2015
+unit commentOnImportStatement2.ts 50
+/* not copyright */
+import foo = require('./foo');
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option module=commonjs
+option removecomments=false
+option target=es2015
+unit commentOnImportStatement2.ts 50
+/* not copyright */
+import foo = require('./foo');

@@ -1,0 +1,787 @@
+Upstream's compiler test declarationEmitDefaultImportPrivateClass.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts --
+// @declaration: true
+// @emitDeclarationOnly: true
+// @module: commonjs, nodenext, preserve
+// @esModuleInterop: true
+
+// @filename: route.d.ts
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+// @filename: index.ts
+import Route from "./route";
+export const route = new Route();
+-- out/compile/go/error.txt --
+the test's directives give 3 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 3 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-commonjs/about --
+The test in its configuration module=commonjs, as upstream's harness names it.
+-- variant/module-commonjs/in/configuration/name --
+module=commonjs
+-- variant/module-commonjs/out/compile/go/inputs --
+-- variant/module-commonjs/out/compile/go/outcome --
+passed
+-- variant/module-commonjs/out/compile/rust/inputs --
+-- variant/module-commonjs/out/compile/rust/outcome --
+passed
+-- variant/module-commonjs/out/errors/go/inputs --
+-- variant/module-commonjs/out/errors/go/outcome --
+passed
+-- variant/module-commonjs/out/errors/rust/inputs --
+-- variant/module-commonjs/out/errors/rust/outcome --
+passed
+-- variant/module-commonjs/out/js/go/declarationEmitDefaultImportPrivateClass(module=commonjs).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-commonjs/out/js/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).js
+  all inputs
+-- variant/module-commonjs/out/js/go/outcome --
+passed
+-- variant/module-commonjs/out/js/rust/declarationEmitDefaultImportPrivateClass(module=commonjs).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-commonjs/out/js/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).js
+  all inputs
+-- variant/module-commonjs/out/js/rust/outcome --
+passed
+-- variant/module-commonjs/out/symbols/go/declarationEmitDefaultImportPrivateClass(module=commonjs).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-commonjs/out/symbols/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).symbols
+  all inputs
+-- variant/module-commonjs/out/symbols/go/outcome --
+passed
+-- variant/module-commonjs/out/symbols/rust/declarationEmitDefaultImportPrivateClass(module=commonjs).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-commonjs/out/symbols/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).symbols
+  all inputs
+-- variant/module-commonjs/out/symbols/rust/outcome --
+passed
+-- variant/module-commonjs/out/types/go/declarationEmitDefaultImportPrivateClass(module=commonjs).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-commonjs/out/types/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).types
+  all inputs
+-- variant/module-commonjs/out/types/go/outcome --
+passed
+-- variant/module-commonjs/out/types/rust/declarationEmitDefaultImportPrivateClass(module=commonjs).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-commonjs/out/types/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=commonjs).types
+  all inputs
+-- variant/module-commonjs/out/types/rust/outcome --
+passed
+-- variant/module-commonjs/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-commonjs/out/units/go/outcome --
+passed
+-- variant/module-commonjs/out/units/go/units.txt --
+configuration module=commonjs
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-commonjs/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-commonjs/out/units/rust/outcome --
+passed
+-- variant/module-commonjs/out/units/rust/units.txt --
+configuration module=commonjs
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-nodenext/about --
+The test in its configuration module=nodenext, as upstream's harness names it.
+-- variant/module-nodenext/in/configuration/name --
+module=nodenext
+-- variant/module-nodenext/out/compile/go/inputs --
+-- variant/module-nodenext/out/compile/go/outcome --
+passed
+-- variant/module-nodenext/out/compile/rust/inputs --
+-- variant/module-nodenext/out/compile/rust/outcome --
+passed
+-- variant/module-nodenext/out/errors/go/inputs --
+-- variant/module-nodenext/out/errors/go/outcome --
+passed
+-- variant/module-nodenext/out/errors/rust/inputs --
+-- variant/module-nodenext/out/errors/rust/outcome --
+passed
+-- variant/module-nodenext/out/js/go/declarationEmitDefaultImportPrivateClass(module=nodenext).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-nodenext/out/js/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).js
+  all inputs
+-- variant/module-nodenext/out/js/go/outcome --
+passed
+-- variant/module-nodenext/out/js/rust/declarationEmitDefaultImportPrivateClass(module=nodenext).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-nodenext/out/js/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).js
+  all inputs
+-- variant/module-nodenext/out/js/rust/outcome --
+passed
+-- variant/module-nodenext/out/symbols/go/declarationEmitDefaultImportPrivateClass(module=nodenext).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-nodenext/out/symbols/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).symbols
+  all inputs
+-- variant/module-nodenext/out/symbols/go/outcome --
+passed
+-- variant/module-nodenext/out/symbols/rust/declarationEmitDefaultImportPrivateClass(module=nodenext).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-nodenext/out/symbols/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).symbols
+  all inputs
+-- variant/module-nodenext/out/symbols/rust/outcome --
+passed
+-- variant/module-nodenext/out/types/go/declarationEmitDefaultImportPrivateClass(module=nodenext).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-nodenext/out/types/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).types
+  all inputs
+-- variant/module-nodenext/out/types/go/outcome --
+passed
+-- variant/module-nodenext/out/types/rust/declarationEmitDefaultImportPrivateClass(module=nodenext).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-nodenext/out/types/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=nodenext).types
+  all inputs
+-- variant/module-nodenext/out/types/rust/outcome --
+passed
+-- variant/module-nodenext/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-nodenext/out/units/go/outcome --
+passed
+-- variant/module-nodenext/out/units/go/units.txt --
+configuration module=nodenext
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-nodenext/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-nodenext/out/units/rust/outcome --
+passed
+-- variant/module-nodenext/out/units/rust/units.txt --
+configuration module=nodenext
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-preserve/about --
+The test in its configuration module=preserve, as upstream's harness names it.
+-- variant/module-preserve/in/configuration/name --
+module=preserve
+-- variant/module-preserve/out/compile/go/inputs --
+-- variant/module-preserve/out/compile/go/outcome --
+passed
+-- variant/module-preserve/out/compile/rust/inputs --
+-- variant/module-preserve/out/compile/rust/outcome --
+passed
+-- variant/module-preserve/out/errors/go/inputs --
+-- variant/module-preserve/out/errors/go/outcome --
+passed
+-- variant/module-preserve/out/errors/rust/inputs --
+-- variant/module-preserve/out/errors/rust/outcome --
+passed
+-- variant/module-preserve/out/js/go/declarationEmitDefaultImportPrivateClass(module=preserve).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-preserve/out/js/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).js
+  all inputs
+-- variant/module-preserve/out/js/go/outcome --
+passed
+-- variant/module-preserve/out/js/rust/declarationEmitDefaultImportPrivateClass(module=preserve).js --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+//// [route.d.ts]
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+//// [index.ts]
+import Route from "./route";
+export const route = new Route();
+
+
+
+//// [index.d.ts]
+import Route from "./route";
+export declare const route: Route;
+
+-- variant/module-preserve/out/js/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).js
+  all inputs
+-- variant/module-preserve/out/js/rust/outcome --
+passed
+-- variant/module-preserve/out/symbols/go/declarationEmitDefaultImportPrivateClass(module=preserve).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-preserve/out/symbols/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).symbols
+  all inputs
+-- variant/module-preserve/out/symbols/go/outcome --
+passed
+-- variant/module-preserve/out/symbols/rust/declarationEmitDefaultImportPrivateClass(module=preserve).symbols --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : Symbol(Schema, Decl(route.d.ts, 0, 0))
+
+declare class Route {
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+    private parts;
+>parts : Symbol(Route.parts, Decl(route.d.ts, 1, 21))
+}
+export = Route;
+>Route : Symbol(Route, Decl(route.d.ts, 0, 29))
+
+=== index.ts ===
+import Route from "./route";
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+export const route = new Route();
+>route : Symbol(route, Decl(index.ts, 1, 12))
+>Route : Symbol(Route, Decl(index.ts, 0, 6))
+
+
+-- variant/module-preserve/out/symbols/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).symbols
+  all inputs
+-- variant/module-preserve/out/symbols/rust/outcome --
+passed
+-- variant/module-preserve/out/types/go/declarationEmitDefaultImportPrivateClass(module=preserve).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-preserve/out/types/go/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).types
+  all inputs
+-- variant/module-preserve/out/types/go/outcome --
+passed
+-- variant/module-preserve/out/types/rust/declarationEmitDefaultImportPrivateClass(module=preserve).types --
+//// [tests/cases/compiler/declarationEmitDefaultImportPrivateClass.ts] ////
+
+=== route.d.ts ===
+export type Schema = unknown;
+>Schema : unknown
+
+declare class Route {
+>Route : Route
+
+    private parts;
+>parts : any
+}
+export = Route;
+>Route : Route
+
+=== index.ts ===
+import Route from "./route";
+>Route : typeof Route
+
+export const route = new Route();
+>route : Route
+>new Route() : Route
+>Route : typeof Route
+
+
+-- variant/module-preserve/out/types/rust/inputs --
+declarationEmitDefaultImportPrivateClass(module=preserve).types
+  all inputs
+-- variant/module-preserve/out/types/rust/outcome --
+passed
+-- variant/module-preserve/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/module-preserve/out/units/go/outcome --
+passed
+-- variant/module-preserve/out/units/go/units.txt --
+configuration module=preserve
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();
+-- variant/module-preserve/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/module-preserve/out/units/rust/outcome --
+passed
+-- variant/module-preserve/out/units/rust/units.txt --
+configuration module=preserve
+current directory /.src
+option declaration=true
+option emitdeclarationonly=true
+option esmoduleinterop=true
+option module=commonjs, nodenext, preserve
+unit route.d.ts 89
+export type Schema = unknown;
+declare class Route {
+    private parts;
+}
+export = Route;
+
+unit index.ts 62
+import Route from "./route";
+export const route = new Route();

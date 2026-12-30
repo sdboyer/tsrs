@@ -1,0 +1,120 @@
+tsrs's regression indexed-access-during-base-cycle: resolving `C`'s base types resolves the cycle through `A` and `B`, and `C`'s second base clause asks for `B["a" | "b"]` while those base types are still being resolved. tsgo-ref enters the cycle at `B`, so `B` does not inherit `a` and reports TS2322 on the final assignment (expected.txt, the same at 1 and 4 checkers). With --fast tsrs enters every cycle at the member declared first in program order, `A` (notes/fix-history-dependent-diagnostics.md): `B` inherits `a` and the program checks (expected.fast.txt). The memos tsrs adds (`TSRS_IA_MEMO`, the template literal memo) must not keep an answer read before the cycle was resolved, in either mode.
+-- in/project/index.ts --
+interface FromA { fromA: number; }
+interface FromB { fromB: string; }
+interface FromIdx { fromIdx: boolean; }
+interface Box<T> { v: T; }
+type ForceEval<T, K extends keyof T> = T[K] extends never ? Box<1> : Box<2>;
+type ReadB<T, K extends keyof T> = T[K] & {};
+
+declare const _pre: FromA | FromB | FromIdx;
+
+// @ts-expect-error
+interface C extends B, ForceEval<B, "a" | "b"> {}
+// @ts-expect-error
+interface A extends B { a: FromA; }
+// @ts-expect-error
+interface B extends A { b: FromB; [k: string]: FromIdx | FromA | FromB; }
+
+declare const after: ReadB<B, "a" | "b">;
+export const check: FromA | FromB = after;
+-- in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"types":[]},"files":["index.ts"]}
+-- out/tsc/go/expected.txt --
+index.ts(18,14): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+index.ts(18,14): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"types":[]},"files":["index.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+index.ts(18,14): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"types":[]},"files":["index.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+index.ts(18,14): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/index.ts --
+interface FromA { fromA: number; }
+interface FromB { fromB: string; }
+interface FromIdx { fromIdx: boolean; }
+interface Box<T> { v: T; }
+type ForceEval<T, K extends keyof T> = T[K] extends never ? Box<1> : Box;
+type ReadB<T, K extends keyof T> = T[K] & {};
+
+declare const _pre: FromA | FromB | FromIdx;
+
+// @ts-expect-error
+interface C extends B, ForceEval<B, "a" | "b"> {}
+// @ts-expect-error
+interface A extends B { a: FromA; }
+// @ts-expect-error
+interface B extends A { b: FromB; [k: string]: FromIdx | FromA | FromB; }
+
+declare const after: ReadB<B, "a" | "b">;
+export const check: FromA | FromB = after;
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+index.ts(5,70): error TS2314: Generic type 'Box<T>' requires 1 type argument(s).
+index.ts(10,1): error TS2578: Unused '@ts-expect-error' directive.
+index.ts(18,14): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/index.ts --
+interface FromA { fromA: number; }
+interface FromB { fromB: string; }
+interface FromIdx { fromIdx: boolean; }
+interface Box<T> { v: T; }
+type ForceEval<T, K extends keyof T> = T[K] extends never ? Box<1> : Box;
+type ReadB<T, K extends keyof T> = T[K] & {};
+
+declare const _pre: FromA | FromB | FromIdx;
+
+// @ts-expect-error
+interface C extends B, ForceEval<B, "a" | "b"> {}
+// @ts-expect-error
+interface A extends B { a: FromA; }
+// @ts-expect-error
+interface B extends A { b: FromB; [k: string]: FromIdx | FromA | FromB; }
+
+declare const after: ReadB<B, "a" | "b">;
+export const check: FromA | FromB = after;
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+index.ts(5,70): error TS2314: Generic type 'Box<T>' requires 1 type argument(s).
+index.ts(10,1): error TS2578: Unused '@ts-expect-error' directive.
+index.ts(18,14): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/declined --
+its tsconfig.json lists fewer than two files
+-- perturbation/reversed-files/rust/declined --
+its tsconfig.json lists fewer than two files

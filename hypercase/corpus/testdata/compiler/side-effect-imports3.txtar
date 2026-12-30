@@ -1,0 +1,1150 @@
+Upstream's compiler test sideEffectImports3.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/sideEffectImports3.ts. Upstream's harness runs it in the configurations its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/sideEffectImports3.ts --
+// @target: es2015
+// @noUncheckedSideEffectImports: true,false
+// @module: nodenext
+// @moduleDetection: legacy,auto,force
+
+// @filename: index.ts
+import "./not-a-module";
+
+// @filename: not-a-module.ts
+console.log("Hello, world!");
+-- out/compile/go/error.txt --
+the test's directives give 6 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 6 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/about --
+The test in its configuration moduledetection=auto,nouncheckedsideeffectimports=false, as upstream's harness names it.
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/in/configuration/name --
+moduledetection=auto,nouncheckedsideeffectimports=false
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/compile/go/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/compile/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/compile/rust/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/compile/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/errors/go/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/errors/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/errors/rust/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/errors/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/js/go/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).js
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/js/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/js/go/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/js/rust/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).js
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/js/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/js/rust/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/symbols/go/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).symbols
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/symbols/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/symbols/go/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/symbols/rust/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).symbols
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/symbols/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/symbols/rust/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/types/go/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).types
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/types/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/types/go/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/types/rust/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).types
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/types/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/types/rust/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=false).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/units/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/units/go/units.txt --
+configuration moduledetection=auto,nouncheckedsideeffectimports=false
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/units/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-false/out/units/rust/units.txt --
+configuration moduledetection=auto,nouncheckedsideeffectimports=false
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/about --
+The test in its configuration moduledetection=auto,nouncheckedsideeffectimports=true, as upstream's harness names it.
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/in/configuration/name --
+moduledetection=auto,nouncheckedsideeffectimports=true
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/compile/go/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/compile/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/compile/rust/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/compile/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/errors/go/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/errors/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/errors/rust/inputs --
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/errors/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/js/go/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).js
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/js/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/js/go/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/js/rust/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).js
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/js/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/js/rust/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/symbols/go/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).symbols
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/symbols/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/symbols/go/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/symbols/rust/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).symbols
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/symbols/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/symbols/rust/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/types/go/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).types
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/types/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/types/go/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/types/rust/inputs --
+sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).types
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/types/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/types/rust/sideEffectImports3(moduledetection=auto,nouncheckedsideeffectimports=true).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/units/go/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/units/go/units.txt --
+configuration moduledetection=auto,nouncheckedsideeffectimports=true
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/units/rust/outcome --
+passed
+-- variant/moduledetection-auto-nouncheckedsideeffectimports-true/out/units/rust/units.txt --
+configuration moduledetection=auto,nouncheckedsideeffectimports=true
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/about --
+The test in its configuration moduledetection=force,nouncheckedsideeffectimports=false, as upstream's harness names it.
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/in/configuration/name --
+moduledetection=force,nouncheckedsideeffectimports=false
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/compile/go/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/compile/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/compile/rust/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/compile/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/errors/go/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/errors/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/errors/rust/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/errors/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/js/go/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).js
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/js/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/js/go/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/js/rust/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).js
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/js/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/js/rust/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/symbols/go/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).symbols
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/symbols/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/symbols/go/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/symbols/rust/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).symbols
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/symbols/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/symbols/rust/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/types/go/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).types
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/types/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/types/go/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/types/rust/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).types
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/types/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/types/rust/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=false).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/units/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/units/go/units.txt --
+configuration moduledetection=force,nouncheckedsideeffectimports=false
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/units/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-false/out/units/rust/units.txt --
+configuration moduledetection=force,nouncheckedsideeffectimports=false
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/about --
+The test in its configuration moduledetection=force,nouncheckedsideeffectimports=true, as upstream's harness names it.
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/in/configuration/name --
+moduledetection=force,nouncheckedsideeffectimports=true
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/compile/go/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/compile/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/compile/rust/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/compile/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/errors/go/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/errors/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/errors/rust/inputs --
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/errors/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/js/go/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).js
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/js/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/js/go/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/js/rust/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).js
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/js/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/js/rust/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/symbols/go/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).symbols
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/symbols/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/symbols/go/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/symbols/rust/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).symbols
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/symbols/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/symbols/rust/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/types/go/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).types
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/types/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/types/go/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/types/rust/inputs --
+sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).types
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/types/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/types/rust/sideEffectImports3(moduledetection=force,nouncheckedsideeffectimports=true).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/units/go/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/units/go/units.txt --
+configuration moduledetection=force,nouncheckedsideeffectimports=true
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/units/rust/outcome --
+passed
+-- variant/moduledetection-force-nouncheckedsideeffectimports-true/out/units/rust/units.txt --
+configuration moduledetection=force,nouncheckedsideeffectimports=true
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/about --
+The test in its configuration moduledetection=legacy,nouncheckedsideeffectimports=false, as upstream's harness names it.
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/in/configuration/name --
+moduledetection=legacy,nouncheckedsideeffectimports=false
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/compile/go/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/compile/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/compile/rust/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/compile/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/errors/go/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/errors/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/errors/rust/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/errors/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/js/go/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).js
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/js/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/js/go/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/js/rust/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).js
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/js/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/js/rust/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/symbols/go/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).symbols
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/symbols/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/symbols/go/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/symbols/rust/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).symbols
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/symbols/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/symbols/rust/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/types/go/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).types
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/types/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/types/go/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/types/rust/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).types
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/types/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/types/rust/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=false).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/units/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/units/go/units.txt --
+configuration moduledetection=legacy,nouncheckedsideeffectimports=false
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/units/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-false/out/units/rust/units.txt --
+configuration moduledetection=legacy,nouncheckedsideeffectimports=false
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/about --
+The test in its configuration moduledetection=legacy,nouncheckedsideeffectimports=true, as upstream's harness names it.
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/in/configuration/name --
+moduledetection=legacy,nouncheckedsideeffectimports=true
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/compile/go/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/compile/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/compile/rust/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/compile/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/errors/go/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/errors/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/errors/rust/inputs --
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/errors/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/js/go/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).js
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/js/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/js/go/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/js/rust/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).js
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/js/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/js/rust/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).js --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+//// [index.ts]
+import "./not-a-module";
+
+//// [not-a-module.ts]
+console.log("Hello, world!");
+
+
+//// [not-a-module.js]
+"use strict";
+console.log("Hello, world!");
+//// [index.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+require("./not-a-module");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/symbols/go/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).symbols
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/symbols/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/symbols/go/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/symbols/rust/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).symbols
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/symbols/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/symbols/rust/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).symbols --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/types/go/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).types
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/types/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/types/go/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/types/rust/inputs --
+sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).types
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/types/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/types/rust/sideEffectImports3(moduledetection=legacy,nouncheckedsideeffectimports=true).types --
+//// [tests/cases/compiler/sideEffectImports3.ts] ////
+
+=== index.ts ===
+
+import "./not-a-module";
+
+=== not-a-module.ts ===
+console.log("Hello, world!");
+>console.log("Hello, world!") : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>"Hello, world!" : "Hello, world!"
+
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/units/go/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/units/go/units.txt --
+configuration moduledetection=legacy,nouncheckedsideeffectimports=true
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/units/rust/outcome --
+passed
+-- variant/moduledetection-legacy-nouncheckedsideeffectimports-true/out/units/rust/units.txt --
+configuration moduledetection=legacy,nouncheckedsideeffectimports=true
+current directory /.src
+option module=nodenext
+option moduledetection=legacy,auto,force
+option nouncheckedsideeffectimports=true,false
+option target=es2015
+unit index.ts 25
+import "./not-a-module";
+
+unit not-a-module.ts 30
+console.log("Hello, world!");
+

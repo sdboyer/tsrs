@@ -1,0 +1,123 @@
+tsrs's regression base-type-cycle-reset-indexed-access: `A` and `B` extend each other (cycle.ts), and `C`'s second base clause reads `B["a" | "b"]` while `C`'s base types are being resolved. Go resolves the cycle from whichever member a checker asks about first, and that member drops its base in the cycle: - entered at `B` (cycle.ts checked first, through `C`): `A` inherits `b`, `B` does not inherit `a`, so `B["a"]` is the index signature's type and use.ts gets TS2322 (tsgo-ref at 1, 2, 3 and 5 checkers, and single-threaded: expected.txt); - entered at `A` (use.ts on a checker of its own reads `A["b"]` first): `A` has no `b` (TS2339) and `B` inherits `a` (tsgo-ref at 4 and 8 checkers). With --fast tsrs enters every cycle at the member declared first in program order, `A` (notes/fix-history-dependent-diagnostics.md), so expected.fast.txt at every checker count. The indexed-access memo (`TSRS_IA_MEMO`, on under --fast) used to keep the `B["a" | "b"]` that `C`'s base clause read before the cycle was resolved again from `A`: one checker printed both errors, which no order of resolution gives, and `TSRS_IA_MEMO=shadow` panicked.
+-- in/project/cycle.ts --
+// @ts-expect-error
+interface C extends B, ForceEval<B, "a" | "b"> {}
+// @ts-expect-error
+interface A extends B { a: FromA; }
+// @ts-expect-error
+interface B extends A { b: FromB; [k: string]: FromIdx | FromA | FromB; }
+-- in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"types":[]},"files":["types.ts","cycle.ts","use.ts"]}
+-- in/project/types.ts --
+interface FromA { fromA: number; }
+interface FromB { fromB: string; }
+interface FromIdx { fromIdx: boolean; }
+interface Box<T> { v: T; }
+type ForceEval<T, K extends keyof T> = T[K] extends never ? Box<1> : Box<2>;
+type ReadB<T, K extends keyof T> = T[K] & {};
+-- in/project/use.ts --
+declare const fromA: A["b"];
+declare const fromB: ReadB<B, "a" | "b">;
+const check: FromA | FromB = fromB;
+-- out/tsc/go/expected.txt --
+use.ts(3,7): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+use.ts(3,7): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"types":[]},"files":["types.ts","cycle.ts","use.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+use.ts(1,24): error TS2339: Property 'b' does not exist on type 'A'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"types":[]},"files":["types.ts","cycle.ts","use.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+use.ts(1,24): error TS2339: Property 'b' does not exist on type 'A'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/cycle.ts --
+// @ts-expect-error
+interface C extends B, ForceEval<B, "a" | "bx"> {}
+// @ts-expect-error
+interface A extends B { a: FromA; }
+// @ts-expect-error
+interface B extends A { b: FromB; [k: string]: FromIdx | FromA | FromB; }
+-- perturbation/mutated/go/in/project/types.ts --
+interface FromA { fromA: number; }
+interface FromB { fromB: string; }
+interface FromIdx { fromIdx: never; }
+interface Box<T> { v: T; }
+type ForceEval<T, K extends keyof T> = T[K] extends never ? Box<1> : Box<2>;
+type ReadB<T, K extends keyof T> = T[K] & {};
+-- perturbation/mutated/go/in/project/use.ts --
+declare const fromA: A["b"];
+declare const fromB: ReadB<never>;
+const check: FromA | FromB = fromB;
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+use.ts(2,22): error TS2314: Generic type 'ReadB' requires 2 type argument(s).
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/cycle.ts --
+// @ts-expect-error
+interface C extends B, ForceEval<B, "a" | "bx"> {}
+// @ts-expect-error
+interface A extends B { a: FromA; }
+// @ts-expect-error
+interface B extends A { b: FromB; [k: string]: FromIdx | FromA | FromB; }
+-- perturbation/mutated/rust/in/project/types.ts --
+interface FromA { fromA: number; }
+interface FromB { fromB: string; }
+interface FromIdx { fromIdx: never; }
+interface Box<T> { v: T; }
+type ForceEval<T, K extends keyof T> = T[K] extends never ? Box<1> : Box<2>;
+type ReadB<T, K extends keyof T> = T[K] & {};
+-- perturbation/mutated/rust/in/project/use.ts --
+declare const fromA: A["b"];
+declare const fromB: ReadB<never>;
+const check: FromA | FromB = fromB;
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+use.ts(2,22): error TS2314: Generic type 'ReadB' requires 2 type argument(s).
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"types":[]},"files":["use.ts", "cycle.ts", "types.ts"]}
+-- perturbation/reversed-files/go/out/tsc/go/expected.txt --
+use.ts(1,24): error TS2339: Property 'b' does not exist on type 'A'.
+-- perturbation/reversed-files/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/go/out/tsc/go/outcome --
+passed
+-- perturbation/reversed-files/rust/in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"types":[]},"files":["use.ts", "cycle.ts", "types.ts"]}
+-- perturbation/reversed-files/rust/out/tsc/rust/expected.txt --
+use.ts(1,24): error TS2339: Property 'b' does not exist on type 'A'.
+-- perturbation/reversed-files/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/tsc/rust/outcome --
+passed

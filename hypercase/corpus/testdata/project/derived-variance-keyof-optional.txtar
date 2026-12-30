@@ -1,0 +1,103 @@
+tsrs's regression derived-variance-keyof-optional: A fuzz finding for derived variance: {} and { a?: string } are assignable to each other, but keyof tells them apart, so a type B<T> with a keyof T member must not take its variance from the markers alone: tsc reports TS2322 for the subtype D<{ a?: string }> assigned to B<{}>.
+-- in/project/a.ts --
+// TSRS_DERIVED_VARIANCE fuzz finding: `{}` and `{ a?: string }` are assignable to each other (optional properties
+// may be absent; an empty source passes the weak-type check), so they satisfy any variance, but `keyof` tells them
+// apart. No `any`, no conditional type: `keyof T` (contravariant by the markers) is not monotone in assignability.
+interface B<T> {
+  k: keyof T
+}
+interface D<T> extends B<T> { d: 1 }
+declare const b: B<{ a?: string }>
+export const x0: B<{}> = b
+declare const d: D<{ a?: string }>
+export const x1: B<{}> = d
+-- in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"es2015","types":[]},"files":["a.ts"]}
+-- out/tsc/go/expected.txt --
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"target":"es2015","types":[]},"files":["a.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"target":"es2015","types":[]},"files":["a.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/a.ts --
+// TSRS_DERIVED_VARIANCE fuzz finding: `{}` and `{ a?: string }` are assignable to each other (optional properties
+// may be absent; an empty source passes the weak-type check), so they satisfy any variance, but `keyof` tells them
+// apart. No `any`, no conditional type: `keyof T` (contravariant by the markers) is not monotone in assignability.
+interface B<T> {
+  k: keyof T
+}
+interface D<T> extends B<T> { d: 1 }
+declare const b: B<{ a?: string }>
+export const x0: B = b
+declare const d: D<{ a?: string }>
+export const x1: B<{}> = d
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+a.ts(9,18): error TS2314: Generic type 'B<T>' requires 1 type argument(s).
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/a.ts --
+// TSRS_DERIVED_VARIANCE fuzz finding: `{}` and `{ a?: string }` are assignable to each other (optional properties
+// may be absent; an empty source passes the weak-type check), so they satisfy any variance, but `keyof` tells them
+// apart. No `any`, no conditional type: `keyof T` (contravariant by the markers) is not monotone in assignability.
+interface B<T> {
+  k: keyof T
+}
+interface D<T> extends B<T> { d: 1 }
+declare const b: B<{ a?: string }>
+export const x0: B = b
+declare const d: D<{ a?: string }>
+export const x1: B<{}> = d
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+a.ts(9,18): error TS2314: Generic type 'B<T>' requires 1 type argument(s).
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/declined --
+its tsconfig.json lists fewer than two files
+-- perturbation/reversed-files/rust/declined --
+its tsconfig.json lists fewer than two files

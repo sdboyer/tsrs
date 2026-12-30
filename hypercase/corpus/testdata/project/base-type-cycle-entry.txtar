@@ -1,0 +1,111 @@
+tsrs's regression base-type-cycle-entry: the global interfaces `ProcessEnv` and `Env` extend each other (declared in env-a.d.ts, env-b.d.ts and env-c.d.ts, as @types/node, bun-types and expo do on drizzle-orm). Go resolves the cycle from whichever member a checker asks about first, and that member drops its base in the cycle: read-env.ts enters at `Env` (then `ProcessEnv` inherits `Env`'s optional `NODE_ENV`), spawn.ts at `ProcessEnv` (then it inherits `RequiredEnv`'s required one and spawn.ts gets a TS2322). So spawn.ts's error depends on whether read-env.ts was checked before it on its checker (tsgo-ref: no error at 1-5 checkers, an error at 8 and 16; expected.txt is its single-threaded output, expected.fast.txt its output at 8). With --fast tsrs enters every cycle at the member declared first in program order (`ProcessEnv`, which is also what tsgo-ref does with `--skipLibCheck false`); `--checkerAssignment go` keeps Go's behaviour (notes/fix-history-dependent-diagnostics.md).
+-- in/project/env-a.d.ts --
+// The first declaration of the cycle in program order.
+interface ProcessEnv {
+    [key: string]: string | undefined;
+    TZ?: string;
+}
+-- in/project/env-b.d.ts --
+interface Env extends ProcessEnv {
+    NODE_ENV?: string;
+}
+declare var env: Env;
+-- in/project/env-c.d.ts --
+interface RequiredEnv {
+    NODE_ENV: string;
+}
+// Closes the cycle ProcessEnv -> Env -> ProcessEnv. The member entered first drops its base in the cycle: entered at
+// Env, ProcessEnv inherits Env's optional NODE_ENV; entered at ProcessEnv, it inherits RequiredEnv's required one.
+interface ProcessEnv extends Env, RequiredEnv {}
+-- in/project/read-env.ts --
+// Enters the cycle at Env.
+export const mode = env.NODE_ENV;
+-- in/project/spawn.ts --
+// Enters the cycle at ProcessEnv.
+declare function spawn(options: { env?: ProcessEnv }): void;
+spawn({ env: { ...env, EXTRA: "" } });
+export {};
+-- in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"es2020","types":[],"skipLibCheck":true},"files":["env-a.d.ts","env-b.d.ts","env-c.d.ts","read-env.ts","spawn.ts"]}
+-- out/tsc/go/expected.txt --
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"target":"es2020","types":[],"skipLibCheck":true},"files":["env-a.d.ts","env-b.d.ts","env-c.d.ts","read-env.ts","spawn.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"target":"es2020","types":[],"skipLibCheck":true},"files":["env-a.d.ts","env-b.d.ts","env-c.d.ts","read-env.ts","spawn.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/read-env.ts --
+// Enters the cycle at Env.
+export const mode = env?.NODE_ENV;
+-- perturbation/mutated/go/in/project/spawn.ts --
+// Enters the cycle at ProcessEnv.
+declare function spawn(options: { env?: ProcessEnv }): void;
+spawn({ envx: { ...env, EXTRA: "" } });
+export {};
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+spawn.ts(3,9): error TS2561: Object literal may only specify known properties, but 'envx' does not exist in type '{ env?: ProcessEnv | undefined; }'. Did you mean to write 'env'?
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/read-env.ts --
+// Enters the cycle at Env.
+export const mode = env?.NODE_ENV;
+-- perturbation/mutated/rust/in/project/spawn.ts --
+// Enters the cycle at ProcessEnv.
+declare function spawn(options: { env?: ProcessEnv }): void;
+spawn({ envx: { ...env, EXTRA: "" } });
+export {};
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+spawn.ts(3,9): error TS2561: Object literal may only specify known properties, but 'envx' does not exist in type '{ env?: ProcessEnv | undefined; }'. Did you mean to write 'env'?
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"es2020","types":[],"skipLibCheck":true},"files":["spawn.ts", "read-env.ts", "env-c.d.ts", "env-b.d.ts", "env-a.d.ts"]}
+-- perturbation/reversed-files/go/out/tsc/go/expected.txt --
+spawn.ts(3,9): error TS2322: Type '{ EXTRA: string; NODE_ENV?: string; TZ?: string; }' is not assignable to type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+-- perturbation/reversed-files/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/go/out/tsc/go/outcome --
+passed
+-- perturbation/reversed-files/rust/in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"target":"es2020","types":[],"skipLibCheck":true},"files":["spawn.ts", "read-env.ts", "env-c.d.ts", "env-b.d.ts", "env-a.d.ts"]}
+-- perturbation/reversed-files/rust/out/tsc/rust/expected.txt --
+spawn.ts(3,9): error TS2322: Type '{ EXTRA: string; NODE_ENV?: string; TZ?: string; }' is not assignable to type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+-- perturbation/reversed-files/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/tsc/rust/outcome --
+passed

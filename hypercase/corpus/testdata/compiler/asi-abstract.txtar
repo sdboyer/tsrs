@@ -1,0 +1,358 @@
+Upstream's compiler test asiAbstract.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/asiAbstract.ts.
+-- in/test/tests/cases/compiler/asiAbstract.ts --
+// @target: es2015
+// @strict: false
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/asiAbstract.errors.txt --
+asiAbstract.ts(1,1): error TS2304: Cannot find name 'abstract'.
+asiAbstract.ts(3,3): error TS1244: Abstract methods can only appear within an abstract class.
+
+
+==== asiAbstract.ts (2 errors) ====
+    abstract
+    ~~~~~~~~
+!!! error TS2304: Cannot find name 'abstract'.
+    class NonAbstractClass {
+      abstract s();
+      ~~~~~~~~
+!!! error TS1244: Abstract methods can only appear within an abstract class.
+    }
+    
+    class C2 {
+        abstract
+        nonAbstractFunction() {
+        }
+    }
+    
+    class C3 {
+        abstract
+    }
+    
+-- out/errors/go/inputs --
+asiAbstract.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/asiAbstract.errors.txt --
+asiAbstract.ts(1,1): error TS2304: Cannot find name 'abstract'.
+asiAbstract.ts(3,3): error TS1244: Abstract methods can only appear within an abstract class.
+
+
+==== asiAbstract.ts (2 errors) ====
+    abstract
+    ~~~~~~~~
+!!! error TS2304: Cannot find name 'abstract'.
+    class NonAbstractClass {
+      abstract s();
+      ~~~~~~~~
+!!! error TS1244: Abstract methods can only appear within an abstract class.
+    }
+    
+    class C2 {
+        abstract
+        nonAbstractFunction() {
+        }
+    }
+    
+    class C3 {
+        abstract
+    }
+    
+-- out/errors/rust/inputs --
+asiAbstract.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/asiAbstract.js --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+//// [asiAbstract.ts]
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+
+
+//// [asiAbstract.js]
+"use strict";
+abstract;
+class NonAbstractClass {
+}
+class C2 {
+    nonAbstractFunction() {
+    }
+}
+class C3 {
+}
+
+-- out/js/go/inputs --
+asiAbstract.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/asiAbstract.js --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+//// [asiAbstract.ts]
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+
+
+//// [asiAbstract.js]
+"use strict";
+abstract;
+class NonAbstractClass {
+}
+class C2 {
+    nonAbstractFunction() {
+    }
+}
+class C3 {
+}
+
+-- out/js/rust/inputs --
+asiAbstract.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/asiAbstract.symbols --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+class NonAbstractClass {
+>NonAbstractClass : Symbol(NonAbstractClass, Decl(asiAbstract.ts, 0, 8))
+
+  abstract s();
+>s : Symbol(NonAbstractClass.s, Decl(asiAbstract.ts, 1, 24))
+}
+
+class C2 {
+>C2 : Symbol(C2, Decl(asiAbstract.ts, 3, 1))
+
+    abstract
+>abstract : Symbol(C2.abstract, Decl(asiAbstract.ts, 5, 10))
+
+    nonAbstractFunction() {
+>nonAbstractFunction : Symbol(C2.nonAbstractFunction, Decl(asiAbstract.ts, 6, 12))
+    }
+}
+
+class C3 {
+>C3 : Symbol(C3, Decl(asiAbstract.ts, 9, 1))
+
+    abstract
+>abstract : Symbol(C3.abstract, Decl(asiAbstract.ts, 11, 10))
+}
+
+
+-- out/symbols/go/inputs --
+asiAbstract.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/asiAbstract.symbols --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+class NonAbstractClass {
+>NonAbstractClass : Symbol(NonAbstractClass, Decl(asiAbstract.ts, 0, 8))
+
+  abstract s();
+>s : Symbol(NonAbstractClass.s, Decl(asiAbstract.ts, 1, 24))
+}
+
+class C2 {
+>C2 : Symbol(C2, Decl(asiAbstract.ts, 3, 1))
+
+    abstract
+>abstract : Symbol(C2.abstract, Decl(asiAbstract.ts, 5, 10))
+
+    nonAbstractFunction() {
+>nonAbstractFunction : Symbol(C2.nonAbstractFunction, Decl(asiAbstract.ts, 6, 12))
+    }
+}
+
+class C3 {
+>C3 : Symbol(C3, Decl(asiAbstract.ts, 9, 1))
+
+    abstract
+>abstract : Symbol(C3.abstract, Decl(asiAbstract.ts, 11, 10))
+}
+
+
+-- out/symbols/rust/inputs --
+asiAbstract.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/asiAbstract.types --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+>abstract : any
+
+class NonAbstractClass {
+>NonAbstractClass : NonAbstractClass
+
+  abstract s();
+>s : () => any
+}
+
+class C2 {
+>C2 : C2
+
+    abstract
+>abstract : any
+
+    nonAbstractFunction() {
+>nonAbstractFunction : () => void
+    }
+}
+
+class C3 {
+>C3 : C3
+
+    abstract
+>abstract : any
+}
+
+
+-- out/types/go/inputs --
+asiAbstract.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/asiAbstract.types --
+//// [tests/cases/compiler/asiAbstract.ts] ////
+
+=== asiAbstract.ts ===
+abstract
+>abstract : any
+
+class NonAbstractClass {
+>NonAbstractClass : NonAbstractClass
+
+  abstract s();
+>s : () => any
+}
+
+class C2 {
+>C2 : C2
+
+    abstract
+>abstract : any
+
+    nonAbstractFunction() {
+>nonAbstractFunction : () => void
+    }
+}
+
+class C3 {
+>C3 : C3
+
+    abstract
+>abstract : any
+}
+
+
+-- out/types/rust/inputs --
+asiAbstract.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit asiAbstract.ts 140
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option strict=false
+option target=es2015
+unit asiAbstract.ts 140
+abstract
+class NonAbstractClass {
+  abstract s();
+}
+
+class C2 {
+    abstract
+    nonAbstractFunction() {
+    }
+}
+
+class C3 {
+    abstract
+}
+

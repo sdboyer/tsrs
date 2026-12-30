@@ -1,0 +1,193 @@
+tsrs's regression async-generator-invalid-thenable-yield: Async generators that yield, or delegate with yield*, objects with a callable then member that is no valid promise, including a then whose callback takes its own type: tsc reports TS1321, TS1322 and TS1062 at each such yield, and the generators' inferred types where they are assigned to string.
+-- in/project/a.ts --
+async function* one() {
+    yield { then() {} };
+}
+
+async function* twice() {
+    yield { then() {} };
+    yield { then() {} };
+}
+
+const contextual: () => AsyncGenerator<number> = async function* () {
+    yield { then() {} };
+};
+
+interface SelfThenable {
+    then(onfulfilled: (value: SelfThenable) => void): void;
+}
+declare const selfThenable: SelfThenable;
+async function* circular() {
+    yield selfThenable;
+}
+
+declare const thenables: AsyncIterable<{ then(): void }>;
+async function* delegated() {
+    yield* thenables;
+}
+
+const inferred: string = one();
+const inferredCircular: string = circular();
+const inferredDelegated: string = delegated();
+-- in/project/tsconfig.json --
+{"compilerOptions":{"target":"es2018","strict":true,"noEmit":true,"types":[]},"files":["a.ts"]}
+-- out/tsc/go/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "target":"es2018","strict":true,"noEmit":true,"types":[]},"files":["a.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "target":"es2018","strict":true,"noEmit":true,"types":[]},"files":["a.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/a.ts --
+async function* one() {
+    yield { then() {} };
+}
+
+async function* twice() {
+    yield { then() {} };
+    yield { then() {} };
+}
+
+const contextual: () => AsyncGenerator<number> = async function* () {
+    yield { then() {} };
+};
+
+interface SelfThenable {
+    then(onfulfilled: (value: SelfThenable) => void): void;
+}
+declare const selfThenable: SelfThenable;
+async function* circular() {
+    yield selfThenable;
+}
+
+declare const thenables: AsyncIterable<{ then(): void }>;
+async function* delegated() {
+    yield* thenables;
+}
+
+const inferred: string = one();
+const inferredCircular: string = circular(undefined);
+const inferredDelegated: string = delegated();
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,43): error TS2554: Expected 0 arguments, but got 1.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/a.ts --
+async function* one() {
+    yield { then() {} };
+}
+
+async function* twice() {
+    yield { then() {} };
+    yield { then() {} };
+}
+
+const contextual: () => AsyncGenerator<number> = async function* () {
+    yield { then() {} };
+};
+
+interface SelfThenable {
+    then(onfulfilled: (value: SelfThenable) => void): void;
+}
+declare const selfThenable: SelfThenable;
+async function* circular() {
+    yield selfThenable;
+}
+
+declare const thenables: AsyncIterable<{ then(): void }>;
+async function* delegated() {
+    yield* thenables;
+}
+
+const inferred: string = one();
+const inferredCircular: string = circular(undefined);
+const inferredDelegated: string = delegated();
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+a.ts(2,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(6,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(7,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(11,11): error TS1321: Type of 'yield' operand in an async generator must either be a valid promise or must not contain a callable 'then' member.
+a.ts(19,11): error TS1062: Type is referenced directly or indirectly in the fulfillment callback of its own 'then' method.
+a.ts(24,12): error TS1322: Type of iterated elements of a 'yield*' operand must either be a valid promise or must not contain a callable 'then' member.
+a.ts(27,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,7): error TS2322: Type 'AsyncGenerator<never, void, unknown>' is not assignable to type 'string'.
+a.ts(28,43): error TS2554: Expected 0 arguments, but got 1.
+a.ts(29,7): error TS2322: Type 'AsyncGenerator<never, void, any>' is not assignable to type 'string'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/declined --
+its tsconfig.json lists fewer than two files
+-- perturbation/reversed-files/rust/declined --
+its tsconfig.json lists fewer than two files

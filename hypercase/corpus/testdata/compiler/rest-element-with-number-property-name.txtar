@@ -1,0 +1,216 @@
+Upstream's compiler test restElementWithNumberPropertyName.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/restElementWithNumberPropertyName.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/restElementWithNumberPropertyName.ts --
+// @target: es5, es2015
+const { 0: a, ...b } = [0, 1, 2];
+-- out/compile/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit restElementWithNumberPropertyName.ts 34
+const { 0: a, ...b } = [0, 1, 2];
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit restElementWithNumberPropertyName.ts 34
+const { 0: a, ...b } = [0, 1, 2];
+
+-- variant/target-es2015/about --
+The test in its configuration target=es2015, as upstream's harness names it.
+-- variant/target-es2015/in/configuration/name --
+target=es2015
+-- variant/target-es2015/out/compile/go/inputs --
+-- variant/target-es2015/out/compile/go/outcome --
+passed
+-- variant/target-es2015/out/compile/rust/inputs --
+-- variant/target-es2015/out/compile/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/go/inputs --
+-- variant/target-es2015/out/errors/go/outcome --
+passed
+-- variant/target-es2015/out/errors/rust/inputs --
+-- variant/target-es2015/out/errors/rust/outcome --
+passed
+-- variant/target-es2015/out/js/go/inputs --
+restElementWithNumberPropertyName(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/go/outcome --
+passed
+-- variant/target-es2015/out/js/go/restElementWithNumberPropertyName(target=es2015).js --
+//// [tests/cases/compiler/restElementWithNumberPropertyName.ts] ////
+
+//// [restElementWithNumberPropertyName.ts]
+const { 0: a, ...b } = [0, 1, 2];
+
+
+//// [restElementWithNumberPropertyName.js]
+"use strict";
+var __rest = (this && this.__rest) || function (s, e) {
+    var t = {};
+    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+        t[p] = s[p];
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
+        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+                t[p[i]] = s[p[i]];
+        }
+    return t;
+};
+const _a = [0, 1, 2], { 0: a } = _a, b = __rest(_a, ["0"]);
+
+-- variant/target-es2015/out/js/rust/inputs --
+restElementWithNumberPropertyName(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/rust/outcome --
+passed
+-- variant/target-es2015/out/js/rust/restElementWithNumberPropertyName(target=es2015).js --
+//// [tests/cases/compiler/restElementWithNumberPropertyName.ts] ////
+
+//// [restElementWithNumberPropertyName.ts]
+const { 0: a, ...b } = [0, 1, 2];
+
+
+//// [restElementWithNumberPropertyName.js]
+"use strict";
+var __rest = (this && this.__rest) || function (s, e) {
+    var t = {};
+    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+        t[p] = s[p];
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
+        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+                t[p[i]] = s[p[i]];
+        }
+    return t;
+};
+const _a = [0, 1, 2], { 0: a } = _a, b = __rest(_a, ["0"]);
+
+-- variant/target-es2015/out/symbols/go/inputs --
+restElementWithNumberPropertyName(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/go/outcome --
+passed
+-- variant/target-es2015/out/symbols/go/restElementWithNumberPropertyName(target=es2015).symbols --
+//// [tests/cases/compiler/restElementWithNumberPropertyName.ts] ////
+
+=== restElementWithNumberPropertyName.ts ===
+const { 0: a, ...b } = [0, 1, 2];
+>a : Symbol(a, Decl(restElementWithNumberPropertyName.ts, 0, 7))
+>b : Symbol(b, Decl(restElementWithNumberPropertyName.ts, 0, 13))
+
+
+-- variant/target-es2015/out/symbols/rust/inputs --
+restElementWithNumberPropertyName(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/rust/outcome --
+passed
+-- variant/target-es2015/out/symbols/rust/restElementWithNumberPropertyName(target=es2015).symbols --
+//// [tests/cases/compiler/restElementWithNumberPropertyName.ts] ////
+
+=== restElementWithNumberPropertyName.ts ===
+const { 0: a, ...b } = [0, 1, 2];
+>a : Symbol(a, Decl(restElementWithNumberPropertyName.ts, 0, 7))
+>b : Symbol(b, Decl(restElementWithNumberPropertyName.ts, 0, 13))
+
+
+-- variant/target-es2015/out/types/go/inputs --
+restElementWithNumberPropertyName(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/go/outcome --
+passed
+-- variant/target-es2015/out/types/go/restElementWithNumberPropertyName(target=es2015).types --
+//// [tests/cases/compiler/restElementWithNumberPropertyName.ts] ////
+
+=== restElementWithNumberPropertyName.ts ===
+const { 0: a, ...b } = [0, 1, 2];
+>a : number
+>b : { [n: number]: number; toString(): string; toLocaleString(): string; toLocaleString(locales: string | string[], options?: Intl.NumberFormatOptions & Intl.DateTimeFormatOptions): string; pop(): number | undefined; push(...items: number[]): number; concat(...items: ConcatArray<number>[]): number[]; concat(...items: (number | ConcatArray<number>)[]): number[]; join(separator?: string): string; reverse(): number[]; shift(): number | undefined; slice(start?: number, end?: number): number[]; sort(compareFn?: ((a: number, b: number) => number) | undefined): [number, number, number]; splice(start: number, deleteCount?: number): number[]; splice(start: number, deleteCount: number, ...items: number[]): number[]; unshift(...items: number[]): number; indexOf(searchElement: number, fromIndex?: number): number; lastIndexOf(searchElement: number, fromIndex?: number): number; every<S extends number>(predicate: (value: number, index: number, array: number[]) => value is S, thisArg?: any): this is S[]; every(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): boolean; some(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): boolean; forEach(callbackfn: (value: number, index: number, array: number[]) => void, thisArg?: any): void; map<U>(callbackfn: (value: number, index: number, array: number[]) => U, thisArg?: any): U[]; filter<S extends number>(predicate: (value: number, index: number, array: number[]) => value is S, thisArg?: any): S[]; filter(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): number[]; reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number): number; reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number, initialValue: number): number; reduce<U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: number[]) => U, initialValue: U): U; reduceRight(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number): number; reduceRight(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number, initialValue: number): number; reduceRight<U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: number[]) => U, initialValue: U): U; find<S extends number>(predicate: (value: number, index: number, obj: number[]) => value is S, thisArg?: any): S | undefined; find(predicate: (value: number, index: number, obj: number[]) => unknown, thisArg?: any): number | undefined; findIndex(predicate: (value: number, index: number, obj: number[]) => unknown, thisArg?: any): number; fill(value: number, start?: number, end?: number): [number, number, number]; copyWithin(target: number, start: number, end?: number): [number, number, number]; [Symbol.iterator](): ArrayIterator<number>; entries(): ArrayIterator<[number, number]>; keys(): ArrayIterator<number>; values(): ArrayIterator<number>; [Symbol.unscopables]: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; reverse?: boolean | undefined; shift?: boolean | undefined; slice?: boolean | undefined; sort?: boolean | undefined; splice?: boolean | undefined; unshift?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; fill?: boolean | undefined; copyWithin?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }; 0: number; 1: number; 2: number; length: 3; }
+>[0, 1, 2] : [number, number, number]
+>0 : 0
+>1 : 1
+>2 : 2
+
+
+-- variant/target-es2015/out/types/rust/inputs --
+restElementWithNumberPropertyName(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/rust/outcome --
+passed
+-- variant/target-es2015/out/types/rust/restElementWithNumberPropertyName(target=es2015).types --
+//// [tests/cases/compiler/restElementWithNumberPropertyName.ts] ////
+
+=== restElementWithNumberPropertyName.ts ===
+const { 0: a, ...b } = [0, 1, 2];
+>a : number
+>b : { [n: number]: number; toString(): string; toLocaleString(): string; toLocaleString(locales: string | string[], options?: Intl.NumberFormatOptions & Intl.DateTimeFormatOptions): string; pop(): number | undefined; push(...items: number[]): number; concat(...items: ConcatArray<number>[]): number[]; concat(...items: (number | ConcatArray<number>)[]): number[]; join(separator?: string): string; reverse(): number[]; shift(): number | undefined; slice(start?: number, end?: number): number[]; sort(compareFn?: ((a: number, b: number) => number) | undefined): [number, number, number]; splice(start: number, deleteCount?: number): number[]; splice(start: number, deleteCount: number, ...items: number[]): number[]; unshift(...items: number[]): number; indexOf(searchElement: number, fromIndex?: number): number; lastIndexOf(searchElement: number, fromIndex?: number): number; every<S extends number>(predicate: (value: number, index: number, array: number[]) => value is S, thisArg?: any): this is S[]; every(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): boolean; some(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): boolean; forEach(callbackfn: (value: number, index: number, array: number[]) => void, thisArg?: any): void; map<U>(callbackfn: (value: number, index: number, array: number[]) => U, thisArg?: any): U[]; filter<S extends number>(predicate: (value: number, index: number, array: number[]) => value is S, thisArg?: any): S[]; filter(predicate: (value: number, index: number, array: number[]) => unknown, thisArg?: any): number[]; reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number): number; reduce(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number, initialValue: number): number; reduce<U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: number[]) => U, initialValue: U): U; reduceRight(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number): number; reduceRight(callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number, initialValue: number): number; reduceRight<U>(callbackfn: (previousValue: U, currentValue: number, currentIndex: number, array: number[]) => U, initialValue: U): U; find<S extends number>(predicate: (value: number, index: number, obj: number[]) => value is S, thisArg?: any): S | undefined; find(predicate: (value: number, index: number, obj: number[]) => unknown, thisArg?: any): number | undefined; findIndex(predicate: (value: number, index: number, obj: number[]) => unknown, thisArg?: any): number; fill(value: number, start?: number, end?: number): [number, number, number]; copyWithin(target: number, start: number, end?: number): [number, number, number]; [Symbol.iterator](): ArrayIterator<number>; entries(): ArrayIterator<[number, number]>; keys(): ArrayIterator<number>; values(): ArrayIterator<number>; [Symbol.unscopables]: { [x: number]: boolean | undefined; length?: boolean | undefined; toString?: boolean | undefined; toLocaleString?: boolean | undefined; pop?: boolean | undefined; push?: boolean | undefined; concat?: boolean | undefined; join?: boolean | undefined; reverse?: boolean | undefined; shift?: boolean | undefined; slice?: boolean | undefined; sort?: boolean | undefined; splice?: boolean | undefined; unshift?: boolean | undefined; indexOf?: boolean | undefined; lastIndexOf?: boolean | undefined; every?: boolean | undefined; some?: boolean | undefined; forEach?: boolean | undefined; map?: boolean | undefined; filter?: boolean | undefined; reduce?: boolean | undefined; reduceRight?: boolean | undefined; find?: boolean | undefined; findIndex?: boolean | undefined; fill?: boolean | undefined; copyWithin?: boolean | undefined; [Symbol.iterator]?: boolean | undefined; entries?: boolean | undefined; keys?: boolean | undefined; values?: boolean | undefined; readonly [Symbol.unscopables]?: boolean | undefined; }; 0: number; 1: number; 2: number; length: 3; }
+>[0, 1, 2] : [number, number, number]
+>0 : 0
+>1 : 1
+>2 : 2
+
+
+-- variant/target-es2015/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/go/outcome --
+passed
+-- variant/target-es2015/out/units/go/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit restElementWithNumberPropertyName.ts 34
+const { 0: a, ...b } = [0, 1, 2];
+
+-- variant/target-es2015/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/rust/outcome --
+passed
+-- variant/target-es2015/out/units/rust/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit restElementWithNumberPropertyName.ts 34
+const { 0: a, ...b } = [0, 1, 2];
+

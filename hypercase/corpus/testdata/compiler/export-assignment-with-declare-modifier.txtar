@@ -1,0 +1,164 @@
+Upstream's compiler test exportAssignmentWithDeclareModifier.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/exportAssignmentWithDeclareModifier.ts.
+-- in/test/tests/cases/compiler/exportAssignmentWithDeclareModifier.ts --
+﻿// @target: es2015
+// @module: commonjs
+var x;
+declare export = x;
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/exportAssignmentWithDeclareModifier.errors.txt --
+exportAssignmentWithDeclareModifier.ts(2,1): error TS1120: An export assignment cannot have modifiers.
+
+
+==== exportAssignmentWithDeclareModifier.ts (1 errors) ====
+    var x;
+    declare export = x;
+    ~~~~~~~
+!!! error TS1120: An export assignment cannot have modifiers.
+-- out/errors/go/inputs --
+exportAssignmentWithDeclareModifier.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/exportAssignmentWithDeclareModifier.errors.txt --
+exportAssignmentWithDeclareModifier.ts(2,1): error TS1120: An export assignment cannot have modifiers.
+
+
+==== exportAssignmentWithDeclareModifier.ts (1 errors) ====
+    var x;
+    declare export = x;
+    ~~~~~~~
+!!! error TS1120: An export assignment cannot have modifiers.
+-- out/errors/rust/inputs --
+exportAssignmentWithDeclareModifier.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/exportAssignmentWithDeclareModifier.js --
+//// [tests/cases/compiler/exportAssignmentWithDeclareModifier.ts] ////
+
+//// [exportAssignmentWithDeclareModifier.ts]
+var x;
+declare export = x;
+
+//// [exportAssignmentWithDeclareModifier.js]
+"use strict";
+var x;
+module.exports = x;
+
+-- out/js/go/inputs --
+exportAssignmentWithDeclareModifier.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/exportAssignmentWithDeclareModifier.js --
+//// [tests/cases/compiler/exportAssignmentWithDeclareModifier.ts] ////
+
+//// [exportAssignmentWithDeclareModifier.ts]
+var x;
+declare export = x;
+
+//// [exportAssignmentWithDeclareModifier.js]
+"use strict";
+var x;
+module.exports = x;
+
+-- out/js/rust/inputs --
+exportAssignmentWithDeclareModifier.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/exportAssignmentWithDeclareModifier.symbols --
+//// [tests/cases/compiler/exportAssignmentWithDeclareModifier.ts] ////
+
+=== exportAssignmentWithDeclareModifier.ts ===
+var x;
+>x : Symbol(x, Decl(exportAssignmentWithDeclareModifier.ts, 0, 3))
+
+declare export = x;
+>x : Symbol(x, Decl(exportAssignmentWithDeclareModifier.ts, 0, 3))
+
+
+-- out/symbols/go/inputs --
+exportAssignmentWithDeclareModifier.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/exportAssignmentWithDeclareModifier.symbols --
+//// [tests/cases/compiler/exportAssignmentWithDeclareModifier.ts] ////
+
+=== exportAssignmentWithDeclareModifier.ts ===
+var x;
+>x : Symbol(x, Decl(exportAssignmentWithDeclareModifier.ts, 0, 3))
+
+declare export = x;
+>x : Symbol(x, Decl(exportAssignmentWithDeclareModifier.ts, 0, 3))
+
+
+-- out/symbols/rust/inputs --
+exportAssignmentWithDeclareModifier.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/exportAssignmentWithDeclareModifier.types --
+//// [tests/cases/compiler/exportAssignmentWithDeclareModifier.ts] ////
+
+=== exportAssignmentWithDeclareModifier.ts ===
+var x;
+>x : any
+
+declare export = x;
+>x : any
+
+
+-- out/types/go/inputs --
+exportAssignmentWithDeclareModifier.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/exportAssignmentWithDeclareModifier.types --
+//// [tests/cases/compiler/exportAssignmentWithDeclareModifier.ts] ////
+
+=== exportAssignmentWithDeclareModifier.ts ===
+var x;
+>x : any
+
+declare export = x;
+>x : any
+
+
+-- out/types/rust/inputs --
+exportAssignmentWithDeclareModifier.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option module=commonjs
+option target=es2015
+unit exportAssignmentWithDeclareModifier.ts 26
+var x;
+declare export = x;
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option module=commonjs
+option target=es2015
+unit exportAssignmentWithDeclareModifier.ts 26
+var x;
+declare export = x;

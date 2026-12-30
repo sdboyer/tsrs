@@ -1,0 +1,211 @@
+Upstream's compiler test es5ExportDefaultExpression.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/es5ExportDefaultExpression.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/es5ExportDefaultExpression.ts --
+// @target: es5, es2015
+// @module: commonjs
+// @declaration: true
+
+export default (1 + 2);
+-- out/compile/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=commonjs
+option target=es5, es2015
+unit es5ExportDefaultExpression.ts 24
+export default (1 + 2);
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=commonjs
+option target=es5, es2015
+unit es5ExportDefaultExpression.ts 24
+export default (1 + 2);
+
+-- variant/target-es2015/about --
+The test in its configuration target=es2015, as upstream's harness names it.
+-- variant/target-es2015/in/configuration/name --
+target=es2015
+-- variant/target-es2015/out/compile/go/inputs --
+-- variant/target-es2015/out/compile/go/outcome --
+passed
+-- variant/target-es2015/out/compile/rust/inputs --
+-- variant/target-es2015/out/compile/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/go/inputs --
+-- variant/target-es2015/out/errors/go/outcome --
+passed
+-- variant/target-es2015/out/errors/rust/inputs --
+-- variant/target-es2015/out/errors/rust/outcome --
+passed
+-- variant/target-es2015/out/js/go/es5ExportDefaultExpression(target=es2015).js --
+//// [tests/cases/compiler/es5ExportDefaultExpression.ts] ////
+
+//// [es5ExportDefaultExpression.ts]
+export default (1 + 2);
+
+
+//// [es5ExportDefaultExpression.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (1 + 2);
+
+
+//// [es5ExportDefaultExpression.d.ts]
+declare const _default: number;
+export default _default;
+
+-- variant/target-es2015/out/js/go/inputs --
+es5ExportDefaultExpression(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/go/outcome --
+passed
+-- variant/target-es2015/out/js/rust/es5ExportDefaultExpression(target=es2015).js --
+//// [tests/cases/compiler/es5ExportDefaultExpression.ts] ////
+
+//// [es5ExportDefaultExpression.ts]
+export default (1 + 2);
+
+
+//// [es5ExportDefaultExpression.js]
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = (1 + 2);
+
+
+//// [es5ExportDefaultExpression.d.ts]
+declare const _default: number;
+export default _default;
+
+-- variant/target-es2015/out/js/rust/inputs --
+es5ExportDefaultExpression(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/rust/outcome --
+passed
+-- variant/target-es2015/out/symbols/go/es5ExportDefaultExpression(target=es2015).symbols --
+//// [tests/cases/compiler/es5ExportDefaultExpression.ts] ////
+
+=== es5ExportDefaultExpression.ts ===
+
+export default (1 + 2);
+
+
+-- variant/target-es2015/out/symbols/go/inputs --
+es5ExportDefaultExpression(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/go/outcome --
+passed
+-- variant/target-es2015/out/symbols/rust/es5ExportDefaultExpression(target=es2015).symbols --
+//// [tests/cases/compiler/es5ExportDefaultExpression.ts] ////
+
+=== es5ExportDefaultExpression.ts ===
+
+export default (1 + 2);
+
+
+-- variant/target-es2015/out/symbols/rust/inputs --
+es5ExportDefaultExpression(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/rust/outcome --
+passed
+-- variant/target-es2015/out/types/go/es5ExportDefaultExpression(target=es2015).types --
+//// [tests/cases/compiler/es5ExportDefaultExpression.ts] ////
+
+=== es5ExportDefaultExpression.ts ===
+export default (1 + 2);
+>(1 + 2) : number
+>1 + 2 : number
+>1 : 1
+>2 : 2
+
+
+-- variant/target-es2015/out/types/go/inputs --
+es5ExportDefaultExpression(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/go/outcome --
+passed
+-- variant/target-es2015/out/types/rust/es5ExportDefaultExpression(target=es2015).types --
+//// [tests/cases/compiler/es5ExportDefaultExpression.ts] ////
+
+=== es5ExportDefaultExpression.ts ===
+export default (1 + 2);
+>(1 + 2) : number
+>1 + 2 : number
+>1 : 1
+>2 : 2
+
+
+-- variant/target-es2015/out/types/rust/inputs --
+es5ExportDefaultExpression(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/rust/outcome --
+passed
+-- variant/target-es2015/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/go/outcome --
+passed
+-- variant/target-es2015/out/units/go/units.txt --
+configuration target=es2015
+current directory /.src
+option declaration=true
+option module=commonjs
+option target=es5, es2015
+unit es5ExportDefaultExpression.ts 24
+export default (1 + 2);
+
+-- variant/target-es2015/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/rust/outcome --
+passed
+-- variant/target-es2015/out/units/rust/units.txt --
+configuration target=es2015
+current directory /.src
+option declaration=true
+option module=commonjs
+option target=es5, es2015
+unit es5ExportDefaultExpression.ts 24
+export default (1 + 2);
+

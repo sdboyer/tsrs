@@ -1,0 +1,205 @@
+Upstream's compiler test nodeNextDirectoryImportExtensionSuggestion.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts.
+-- in/test/tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts --
+// @module: nodenext
+// @moduleResolution: nodenext
+// @noEmit: true
+
+// @Filename: /package.json
+{ "type": "module" }
+
+// @Filename: /foo.ts
+export {};
+
+// @Filename: /foo/index.ts
+export {};
+
+// @Filename: /index.ts
+import "./foo/";
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+nodeNextDirectoryImportExtensionSuggestion.errors.txt
+  all inputs
+-- out/errors/go/nodeNextDirectoryImportExtensionSuggestion.errors.txt --
+/index.ts(1,8): error TS2834: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Consider adding an extension to the import path.
+
+
+==== /package.json (0 errors) ====
+    { "type": "module" }
+    
+==== /foo.ts (0 errors) ====
+    export {};
+    
+==== /foo/index.ts (0 errors) ====
+    export {};
+    
+==== /index.ts (1 errors) ====
+    import "./foo/";
+           ~~~~~~~~
+!!! error TS2834: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Consider adding an extension to the import path.
+    
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+nodeNextDirectoryImportExtensionSuggestion.errors.txt
+  all inputs
+-- out/errors/rust/nodeNextDirectoryImportExtensionSuggestion.errors.txt --
+/index.ts(1,8): error TS2834: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Consider adding an extension to the import path.
+
+
+==== /package.json (0 errors) ====
+    { "type": "module" }
+    
+==== /foo.ts (0 errors) ====
+    export {};
+    
+==== /foo/index.ts (0 errors) ====
+    export {};
+    
+==== /index.ts (1 errors) ====
+    import "./foo/";
+           ~~~~~~~~
+!!! error TS2834: Relative import paths need explicit file extensions in ECMAScript imports when '--moduleResolution' is 'node16' or 'nodenext'. Consider adding an extension to the import path.
+    
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inputs --
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+nodeNextDirectoryImportExtensionSuggestion.symbols
+  all inputs
+-- out/symbols/go/nodeNextDirectoryImportExtensionSuggestion.symbols --
+//// [tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts] ////
+
+=== /foo.ts ===
+
+export {};
+
+=== /foo/index.ts ===
+
+export {};
+
+=== /index.ts ===
+
+import "./foo/";
+
+
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inputs --
+nodeNextDirectoryImportExtensionSuggestion.symbols
+  all inputs
+-- out/symbols/rust/nodeNextDirectoryImportExtensionSuggestion.symbols --
+//// [tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts] ////
+
+=== /foo.ts ===
+
+export {};
+
+=== /foo/index.ts ===
+
+export {};
+
+=== /index.ts ===
+
+import "./foo/";
+
+
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inputs --
+nodeNextDirectoryImportExtensionSuggestion.types
+  all inputs
+-- out/types/go/nodeNextDirectoryImportExtensionSuggestion.types --
+//// [tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts] ////
+
+=== /foo.ts ===
+
+export {};
+
+=== /foo/index.ts ===
+
+export {};
+
+=== /index.ts ===
+
+import "./foo/";
+
+
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inputs --
+nodeNextDirectoryImportExtensionSuggestion.types
+  all inputs
+-- out/types/rust/nodeNextDirectoryImportExtensionSuggestion.types --
+//// [tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts] ////
+
+=== /foo.ts ===
+
+export {};
+
+=== /foo/index.ts ===
+
+export {};
+
+=== /index.ts ===
+
+import "./foo/";
+
+
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option module=nodenext
+option moduleresolution=nodenext
+option noemit=true
+unit /package.json 21
+{ "type": "module" }
+
+unit /foo.ts 11
+export {};
+
+unit /foo/index.ts 11
+export {};
+
+unit /index.ts 17
+import "./foo/";
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option module=nodenext
+option moduleresolution=nodenext
+option noemit=true
+unit /package.json 21
+{ "type": "module" }
+
+unit /foo.ts 11
+export {};
+
+unit /foo/index.ts 11
+export {};
+
+unit /index.ts 17
+import "./foo/";
+

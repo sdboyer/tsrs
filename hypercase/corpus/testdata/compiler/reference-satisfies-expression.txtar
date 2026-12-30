@@ -1,0 +1,682 @@
+Upstream's compiler test referenceSatisfiesExpression.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/referenceSatisfiesExpression.ts.
+-- in/test/tests/cases/compiler/referenceSatisfiesExpression.ts --
+// @target: es2015
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+referenceSatisfiesExpression.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/referenceSatisfiesExpression.errors.txt --
+referenceSatisfiesExpression.ts(9,2): error TS2454: Variable 'b' is used before being assigned.
+referenceSatisfiesExpression.ts(12,3): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== referenceSatisfiesExpression.ts (2 errors) ====
+    let a = 10;
+    --(a satisfies number);
+    ++(a satisfies number);
+    
+    (a satisfies number)++;
+    (a satisfies number)--;
+    
+    let b: number;
+    (b satisfies number) = 10;
+     ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    let c: number;
+    [(c satisfies number)] = [10];
+      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+    let d: number, e = 1;
+    ({ d: (e satisfies number) } = { d: 10 });
+    
+    let g = 1
+    for ((g satisfies number) of [10]) {
+      console.log(g)
+    }
+    
+    let x: string = "hello"
+    for ((x satisfies string) in { a: 10 }) {
+      console.log(x)
+    }
+    
+-- out/errors/rust/inputs --
+referenceSatisfiesExpression.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/referenceSatisfiesExpression.errors.txt --
+referenceSatisfiesExpression.ts(9,2): error TS2454: Variable 'b' is used before being assigned.
+referenceSatisfiesExpression.ts(12,3): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== referenceSatisfiesExpression.ts (2 errors) ====
+    let a = 10;
+    --(a satisfies number);
+    ++(a satisfies number);
+    
+    (a satisfies number)++;
+    (a satisfies number)--;
+    
+    let b: number;
+    (b satisfies number) = 10;
+     ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    let c: number;
+    [(c satisfies number)] = [10];
+      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+    let d: number, e = 1;
+    ({ d: (e satisfies number) } = { d: 10 });
+    
+    let g = 1
+    for ((g satisfies number) of [10]) {
+      console.log(g)
+    }
+    
+    let x: string = "hello"
+    for ((x satisfies string) in { a: 10 }) {
+      console.log(x)
+    }
+    
+-- out/js/go/inputs --
+referenceSatisfiesExpression.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/referenceSatisfiesExpression.js --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+//// [referenceSatisfiesExpression.ts]
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+
+
+//// [referenceSatisfiesExpression.js]
+"use strict";
+let a = 10;
+--a;
+++a;
+a++;
+a--;
+let b;
+b = 10;
+let c;
+[c] = [10];
+let d, e = 1;
+({ d: e } = { d: 10 });
+let g = 1;
+for (g of [10]) {
+    console.log(g);
+}
+let x = "hello";
+for (x in { a: 10 }) {
+    console.log(x);
+}
+
+-- out/js/rust/inputs --
+referenceSatisfiesExpression.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/referenceSatisfiesExpression.js --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+//// [referenceSatisfiesExpression.ts]
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+
+
+//// [referenceSatisfiesExpression.js]
+"use strict";
+let a = 10;
+--a;
+++a;
+a++;
+a--;
+let b;
+b = 10;
+let c;
+[c] = [10];
+let d, e = 1;
+({ d: e } = { d: 10 });
+let g = 1;
+for (g of [10]) {
+    console.log(g);
+}
+let x = "hello";
+for (x in { a: 10 }) {
+    console.log(x);
+}
+
+-- out/symbols/go/inputs --
+referenceSatisfiesExpression.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/referenceSatisfiesExpression.symbols --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+--(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+++(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)++;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)--;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+let b: number;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+(b satisfies number) = 10;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+let c: number;
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+[(c satisfies number)] = [10];
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+let d: number, e = 1;
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 13, 3))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+
+({ d: (e satisfies number) } = { d: 10 });
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 2))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 32))
+
+let g = 1
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+for ((g satisfies number) of [10]) {
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+  console.log(g)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+}
+
+let x: string = "hello"
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+
+for ((x satisfies string) in { a: 10 }) {
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 22, 30))
+
+  console.log(x)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+}
+
+
+-- out/symbols/rust/inputs --
+referenceSatisfiesExpression.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/referenceSatisfiesExpression.symbols --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+--(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+++(a satisfies number);
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)++;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+(a satisfies number)--;
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 0, 3))
+
+let b: number;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+(b satisfies number) = 10;
+>b : Symbol(b, Decl(referenceSatisfiesExpression.ts, 7, 3))
+
+let c: number;
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+[(c satisfies number)] = [10];
+>c : Symbol(c, Decl(referenceSatisfiesExpression.ts, 10, 3))
+
+let d: number, e = 1;
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 13, 3))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+
+({ d: (e satisfies number) } = { d: 10 });
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 2))
+>e : Symbol(e, Decl(referenceSatisfiesExpression.ts, 13, 14))
+>d : Symbol(d, Decl(referenceSatisfiesExpression.ts, 14, 32))
+
+let g = 1
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+for ((g satisfies number) of [10]) {
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+
+  console.log(g)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>g : Symbol(g, Decl(referenceSatisfiesExpression.ts, 16, 3))
+}
+
+let x: string = "hello"
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+
+for ((x satisfies string) in { a: 10 }) {
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+>a : Symbol(a, Decl(referenceSatisfiesExpression.ts, 22, 30))
+
+  console.log(x)
+>console.log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>console : Symbol(console, Decl(lib.dom.d.ts, --, --))
+>log : Symbol(Console.log, Decl(lib.dom.d.ts, --, --))
+>x : Symbol(x, Decl(referenceSatisfiesExpression.ts, 21, 3))
+}
+
+
+-- out/types/go/inputs --
+referenceSatisfiesExpression.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/referenceSatisfiesExpression.types --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : number
+>10 : 10
+
+--(a satisfies number);
+>--(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+++(a satisfies number);
+>++(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)++;
+>(a satisfies number)++ : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)--;
+>(a satisfies number)-- : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+let b: number;
+>b : number
+
+(b satisfies number) = 10;
+>(b satisfies number) = 10 : 10
+>(b satisfies number) : number
+>b satisfies number : number
+>b : number
+>10 : 10
+
+let c: number;
+>c : number
+
+[(c satisfies number)] = [10];
+>[(c satisfies number)] = [10] : [number]
+>[(c satisfies number)] : [number]
+>(c satisfies number) : number
+>c satisfies number : number
+>c : number
+>[10] : [number]
+>10 : 10
+
+let d: number, e = 1;
+>d : number
+>e : number
+>1 : 1
+
+({ d: (e satisfies number) } = { d: 10 });
+>({ d: (e satisfies number) } = { d: 10 }) : { d: number; }
+>{ d: (e satisfies number) } = { d: 10 } : { d: number; }
+>{ d: (e satisfies number) } : { d: number; }
+>d : number
+>(e satisfies number) : number
+>e satisfies number : number
+>e : number
+>{ d: 10 } : { d: number; }
+>d : number
+>10 : 10
+
+let g = 1
+>g : number
+>1 : 1
+
+for ((g satisfies number) of [10]) {
+>(g satisfies number) : number
+>g satisfies number : number
+>g : number
+>[10] : number[]
+>10 : 10
+
+  console.log(g)
+>console.log(g) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>g : number
+}
+
+let x: string = "hello"
+>x : string
+>"hello" : "hello"
+
+for ((x satisfies string) in { a: 10 }) {
+>(x satisfies string) : string
+>x satisfies string : string
+>x : string
+>{ a: 10 } : { a: number; }
+>a : number
+>10 : 10
+
+  console.log(x)
+>console.log(x) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>x : string
+}
+
+
+-- out/types/rust/inputs --
+referenceSatisfiesExpression.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/referenceSatisfiesExpression.types --
+//// [tests/cases/compiler/referenceSatisfiesExpression.ts] ////
+
+=== referenceSatisfiesExpression.ts ===
+let a = 10;
+>a : number
+>10 : 10
+
+--(a satisfies number);
+>--(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+++(a satisfies number);
+>++(a satisfies number) : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)++;
+>(a satisfies number)++ : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+(a satisfies number)--;
+>(a satisfies number)-- : number
+>(a satisfies number) : number
+>a satisfies number : number
+>a : number
+
+let b: number;
+>b : number
+
+(b satisfies number) = 10;
+>(b satisfies number) = 10 : 10
+>(b satisfies number) : number
+>b satisfies number : number
+>b : number
+>10 : 10
+
+let c: number;
+>c : number
+
+[(c satisfies number)] = [10];
+>[(c satisfies number)] = [10] : [number]
+>[(c satisfies number)] : [number]
+>(c satisfies number) : number
+>c satisfies number : number
+>c : number
+>[10] : [number]
+>10 : 10
+
+let d: number, e = 1;
+>d : number
+>e : number
+>1 : 1
+
+({ d: (e satisfies number) } = { d: 10 });
+>({ d: (e satisfies number) } = { d: 10 }) : { d: number; }
+>{ d: (e satisfies number) } = { d: 10 } : { d: number; }
+>{ d: (e satisfies number) } : { d: number; }
+>d : number
+>(e satisfies number) : number
+>e satisfies number : number
+>e : number
+>{ d: 10 } : { d: number; }
+>d : number
+>10 : 10
+
+let g = 1
+>g : number
+>1 : 1
+
+for ((g satisfies number) of [10]) {
+>(g satisfies number) : number
+>g satisfies number : number
+>g : number
+>[10] : number[]
+>10 : 10
+
+  console.log(g)
+>console.log(g) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>g : number
+}
+
+let x: string = "hello"
+>x : string
+>"hello" : "hello"
+
+for ((x satisfies string) in { a: 10 }) {
+>(x satisfies string) : string
+>x satisfies string : string
+>x : string
+>{ a: 10 } : { a: number; }
+>a : number
+>10 : 10
+
+  console.log(x)
+>console.log(x) : void
+>console.log : (...data: any[]) => void
+>console : Console
+>log : (...data: any[]) => void
+>x : string
+}
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit referenceSatisfiesExpression.ts 418
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit referenceSatisfiesExpression.ts 418
+let a = 10;
+--(a satisfies number);
+++(a satisfies number);
+
+(a satisfies number)++;
+(a satisfies number)--;
+
+let b: number;
+(b satisfies number) = 10;
+
+let c: number;
+[(c satisfies number)] = [10];
+
+let d: number, e = 1;
+({ d: (e satisfies number) } = { d: 10 });
+
+let g = 1
+for ((g satisfies number) of [10]) {
+  console.log(g)
+}
+
+let x: string = "hello"
+for ((x satisfies string) in { a: 10 }) {
+  console.log(x)
+}
+

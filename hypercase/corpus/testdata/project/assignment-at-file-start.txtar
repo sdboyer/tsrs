@@ -1,0 +1,94 @@
+tsrs's regression assignment-at-file-start: A block-scoped variable used before its declaration at the very start of a file, and a possibly undefined property access later in it: tsc reports TS2448 and TS2532.
+-- in/project/a.ts --
+index = 0; // The first character of the file, where Go does not count the assignment
+let index = 0;
+declare const values: (string | undefined)[];
+if (values[index]) values[index].length;
+
+let moved = 0;
+moved = 1;
+if (values[moved]) values[moved].length;
+
+export {};
+-- in/project/tsconfig.json --
+{ "compilerOptions": { "strict": true, "noEmit": true, "types": [], "lib": ["es2022"] } }
+-- out/tsc/go/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{ "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true, "types": [], "lib": ["es2022"] } }
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{ "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true, "types": [], "lib": ["es2022"] } }
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/a.ts --
+index = 0; // The first character of the file, where Go does not count the assignment
+let index = 0;
+declare const values: (string | undefined)[];
+if (values[index]) values[index].length;
+
+let moved = 0;
+moved = "1";
+if (values[moved]) values[moved].length;
+
+export {};
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(7,1): error TS2322: Type 'string' is not assignable to type 'number'.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/a.ts --
+index = 0; // The first character of the file, where Go does not count the assignment
+let index = 0;
+declare const values: (string | undefined)[];
+if (values[index]) values[index].length;
+
+let moved = 0;
+moved = "1";
+if (values[moved]) values[moved].length;
+
+export {};
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(7,1): error TS2322: Type 'string' is not assignable to type 'number'.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/declined --
+its tsconfig.json lists no files
+-- perturbation/reversed-files/rust/declined --
+its tsconfig.json lists no files

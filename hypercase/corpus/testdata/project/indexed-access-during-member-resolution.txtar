@@ -1,0 +1,67 @@
+tsrs's regression indexed-access-during-member-resolution: resolving the members of the type literal `B` installs an empty member table, resolves the index signature's type, whose `Force<B, "a" | "b">` reads `B["a" | "b"]` from that empty table, and then installs the real members. TypeScript resolves `B["a" | "b"]` again for `Read<B, "a" | "b">`, so the program checks. The indexed-access memo (`TSRS_IA_MEMO`, on under --fast) used to keep the answer read from the empty table: --fast reported TS2322 and `TSRS_IA_MEMO=shadow` panicked.
+-- in/project/index.ts --
+type Force<T, K extends keyof T> = T[K] extends never ? 1 : 2;
+type Read<T, K extends keyof T> = T[K] & {};
+type B = { a: 1; b: 2; [k: string]: Force<B, "a" | "b"> | 1 | 2 };
+declare const value: Read<B, "a" | "b">;
+export const check: 1 | 2 = value;
+-- in/project/tsconfig.json --
+{"compilerOptions":{"strict":true,"noEmit":true,"types":[]},"files":["index.ts"]}
+-- out/tsc/go/expected.txt --
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"types":[]},"files":["index.ts"]}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{"compilerOptions":{"checkers": 4, "strict":true,"noEmit":true,"types":[]},"files":["index.ts"]}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/index.ts --
+type Force<T, K extends keyof T> = T[K] extends never ? 1 : 2;
+type Read<T, K extends keyof T> = T[K] & {};
+type B = { a: 1; b: 2; [k: string]: Force<B, "a" | "b"> | 1 | 2 };
+declare const value: Read<never>;
+export const check: 1 | 2 = value;
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+index.ts(4,22): error TS2314: Generic type 'Read' requires 2 type argument(s).
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/index.ts --
+type Force<T, K extends keyof T> = T[K] extends never ? 1 : 2;
+type Read<T, K extends keyof T> = T[K] & {};
+type B = { a: 1; b: 2; [k: string]: Force<B, "a" | "b"> | 1 | 2 };
+declare const value: Read<never>;
+export const check: 1 | 2 = value;
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+index.ts(4,22): error TS2314: Generic type 'Read' requires 2 type argument(s).
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/declined --
+its tsconfig.json lists fewer than two files
+-- perturbation/reversed-files/rust/declined --
+its tsconfig.json lists fewer than two files

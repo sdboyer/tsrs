@@ -1,0 +1,286 @@
+Upstream's compiler test privateFieldAssignabilityFromUnknown.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts. Upstream's harness runs it in the configuration its reference baselines name, each a variant here; the base input has no configuration, and upstream runs no unconfigured case of it.
+-- in/test/tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts --
+// @target: es5, es2015
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+-- out/compile/go/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/go/inputs --
+error.txt
+  all inputs
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/error.txt --
+the test's directives give 2 configurations, and its base input runs none of them: each variant runs one
+-- out/compile/rust/inputs --
+error.txt
+  all inputs
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/outcome --
+stopped compile
+-- out/errors/rust/outcome --
+stopped compile
+-- out/js/go/outcome --
+stopped compile
+-- out/js/rust/outcome --
+stopped compile
+-- out/symbols/go/outcome --
+stopped compile
+-- out/symbols/rust/outcome --
+stopped compile
+-- out/types/go/outcome --
+stopped compile
+-- out/types/rust/outcome --
+stopped compile
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit privateFieldAssignabilityFromUnknown.ts 73
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es5, es2015
+unit privateFieldAssignabilityFromUnknown.ts 73
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+
+-- variant/target-es2015/about --
+The test in its configuration target=es2015, as upstream's harness names it.
+-- variant/target-es2015/in/configuration/name --
+target=es2015
+-- variant/target-es2015/out/compile/go/inputs --
+-- variant/target-es2015/out/compile/go/outcome --
+passed
+-- variant/target-es2015/out/compile/rust/inputs --
+-- variant/target-es2015/out/compile/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/go/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).errors.txt
+  all inputs
+-- variant/target-es2015/out/errors/go/outcome --
+passed
+-- variant/target-es2015/out/errors/go/privateFieldAssignabilityFromUnknown(target=es2015).errors.txt --
+privateFieldAssignabilityFromUnknown.ts(5,7): error TS2322: Type 'unknown' is not assignable to type 'Class'.
+
+
+==== privateFieldAssignabilityFromUnknown.ts (1 errors) ====
+    export class Class {
+      #field: any
+    }
+    
+    const task: Class = {} as unknown;
+          ~~~~
+!!! error TS2322: Type 'unknown' is not assignable to type 'Class'.
+    
+-- variant/target-es2015/out/errors/rust/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).errors.txt
+  all inputs
+-- variant/target-es2015/out/errors/rust/outcome --
+passed
+-- variant/target-es2015/out/errors/rust/privateFieldAssignabilityFromUnknown(target=es2015).errors.txt --
+privateFieldAssignabilityFromUnknown.ts(5,7): error TS2322: Type 'unknown' is not assignable to type 'Class'.
+
+
+==== privateFieldAssignabilityFromUnknown.ts (1 errors) ====
+    export class Class {
+      #field: any
+    }
+    
+    const task: Class = {} as unknown;
+          ~~~~
+!!! error TS2322: Type 'unknown' is not assignable to type 'Class'.
+    
+-- variant/target-es2015/out/js/go/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/go/outcome --
+passed
+-- variant/target-es2015/out/js/go/privateFieldAssignabilityFromUnknown(target=es2015).js --
+//// [tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts] ////
+
+//// [privateFieldAssignabilityFromUnknown.ts]
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+
+
+//// [privateFieldAssignabilityFromUnknown.js]
+var _Class_field;
+export class Class {
+    constructor() {
+        _Class_field.set(this, void 0);
+    }
+}
+_Class_field = new WeakMap();
+const task = {};
+
+-- variant/target-es2015/out/js/rust/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).js
+  all inputs
+-- variant/target-es2015/out/js/rust/outcome --
+passed
+-- variant/target-es2015/out/js/rust/privateFieldAssignabilityFromUnknown(target=es2015).js --
+//// [tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts] ////
+
+//// [privateFieldAssignabilityFromUnknown.ts]
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+
+
+//// [privateFieldAssignabilityFromUnknown.js]
+var _Class_field;
+export class Class {
+    constructor() {
+        _Class_field.set(this, void 0);
+    }
+}
+_Class_field = new WeakMap();
+const task = {};
+
+-- variant/target-es2015/out/symbols/go/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/go/outcome --
+passed
+-- variant/target-es2015/out/symbols/go/privateFieldAssignabilityFromUnknown(target=es2015).symbols --
+//// [tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts] ////
+
+=== privateFieldAssignabilityFromUnknown.ts ===
+export class Class {
+>Class : Symbol(Class, Decl(privateFieldAssignabilityFromUnknown.ts, 0, 0))
+
+  #field: any
+>#field : Symbol(Class.#field, Decl(privateFieldAssignabilityFromUnknown.ts, 0, 20))
+}
+
+const task: Class = {} as unknown;
+>task : Symbol(task, Decl(privateFieldAssignabilityFromUnknown.ts, 4, 5))
+>Class : Symbol(Class, Decl(privateFieldAssignabilityFromUnknown.ts, 0, 0))
+
+
+-- variant/target-es2015/out/symbols/rust/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).symbols
+  all inputs
+-- variant/target-es2015/out/symbols/rust/outcome --
+passed
+-- variant/target-es2015/out/symbols/rust/privateFieldAssignabilityFromUnknown(target=es2015).symbols --
+//// [tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts] ////
+
+=== privateFieldAssignabilityFromUnknown.ts ===
+export class Class {
+>Class : Symbol(Class, Decl(privateFieldAssignabilityFromUnknown.ts, 0, 0))
+
+  #field: any
+>#field : Symbol(Class.#field, Decl(privateFieldAssignabilityFromUnknown.ts, 0, 20))
+}
+
+const task: Class = {} as unknown;
+>task : Symbol(task, Decl(privateFieldAssignabilityFromUnknown.ts, 4, 5))
+>Class : Symbol(Class, Decl(privateFieldAssignabilityFromUnknown.ts, 0, 0))
+
+
+-- variant/target-es2015/out/types/go/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/go/outcome --
+passed
+-- variant/target-es2015/out/types/go/privateFieldAssignabilityFromUnknown(target=es2015).types --
+//// [tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts] ////
+
+=== privateFieldAssignabilityFromUnknown.ts ===
+export class Class {
+>Class : Class
+
+  #field: any
+>#field : any
+}
+
+const task: Class = {} as unknown;
+>task : Class
+>{} as unknown : unknown
+>{} : {}
+
+
+-- variant/target-es2015/out/types/rust/inputs --
+privateFieldAssignabilityFromUnknown(target=es2015).types
+  all inputs
+-- variant/target-es2015/out/types/rust/outcome --
+passed
+-- variant/target-es2015/out/types/rust/privateFieldAssignabilityFromUnknown(target=es2015).types --
+//// [tests/cases/compiler/privateFieldAssignabilityFromUnknown.ts] ////
+
+=== privateFieldAssignabilityFromUnknown.ts ===
+export class Class {
+>Class : Class
+
+  #field: any
+>#field : any
+}
+
+const task: Class = {} as unknown;
+>task : Class
+>{} as unknown : unknown
+>{} : {}
+
+
+-- variant/target-es2015/out/units/go/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/go/outcome --
+passed
+-- variant/target-es2015/out/units/go/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit privateFieldAssignabilityFromUnknown.ts 73
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+
+-- variant/target-es2015/out/units/rust/inputs --
+units.txt
+  all inputs
+-- variant/target-es2015/out/units/rust/outcome --
+passed
+-- variant/target-es2015/out/units/rust/units.txt --
+configuration target=es2015
+current directory /.src
+option target=es5, es2015
+unit privateFieldAssignabilityFromUnknown.ts 73
+export class Class {
+  #field: any
+}
+
+const task: Class = {} as unknown;
+

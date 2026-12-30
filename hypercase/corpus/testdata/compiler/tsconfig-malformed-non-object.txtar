@@ -1,0 +1,156 @@
+Upstream's compiler test tsconfigMalformedNonObject.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/tsconfigMalformedNonObject.ts.
+-- in/test/tests/cases/compiler/tsconfigMalformedNonObject.ts --
+// @filename: tsconfig.json
+[{"compilerOptions": {"types": ["nonexistent"]}}]
+// @filename: index.ts
+export const x = 1;
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+tsconfigMalformedNonObject.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/go/tsconfigMalformedNonObject.errors.txt --
+error TS2688: Cannot find type definition file for 'nonexistent'.
+  The file is in the program because:
+    Entry point of type library 'nonexistent' specified in compilerOptions
+
+
+!!! error TS2688: Cannot find type definition file for 'nonexistent'.
+!!! error TS2688:   The file is in the program because:
+!!! error TS2688:     Entry point of type library 'nonexistent' specified in compilerOptions
+==== tsconfig.json (0 errors) ====
+    [{"compilerOptions": {"types": ["nonexistent"]}}]
+==== index.ts (0 errors) ====
+    export const x = 1;
+    
+-- out/errors/rust/inputs --
+tsconfigMalformedNonObject.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/errors/rust/tsconfigMalformedNonObject.errors.txt --
+error TS2688: Cannot find type definition file for 'nonexistent'.
+  The file is in the program because:
+    Entry point of type library 'nonexistent' specified in compilerOptions
+
+
+!!! error TS2688: Cannot find type definition file for 'nonexistent'.
+!!! error TS2688:   The file is in the program because:
+!!! error TS2688:     Entry point of type library 'nonexistent' specified in compilerOptions
+==== tsconfig.json (0 errors) ====
+    [{"compilerOptions": {"types": ["nonexistent"]}}]
+==== index.ts (0 errors) ====
+    export const x = 1;
+    
+-- out/js/go/inputs --
+tsconfigMalformedNonObject.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/go/tsconfigMalformedNonObject.js --
+//// [tests/cases/compiler/tsconfigMalformedNonObject.ts] ////
+
+//// [index.ts]
+export const x = 1;
+
+
+//// [index.js]
+export const x = 1;
+
+-- out/js/rust/inputs --
+tsconfigMalformedNonObject.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/js/rust/tsconfigMalformedNonObject.js --
+//// [tests/cases/compiler/tsconfigMalformedNonObject.ts] ////
+
+//// [index.ts]
+export const x = 1;
+
+
+//// [index.js]
+export const x = 1;
+
+-- out/symbols/go/inputs --
+tsconfigMalformedNonObject.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/go/tsconfigMalformedNonObject.symbols --
+//// [tests/cases/compiler/tsconfigMalformedNonObject.ts] ////
+
+=== index.ts ===
+export const x = 1;
+>x : Symbol(x, Decl(index.ts, 0, 12))
+
+
+-- out/symbols/rust/inputs --
+tsconfigMalformedNonObject.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/symbols/rust/tsconfigMalformedNonObject.symbols --
+//// [tests/cases/compiler/tsconfigMalformedNonObject.ts] ////
+
+=== index.ts ===
+export const x = 1;
+>x : Symbol(x, Decl(index.ts, 0, 12))
+
+
+-- out/types/go/inputs --
+tsconfigMalformedNonObject.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/go/tsconfigMalformedNonObject.types --
+//// [tests/cases/compiler/tsconfigMalformedNonObject.ts] ////
+
+=== index.ts ===
+export const x = 1;
+>x : 1
+>1 : 1
+
+
+-- out/types/rust/inputs --
+tsconfigMalformedNonObject.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/types/rust/tsconfigMalformedNonObject.types --
+//// [tests/cases/compiler/tsconfigMalformedNonObject.ts] ////
+
+=== index.ts ===
+export const x = 1;
+>x : 1
+>1 : 1
+
+
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+unit index.ts 20
+export const x = 1;
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+unit index.ts 20
+export const x = 1;
+

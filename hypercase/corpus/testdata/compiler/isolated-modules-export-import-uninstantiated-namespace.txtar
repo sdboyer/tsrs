@@ -1,0 +1,242 @@
+Upstream's compiler test isolatedModulesExportImportUninstantiatedNamespace.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts.
+-- in/test/tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts --
+// @target: es2015
+// @module: esnext
+// @isolatedModules: true
+// @noTypesAndSymbols: true
+
+// @Filename: jsx.ts
+export namespace JSXInternal {
+  export type HTMLAttributes = string
+  export type ComponentChildren = string
+}
+
+// @Filename: factory.ts
+import { JSXInternal } from "./jsx"
+
+export import JSX = JSXInternal;
+
+export function createElement<ElementType extends HTMLElement>(
+  tagName: string,
+  attributes: JSX.HTMLAttributes,
+  ...children: JSX.ComponentChildren[]
+): any {
+  //...
+}
+
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+isolatedModulesExportImportUninstantiatedNamespace.errors.txt
+  all inputs
+-- out/errors/go/isolatedModulesExportImportUninstantiatedNamespace.errors.txt --
+factory.ts(3,1): error TS1269: Cannot use 'export import' on a type or type-only namespace when 'isolatedModules' is enabled.
+
+
+==== jsx.ts (0 errors) ====
+    export namespace JSXInternal {
+      export type HTMLAttributes = string
+      export type ComponentChildren = string
+    }
+    
+==== factory.ts (1 errors) ====
+    import { JSXInternal } from "./jsx"
+    
+    export import JSX = JSXInternal;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1269: Cannot use 'export import' on a type or type-only namespace when 'isolatedModules' is enabled.
+    
+    export function createElement<ElementType extends HTMLElement>(
+      tagName: string,
+      attributes: JSX.HTMLAttributes,
+      ...children: JSX.ComponentChildren[]
+    ): any {
+      //...
+    }
+    
+    
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+isolatedModulesExportImportUninstantiatedNamespace.errors.txt
+  all inputs
+-- out/errors/rust/isolatedModulesExportImportUninstantiatedNamespace.errors.txt --
+factory.ts(3,1): error TS1269: Cannot use 'export import' on a type or type-only namespace when 'isolatedModules' is enabled.
+
+
+==== jsx.ts (0 errors) ====
+    export namespace JSXInternal {
+      export type HTMLAttributes = string
+      export type ComponentChildren = string
+    }
+    
+==== factory.ts (1 errors) ====
+    import { JSXInternal } from "./jsx"
+    
+    export import JSX = JSXInternal;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1269: Cannot use 'export import' on a type or type-only namespace when 'isolatedModules' is enabled.
+    
+    export function createElement<ElementType extends HTMLElement>(
+      tagName: string,
+      attributes: JSX.HTMLAttributes,
+      ...children: JSX.ComponentChildren[]
+    ): any {
+      //...
+    }
+    
+    
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inputs --
+isolatedModulesExportImportUninstantiatedNamespace.js
+  all inputs
+-- out/js/go/isolatedModulesExportImportUninstantiatedNamespace.js --
+//// [tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts] ////
+
+//// [jsx.ts]
+export namespace JSXInternal {
+  export type HTMLAttributes = string
+  export type ComponentChildren = string
+}
+
+//// [factory.ts]
+import { JSXInternal } from "./jsx"
+
+export import JSX = JSXInternal;
+
+export function createElement<ElementType extends HTMLElement>(
+  tagName: string,
+  attributes: JSX.HTMLAttributes,
+  ...children: JSX.ComponentChildren[]
+): any {
+  //...
+}
+
+
+
+//// [jsx.js]
+export {};
+//// [factory.js]
+export function createElement(tagName, attributes, ...children) {
+    //...
+}
+
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inputs --
+isolatedModulesExportImportUninstantiatedNamespace.js
+  all inputs
+-- out/js/rust/isolatedModulesExportImportUninstantiatedNamespace.js --
+//// [tests/cases/compiler/isolatedModulesExportImportUninstantiatedNamespace.ts] ////
+
+//// [jsx.ts]
+export namespace JSXInternal {
+  export type HTMLAttributes = string
+  export type ComponentChildren = string
+}
+
+//// [factory.ts]
+import { JSXInternal } from "./jsx"
+
+export import JSX = JSXInternal;
+
+export function createElement<ElementType extends HTMLElement>(
+  tagName: string,
+  attributes: JSX.HTMLAttributes,
+  ...children: JSX.ComponentChildren[]
+): any {
+  //...
+}
+
+
+
+//// [jsx.js]
+export {};
+//// [factory.js]
+export function createElement(tagName, attributes, ...children) {
+    //...
+}
+
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/inputs --
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inputs --
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inputs --
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inputs --
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option isolatedmodules=true
+option module=esnext
+option notypesandsymbols=true
+option target=es2015
+unit jsx.ts 112
+export namespace JSXInternal {
+  export type HTMLAttributes = string
+  export type ComponentChildren = string
+}
+
+unit factory.ts 247
+import { JSXInternal } from "./jsx"
+
+export import JSX = JSXInternal;
+
+export function createElement<ElementType extends HTMLElement>(
+  tagName: string,
+  attributes: JSX.HTMLAttributes,
+  ...children: JSX.ComponentChildren[]
+): any {
+  //...
+}
+
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option isolatedmodules=true
+option module=esnext
+option notypesandsymbols=true
+option target=es2015
+unit jsx.ts 112
+export namespace JSXInternal {
+  export type HTMLAttributes = string
+  export type ComponentChildren = string
+}
+
+unit factory.ts 247
+import { JSXInternal } from "./jsx"
+
+export import JSX = JSXInternal;
+
+export function createElement<ElementType extends HTMLElement>(
+  tagName: string,
+  attributes: JSX.HTMLAttributes,
+  ...children: JSX.ComponentChildren[]
+): any {
+  //...
+}
+
+

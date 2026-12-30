@@ -1,0 +1,1055 @@
+Upstream's compiler test inheritedOverloadedSpecializedSignatures.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts.
+-- in/test/tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts --
+// @target: es2015
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inheritedOverloadedSpecializedSignatures.errors.txt --
+inheritedOverloadedSpecializedSignatures.ts(11,1): error TS2454: Variable 'b' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(44,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(45,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(46,19): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(47,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(48,16): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(49,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(50,21): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(51,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(52,16): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== inheritedOverloadedSpecializedSignatures.ts (10 errors) ====
+    interface A {
+      (key:string):void;
+    }
+    
+    interface B extends A {
+      (key:'foo'):string;
+    }
+    
+    var b:B;
+    // Should not error
+    b('foo').charAt(0);
+    ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    interface A {
+        (x: 'A1'): string;
+        (x: string): void;
+    }
+    
+    interface B extends A {
+        (x: 'B1'): number;
+    }
+    
+    interface A {
+        (x: 'A2'): boolean;
+    }
+    
+    interface B  {
+        (x: 'B2'): string[];
+    }
+    
+    interface C1 extends B {
+    	(x: 'C1'): number[];
+    }
+    
+    interface C2 extends B {
+    	(x: 'C2'): boolean[];
+    }
+    
+    interface C extends C1, C2 {
+    	(x: 'C'): string;
+    }
+    
+    var c: C;
+    // none of these lines should error
+    var x1: string[] = c('B2');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x2: number = c('B1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x3: boolean = c('A2');
+                      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x4: string = c('A1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x5: void = c('A0');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x6: number[] = c('C1');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x7: boolean[] = c('C2');
+                        ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x8: string = c('C');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x9: void = c('generic');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+-- out/errors/go/inputs --
+inheritedOverloadedSpecializedSignatures.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inheritedOverloadedSpecializedSignatures.errors.txt --
+inheritedOverloadedSpecializedSignatures.ts(11,1): error TS2454: Variable 'b' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(44,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(45,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(46,19): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(47,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(48,16): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(49,20): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(50,21): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(51,18): error TS2454: Variable 'c' is used before being assigned.
+inheritedOverloadedSpecializedSignatures.ts(52,16): error TS2454: Variable 'c' is used before being assigned.
+
+
+==== inheritedOverloadedSpecializedSignatures.ts (10 errors) ====
+    interface A {
+      (key:string):void;
+    }
+    
+    interface B extends A {
+      (key:'foo'):string;
+    }
+    
+    var b:B;
+    // Should not error
+    b('foo').charAt(0);
+    ~
+!!! error TS2454: Variable 'b' is used before being assigned.
+    
+    interface A {
+        (x: 'A1'): string;
+        (x: string): void;
+    }
+    
+    interface B extends A {
+        (x: 'B1'): number;
+    }
+    
+    interface A {
+        (x: 'A2'): boolean;
+    }
+    
+    interface B  {
+        (x: 'B2'): string[];
+    }
+    
+    interface C1 extends B {
+    	(x: 'C1'): number[];
+    }
+    
+    interface C2 extends B {
+    	(x: 'C2'): boolean[];
+    }
+    
+    interface C extends C1, C2 {
+    	(x: 'C'): string;
+    }
+    
+    var c: C;
+    // none of these lines should error
+    var x1: string[] = c('B2');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x2: number = c('B1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x3: boolean = c('A2');
+                      ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x4: string = c('A1');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x5: void = c('A0');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x6: number[] = c('C1');
+                       ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x7: boolean[] = c('C2');
+                        ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x8: string = c('C');
+                     ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    var x9: void = c('generic');
+                   ~
+!!! error TS2454: Variable 'c' is used before being assigned.
+    
+-- out/errors/rust/inputs --
+inheritedOverloadedSpecializedSignatures.errors.txt
+  all inputs
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/inheritedOverloadedSpecializedSignatures.js --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+//// [inheritedOverloadedSpecializedSignatures.ts]
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
+
+//// [inheritedOverloadedSpecializedSignatures.js]
+"use strict";
+var b;
+// Should not error
+b('foo').charAt(0);
+var c;
+// none of these lines should error
+var x1 = c('B2');
+var x2 = c('B1');
+var x3 = c('A2');
+var x4 = c('A1');
+var x5 = c('A0');
+var x6 = c('C1');
+var x7 = c('C2');
+var x8 = c('C');
+var x9 = c('generic');
+
+-- out/js/go/inputs --
+inheritedOverloadedSpecializedSignatures.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/inheritedOverloadedSpecializedSignatures.js --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+//// [inheritedOverloadedSpecializedSignatures.ts]
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
+
+//// [inheritedOverloadedSpecializedSignatures.js]
+"use strict";
+var b;
+// Should not error
+b('foo').charAt(0);
+var c;
+// none of these lines should error
+var x1 = c('B2');
+var x2 = c('B1');
+var x3 = c('A2');
+var x4 = c('A1');
+var x5 = c('A0');
+var x6 = c('C1');
+var x7 = c('C2');
+var x8 = c('C');
+var x9 = c('generic');
+
+-- out/js/rust/inputs --
+inheritedOverloadedSpecializedSignatures.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/inheritedOverloadedSpecializedSignatures.symbols --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:string):void;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 1, 3))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:'foo'):string;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 5, 3))
+}
+
+var b:B;
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A1'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 13, 5))
+
+    (x: string): void;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 14, 5))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'B1'): number;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 18, 5))
+}
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A2'): boolean;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 22, 5))
+}
+
+interface B  {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+    (x: 'B2'): string[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 26, 5))
+}
+
+interface C1 extends B {
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C1'): number[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 30, 2))
+}
+
+interface C2 extends B {
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C2'): boolean[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 34, 2))
+}
+
+interface C extends C1, C2 {
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+
+	(x: 'C'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 38, 2))
+}
+
+var c: C;
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : Symbol(x1, Decl(inheritedOverloadedSpecializedSignatures.ts, 43, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x2: number = c('B1');
+>x2 : Symbol(x2, Decl(inheritedOverloadedSpecializedSignatures.ts, 44, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x3: boolean = c('A2');
+>x3 : Symbol(x3, Decl(inheritedOverloadedSpecializedSignatures.ts, 45, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x4: string = c('A1');
+>x4 : Symbol(x4, Decl(inheritedOverloadedSpecializedSignatures.ts, 46, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x5: void = c('A0');
+>x5 : Symbol(x5, Decl(inheritedOverloadedSpecializedSignatures.ts, 47, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x6: number[] = c('C1');
+>x6 : Symbol(x6, Decl(inheritedOverloadedSpecializedSignatures.ts, 48, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x7: boolean[] = c('C2');
+>x7 : Symbol(x7, Decl(inheritedOverloadedSpecializedSignatures.ts, 49, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x8: string = c('C');
+>x8 : Symbol(x8, Decl(inheritedOverloadedSpecializedSignatures.ts, 50, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x9: void = c('generic');
+>x9 : Symbol(x9, Decl(inheritedOverloadedSpecializedSignatures.ts, 51, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+
+-- out/symbols/go/inputs --
+inheritedOverloadedSpecializedSignatures.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/inheritedOverloadedSpecializedSignatures.symbols --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:string):void;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 1, 3))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+  (key:'foo'):string;
+>key : Symbol(key, Decl(inheritedOverloadedSpecializedSignatures.ts, 5, 3))
+}
+
+var b:B;
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+>b : Symbol(b, Decl(inheritedOverloadedSpecializedSignatures.ts, 8, 3))
+>charAt : Symbol(String.charAt, Decl(lib.es5.d.ts, --, --))
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A1'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 13, 5))
+
+    (x: string): void;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 14, 5))
+}
+
+interface B extends A {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'B1'): number;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 18, 5))
+}
+
+interface A {
+>A : Symbol(A, Decl(inheritedOverloadedSpecializedSignatures.ts, 0, 0), Decl(inheritedOverloadedSpecializedSignatures.ts, 10, 19), Decl(inheritedOverloadedSpecializedSignatures.ts, 19, 1))
+
+    (x: 'A2'): boolean;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 22, 5))
+}
+
+interface B  {
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+    (x: 'B2'): string[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 26, 5))
+}
+
+interface C1 extends B {
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C1'): number[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 30, 2))
+}
+
+interface C2 extends B {
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+>B : Symbol(B, Decl(inheritedOverloadedSpecializedSignatures.ts, 2, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 15, 1), Decl(inheritedOverloadedSpecializedSignatures.ts, 23, 1))
+
+	(x: 'C2'): boolean[];
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 34, 2))
+}
+
+interface C extends C1, C2 {
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+>C1 : Symbol(C1, Decl(inheritedOverloadedSpecializedSignatures.ts, 27, 1))
+>C2 : Symbol(C2, Decl(inheritedOverloadedSpecializedSignatures.ts, 31, 1))
+
+	(x: 'C'): string;
+>x : Symbol(x, Decl(inheritedOverloadedSpecializedSignatures.ts, 38, 2))
+}
+
+var c: C;
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+>C : Symbol(C, Decl(inheritedOverloadedSpecializedSignatures.ts, 35, 1))
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : Symbol(x1, Decl(inheritedOverloadedSpecializedSignatures.ts, 43, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x2: number = c('B1');
+>x2 : Symbol(x2, Decl(inheritedOverloadedSpecializedSignatures.ts, 44, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x3: boolean = c('A2');
+>x3 : Symbol(x3, Decl(inheritedOverloadedSpecializedSignatures.ts, 45, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x4: string = c('A1');
+>x4 : Symbol(x4, Decl(inheritedOverloadedSpecializedSignatures.ts, 46, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x5: void = c('A0');
+>x5 : Symbol(x5, Decl(inheritedOverloadedSpecializedSignatures.ts, 47, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x6: number[] = c('C1');
+>x6 : Symbol(x6, Decl(inheritedOverloadedSpecializedSignatures.ts, 48, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x7: boolean[] = c('C2');
+>x7 : Symbol(x7, Decl(inheritedOverloadedSpecializedSignatures.ts, 49, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x8: string = c('C');
+>x8 : Symbol(x8, Decl(inheritedOverloadedSpecializedSignatures.ts, 50, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+var x9: void = c('generic');
+>x9 : Symbol(x9, Decl(inheritedOverloadedSpecializedSignatures.ts, 51, 3))
+>c : Symbol(c, Decl(inheritedOverloadedSpecializedSignatures.ts, 41, 3))
+
+
+-- out/symbols/rust/inputs --
+inheritedOverloadedSpecializedSignatures.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/inheritedOverloadedSpecializedSignatures.types --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+  (key:string):void;
+>key : string
+}
+
+interface B extends A {
+  (key:'foo'):string;
+>key : "foo"
+}
+
+var b:B;
+>b : B
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt(0) : string
+>b('foo').charAt : (pos: number) => string
+>b('foo') : string
+>b : B
+>'foo' : "foo"
+>charAt : (pos: number) => string
+>0 : 0
+
+interface A {
+    (x: 'A1'): string;
+>x : "A1"
+
+    (x: string): void;
+>x : string
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+>x : "B1"
+}
+
+interface A {
+    (x: 'A2'): boolean;
+>x : "A2"
+}
+
+interface B  {
+    (x: 'B2'): string[];
+>x : "B2"
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+>x : "C1"
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+>x : "C2"
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+>x : "C"
+}
+
+var c: C;
+>c : C
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : string[]
+>c('B2') : string[]
+>c : C
+>'B2' : "B2"
+
+var x2: number = c('B1');
+>x2 : number
+>c('B1') : number
+>c : C
+>'B1' : "B1"
+
+var x3: boolean = c('A2');
+>x3 : boolean
+>c('A2') : boolean
+>c : C
+>'A2' : "A2"
+
+var x4: string = c('A1');
+>x4 : string
+>c('A1') : string
+>c : C
+>'A1' : "A1"
+
+var x5: void = c('A0');
+>x5 : void
+>c('A0') : void
+>c : C
+>'A0' : "A0"
+
+var x6: number[] = c('C1');
+>x6 : number[]
+>c('C1') : number[]
+>c : C
+>'C1' : "C1"
+
+var x7: boolean[] = c('C2');
+>x7 : boolean[]
+>c('C2') : boolean[]
+>c : C
+>'C2' : "C2"
+
+var x8: string = c('C');
+>x8 : string
+>c('C') : string
+>c : C
+>'C' : "C"
+
+var x9: void = c('generic');
+>x9 : void
+>c('generic') : void
+>c : C
+>'generic' : "generic"
+
+
+-- out/types/go/inputs --
+inheritedOverloadedSpecializedSignatures.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/inheritedOverloadedSpecializedSignatures.types --
+//// [tests/cases/compiler/inheritedOverloadedSpecializedSignatures.ts] ////
+
+=== inheritedOverloadedSpecializedSignatures.ts ===
+interface A {
+  (key:string):void;
+>key : string
+}
+
+interface B extends A {
+  (key:'foo'):string;
+>key : "foo"
+}
+
+var b:B;
+>b : B
+
+// Should not error
+b('foo').charAt(0);
+>b('foo').charAt(0) : string
+>b('foo').charAt : (pos: number) => string
+>b('foo') : string
+>b : B
+>'foo' : "foo"
+>charAt : (pos: number) => string
+>0 : 0
+
+interface A {
+    (x: 'A1'): string;
+>x : "A1"
+
+    (x: string): void;
+>x : string
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+>x : "B1"
+}
+
+interface A {
+    (x: 'A2'): boolean;
+>x : "A2"
+}
+
+interface B  {
+    (x: 'B2'): string[];
+>x : "B2"
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+>x : "C1"
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+>x : "C2"
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+>x : "C"
+}
+
+var c: C;
+>c : C
+
+// none of these lines should error
+var x1: string[] = c('B2');
+>x1 : string[]
+>c('B2') : string[]
+>c : C
+>'B2' : "B2"
+
+var x2: number = c('B1');
+>x2 : number
+>c('B1') : number
+>c : C
+>'B1' : "B1"
+
+var x3: boolean = c('A2');
+>x3 : boolean
+>c('A2') : boolean
+>c : C
+>'A2' : "A2"
+
+var x4: string = c('A1');
+>x4 : string
+>c('A1') : string
+>c : C
+>'A1' : "A1"
+
+var x5: void = c('A0');
+>x5 : void
+>c('A0') : void
+>c : C
+>'A0' : "A0"
+
+var x6: number[] = c('C1');
+>x6 : number[]
+>c('C1') : number[]
+>c : C
+>'C1' : "C1"
+
+var x7: boolean[] = c('C2');
+>x7 : boolean[]
+>c('C2') : boolean[]
+>c : C
+>'C2' : "C2"
+
+var x8: string = c('C');
+>x8 : string
+>c('C') : string
+>c : C
+>'C' : "C"
+
+var x9: void = c('generic');
+>x9 : void
+>c('generic') : void
+>c : C
+>'generic' : "generic"
+
+
+-- out/types/rust/inputs --
+inheritedOverloadedSpecializedSignatures.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit inheritedOverloadedSpecializedSignatures.ts 774
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option target=es2015
+unit inheritedOverloadedSpecializedSignatures.ts 774
+interface A {
+  (key:string):void;
+}
+
+interface B extends A {
+  (key:'foo'):string;
+}
+
+var b:B;
+// Should not error
+b('foo').charAt(0);
+
+interface A {
+    (x: 'A1'): string;
+    (x: string): void;
+}
+
+interface B extends A {
+    (x: 'B1'): number;
+}
+
+interface A {
+    (x: 'A2'): boolean;
+}
+
+interface B  {
+    (x: 'B2'): string[];
+}
+
+interface C1 extends B {
+	(x: 'C1'): number[];
+}
+
+interface C2 extends B {
+	(x: 'C2'): boolean[];
+}
+
+interface C extends C1, C2 {
+	(x: 'C'): string;
+}
+
+var c: C;
+// none of these lines should error
+var x1: string[] = c('B2');
+var x2: number = c('B1');
+var x3: boolean = c('A2');
+var x4: string = c('A1');
+var x5: void = c('A0');
+var x6: number[] = c('C1');
+var x7: boolean[] = c('C2');
+var x8: string = c('C');
+var x9: void = c('generic');
+
