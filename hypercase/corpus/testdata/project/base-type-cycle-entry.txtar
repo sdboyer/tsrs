@@ -55,6 +55,34 @@ expected.txt
   all inputs
 -- perturbation/checkers-4/rust/out/tsc/rust/outcome --
 passed
+-- perturbation/fast-random-2/go/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/go/out/tsc/go/expected.txt --
+-- perturbation/fast-random-2/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/go/out/tsc/go/outcome --
+passed
+-- perturbation/fast-random-2/rust/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/rust/out/tsc/rust/expected.txt --
+spawn.ts(3,9): error TS2322: Type '{ TZ?: string; NODE_ENV?: string; EXTRA: string; }' is not assignable to type 'ProcessEnv'.
+  Types of property 'NODE_ENV' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+-- perturbation/fast-random-2/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/rust/out/tsc/rust/outcome --
+passed
 -- perturbation/mutated/go/in/project/read-env.ts --
 // Enters the cycle at Env.
 export const mode = env?.NODE_ENV;

@@ -54,6 +54,36 @@ expected.txt
   all inputs
 -- perturbation/checkers-4/rust/out/tsc/rust/outcome --
 passed
+-- perturbation/fast-random-2/go/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/go/out/tsc/go/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- perturbation/fast-random-2/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/go/out/tsc/go/outcome --
+passed
+-- perturbation/fast-random-2/rust/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/rust/out/tsc/rust/expected.txt --
+error TS2468: Cannot find global value 'Promise'.
+lib.ts(1,23): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+publisher.ts(3,16): error TS2705: An async function or method in ES5 requires the 'Promise' constructor.  Make sure you have a declaration for the 'Promise' constructor or include 'ES2015' in your '--lib' option.
+-- perturbation/fast-random-2/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/rust/out/tsc/rust/outcome --
+passed
 -- perturbation/mutated/go/in/project/consumer.ts --
 import { xs } from "./lib";
 

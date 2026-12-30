@@ -50,6 +50,14 @@
           "owned": true
         },
         {
+          "name": "fast-random-2",
+          "description": "The project, and tsrs/args, which holds --fast --checkers 2 --checkerAssignment random:2: tsrs's fast mode on two checkers, with files assigned to them at random from seed 2, as tsrs's determinism job runs regressions, held to tsgo's single-threaded output.",
+          "gives": [],
+          "keeps": [],
+          "probe": false,
+          "owned": true
+        },
+        {
           "name": "mutated",
           "description": "One edit from tsrs's tools/mutate in each .ts source file that isn't a declaration file, picked by a fixed seed and the file's path as a tools/mutate batch picks its first attempt at the file, and not checked for syntax.",
           "gives": [],
@@ -229,7 +237,7 @@
     },
     {
       "name": "tsc",
-      "description": "Runs tsc -p . --pretty false on the project, with --singleThreaded unless its tsconfig.json sets checkers, its files at /project beside the bundled default libraries.",
+      "description": "Runs tsc -p . --pretty false on the project, with --singleThreaded unless its tsconfig.json sets checkers, its files at /project beside the bundled default libraries. Where the input holds tsrs/args, tsrs takes the arguments it lists in place of --singleThreaded, in a child process, since they set state for the whole process; tsgo, which has none of those options, ignores the file.",
       "consumes": {
         "spelling": "corpus.Project",
         "path": "github.com/microsoft/TypeScript/tsc/tsrshypercase/go/corpus.Project"

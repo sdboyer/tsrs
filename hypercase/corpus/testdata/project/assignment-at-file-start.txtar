@@ -48,6 +48,34 @@ expected.txt
   all inputs
 -- perturbation/checkers-4/rust/out/tsc/rust/outcome --
 passed
+-- perturbation/fast-random-2/go/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/go/out/tsc/go/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- perturbation/fast-random-2/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/go/out/tsc/go/outcome --
+passed
+-- perturbation/fast-random-2/rust/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/rust/out/tsc/rust/expected.txt --
+a.ts(1,1): error TS2448: Block-scoped variable 'index' used before its declaration.
+a.ts(8,20): error TS2532: Object is possibly 'undefined'.
+-- perturbation/fast-random-2/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/rust/out/tsc/rust/outcome --
+passed
 -- perturbation/mutated/go/in/project/a.ts --
 index = 0; // The first character of the file, where Go does not count the assignment
 let index = 0;

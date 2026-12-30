@@ -1,0 +1,254 @@
+tsrs#1481's reproduction, which tsrs#1503 adds as the regression shared-results-nested-iterables: main.ts passes flat2 the MapIterator that shared.ts infers from groupBy, which nests one Iterable deeper than flat2's parameter once names' type infers string for T, so tsc reports TS2345 at the call. tsrs's fast mode shares inferred types between checkers (crates/tsrs_checker/src/sharedresults.rs), and where the checker that checks main.ts takes groups' type from another, the error goes missing.
+-- in/project/lib.ts --
+export declare function flat2<T>(a: Iterable<Iterable<Iterable<T>>>): T[];
+export declare function groupBy<K, T>(a: Iterable<T>, f: (x: T) => K): Map<K, T[]>;
+-- in/project/main.ts --
+import { flat2 } from "./lib";
+import { groups } from "./shared";
+export const names: string[] = flat2(groups);
+-- in/project/shared.ts --
+import { groupBy } from "./lib";
+export const groups = groupBy([new Set([["b"]])], (x) => "k").values();
+-- in/project/tsconfig.json --
+{
+  "compilerOptions": { "strict": true, "noEmit": true, "target": "esnext", "module": "esnext", "moduleResolution": "bundler" },
+  "files": ["lib.ts", "main.ts", "shared.ts"]
+}
+-- out/tsc/go/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- out/tsc/go/outcome --
+passed
+-- out/tsc/rust/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- out/tsc/rust/outcome --
+passed
+-- perturbation/checkers-4/go/in/project/tsconfig.json --
+{
+  "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true, "target": "esnext", "module": "esnext", "moduleResolution": "bundler" },
+  "files": ["lib.ts", "main.ts", "shared.ts"]
+}
+-- perturbation/checkers-4/go/out/tsc/go/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- perturbation/checkers-4/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/go/out/tsc/go/outcome --
+passed
+-- perturbation/checkers-4/rust/in/project/tsconfig.json --
+{
+  "compilerOptions": {"checkers": 4,  "strict": true, "noEmit": true, "target": "esnext", "module": "esnext", "moduleResolution": "bundler" },
+  "files": ["lib.ts", "main.ts", "shared.ts"]
+}
+-- perturbation/checkers-4/rust/out/tsc/rust/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- perturbation/checkers-4/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/checkers-4/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/fast-random-2/go/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/go/out/tsc/go/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- perturbation/fast-random-2/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/go/out/tsc/go/outcome --
+passed
+-- perturbation/fast-random-2/rust/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/rust/out/tsc/rust/expected.txt --
+-- perturbation/fast-random-2/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/mutated/go/in/project/lib.ts --
+export declare function flat2<T>(a: Iterable<Iterable<Iterable<T>>>): T[];
+export declare function groupBy<K, T>(a: Iterable<never>, f: (x: T) => K): Map<K, T[]>;
+-- perturbation/mutated/go/in/project/main.ts --
+import { flat2 } from "./lib";
+import { groups } from "./shared";
+export const names: string[] = flat2(groups, undefined);
+-- perturbation/mutated/go/in/project/shared.ts --
+import { groupBy } from "./lib";
+export const groups = groupBy([new Set([["bx"]])], (x) => "k").values();
+-- perturbation/mutated/go/out/tsc/go/expected.txt --
+main.ts(3,46): error TS2554: Expected 1 arguments, but got 2.
+shared.ts(2,31): error TS2345: Argument of type 'Set<string[]>[]' is not assignable to parameter of type 'Iterable<never>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<never, any>'.
+      Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<never, any>'.
+        Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<never>'.
+          Type 'Set<string[]>' is not assignable to type 'never'.
+-- perturbation/mutated/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/go/out/tsc/go/outcome --
+passed
+-- perturbation/mutated/rust/in/project/lib.ts --
+export declare function flat2<T>(a: Iterable<Iterable<Iterable<T>>>): T[];
+export declare function groupBy<K, T>(a: Iterable<never>, f: (x: T) => K): Map<K, T[]>;
+-- perturbation/mutated/rust/in/project/main.ts --
+import { flat2 } from "./lib";
+import { groups } from "./shared";
+export const names: string[] = flat2(groups, undefined);
+-- perturbation/mutated/rust/in/project/shared.ts --
+import { groupBy } from "./lib";
+export const groups = groupBy([new Set([["bx"]])], (x) => "k").values();
+-- perturbation/mutated/rust/out/tsc/rust/expected.txt --
+main.ts(3,46): error TS2554: Expected 1 arguments, but got 2.
+shared.ts(2,31): error TS2345: Argument of type 'Set<string[]>[]' is not assignable to parameter of type 'Iterable<never>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<never, any>'.
+      Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<never, any>'.
+        Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<never>'.
+          Type 'Set<string[]>' is not assignable to type 'never'.
+-- perturbation/mutated/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/mutated/rust/out/tsc/rust/outcome --
+passed
+-- perturbation/reversed-files/go/in/project/tsconfig.json --
+{
+  "compilerOptions": { "strict": true, "noEmit": true, "target": "esnext", "module": "esnext", "moduleResolution": "bundler" },
+  "files": ["shared.ts", "main.ts", "lib.ts"]
+}
+-- perturbation/reversed-files/go/out/tsc/go/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- perturbation/reversed-files/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/go/out/tsc/go/outcome --
+passed
+-- perturbation/reversed-files/rust/in/project/tsconfig.json --
+{
+  "compilerOptions": { "strict": true, "noEmit": true, "target": "esnext", "module": "esnext", "moduleResolution": "bundler" },
+  "files": ["shared.ts", "main.ts", "lib.ts"]
+}
+-- perturbation/reversed-files/rust/out/tsc/rust/expected.txt --
+main.ts(3,38): error TS2345: Argument of type 'MapIterator<Set<string[]>[]>' is not assignable to parameter of type 'Iterable<Iterable<Iterable<string>>>'.
+  The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+    Type 'IteratorResult<Set<string[]>[], undefined>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+      Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorResult<Iterable<Iterable<string>>, any>'.
+        Type 'IteratorYieldResult<Set<string[]>[]>' is not assignable to type 'IteratorYieldResult<Iterable<Iterable<string>>>'.
+          Type 'Set<string[]>[]' is not assignable to type 'Iterable<Iterable<string>>'.
+            The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+              Type 'IteratorResult<Set<string[]>, undefined>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorResult<Iterable<string>, any>'.
+                  Type 'IteratorYieldResult<Set<string[]>>' is not assignable to type 'IteratorYieldResult<Iterable<string>>'.
+                    Type 'Set<string[]>' is not assignable to type 'Iterable<string>'.
+                      The types returned by '[Symbol.iterator]().next(...)' are incompatible between these types.
+                        Type 'IteratorResult<string[], undefined>' is not assignable to type 'IteratorResult<string, any>'.
+                          Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorResult<string, any>'.
+                            Type 'IteratorYieldResult<string[]>' is not assignable to type 'IteratorYieldResult<string>'.
+                              Type 'string[]' is not assignable to type 'string'.
+-- perturbation/reversed-files/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/reversed-files/rust/out/tsc/rust/outcome --
+passed

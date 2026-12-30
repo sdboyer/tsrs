@@ -50,6 +50,7 @@ func init() {
 			checkers4,
 			reversedFiles,
 			mutated,
+			fastRandom2,
 		),
 	)
 }

@@ -53,6 +53,33 @@ expected.txt
   all inputs
 -- perturbation/checkers-4/rust/out/tsc/rust/outcome --
 passed
+-- perturbation/fast-random-2/go/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/go/out/tsc/go/expected.txt --
+use.ts(3,7): error TS2322: Type 'ReadB<B, "a" | "b">' is not assignable to type 'FromA | FromB'.
+  Type 'FromIdx' is not assignable to type 'FromA | FromB'.
+-- perturbation/fast-random-2/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/go/out/tsc/go/outcome --
+passed
+-- perturbation/fast-random-2/rust/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/rust/out/tsc/rust/expected.txt --
+use.ts(1,24): error TS2339: Property 'b' does not exist on type 'A'.
+-- perturbation/fast-random-2/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/rust/out/tsc/rust/outcome --
+passed
 -- perturbation/mutated/go/in/project/cycle.ts --
 // @ts-expect-error
 interface C extends B, ForceEval<B, "a" | "bx"> {}

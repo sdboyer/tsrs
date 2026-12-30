@@ -69,16 +69,23 @@ process.exitCode = differ || missing || extra ? 1 : 0;
 // Projects: the tsc test's expected.txt against the regression's expected.txt, which tsrs captured from tsgo at the
 // pin. The archive holds the command's output as written: no newline is appended to it.
 const pdir = path.join(repo, "hypercase/corpus/testdata/project");
-let psame = 0, pdiffer = 0;
+let psame = 0, pdiffer = 0, pnone = 0;
 for (const f of fs.readdirSync(pdir).sort()) {
   const s = sections(fs.readFileSync(path.join(pdir, f), "latin1"));
   const got = s.get(`out/tsc/${lang}/expected.txt`);
-  const want = fs.readFileSync(path.join(repo, "testdata/regressions", f.replace(/\.txtar$/, ""), "expected.txt"), "latin1");
+  // A project written by hand, such as an issue's reproduction, has no regression to witness it.
+  const expected = path.join(repo, "testdata/regressions", f.replace(/\.txtar$/, ""), "expected.txt");
+  if (!fs.existsSync(expected)) {
+    pnone++;
+    console.log(`no regression ${f}`);
+    continue;
+  }
+  const want = fs.readFileSync(expected, "latin1");
   if (got === want) psame++;
   else {
     pdiffer++;
     console.log(`differs ${f}: tsc's expected.txt`);
   }
 }
-console.log(`${lang}: ${psame} projects' tsc output same as the regression's expected.txt, ${pdiffer} differ`);
+console.log(`${lang}: ${psame} projects' tsc output same as the regression's expected.txt, ${pdiffer} differ, ${pnone} with no regression`);
 if (pdiffer) process.exitCode = 1;

@@ -53,6 +53,36 @@ expected.txt
   all inputs
 -- perturbation/checkers-4/rust/out/tsc/rust/outcome --
 passed
+-- perturbation/fast-random-2/go/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/go/out/tsc/go/expected.txt --
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- perturbation/fast-random-2/go/out/tsc/go/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/go/out/tsc/go/outcome --
+passed
+-- perturbation/fast-random-2/rust/in/tsrs/args --
+--fast
+--checkers
+2
+--checkerAssignment
+random:2
+-- perturbation/fast-random-2/rust/out/tsc/rust/expected.txt --
+a.ts(11,14): error TS2322: Type 'D<{ a?: string | undefined; }>' is not assignable to type 'B<{}>'.
+  Types of property 'k' are incompatible.
+    Type '"a"' is not assignable to type 'never'.
+-- perturbation/fast-random-2/rust/out/tsc/rust/inputs --
+expected.txt
+  all inputs
+-- perturbation/fast-random-2/rust/out/tsc/rust/outcome --
+passed
 -- perturbation/mutated/go/in/project/a.ts --
 // TSRS_DERIVED_VARIANCE fuzz finding: `{}` and `{ a?: string }` are assignable to each other (optional properties
 // may be absent; an empty source passes the weak-type check), so they satisfy any variance, but `keyof` tells them

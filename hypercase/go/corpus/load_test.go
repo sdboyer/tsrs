@@ -26,7 +26,7 @@ type Project struct{ fs.FS }
 var projectType = decl.Type[Project]{
 	Dir:           "project",
 	Description:   "A project from tsrs's regressions: its files under in/project/, its tsconfig.json among them, as tsc -p reads them.",
-	Perturbations: []decl.Perturbation[Project]{checkers4, reversedFiles, mutated},
+	Perturbations: []decl.Perturbation[Project]{checkers4, reversedFiles, mutated, fastRandom2},
 }
 
 // projectRoot is where the project's files are, and the command's current directory.
@@ -75,7 +75,7 @@ func sysOf(in Project) (*tscSys, error) {
 
 var tsc = hypercase.Suite[Project]{
 	Name:        "tsc",
-	Description: "Runs tsc -p . --pretty false on the project, with --singleThreaded unless its tsconfig.json sets checkers, its files at /project beside the bundled default libraries.",
+	Description: "Runs tsc -p . --pretty false on the project, with --singleThreaded unless its tsconfig.json sets checkers, its files at /project beside the bundled default libraries. Where the input holds tsrs/args, tsrs takes the arguments it lists in place of --singleThreaded, in a child process, since they set state for the whole process; tsgo, which has none of those options, ignores the file.",
 	Outputs: []decl.Output{
 		all("expected.txt", "What the command wrote, as a regression's expected.txt holds it."),
 	},

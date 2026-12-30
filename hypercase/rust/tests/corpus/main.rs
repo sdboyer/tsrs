@@ -268,6 +268,7 @@ fn registration() -> Registration {
             perturb::checkers_4().into(),
             perturb::reversed_files().into(),
             perturb::mutated().into(),
+            perturb::fast_random_2().into(),
         ])
         .into(),
     ]);
@@ -275,6 +276,8 @@ fn registration() -> Registration {
 }
 
 fn main() {
+    // A tsc case whose arguments set state for the whole process runs in a child process of this binary (load.rs).
+    let child = std::env::var_os(load::TSC_CHILD).is_some();
     tsrs_testrunner::EXTRA_BASELINES.store(
         tsrs_testrunner::EXTRA_TYPES | tsrs_testrunner::EXTRA_SYMBOLS | tsrs_testrunner::EXTRA_JS,
         std::sync::atomic::Ordering::Relaxed,
@@ -284,7 +287,7 @@ fn main() {
     std::thread::Builder::new()
         .name("hypercase".into())
         .stack_size(tsrs_testrunner::worker::WORKER_STACK_SIZE)
-        .spawn(|| hypercase::main(registration))
+        .spawn(move || if child { load::tsc_child() } else { hypercase::main(registration) })
         .unwrap()
         .join()
         .unwrap();

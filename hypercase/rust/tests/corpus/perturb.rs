@@ -1,6 +1,6 @@
 // Perturbations of the project corpus: edits that tsrs's ad hoc multi-run checks make by hand (a checker count, the
-// order of the root files, tools/mutate's mutations), declared so that each variant runs through every test of the
-// project corpus in both languages. Keep in sync with hypercase/go/corpus/perturb_test.go.
+// order of the root files, tools/mutate's mutations, fast mode), declared so that each variant runs through every
+// test of the project corpus in both languages. Keep in sync with hypercase/go/corpus/perturb_test.go.
 
 use std::io::Write;
 use std::process::{Command, Stdio};
@@ -166,6 +166,25 @@ pub fn mutated() -> Perturbation<Project> {
                 return Err(jenny::Error::new("no mutation applies to any of the project's source files"));
             }
             Ok(variant(files, &edited))
+        }),
+    }
+}
+
+/// An input file of tsrs-only command-line arguments, one to a line, which the tsc test gives tsrs in place of
+/// --singleThreaded, and which tsgo, which has none of them, ignores.
+pub const TSRS_ARGS: &str = "tsrs/args";
+
+pub fn fast_random_2() -> Perturbation<Project> {
+    Perturbation {
+        name: Name::new("fast-random-2"),
+        description: "The project, and tsrs/args, which holds --fast --checkers 2 --checkerAssignment random:2: tsrs's fast mode on two checkers, with files assigned to them at random from seed 2, as tsrs's determinism job runs regressions, held to tsgo's single-threaded output.".to_owned(),
+        gives: Vec::new(),
+        keeps: Vec::new(),
+        probe: None,
+        jenny: jenny::r#for::<Project>([]).new("fast-random-2", |base: &Project| -> Result<Files, jenny::Error> {
+            let mut files = variant(project_files(base), &[]);
+            files.push(jenny::new_file(TSRS_ARGS, b"--fast\n--checkers\n2\n--checkerAssignment\nrandom:2\n".to_vec(), &[]).into());
+            Ok(files)
         }),
     }
 }
