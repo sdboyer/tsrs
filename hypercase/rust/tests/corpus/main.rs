@@ -259,7 +259,7 @@ fn program_converter() -> Converter<Units, ProgramOf> {
             }
             let named = compiler_runner::find_configuration(&u.content, table(), u.config.as_deref().unwrap_or(""))?;
             let mut harness_config: TestConfiguration = named.map_or_default(|c| c.config);
-            let ts_config = parse_test_ts_config(&u.payload);
+            let ts_config = parse_test_ts_config(&u.payload, &harness_config);
             let split = compiler_runner::split_units(
                 &u.payload,
                 &mut harness_config,
