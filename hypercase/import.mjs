@@ -74,9 +74,23 @@ function configurations(dir, base) {
   return [...new Set(fs.readdirSync(path.join(reference, dir)).map((f) => re.exec(f)?.[1]).filter(Boolean))].sort();
 }
 
+// writeArchive writes an archive from parts, and keeps from the archive it replaces the sections people write, a
+// differences or gaps section of the input or of a variant: the import makes everything else.
 function writeArchive(dir, name, parts) {
   fs.mkdirSync(path.join(out, dir), { recursive: true });
-  fs.writeFileSync(path.join(out, dir, `${name}.txtar`), Buffer.concat(parts));
+  const file = path.join(out, dir, `${name}.txtar`);
+  const kept = [];
+  if (fs.existsSync(file)) {
+    const old = fs.readFileSync(file);
+    const text = old.toString("latin1");
+    const headers = [...text.matchAll(/^-- (.+) --\n/gm)];
+    headers.forEach((m, i) => {
+      if (/^(variant\/[^/]+\/)?(differences|gaps)$/.test(m[1])) {
+        kept.push(old.subarray(m.index, i + 1 < headers.length ? headers[i + 1].index : old.length));
+      }
+    });
+  }
+  fs.writeFileSync(file, Buffer.concat([...parts, ...kept]));
 }
 
 const names = new Map();
