@@ -1,4 +1,4 @@
-Upstream's compiler test emitReactJsxSelfClosingElement.tsx, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/emitReactJsxSelfClosingElement.tsx.
+Upstream's compiler test emitReactJsxSelfClosingElement.tsx, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/emitReactJsxSelfClosingElement.tsx.
 -- in/test/tests/cases/compiler/emitReactJsxSelfClosingElement.tsx --
 // @jsx: react-jsx
 // @filename: a.tsx

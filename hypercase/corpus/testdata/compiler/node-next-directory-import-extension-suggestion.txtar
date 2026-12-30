@@ -1,4 +1,4 @@
-Upstream's compiler test nodeNextDirectoryImportExtensionSuggestion.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts.
+Upstream's compiler test nodeNextDirectoryImportExtensionSuggestion.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts.
 -- in/test/tests/cases/compiler/nodeNextDirectoryImportExtensionSuggestion.ts --
 // @module: nodenext
 // @moduleResolution: nodenext

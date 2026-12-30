@@ -24,7 +24,8 @@ if (head !== pin) throw new Error(`ts-ref is at ${head}, not the pin ${pin}`);
 // Upstream compiler tests: chosen to cover configurations (target, module, checkOrder), tsconfig units, module
 // detection and package scope (which parse reads), JSX, the one difference tsrs accepts by design
 // (regexInvalidUtf8WithUnicodeFlag), one case tsrs keeps fast-mode baselines for (circularBaseTypesCheckOrder) and the
-// input that overflows an unoptimized build's 8 MiB stack (binderBinaryExpressionStress).
+// input that overflows an unoptimized build's 8 MiB stack (binderBinaryExpressionStress), and the tests TypeScript 7.1.2
+// added for declaration emit of export names that aren't identifiers (declarationEmitNonIdentifierExportName*).
 const compiler = [
   "regexInvalidUtf8WithUnicodeFlag.ts", "circularBaseTypesCheckOrder.ts", "tsconfigSimpleTest.ts",
   "tsconfigMalformedNonObject.ts", "restElementWithNumberPropertyName.ts", "promiseDefinitionTest.ts",
@@ -37,7 +38,8 @@ const compiler = [
   "isolatedModulesExportImportUninstantiatedNamespace.ts", "controlFlowNullTypeAndLiteral.ts",
   "constructorsWithSpecializedSignatures.ts", "inheritedOverloadedSpecializedSignatures.ts",
   "uncalledFunctionChecksInConditional.ts", "declarationEmitObjectAssignedDefaultExport.ts",
-  "binderBinaryExpressionStress.ts",
+  "binderBinaryExpressionStress.ts", "declarationEmitNonIdentifierExportName.ts",
+  "declarationEmitNonIdentifierExportNameBarrel.ts", "declarationEmitNonIdentifierExportNameNamespaceImport.ts",
 ];
 
 // tsrs regressions, with what each reproduces: from the header of the integration test that runs it where one does,

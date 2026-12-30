@@ -1,0 +1,331 @@
+Upstream's compiler test declarationEmitNonIdentifierExportNameBarrel.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts.
+-- in/test/tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts --
+// @declaration: true
+// @module: esnext
+// @target: esnext
+
+// @filename: node_modules/dep/src/internal/a.d.ts
+interface A { x: number }
+export { A as Ok };
+
+// @filename: node_modules/dep/index.d.ts
+export { Ok as "a b" } from "./src/internal/a";
+
+// @filename: node_modules/mid/index.d.ts
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+// @filename: main.ts
+import { f } from "mid";
+export const v = f();
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/inputs --
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/declarationEmitNonIdentifierExportNameBarrel.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+//// [a.d.ts]
+interface A { x: number }
+export { A as Ok };
+
+//// [index.d.ts]
+export { Ok as "a b" } from "./src/internal/a";
+
+//// [index.d.ts]
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+//// [main.ts]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.js]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.d.ts]
+export declare const v: import("dep/src/internal/a").Ok;
+
+-- out/js/go/inputs --
+declarationEmitNonIdentifierExportNameBarrel.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/declarationEmitNonIdentifierExportNameBarrel.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+//// [a.d.ts]
+interface A { x: number }
+export { A as Ok };
+
+//// [index.d.ts]
+export { Ok as "a b" } from "./src/internal/a";
+
+//// [index.d.ts]
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+//// [main.ts]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.js]
+import { f } from "mid";
+export const v = f();
+
+
+//// [main.d.ts]
+export declare const v: import("dep").a b;
+
+
+//// [DtsFileErrors]
+
+
+main.d.ts(1,39): error TS2694: Namespace '"node_modules/dep/index"' has no exported member 'a'.
+main.d.ts(1,41): error TS1005: ',' expected.
+main.d.ts(1,41): error TS7005: Variable 'b' implicitly has an 'any' type.
+
+
+==== node_modules/dep/src/internal/a.d.ts (0 errors) ====
+    interface A { x: number }
+    export { A as Ok };
+    
+==== node_modules/dep/index.d.ts (0 errors) ====
+    export { Ok as "a b" } from "./src/internal/a";
+    
+==== node_modules/mid/index.d.ts (0 errors) ====
+    import { Ok } from "dep/src/internal/a";
+    export declare function f(): Ok;
+    
+==== main.d.ts (3 errors) ====
+    export declare const v: import("dep").a b;
+                                          ~
+!!! error TS2694: Namespace '"node_modules/dep/index"' has no exported member 'a'.
+                                            ~
+!!! error TS1005: ',' expected.
+                                            ~
+!!! error TS7005: Variable 'b' implicitly has an 'any' type.
+    
+-- out/js/rust/inputs --
+declarationEmitNonIdentifierExportNameBarrel.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/declarationEmitNonIdentifierExportNameBarrel.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>x : Symbol(A.x, Decl(a.d.ts, 0, 13))
+
+export { A as Ok };
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+>"a b" : Symbol("a b", Decl(index.d.ts, 0, 8))
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+export declare function f(): Ok;
+>f : Symbol(f, Decl(index.d.ts, 0, 40))
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+=== main.ts ===
+import { f } from "mid";
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+export const v = f();
+>v : Symbol(v, Decl(main.ts, 1, 12))
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+
+-- out/symbols/go/inputs --
+declarationEmitNonIdentifierExportNameBarrel.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/declarationEmitNonIdentifierExportNameBarrel.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>x : Symbol(A.x, Decl(a.d.ts, 0, 13))
+
+export { A as Ok };
+>A : Symbol(A, Decl(a.d.ts, 0, 0))
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : Symbol(Ok, Decl(a.d.ts, 1, 8))
+>"a b" : Symbol("a b", Decl(index.d.ts, 0, 8))
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+export declare function f(): Ok;
+>f : Symbol(f, Decl(index.d.ts, 0, 40))
+>Ok : Symbol(Ok, Decl(index.d.ts, 0, 8))
+
+=== main.ts ===
+import { f } from "mid";
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+export const v = f();
+>v : Symbol(v, Decl(main.ts, 1, 12))
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+
+-- out/symbols/rust/inputs --
+declarationEmitNonIdentifierExportNameBarrel.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/declarationEmitNonIdentifierExportNameBarrel.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>x : number
+
+export { A as Ok };
+>A : any
+>Ok : any
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : any
+>"a b" : any
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : any
+
+export declare function f(): Ok;
+>f : () => Ok
+
+=== main.ts ===
+import { f } from "mid";
+>f : () => import("dep/src/internal/a.js").Ok
+
+export const v = f();
+>v : import("dep/src/internal/a").Ok
+>f() : import("dep/src/internal/a").Ok
+>f : () => import("dep/src/internal/a").Ok
+
+
+-- out/types/go/inputs --
+declarationEmitNonIdentifierExportNameBarrel.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/declarationEmitNonIdentifierExportNameBarrel.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportNameBarrel.ts] ////
+
+=== node_modules/dep/src/internal/a.d.ts ===
+interface A { x: number }
+>x : number
+
+export { A as Ok };
+>A : any
+>Ok : any
+
+=== node_modules/dep/index.d.ts ===
+export { Ok as "a b" } from "./src/internal/a";
+>Ok : any
+>"a b" : any
+
+=== node_modules/mid/index.d.ts ===
+import { Ok } from "dep/src/internal/a";
+>Ok : any
+
+export declare function f(): Ok;
+>f : () => Ok
+
+=== main.ts ===
+import { f } from "mid";
+>f : () => import("dep").a b
+
+export const v = f();
+>v : import("dep").a b
+>f() : import("dep").a b
+>f : () => import("dep").a b
+
+
+-- out/types/rust/inputs --
+declarationEmitNonIdentifierExportNameBarrel.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=esnext
+option target=esnext
+unit node_modules/dep/src/internal/a.d.ts 46
+interface A { x: number }
+export { A as Ok };
+
+unit node_modules/dep/index.d.ts 48
+export { Ok as "a b" } from "./src/internal/a";
+
+unit node_modules/mid/index.d.ts 74
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+unit main.ts 47
+import { f } from "mid";
+export const v = f();
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=esnext
+option target=esnext
+unit node_modules/dep/src/internal/a.d.ts 46
+interface A { x: number }
+export { A as Ok };
+
+unit node_modules/dep/index.d.ts 48
+export { Ok as "a b" } from "./src/internal/a";
+
+unit node_modules/mid/index.d.ts 74
+import { Ok } from "dep/src/internal/a";
+export declare function f(): Ok;
+
+unit main.ts 47
+import { f } from "mid";
+export const v = f();
+

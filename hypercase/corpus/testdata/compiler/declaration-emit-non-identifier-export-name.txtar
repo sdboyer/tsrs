@@ -1,0 +1,765 @@
+Upstream's compiler test declarationEmitNonIdentifierExportName.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/declarationEmitNonIdentifierExportName.ts.
+-- in/test/tests/cases/compiler/declarationEmitNonIdentifierExportName.ts --
+// @declaration: true
+// @module: esnext
+// @target: esnext
+
+// @filename: dep.ts
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+// @filename: mid.ts
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+// @filename: main.ts
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+
+// @filename: ns.ts
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+export class Bar {
+    method(): Foo.I {
+        return {};
+    }
+}
+export { Foo as "f o" };
+
+// @filename: main2.ts
+import { Bar } from "./ns";
+export const x = new Bar().method();
+-- out/compile/go/inputs --
+-- out/compile/go/outcome --
+passed
+-- out/compile/rust/inputs --
+-- out/compile/rust/outcome --
+passed
+-- out/errors/go/declarationEmitNonIdentifierExportName.errors.txt --
+main.ts(2,14): error TS4023: Exported variable 'v' has or is using name 'A' from external module "dep" but cannot be named.
+main2.ts(2,14): error TS4023: Exported variable 'x' has or is using name 'Foo.I' from external module "ns" but cannot be named.
+
+
+==== dep.ts (0 errors) ====
+    interface A { x: number }
+    interface C { y: number }
+    export { A as "a b", C as "a c", C as Ok };
+    
+==== mid.ts (0 errors) ====
+    import { "a b" as B, "a c" as C } from "./dep";
+    export declare function f(): B;
+    export declare function g(): C;
+    
+==== main.ts (1 errors) ====
+    import { f, g } from "./mid";
+    export const v = f();
+                 ~
+!!! error TS4023: Exported variable 'v' has or is using name 'A' from external module "dep" but cannot be named.
+    export const w = g();
+    
+==== ns.ts (0 errors) ====
+    namespace Foo {
+        export interface I {}
+    }
+    class Foo {}
+    export class Bar {
+        method(): Foo.I {
+            return {};
+        }
+    }
+    export { Foo as "f o" };
+    
+==== main2.ts (1 errors) ====
+    import { Bar } from "./ns";
+    export const x = new Bar().method();
+                 ~
+!!! error TS4023: Exported variable 'x' has or is using name 'Foo.I' from external module "ns" but cannot be named.
+    
+-- out/errors/go/inputs --
+declarationEmitNonIdentifierExportName.errors.txt
+  all inputs
+-- out/errors/go/outcome --
+passed
+-- out/errors/rust/inputs --
+-- out/errors/rust/outcome --
+passed
+-- out/js/go/declarationEmitNonIdentifierExportName.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportName.ts] ////
+
+//// [dep.ts]
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+//// [mid.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+//// [main.ts]
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+
+//// [ns.ts]
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+export class Bar {
+    method(): Foo.I {
+        return {};
+    }
+}
+export { Foo as "f o" };
+
+//// [main2.ts]
+import { Bar } from "./ns";
+export const x = new Bar().method();
+
+
+//// [dep.js]
+export {};
+//// [mid.js]
+export {};
+//// [main.js]
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+//// [ns.js]
+class Foo {
+}
+export class Bar {
+    method() {
+        return {};
+    }
+}
+export { Foo as "f o" };
+//// [main2.js]
+import { Bar } from "./ns";
+export const x = new Bar().method();
+
+
+//// [dep.d.ts]
+interface A {
+    x: number;
+}
+interface C {
+    y: number;
+}
+export { A as "a b", C as "a c", C as Ok };
+//// [mid.d.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+//// [ns.d.ts]
+declare namespace Foo {
+    interface I {
+    }
+}
+declare class Foo {
+}
+export declare class Bar {
+    method(): Foo.I;
+}
+export { Foo as "f o" };
+
+-- out/js/go/inputs --
+declarationEmitNonIdentifierExportName.js
+  all inputs
+-- out/js/go/outcome --
+passed
+-- out/js/rust/declarationEmitNonIdentifierExportName.js --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportName.ts] ////
+
+//// [dep.ts]
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+//// [mid.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+//// [main.ts]
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+
+//// [ns.ts]
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+export class Bar {
+    method(): Foo.I {
+        return {};
+    }
+}
+export { Foo as "f o" };
+
+//// [main2.ts]
+import { Bar } from "./ns";
+export const x = new Bar().method();
+
+
+//// [dep.js]
+export {};
+//// [mid.js]
+export {};
+//// [main.js]
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+//// [ns.js]
+class Foo {
+}
+export class Bar {
+    method() {
+        return {};
+    }
+}
+export { Foo as "f o" };
+//// [main2.js]
+import { Bar } from "./ns";
+export const x = new Bar().method();
+
+
+//// [dep.d.ts]
+interface A {
+    x: number;
+}
+interface C {
+    y: number;
+}
+export { A as "a b", C as "a c", C as Ok };
+//// [mid.d.ts]
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+//// [main.d.ts]
+export declare const v: import("./dep").a b;
+export declare const w: import("./dep").a c;
+//// [ns.d.ts]
+declare namespace Foo {
+    interface I {
+    }
+}
+declare class Foo {
+}
+export declare class Bar {
+    method(): Foo.I;
+}
+export { Foo as "f o" };
+//// [main2.d.ts]
+export declare const x: import("./ns").f o.I;
+
+
+//// [DtsFileErrors]
+
+
+main.d.ts(1,41): error TS2694: Namespace '"dep"' has no exported member 'a'.
+main.d.ts(1,43): error TS1005: ',' expected.
+main.d.ts(1,43): error TS7005: Variable 'b' implicitly has an 'any' type.
+main.d.ts(2,41): error TS2694: Namespace '"dep"' has no exported member 'a'.
+main.d.ts(2,43): error TS1005: ',' expected.
+main.d.ts(2,43): error TS7005: Variable 'c' implicitly has an 'any' type.
+main2.d.ts(1,40): error TS2694: Namespace '"ns"' has no exported member 'f'.
+main2.d.ts(1,42): error TS1005: ',' expected.
+main2.d.ts(1,42): error TS7005: Variable 'o' implicitly has an 'any' type.
+main2.d.ts(1,43): error TS1005: ',' expected.
+main2.d.ts(1,44): error TS7005: Variable 'I' implicitly has an 'any' type.
+
+
+==== dep.d.ts (0 errors) ====
+    interface A {
+        x: number;
+    }
+    interface C {
+        y: number;
+    }
+    export { A as "a b", C as "a c", C as Ok };
+    
+==== mid.d.ts (0 errors) ====
+    import { "a b" as B, "a c" as C } from "./dep";
+    export declare function f(): B;
+    export declare function g(): C;
+    
+==== main.d.ts (6 errors) ====
+    export declare const v: import("./dep").a b;
+                                            ~
+!!! error TS2694: Namespace '"dep"' has no exported member 'a'.
+                                              ~
+!!! error TS1005: ',' expected.
+                                              ~
+!!! error TS7005: Variable 'b' implicitly has an 'any' type.
+    export declare const w: import("./dep").a c;
+                                            ~
+!!! error TS2694: Namespace '"dep"' has no exported member 'a'.
+                                              ~
+!!! error TS1005: ',' expected.
+                                              ~
+!!! error TS7005: Variable 'c' implicitly has an 'any' type.
+    
+==== ns.d.ts (0 errors) ====
+    declare namespace Foo {
+        interface I {
+        }
+    }
+    declare class Foo {
+    }
+    export declare class Bar {
+        method(): Foo.I;
+    }
+    export { Foo as "f o" };
+    
+==== main2.d.ts (5 errors) ====
+    export declare const x: import("./ns").f o.I;
+                                           ~
+!!! error TS2694: Namespace '"ns"' has no exported member 'f'.
+                                             ~
+!!! error TS1005: ',' expected.
+                                             ~
+!!! error TS7005: Variable 'o' implicitly has an 'any' type.
+                                              ~
+!!! error TS1005: ',' expected.
+                                               ~
+!!! error TS7005: Variable 'I' implicitly has an 'any' type.
+    
+-- out/js/rust/inputs --
+declarationEmitNonIdentifierExportName.js
+  all inputs
+-- out/js/rust/outcome --
+passed
+-- out/symbols/go/declarationEmitNonIdentifierExportName.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportName.ts] ////
+
+=== dep.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>x : Symbol(A.x, Decl(dep.ts, 0, 13))
+
+interface C { y: number }
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>y : Symbol(C.y, Decl(dep.ts, 1, 13))
+
+export { A as "a b", C as "a c", C as Ok };
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>"a b" : Symbol("a b", Decl(dep.ts, 2, 8))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>"a c" : Symbol("a c", Decl(dep.ts, 2, 20))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>Ok : Symbol(Ok, Decl(dep.ts, 2, 32))
+
+=== mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+export declare function f(): B;
+>f : Symbol(f, Decl(mid.ts, 0, 47))
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+
+export declare function g(): C;
+>g : Symbol(g, Decl(mid.ts, 1, 31))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+=== main.ts ===
+import { f, g } from "./mid";
+>f : Symbol(f, Decl(main.ts, 0, 8))
+>g : Symbol(g, Decl(main.ts, 0, 11))
+
+export const v = f();
+>v : Symbol(v, Decl(main.ts, 1, 12))
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+export const w = g();
+>w : Symbol(w, Decl(main.ts, 2, 12))
+>g : Symbol(g, Decl(main.ts, 0, 11))
+
+=== ns.ts ===
+namespace Foo {
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+
+    export interface I {}
+>I : Symbol(I, Decl(ns.ts, 0, 15))
+}
+class Foo {}
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+
+export class Bar {
+>Bar : Symbol(Bar, Decl(ns.ts, 3, 12))
+
+    method(): Foo.I {
+>method : Symbol(Bar.method, Decl(ns.ts, 4, 18))
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+>I : Symbol(Foo.I, Decl(ns.ts, 0, 15))
+
+        return {};
+    }
+}
+export { Foo as "f o" };
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+>"f o" : Symbol("f o", Decl(ns.ts, 9, 8))
+
+=== main2.ts ===
+import { Bar } from "./ns";
+>Bar : Symbol(Bar, Decl(main2.ts, 0, 8))
+
+export const x = new Bar().method();
+>x : Symbol(x, Decl(main2.ts, 1, 12))
+>new Bar().method : Symbol(Bar.method, Decl(ns.ts, 4, 18))
+>Bar : Symbol(Bar, Decl(main2.ts, 0, 8))
+>method : Symbol(Bar.method, Decl(ns.ts, 4, 18))
+
+
+-- out/symbols/go/inputs --
+declarationEmitNonIdentifierExportName.symbols
+  all inputs
+-- out/symbols/go/outcome --
+passed
+-- out/symbols/rust/declarationEmitNonIdentifierExportName.symbols --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportName.ts] ////
+
+=== dep.ts ===
+interface A { x: number }
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>x : Symbol(A.x, Decl(dep.ts, 0, 13))
+
+interface C { y: number }
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>y : Symbol(C.y, Decl(dep.ts, 1, 13))
+
+export { A as "a b", C as "a c", C as Ok };
+>A : Symbol(A, Decl(dep.ts, 0, 0))
+>"a b" : Symbol("a b", Decl(dep.ts, 2, 8))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>"a c" : Symbol("a c", Decl(dep.ts, 2, 20))
+>C : Symbol(C, Decl(dep.ts, 0, 25))
+>Ok : Symbol(Ok, Decl(dep.ts, 2, 32))
+
+=== mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+export declare function f(): B;
+>f : Symbol(f, Decl(mid.ts, 0, 47))
+>B : Symbol(B, Decl(mid.ts, 0, 8))
+
+export declare function g(): C;
+>g : Symbol(g, Decl(mid.ts, 1, 31))
+>C : Symbol(C, Decl(mid.ts, 0, 20))
+
+=== main.ts ===
+import { f, g } from "./mid";
+>f : Symbol(f, Decl(main.ts, 0, 8))
+>g : Symbol(g, Decl(main.ts, 0, 11))
+
+export const v = f();
+>v : Symbol(v, Decl(main.ts, 1, 12))
+>f : Symbol(f, Decl(main.ts, 0, 8))
+
+export const w = g();
+>w : Symbol(w, Decl(main.ts, 2, 12))
+>g : Symbol(g, Decl(main.ts, 0, 11))
+
+=== ns.ts ===
+namespace Foo {
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+
+    export interface I {}
+>I : Symbol(I, Decl(ns.ts, 0, 15))
+}
+class Foo {}
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+
+export class Bar {
+>Bar : Symbol(Bar, Decl(ns.ts, 3, 12))
+
+    method(): Foo.I {
+>method : Symbol(Bar.method, Decl(ns.ts, 4, 18))
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+>I : Symbol(Foo.I, Decl(ns.ts, 0, 15))
+
+        return {};
+    }
+}
+export { Foo as "f o" };
+>Foo : Symbol(Foo, Decl(ns.ts, 0, 0), Decl(ns.ts, 2, 1))
+>"f o" : Symbol("f o", Decl(ns.ts, 9, 8))
+
+=== main2.ts ===
+import { Bar } from "./ns";
+>Bar : Symbol(Bar, Decl(main2.ts, 0, 8))
+
+export const x = new Bar().method();
+>x : Symbol(x, Decl(main2.ts, 1, 12))
+>new Bar().method : Symbol(Bar.method, Decl(ns.ts, 4, 18))
+>Bar : Symbol(Bar, Decl(main2.ts, 0, 8))
+>method : Symbol(Bar.method, Decl(ns.ts, 4, 18))
+
+
+-- out/symbols/rust/inputs --
+declarationEmitNonIdentifierExportName.symbols
+  all inputs
+-- out/symbols/rust/outcome --
+passed
+-- out/types/go/declarationEmitNonIdentifierExportName.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportName.ts] ////
+
+=== dep.ts ===
+interface A { x: number }
+>x : number
+
+interface C { y: number }
+>y : number
+
+export { A as "a b", C as "a c", C as Ok };
+>A : any
+>"a b" : any
+>C : any
+>"a c" : any
+>C : any
+>Ok : any
+
+=== mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : any
+>C : any
+
+export declare function f(): B;
+>f : () => B
+
+export declare function g(): C;
+>g : () => C
+
+=== main.ts ===
+import { f, g } from "./mid";
+>f : () => A
+>g : () => import("./dep.js").Ok
+
+export const v = f();
+>v : A
+>f() : A
+>f : () => A
+
+export const w = g();
+>w : import("./dep").Ok
+>g() : import("./dep").Ok
+>g : () => import("./dep").Ok
+
+=== ns.ts ===
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+>Foo : Foo
+
+export class Bar {
+>Bar : Bar
+
+    method(): Foo.I {
+>method : () => Foo.I
+>Foo : any
+
+        return {};
+>{} : {}
+    }
+}
+export { Foo as "f o" };
+>Foo : typeof Foo
+>"f o" : typeof Foo
+
+=== main2.ts ===
+import { Bar } from "./ns";
+>Bar : typeof Bar
+
+export const x = new Bar().method();
+>x : Foo.I
+>new Bar().method() : Foo.I
+>new Bar().method : () => Foo.I
+>new Bar() : Bar
+>Bar : typeof Bar
+>method : () => Foo.I
+
+
+-- out/types/go/inputs --
+declarationEmitNonIdentifierExportName.types
+  all inputs
+-- out/types/go/outcome --
+passed
+-- out/types/rust/declarationEmitNonIdentifierExportName.types --
+//// [tests/cases/compiler/declarationEmitNonIdentifierExportName.ts] ////
+
+=== dep.ts ===
+interface A { x: number }
+>x : number
+
+interface C { y: number }
+>y : number
+
+export { A as "a b", C as "a c", C as Ok };
+>A : any
+>"a b" : any
+>C : any
+>"a c" : any
+>C : any
+>Ok : any
+
+=== mid.ts ===
+import { "a b" as B, "a c" as C } from "./dep";
+>B : any
+>C : any
+
+export declare function f(): B;
+>f : () => B
+
+export declare function g(): C;
+>g : () => C
+
+=== main.ts ===
+import { f, g } from "./mid";
+>f : () => import("./dep.js").a b
+>g : () => import("./dep.js").a c
+
+export const v = f();
+>v : import("./dep").a b
+>f() : import("./dep").a b
+>f : () => import("./dep").a b
+
+export const w = g();
+>w : import("./dep").a c
+>g() : import("./dep").a c
+>g : () => import("./dep").a c
+
+=== ns.ts ===
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+>Foo : Foo
+
+export class Bar {
+>Bar : Bar
+
+    method(): Foo.I {
+>method : () => Foo.I
+>Foo : any
+
+        return {};
+>{} : {}
+    }
+}
+export { Foo as "f o" };
+>Foo : typeof Foo
+>"f o" : typeof Foo
+
+=== main2.ts ===
+import { Bar } from "./ns";
+>Bar : typeof Bar
+
+export const x = new Bar().method();
+>x : import("./ns").f o.I
+>new Bar().method() : import("./ns").f o.I
+>new Bar().method : () => import("./ns").f o.I
+>new Bar() : Bar
+>Bar : typeof Bar
+>method : () => import("./ns").f o.I
+
+
+-- out/types/rust/inputs --
+declarationEmitNonIdentifierExportName.types
+  all inputs
+-- out/types/rust/outcome --
+passed
+-- out/units/go/inputs --
+units.txt
+  all inputs
+-- out/units/go/outcome --
+passed
+-- out/units/go/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=esnext
+option target=esnext
+unit dep.ts 96
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+unit mid.ts 112
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+unit main.ts 74
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+
+unit ns.ts 150
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+export class Bar {
+    method(): Foo.I {
+        return {};
+    }
+}
+export { Foo as "f o" };
+
+unit main2.ts 65
+import { Bar } from "./ns";
+export const x = new Bar().method();
+
+-- out/units/rust/inputs --
+units.txt
+  all inputs
+-- out/units/rust/outcome --
+passed
+-- out/units/rust/units.txt --
+configuration -
+current directory /.src
+option declaration=true
+option module=esnext
+option target=esnext
+unit dep.ts 96
+interface A { x: number }
+interface C { y: number }
+export { A as "a b", C as "a c", C as Ok };
+
+unit mid.ts 112
+import { "a b" as B, "a c" as C } from "./dep";
+export declare function f(): B;
+export declare function g(): C;
+
+unit main.ts 74
+import { f, g } from "./mid";
+export const v = f();
+export const w = g();
+
+unit ns.ts 150
+namespace Foo {
+    export interface I {}
+}
+class Foo {}
+export class Bar {
+    method(): Foo.I {
+        return {};
+    }
+}
+export { Foo as "f o" };
+
+unit main2.ts 65
+import { Bar } from "./ns";
+export const x = new Bar().method();
+

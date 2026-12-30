@@ -1,4 +1,4 @@
-Upstream's compiler test declarationEmitObjectAssignedDefaultExport.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/declarationEmitObjectAssignedDefaultExport.ts.
+Upstream's compiler test declarationEmitObjectAssignedDefaultExport.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/declarationEmitObjectAssignedDefaultExport.ts.
 -- in/test/tests/cases/compiler/declarationEmitObjectAssignedDefaultExport.ts --
 // @target: es6
 // @module: commonjs

@@ -1,4 +1,4 @@
-Upstream's compiler test constructorsWithSpecializedSignatures.ts, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/constructorsWithSpecializedSignatures.ts.
+Upstream's compiler test constructorsWithSpecializedSignatures.ts, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/constructorsWithSpecializedSignatures.ts.
 -- in/test/tests/cases/compiler/constructorsWithSpecializedSignatures.ts --
 // @target: es2015
 // @strict: false

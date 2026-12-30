@@ -1,4 +1,4 @@
-Upstream's compiler test jsxAttributeValueBinaryExpression.tsx, imported from microsoft/TypeScript at 75280642, where it is tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx.
+Upstream's compiler test jsxAttributeValueBinaryExpression.tsx, imported from microsoft/TypeScript at 715a8bf8, where it is tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx.
 -- in/test/tests/cases/compiler/jsxAttributeValueBinaryExpression.tsx --
 // @jsx: preserve
 // @noTypesAndSymbols: true
