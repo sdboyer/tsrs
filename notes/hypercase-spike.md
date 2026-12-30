@@ -265,13 +265,14 @@ emit, module settings, the one input whose difference tsrs accepts
 (`regexInvalidUtf8WithUnicodeFlag`), a test with fast-preset baselines
 (`circularBaseTypesCheckOrder`, run here in the default mode only) and the
 input that needs the deepest stack (`binderBinaryExpressionStress`, under
-Stack below), plus 10 project corpora. 13 tests (5 converters, 8 suites),
-552 cases per language.
+Stack below), plus 11 of tsrs's regressions as projects. 13 tests (5
+converters, 8 suites), 724 cases per language with the projects'
+perturbation variants.
 
 **Witness.** The Go side's 138 baselines equal upstream's reference
-baselines; all 10 projects' `tsc` output equals tsrs's `expected.txt`. The
+baselines; all 11 projects' `tsc` output equals tsrs's `expected.txt`. The
 Rust side's baselines equal the references but for the three that
-`known-differences.txt` lists, and its 10 projects' output matches too.
+`known-differences.txt` lists, and its 11 projects' output matches too.
 
 **Cross-language check.** The two languages commit identical files for every
 case but 8, all on `regexInvalidUtf8WithUnicodeFlag`: `units`, `parse`,
@@ -322,7 +323,7 @@ an update leaves a vanished output's section in place: it has to be deleted
 by hand.
 
 **Convergence.** `ast` and `binder` run over both corpora in both
-languages, and agree on all 10 projects.
+languages, and agree on all 11 projects.
 
 **Scale.**
 
@@ -453,8 +454,55 @@ too, except for the Compiler suite.
 So the mutation finds that perturbations would turn into lasting tests don't
 exist on current main. That rules out bug-finding as the net benefit of
 converting tsrs. What's left is consolidating about six tolerance formats and
-a dozen runners into one model, a maintenance gain that no single change
-would feel.
+a dozen runners into one model, and what a reviewer sees, which the replays
+below show.
+
+**Hand-kept expectations.** tsrs keeps 182 `expected*.txt` files (1,096
+lines) over 173 project cases, each captured by a person running pinned tsgo
+(`CONTRIBUTING.md`): 140 regressions (149 files, 965 lines), 26 flow-memo, 3
+split-check, 3 contentmapper and 1 instantiation-budget. Beside them are
+`known-differences.txt` (5 entries, 10 accepted copies, 234 lines),
+`fast-baselines` (14 files, 582 lines) and the tsctests `known-failures.txt`
+(28 entries). For the slice's 11 projects, the 15 captured files (92 lines)
+become 242 output files that the two updates write (692 more for the
+perturbation variants), none by hand. The regex case's 3 accepted entries and
+3 copies (21 lines) become 8 `differences` lines and no copies. Every capture
+still matches pinned tsgo, so the gain is that an update re-derives them at
+each pin, not their volume. Of the slice's descriptions, 7 projects reuse
+their integration test's header, 4 were written for the import, and the 31
+compiler ones are generated.
+
+**Replays.** Two branches of the fork replay real changes, each a sequence
+of commits that the reports and the GitHub diffs compare:
+
+- `hypercase-replay-shipped-bug` undoes oxc-project/tsrs#1395's fix in
+  `flow.rs`. The Rust run fails at `assignment-at-file-start` and at its
+  `checkers-4` and `mutated` variants. After the Rust update accepts the new
+  output, both languages' runs fail the cross-language check at the same
+  three cases.
+- `hypercase-replay-pin-move` replays oxc-project/tsrs#1426 (7.1.1-rc to
+  7.1.2) in three states:
+  1. tsrs before the port, at the old pin. All 42 cases agree, and their
+     outputs equal those at 7.1.2.
+  2. The pin moves, with the three tests 7.1.2 added
+     (`declarationEmitNonIdentifierExportName*`) imported, and tsrs's code
+     unchanged. The cross-language check fails at 9 comparisons (`errors`,
+     `js`, `types`, `symbols`), where tsrs emits `import("./dep").a b` and
+     tsgo reports TS4023.
+  3. With the port, the Rust update makes all 9 agree.
+
+  The Rust harness needed one line changed for the port, which added a
+  parameter to `parse_test_ts_config`. The re-import at the old pin showed
+  that `import.mjs` dropped an archive's `differences` section, and it now
+  keeps the sections people write.
+
+Both replays show a gap in `hypercase report`: it counts the cases whose
+Rust output changed, with "0 cases fail", and doesn't flag that they now
+disagree with Go (hypercase#301). `hypercase view` gives the comparison the
+standing `differs`, but lists the cases under "approve". Its page for the
+slice is 65 MB: 52.8 MB of that is every archive's files as highlighted
+HTML, 3.2 times the text in markup and 1.57 times more in JSON's HTML
+escaping.
 
 ## Appendix: what the spike changed in the conversion skill
 
